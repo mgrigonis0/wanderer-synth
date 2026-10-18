@@ -164,7 +164,9 @@ public:
     double gv[NGLOBAL] = {};
     double mutate = 0, msens = 0, mlen = 1;
     int gMethod = 0, gLock = 0, lockBars = 2;
-    double depth[2 + NTAB];             // Random depth: all, file, then one per tab
+    // Random depth: all, file, one per tab, then the Sound and Rhythm groups (added last: older sets keep 1 there)
+    static constexpr int D_SOUND = 2 + NTAB, D_RHYTHM = 3 + NTAB, NDEPTH = 4 + NTAB;
+    double depth[NDEPTH];
     bool restored = false;              // nothing is saved before the set's own state had its chance to load
     bool byFallback = false;            // "new device" was decided by the timeout (a late real state may still win)
     double initAt = -1;
@@ -178,7 +180,7 @@ public:
 
     Model(Player* p, Host* h) : pl(p), host(h) {
         for (int f = 0; f < NF; f++) files[f].ps.reset();
-        for (int k = 0; k < 2 + NTAB; k++) depth[k] = 1;
+        for (int k = 0; k < NDEPTH; k++) depth[k] = 1;
         for (int i = 0; i < NGLOBAL; i++) gv[i] = p->g[i];
         rng.reseed((uint64_t)std::chrono::steady_clock::now().time_since_epoch().count() ^ (uint64_t)(uintptr_t)this);
     }
@@ -231,6 +233,10 @@ public:
         // ---- whole device ----
         if (m == "grand") { if (n(0, 1) != 0) randomAll(); return; }
         if (m == "rdall") { depth[0] = clampd(n(0) / 100, 0, 1); dirty(); return; }
+        if (m == "grsound") { if (n(0, 1) != 0) randomGroup(SOUND_TABS, depth[D_SOUND], false); return; }
+        if (m == "grrhythm") { if (n(0, 1) != 0) randomGroup(RHYTHM_TABS, depth[D_RHYTHM], true); return; }
+        if (m == "rdsound") { depth[D_SOUND] = clampd(n(0) / 100, 0, 1); dirty(); return; }
+        if (m == "rdrhythm") { depth[D_RHYTHM] = clampd(n(0) / 100, 0, 1); dirty(); return; }
         if (m == "clearall") { if (n(0, 1) != 0) clearAllPress(); return; }
         if (m == "mutate") { mutate = clampd(n(0), 0, 100); return; }
         if (m == "locklen") { lockBars = n(0) < 0.5 ? 1 : (n(0) < 1.5 ? 2 : (n(0) < 2.5 ? 4 : 8)); global(G_LOCKLEN, n(0)); return; }
@@ -428,7 +434,7 @@ public:
         d.str["by"] = WANDERER_VERSION;
         d.num["misc"] = {(double)sel, (double)curTab, (double)curSlot, (double)slideIdx, msens, mlen, (double)gMethod,
                          (double)gLock, (double)lockBars};
-        d.num["depth"] = std::vector<double>(depth, depth + 2 + NTAB);
+        d.num["depth"] = std::vector<double>(depth, depth + NDEPTH);
         for (int f = 0; f < NF; f++) {
             const FileModel& F = files[f];
             const std::string k = "f" + std::to_string(f) + ".";
@@ -478,7 +484,7 @@ public:
                 gMethod = v[6] != 0; gLock = v[7] != 0; lockBars = (int)v[8];
             }
         }
-        if (auto dp = d.get("depth")) for (size_t k = 0; k < dp->size() && k < (size_t)(2 + NTAB); k++) depth[k] = clampd((*dp)[k], 0, 1);
+        if (auto dp = d.get("depth")) for (size_t k = 0; k < dp->size() && k < (size_t)NDEPTH; k++) depth[k] = clampd((*dp)[k], 0, 1);
         int nfiles = 0;
         std::string names;
         for (int f = 0; f < NF; f++) {
@@ -931,15 +937,25 @@ public:
         dirty();
     }
 
-    void randomAll() {
+    // tab groups (bit k = TABS[k]): Rhythm = when hits fall, Sound = what they sound like; Detect is never touched
+    static unsigned tabBit(const char* t) { const int i = tabIndex(t); return i < 0 ? 0u : 1u << i; }
+    static constexpr unsigned ALL_TABS = (1u << NTAB) - 1;
+    inline static const unsigned RHYTHM_TABS = tabBit("clock") | tabBit("repeat");
+    inline static const unsigned SOUND_TABS = tabBit("slice") | tabBit("play") | tabBit("pitch") | tabBit("env") |
+                                              tabBit("filter") | tabBit("grain");
+
+    void randomAll() { randomGroup(ALL_TABS, depth[0], true); }
+
+    // every loaded file; timing groups (All, Rhythm) also give locked files a fresh loop and start on the next 1/16
+    void randomGroup(unsigned mask, double amt, bool timing) {
         bool any = false;
         for (int f = 0; f < NF; f++) any = any || files[f].state == F_READY;
-        if (any) pushUndo();
+        if (!any) return;
+        pushUndo();
         for (int f = 0; f < NF; f++) {
             if (files[f].state != F_READY) continue;
-            randomize(f, -1, depth[0]);
-            freshPattern(f);
-            cmd(C_NUDGE, f, 0);
+            randomizeTabs(f, mask, amt);
+            if (timing) { freshPattern(f); cmd(C_NUDGE, f, 0); }
         }
         sendPage();
         dirty();
@@ -953,11 +969,14 @@ public:
 
     // amt: how far values move toward a new random value; switches and menus change with this probability
     void randomize(int f, int onlyTab, double amt) {
+        randomizeTabs(f, onlyTab < 0 ? ALL_TABS : 1u << onlyTab, amt);
+    }
+    void randomizeTabs(int f, unsigned mask, double amt) {
         if (amt <= 0) return;
         FileModel& F = files[f];
         ParamSet& ps = F.ps;
-        auto inTab = [&](int p) { return onlyTab < 0 || !std::strcmp(PDEF[p].tab, TABS[onlyTab]); };
-        auto tabIs = [&](const char* t) { return onlyTab < 0 || !std::strcmp(TABS[onlyTab], t); };
+        auto tabIs = [&](const char* t) { return (mask & tabBit(t)) != 0; };
+        auto inTab = [&](int p) { return tabIs(PDEF[p].tab); };
         auto rollMode = [&](int p) { if (rng.u() < amt) ps.m[p] = ps.r[p] < 0.005 ? 0 : (rng.u() < 0.7 ? 1 : 2); };
         for (int p = 0; p < NP; p++) {
             const ParamDef& q = PDEF[p];
@@ -1095,12 +1114,12 @@ public:
         undos.clear();
         sendUndo();
         curSlot = 0; slideIdx = 0; msens = 0; mlen = 1; gMethod = 0; gLock = 0; lockBars = 2; sel = 0; curTab = 0;
-        for (int k = 0; k < 2 + NTAB; k++) depth[k] = 1;
+        for (int k = 0; k < NDEPTH; k++) depth[k] = 1;
         // the global controls back to their defaults (Out stays as set: Even, Comp, Stereo, Volume, Limit)
         static const std::pair<const char*, double> D[] = {
             {"macro", 100}, {"quant", 0}, {"glen", 0}, {"qhit", 2}, {"gmethod", 0}, {"chaos", 50}, {"gdensity", 0},
             {"gpitch", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
-            {"glock", 0}, {"locklen", 1}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}};
+            {"glock", 0}, {"locklen", 1}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}};
         for (auto& d : D) { Out o; o.sel = "gset"; o.str = d.first; o.nums = {d.second}; host->ui(o); }
         sendAll();
         dirty(500);

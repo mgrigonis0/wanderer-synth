@@ -99,7 +99,7 @@ INFO = {
     "flock": "Free: this file keeps inventing new hits. Lock: it repeats the last bars it played as a loop (Bars sets the length).",
     "fmuteflip": "Silences this file (it keeps its place in time).",
     "fsoloflip": "Only soloed files play (several can be soloed). The others keep their place in time.",
-    "undo": "Steps back one change made by Random all, Random file, Random <tab>, Init or recalling a memory slot (the last 8).",
+    "undo": "Steps back one change made by Random All / Sound / Rhythm, Random file, Random <tab>, Init or recalling a memory slot (the last 8).",
     "finit": "This file's settings back to their defaults (its slicing stays).",
     "fclear": "Empties this slot.",
     "frand": "New random settings for this file (Depth: Random All's). If it is locked, it also gets a fresh loop. Undo steps back.",
@@ -120,8 +120,12 @@ INFO = {
     "grev": "Allow reverse playback.",
     "grepeat": "Allow repeating: the bursts (Repeat tab) and Loop (Play tab). Off = every hit plays once; the settings are kept.",
     "gbuzz": "Allow buzz: repeats faster than 30 ms, loops shorter than 50 ms and evenly spaced grains, which turn into a pitched tone. Off = they stay rhythmic.",
-    "grand": "New random settings for every file (and fresh loops for locked files). Depth: how far they move.",
+    "grand": "New random settings for every file, every tab but Detect (and fresh loops for locked files). The dial: how far they move. Undo steps back.",
     "rdall": "How far Random All moves the settings: 100 % = a completely new roll, lower = a nudge.",
+    "grsound": "New random sound for every file: Slice, Play, Pitch, Env, Filter and Grain. The rhythm and locked loops stay. Undo steps back.",
+    "rdsound": "How far Random Sound moves the settings: 100 % = a completely new roll, lower = a nudge.",
+    "grrhythm": "New random rhythm for every file: Clock and Repeat (and fresh loops for locked files). The sound stays. Undo steps back.",
+    "rdrhythm": "How far Random Rhythm moves the settings: 100 % = a completely new roll, lower = a nudge.",
     "clearall": "Empties every slot and memory and resets the device. Press twice within 2 seconds.",
     "memory": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it.",
     "slide": "Recall glides from the old settings to the new over this time.",
@@ -215,9 +219,10 @@ WC = (WAVE_W - 6 * 3) / 7     # the strip under the waveform: 7 cells
 ROWA, ROWB, STRIP_Y = Y0 + 16, Y0 + 74, Y0 + 138
 SH = 15                       # strip height
 IP = 6                        # panel inner padding
+RBW, RDW = 38, 34             # Random panel: button and depth dial widths (just wide enough for "Rhythm" and "100 %")
 PANEL_W = {"files": 2 * IP + FC, "wave": 2 * IP + WAVE_W, "page": 2 * IP + PAGE_W, "master": 2 * IP + 3 * CELL + 2 * CG + 3 + 1 + 3 + 3 * CELL + 2 * CG,
-           "memory": 2 * IP + 2 * CELL + CG, "detect": 2 * IP + CELL, "out": 2 * IP + 2 * CELL + CG}
-ORDER = ["files", "wave", "page", "master", "memory", "detect", "out"]
+           "random": 2 * IP + RBW + CG + RDW, "memory": 2 * IP + 2 * CELL + CG, "detect": 2 * IP + CELL, "out": 2 * IP + 2 * CELL + CG}
+ORDER = ["files", "wave", "page", "master", "random", "memory", "detect", "out"]
 PX = {}
 x = 6
 for k in ORDER:
@@ -303,11 +308,12 @@ def button(name, text_, pres, color, toggle=False, param=True, init=0, longn=Non
 
 # ---- files ----
 fx = PX["files"] + IP
-FILES_H = STRIP_Y + SH - DROPH - 4 - Y0
+DROP_Y = STRIP_Y - 3 - DROPH   # Drop sits above Clear all, which is on the strip line like every bottom button
+FILES_H = DROP_Y - 4 - Y0
 files = box("jsui", (40, 500, 44, 120), ins=1, outs=1, pres=(fx, Y0, FC, FILES_H), filename="wanderer.files.js",
             parameter_enable=0, border=0, **info("files", "Files"))
 # live.drop only takes drops as a parameter (type "file"); invisible = never stored, never re-sent at load
-drop = box("live.drop", (40, 650, 44, 30), ins=1, outs=2, pres=(fx, STRIP_Y + SH - DROPH, FC, DROPH), legend="Drop", varname="drop",
+drop = box("live.drop", (40, 650, 44, 30), ins=1, outs=2, pres=(fx, DROP_Y, FC, DROPH), legend="Drop", varname="drop",
            parameter_enable=1, saved_attribute_attributes={"valueof": {"parameter_invisible": 2, "parameter_longname": "Drop",
                                                                       "parameter_shortname": "Drop", "parameter_type": 4}}, **info("drop", "Drop"), fontsize=8.0, textcolor=rgba(C["teal"]), bordercolor=rgba(C["teal"], 0.8))
 # the name Live hands over -> a full path (Max's File object finds Live's copies), then the engine
@@ -385,18 +391,26 @@ for n in ("gtrip", "gdot", "gptch", "grev", "gbuzz", "grepeat"):
     for b in boxes:
         if b["box"]["id"] == ctl[n]:
             b["box"]["fontsize"] = 7.0
-# strip: Random all + depth, Clear all
-button("grand", "Random all", (cellx("master", 0, G0), STRIP_Y, 2 * CELL + CG, SH), C["groove"], at=(0, 300), filled=True)
-rd = box("live.numbox", (1700, 600, 44, 15), ins=1, outs=2, outtypes=["", "float"],
-         pres=(cellx("master", 2, G0), STRIP_Y, CELL, SH), varname="Random Depth", parameter_enable=1,
-         **info("rdall", "Random Depth"), fontsize=8.0, activeslidercolor=rgba(C["groove"]), textcolor=rgba(TXT),
-         bordercolor=rgba(BTN), appearance=1,
-         saved_attribute_attributes=valueof("Random Depth", "Depth", 0, 0, 100, 100, 5))
-ctl["rdall"] = rd
-bang_at_init.append(rd)
-to_engine("rdall", rd, 1700, 630)
-clearall = button("clearall", "Clear all", (cellx("master", 2, S0), STRIP_Y, CELL, SH), (0.75, 0.75, 0.77), at=(80, 300))
+# strip: Undo (Clear all lives in the Files panel, the Random buttons in their own panel)
+clearall = button("clearall", "Clear all", (PX["files"] + IP, STRIP_Y, FC, SH), (0.75, 0.75, 0.77), at=(80, 300))
 undob = button("undo", "Undo", (cellx("master", 0, S0), STRIP_Y, CELL, SH), (0.75, 0.75, 0.77), at=(160, 300))
+
+# ---- random: three rows of [button | how far it moves]; Detect is never touched ----
+header("random", "RANDOM", C["groove"])
+RROW = 46
+for i, (bn, bt, bl, dn, dl) in enumerate((("grand", "All", "Random all", "rdall", "Random Depth"),
+                                          ("grsound", "Sound", "Random Sound", "rdsound", "Sound Depth"),
+                                          ("grrhythm", "Rhythm", "Random Rhythm", "rdrhythm", "Rhythm Depth"))):
+    y = ROWA + i * RROW
+    button(bn, bt, (PX["random"] + IP, y + 13, RBW, 18), C["groove"], longn=bl, at=(i * 80, 360), filled=True)
+    dd = box("live.dial", (1700 + i * 60, 600, 44, 44), ins=1, outs=2, outtypes=["", "float"],
+             pres=(PX["random"] + IP + RBW + CG, y, RDW, 44), varname=dl, parameter_enable=1, **info(dn, dl), fontsize=8.5,
+             activedialcolor=rgba(C["groove"]), activeneedlecolor=rgba(C["groove"]), dialcolor=rgba((0.055, 0.055, 0.063)),
+             textcolor=rgba(TXT), showname=0, shownumber=1,
+             saved_attribute_attributes=valueof(dl, "Depth", 0, 0, 100, 100, 5))
+    ctl[dn] = dd
+    bang_at_init.append(dd)
+    to_engine(dn, dd, 1700 + i * 60, 660)
 
 # ---- memory ----
 mx = PX["memory"] + IP
@@ -473,7 +487,7 @@ m1 = msg("text Sure?", (300, 500, 70, 22)); m0 = msg("text Clear all", (380, 500
 wire(route, 1, sel, 0); wire(sel, 0, m1, 0); wire(sel, 1, m0, 0); wire(m1, 0, clearall, 0); wire(m0, 0, clearall, 0)
 # Clear All resets the global controls
 GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "mutate", "gscale", "gtrip", "gdot",
-        "gptch", "grev", "gbuzz", "grepeat", "glock", "locklen", "slide", "msens", "mlen", "rdall"]
+        "gptch", "grev", "gbuzz", "grepeat", "glock", "locklen", "slide", "msens", "mlen", "rdall", "rdsound", "rdrhythm"]
 rg = obj("route " + " ".join(GSET), (200, 540, 500, 22), ins=2, outs=len(GSET) + 1)
 wire(route, 2, rg, 0)
 for k, n in enumerate(GSET):

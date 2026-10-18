@@ -1,18 +1,20 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-10-16_
+_Last updated: 2026-10-18_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection); each
 file's stochastic clock plays its slices in time with Live (Free) or repeats a captured/generated loop (Lock). Per-file
-settings have a value, a per-hit range (outer ring, scaled by Chaos) and a mode (fixed / rnd / walk). Random, Macro,
+settings have a value, a per-hit range (outer ring, scaled by Chaos) and a mode (fixed / rnd / walk). Random (All / Sound /
+Rhythm, each with its own depth), Macro,
 Mutate, 8 memory slots with Slide, global Quant, Allow switches, and an output chain (Even, Comp, Stereo, Volume, Limit).
 
 ## Current state
-- Build **2026-10-18a** (console: `wanderer~ 2026-10-18a (engine) ready` and `wanderer: patch 2026-10-18a`).
-  Offline tests all pass, 0 warnings. 16b added **Solo**, **Undo**, the **Mix** view and the **Limit slider**
-  (approved mockup: `design/ui-16b-mockup.html`). 18a fixes Mute under the waveform (16b: it could not unmute in
-  Live; the mixer's M could). **18a not yet tested in Live.**
+- Build **2026-10-18b** (console: `wanderer~ 2026-10-18b (engine) ready` and `wanderer: patch 2026-10-18b`).
+  Offline tests all pass, 0 warnings. 18b adds the **RANDOM panel** (approved mockup: `design/ui-18b-mockup.html`):
+  All / Sound / Rhythm buttons, each with its own depth dial; Clear all moved under Drop in the Files panel; device
+  1236 px. 18a fixed Mute under the waveform (16b: it could not unmute in Live; the mixer's M could).
+  **18a and 18b not yet tested in Live.**
 - **Everything verified in Live (16a):** drop, slicing, playback, UI (approved layout), buttons, Allow switches incl.
   Buzz and Rep, Lock, Store/recall, Slide, Mutate (no clicks), two Wanderers side by side (no crosstalk), and saving:
   everything comes back after saving the set and reopening it.
@@ -40,7 +42,8 @@ Mutate, 8 memory slots with Slide, global Quant, Allow switches, and an output c
 ## Parameters
 Per file: tabs clock, slice, play, pitch, env, filter, repeat, grain, detect (`PDEF` in `params.h`; layout `PAGES` in
 `wanderer.page.js`). Global Live parameters: Quant, Density, Length, Quant To, Lock Mode, Lock Bars, Macro, Chaos, Mutate,
-Pitch, Scale, Allow Trip/Dot/Pitch/Rev/Buzz/Rep, Random all, Random Depth, Clear all, Slide, Store, Clear Slot,
+Pitch, Scale, Allow Trip/Dot/Pitch/Rev/Buzz/Rep, Random all / Sound / Rhythm, Random Depth / Sound Depth / Rhythm Depth,
+Clear all, Slide, Store, Clear Slot,
 Detect Sens / Min Len / Method, Even, Comp, Stereo, Volume, Limiter (0–100, default 10), Undo, Drop (file, invisible 2), State and Mem 1–8 (hidden
 blobs, Stored Only, no initial value).
 
@@ -61,7 +64,11 @@ blobs, Stored Only, no initial value).
   the button through "fstate". A switch sending its own on/off fell out of step in Live and never sent "off".
 - Solo: any soloed file silences every file not soloed (`Model::applyMutes`, through C_MUTE). Saved with the set
   (flags[3]), not in memory slots.
-- Undo (`Model::pushUndo/undo`, 8 steps, not saved): before Random all / file / tab, Init and a slot recall; restores
+- Random groups (`Model::randomGroup`, tab masks `RHYTHM_TABS` = clock + repeat, `SOUND_TABS` = slice, play, pitch,
+  env, filter, grain; `randomizeTabs`): Rhythm is when hits fall, Sound what they sound like. Detect is never rolled
+  (no re-slicing). All and Rhythm give locked files a fresh loop and start on the next 1/16; Sound keeps the loop's
+  timing. Depths are saved (`depth`, Sound/Rhythm appended last so older sets keep 100 %); Clear all resets them.
+- Undo (`Model::pushUndo/undo`, 8 steps, not saved): before Random all / sound / rhythm / file / tab, Init and a slot recall; restores
   settings, Free/Lock + loop and slice weights, never files or slicing. "undo <steps>" greys the button out.
 - Mix view (`wanderer.wave.js`, Wave / Mix switch): faders are each file's VOL ("fvol f dB"), M / S ("mmute",
   "msolo"); the activity line follows "hit". The view is not saved.
@@ -79,7 +86,9 @@ blobs, Stored Only, no initial value).
 - Random: Loop on in about 1 roll of 5 and then with its range; off = range 0 (was 42 % of hits looping).
 - All fades S-shaped (≥ 3 ms attack, 4 ms release, 5 ms cut); resonance fades out above ~10 kHz.
 - Hits detection uses plain + brightened energy (hats on kick tails); Notes = log spectral flux + local median.
-- UI: section panels only (`background 1`, first in the box list); global cells 44 px so Live's labels fit (device 1144 px).
+- UI: section panels only (`background 1`, first in the box list); global cells 44 px so Live's labels fit (device 1236 px).
+  The device is 169 px tall and Groove/Shape is full, so Random got its own narrow panel (buttons 38 px, dials 34 px); Clear all sits on the strip
+  line under Drop (the file slots are 8 px tall).
 
 ## Rejected approaches
 - A dict (or its name) in the pattr, a box-level-only `parameter_enable` on a pattr: Live saves an empty blob / a name.
@@ -94,7 +103,8 @@ blobs, Stored Only, no initial value).
 - Live's undo of a save step is not followed (the device keeps what plays and saves it again).
 
 ## Next step
-Live test of 16b: Solo (strip and Mix, several at once, comes back after reopening), Undo (Random all twice, Undo
+Live test of 18b: the RANDOM panel (All / Sound / Rhythm each change only their part, depth dials, Undo after each;
+Clear all under Drop still asks twice) and 18a's Mute under the waveform (press, press again = sound back). Then 16b: Solo (strip and Mix, several at once, comes back after reopening), Undo (Random all twice, Undo
 twice; recall a slot, Undo; greyed when empty), Mix (faders = Env Volume, double-click 0 dB, M / S), Limit (0 / 10 /
 60 / 100 by ear: louder and denser, clipping only from 75, no crackle). If saving ever fails: console lines
 `state: …`, and INSTALL.md "Checking a set file".

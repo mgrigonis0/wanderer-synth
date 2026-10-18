@@ -549,6 +549,83 @@ static void testSoloUndo() {
     fails += expect(b.m->files[2].solo && b.pl->fp[0].mute && !b.pl->fp[2].mute, "Solo comes back with the set");
 }
 
+// Random Sound / Random Rhythm: each changes only its own tabs (never Detect), has its own depth, is undoable
+static void testRandomGroups() {
+    std::printf("random sound / rhythm\n");
+    auto tabOf = [](int p) { return std::string(PDEF[p].tab); };
+    auto isRhythm = [&](int p) { const std::string t = tabOf(p); return t == "clock" || t == "repeat"; };
+    auto isSound = [&](int p) { const std::string t = tabOf(p); return t == "slice" || t == "play" || t == "pitch" || t == "env" || t == "filter" || t == "grain"; };
+    auto diff = [](const ParamSet& a, const ParamSet& b, int p) {
+        return a.b[p] != b.b[p] || (p < NK && (a.r[p] != b.r[p] || a.m[p] != b.m[p]));
+    };
+    Rig a;
+    a.tempo(120);
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    a.load(1, "/n.wav", legato(0.4, 12, nullptr));
+    a.run(1);
+    bool rOnly = true, rAny = false, sOnly = true, sAny = false, rBoth = true, sBoth = true;
+    for (int k = 0; k < 40; k++) {
+        a.m->rng.reseed(300 + k);
+        const ParamSet r0 = a.m->files[0].ps, r1 = a.m->files[1].ps;
+        a.msg("grrhythm");
+        bool ch1 = false;
+        for (int p = 0; p < NP; p++) {
+            if (diff(r0, a.m->files[0].ps, p)) { rAny = true; if (!isRhythm(p)) rOnly = false; }
+            if (diff(r1, a.m->files[1].ps, p)) ch1 = true;
+        }
+        rBoth = rBoth && ch1;
+        const ParamSet s0 = a.m->files[0].ps, s1 = a.m->files[1].ps;
+        a.msg("grsound");
+        ch1 = false;
+        for (int p = 0; p < NP; p++) {
+            if (diff(s0, a.m->files[0].ps, p)) { sAny = true; if (!isSound(p)) sOnly = false; }
+            if (diff(s1, a.m->files[1].ps, p)) ch1 = true;
+        }
+        sBoth = sBoth && ch1;
+    }
+    fails += expect(rAny && rOnly && rBoth, "Random Rhythm changes only Clock and Repeat, on every loaded file");
+    fails += expect(sAny && sOnly && sBoth, "Random Sound changes only Slice, Play, Pitch, Env, Filter and Grain");
+
+    // depth 0: nothing moves; the locked loop is kept by Sound and renewed by Rhythm
+    a.msg("rdsound", {0}); a.msg("rdrhythm", {0});
+    const ParamSet z = a.m->files[0].ps;
+    a.msg("grsound"); a.msg("grrhythm");
+    bool still = true;
+    for (int p = 0; p < NP; p++) still = still && !diff(z, a.m->files[0].ps, p);
+    fails += expect(still, "Depth 0 %: the buttons change nothing");
+    a.msg("rdsound", {100}); a.msg("rdrhythm", {100});
+    a.msg("select", {0}); a.msg("flock", {1});
+    a.play(true);
+    a.run(2.5);
+    const Pattern pat0 = a.m->files[0].pat;
+    a.msg("grsound");
+    bool kept = a.m->files[0].pat.cnt == pat0.cnt;
+    for (int i = 0; kept && i < pat0.cnt; i++) kept = a.m->files[0].pat.hits[i].ph == pat0.hits[i].ph;
+    fails += expect(kept && pat0.cnt > 0, "Random Sound keeps a locked file's loop (same hits, same timing)");
+
+    // Undo
+    a.m->undos.clear();
+    const ParamSet u0 = a.m->files[0].ps;
+    a.msg("grrhythm"); a.msg("grsound");
+    fails += expect(a.m->undos.size() == 2, "both buttons are undoable");
+    a.msg("undo"); a.msg("undo");
+    bool same = true;
+    for (int p = 0; p < NP; p++) same = same && !diff(u0, a.m->files[0].ps, p);
+    fails += expect(same, "two Undos bring the settings back exactly");
+
+    // the depths are saved with the set; Clear all puts them back to 100 %
+    a.msg("rdsound", {35}); a.msg("rdrhythm", {70});
+    a.run(3);
+    Rig b(false);
+    b.disk = a.disk;
+    b.openSet(a.host);
+    b.run(0.3);
+    fails += expect(std::fabs(b.m->depth[Model::D_SOUND] - 0.35) < 1e-4 && std::fabs(b.m->depth[Model::D_RHYTHM] - 0.7) < 1e-4,
+                    "Sound and Rhythm depths come back with the set");
+    b.msg("clearall"); b.msg("clearall");
+    fails += expect(b.m->depth[Model::D_SOUND] == 1 && b.m->depth[Model::D_RHYTHM] == 1, "Clear all resets both depths to 100 %");
+}
+
 // The Limit slider: 0 = off, 10 = a safety catch, higher = louder and denser; never over -0.3 dB
 static void testLimit() {
     std::printf("limit\n");
@@ -613,6 +690,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "kept") testKeptCopies();
     if (only.empty() || only == "stores") testStores();
     if (only.empty() || only == "solo") testSoloUndo();
+    if (only.empty() || only == "randgroups") testRandomGroups();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);
