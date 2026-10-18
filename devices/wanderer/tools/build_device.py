@@ -97,8 +97,8 @@ INFO = {
     "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader (double-click: 0 dB), with Mute (M) and Solo (S); click a number to select the file.",
     "page": "The selected file's settings. Left: the tabs. Drag a dial: its value. Drag its thin outer ring: how much it varies on every hit (scaled by Chaos). Click the text under a dial: fixed, rnd (a new value each hit) or walk (drifts from hit to hit). Double-click: default. Shift: fine.",
     "flock": "Free: this file keeps inventing new hits. Lock: it repeats the last bars it played as a loop (Bars sets the length).",
-    "fmute": "Silences this file (it keeps its place in time).",
-    "fsolo": "Only soloed files play (several can be soloed). The others keep their place in time.",
+    "fmuteflip": "Silences this file (it keeps its place in time).",
+    "fsoloflip": "Only soloed files play (several can be soloed). The others keep their place in time.",
     "undo": "Steps back one change made by Random all, Random file, Random <tab>, Init or recalling a memory slot (the last 8).",
     "finit": "This file's settings back to their defaults (its slicing stays).",
     "fclear": "Empties this slot.",
@@ -332,8 +332,10 @@ mfree = msg("flock 0", (1500, 590, 50, 22)); mlock = msg("flock 1", (1570, 590, 
 tfree = obj("t b", (1500, 575, 24, 22), outtypes=["bang"]); tlock = obj("t b", (1570, 575, 24, 22), outtypes=["bang"])
 wire(ffree, 0, tfree, 0); wire(tfree, 0, mfree, 0); wire(mfree, 0, eng, 0)
 wire(flockb, 0, tlock, 0); wire(tlock, 0, mlock, 0); wire(mlock, 0, eng, 0)
-button("fmute", "Mute", ((wx + 2 * (WC + 3)), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), toggle=True, param=False, at=(0, 40))
-button("fsolo", "Solo", ((wx + 3 * (WC + 3)), STRIP_Y, WC, SH), C["groove"], toggle=True, param=False, at=(320, 40))
+# Mute / Solo: a press sends "flip" (the value the switch sends is ignored); the engine's state comes back through
+# "fstate" -> "set". A switch that sent its own on/off could not unmute in Live (16b): its value fell out of step.
+button("fmuteflip", "Mute", ((wx + 2 * (WC + 3)), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), toggle=True, param=False, at=(0, 40))
+button("fsoloflip", "Solo", ((wx + 3 * (WC + 3)), STRIP_Y, WC, SH), C["groove"], toggle=True, param=False, at=(320, 40))
 button("finit", "Init", ((wx + 4 * (WC + 3)), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), param=False, at=(80, 40))
 button("fclear", "Clear", ((wx + 5 * (WC + 3)), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), param=False, at=(160, 40))
 button("frand", "Random", ((wx + 6 * (WC + 3)), STRIP_Y, WC, SH), C["teal"], param=False, longn="Random file", at=(240, 40))
@@ -459,7 +461,7 @@ unp = obj("unpack 0 0 0", (200, 440, 70, 22), ins=1, outs=3)
 s1 = obj("prepend set", (200, 470, 80, 22)); s2 = obj("prepend set", (290, 470, 80, 22)); s3 = obj("prepend set", (380, 470, 80, 22))
 inv = obj("expr 1 - $i1", (110, 470, 70, 22)); s0 = obj("prepend set", (110, 500, 80, 22))
 wire(route, 0, unp, 0); wire(unp, 0, s1, 0); wire(unp, 1, s2, 0); wire(unp, 2, s3, 0); wire(unp, 0, inv, 0); wire(inv, 0, s0, 0)
-wire(s1, 0, flockb, 0); wire(s0, 0, ffree, 0); wire(s2, 0, ctl["fmute"], 0); wire(s3, 0, ctl["fsolo"], 0)
+wire(s1, 0, flockb, 0); wire(s0, 0, ffree, 0); wire(s2, 0, ctl["fmuteflip"], 0); wire(s3, 0, ctl["fsoloflip"], 0)
 # Undo is greyed out when there is nothing to undo ("undo <steps>")
 usel = obj("sel 0", (480, 440, 40, 22), ins=2, outs=2, outtypes=["bang", ""])
 ugrey = msg("textcolor 0.75 0.75 0.77 0.35, bordercolor 0.75 0.75 0.77 0.3", (480, 470, 300, 22))

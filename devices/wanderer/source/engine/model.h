@@ -208,6 +208,10 @@ public:
         if (m == "flock") { lockFile(sel, n(0) != 0); sendFiles(); dirty(3000); return; }
         if (m == "fmute") { setMute(sel, n(0) != 0); return; }
         if (m == "fsolo") { setSolo(sel, n(0) != 0); return; }
+        // the buttons under the waveform: any press flips the selected file's state (the engine's state decides, and
+        // "fstate" sets what the button shows), so the button's own on/off can never get out of step
+        if (m == "fmuteflip") { setMute(sel, !files[sel].mute); return; }
+        if (m == "fsoloflip") { setSolo(sel, !files[sel].solo); return; }
         // the mixer: <file> <value>
         if (m == "mmute") { const int f = (int)n(0, -1); if (f >= 0 && f < NF) setMute(f, n(1) != 0); return; }
         if (m == "msolo") { const int f = (int)n(0, -1); if (f >= 0 && f < NF) setSolo(f, n(1) != 0); return; }

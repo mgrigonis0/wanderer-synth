@@ -9,9 +9,10 @@ settings have a value, a per-hit range (outer ring, scaled by Chaos) and a mode 
 Mutate, 8 memory slots with Slide, global Quant, Allow switches, and an output chain (Even, Comp, Stereo, Volume, Limit).
 
 ## Current state
-- Build **2026-10-16b** (console: `wanderer~ 2026-10-16b (engine) ready` and `wanderer: patch 2026-10-16b`).
-  Offline tests all pass, 0 warnings. Adds **Solo**, **Undo**, the **Mix** view and the **Limit slider**
-  (approved mockup: `design/ui-16b-mockup.html`). **16b not yet tested in Live.**
+- Build **2026-10-18a** (console: `wanderer~ 2026-10-18a (engine) ready` and `wanderer: patch 2026-10-18a`).
+  Offline tests all pass, 0 warnings. 16b added **Solo**, **Undo**, the **Mix** view and the **Limit slider**
+  (approved mockup: `design/ui-16b-mockup.html`). 18a fixes Mute under the waveform (16b: it could not unmute in
+  Live; the mixer's M could). **18a not yet tested in Live.**
 - **Everything verified in Live (16a):** drop, slicing, playback, UI (approved layout), buttons, Allow switches incl.
   Buzz and Rep, Lock, Store/recall, Slide, Mutate (no clicks), two Wanderers side by side (no crosstalk), and saving:
   everything comes back after saving the set and reopening it.
@@ -56,6 +57,8 @@ blobs, Stored Only, no initial value).
 - Load (`Model::init/tick/stateFrom`): asks at 0/300/800 ms; "new device" at 1.5 s; a valid state up to 10 s late still
   wins. Our own echo is skipped; a later different list (e.g. Live's undo) is not taken: the device re-saves what plays.
 - Drops are ignored until the state is settled (the Drop strip re-sends its last file when a set opens).
+- The Mute / Solo buttons under the waveform send "fmuteflip" / "fsoloflip": the engine flips its own state and sets
+  the button through "fstate". A switch sending its own on/off fell out of step in Live and never sent "off".
 - Solo: any soloed file silences every file not soloed (`Model::applyMutes`, through C_MUTE). Saved with the set
   (flags[3]), not in memory slots.
 - Undo (`Model::pushUndo/undo`, 8 steps, not saved): before Random all / file / tab, Init and a slot recall; restores

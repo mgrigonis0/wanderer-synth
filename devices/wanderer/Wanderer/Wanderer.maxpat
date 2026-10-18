@@ -2052,7 +2052,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-10-16b"
+					"text": "patch 2026-10-18a"
 				}
 			},
 			{
@@ -2504,7 +2504,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "prepend fmute"
+					"text": "prepend fmuteflip"
 				}
 			},
 			{
@@ -2598,7 +2598,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "prepend fsolo"
+					"text": "prepend fsoloflip"
 				}
 			},
 			{

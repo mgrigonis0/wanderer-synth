@@ -494,6 +494,14 @@ static void testSoloUndo() {
     a.run(0.2);
     fails += expect(a.pl->fp[0].mute && !a.pl->fp[1].mute && !a.pl->fp[2].mute, "no solo: Mute works as before");
     a.msg("mmute", {0, 0});
+    // the buttons under the waveform flip, whatever value the switch sends (a stuck switch sends 1 every time)
+    a.msg("select", {0});
+    a.msg("fmuteflip", {1}); a.run(0.1);
+    const bool m1 = a.pl->fp[0].mute;
+    a.msg("fmuteflip", {1}); a.run(0.1);
+    fails += expect(m1 && !a.pl->fp[0].mute && !a.m->files[0].mute, "Mute under the waveform: press, press again = unmuted");
+    a.msg("fsoloflip", {1}); a.msg("fsoloflip", {1}); a.run(0.1);
+    fails += expect(!a.m->files[0].solo && !a.pl->fp[1].mute, "Solo under the waveform flips the same way");
     a.msg("fvol", {1, -9});
     fails += expect(std::fabs(denormOf(VOL, a.m->files[1].ps.b[VOL]) + 9) < 0.01, "a mixer fader sets that file's Volume");
 
