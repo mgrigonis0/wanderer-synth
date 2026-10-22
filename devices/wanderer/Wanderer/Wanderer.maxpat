@@ -18,7 +18,7 @@
 		"openrect": [
 			0.0,
 			0.0,
-			1236.0,
+			1140.0,
 			169.0
 		],
 		"bglocked": 0,
@@ -38,7 +38,7 @@
 		"boxanimatetime": 200,
 		"enablehscroll": 1,
 		"enablevscroll": 1,
-		"devicewidth": 1236.0,
+		"devicewidth": 1140.0,
 		"description": "Wanderer",
 		"digest": "",
 		"tags": "",
@@ -157,7 +157,7 @@
 					"presentation_rect": [
 						566.0,
 						4.0,
-						295.0,
+						247.0,
 						161.0
 					],
 					"bgcolor": [
@@ -187,7 +187,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						866.0,
+						818.0,
 						4.0,
 						87.0,
 						161.0
@@ -219,9 +219,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						958.0,
+						910.0,
 						4.0,
-						103.0,
+						79.0,
 						161.0
 					],
 					"bgcolor": [
@@ -251,7 +251,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1066.0,
+						994.0,
 						4.0,
 						56.0,
 						161.0
@@ -283,9 +283,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1127.0,
+						1055.0,
 						4.0,
-						103.0,
+						79.0,
 						161.0
 					],
 					"bgcolor": [
@@ -2084,7 +2084,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-10-18b"
+					"text": "patch 2026-10-22a"
 				}
 			},
 			{
@@ -2961,7 +2961,7 @@
 					"presentation_rect": [
 						569.0,
 						5.0,
-						144.0,
+						120.0,
 						14.0
 					],
 					"textcolor": [
@@ -2991,7 +2991,7 @@
 					"presentation_rect": [
 						572.0,
 						19.0,
-						138.0,
+						114.0,
 						2.0
 					],
 					"bgcolor": [
@@ -3020,9 +3020,9 @@
 					"text": "SHAPE",
 					"presentation": 1,
 					"presentation_rect": [
-						714.0,
+						690.0,
 						5.0,
-						144.0,
+						120.0,
 						14.0
 					],
 					"textcolor": [
@@ -3050,9 +3050,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						717.0,
+						693.0,
 						19.0,
-						138.0,
+						114.0,
 						2.0
 					],
 					"bgcolor": [
@@ -3080,10 +3080,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						713.0,
+						689.0,
 						24.0,
 						1.0,
-						114.0
+						137.0
 					],
 					"bgcolor": [
 						0.18,
@@ -3116,7 +3116,7 @@
 					"presentation_rect": [
 						572.0,
 						24.0,
-						44.0,
+						36.0,
 						50.0
 					],
 					"varname": "Quant",
@@ -3202,9 +3202,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						619.0,
+						611.0,
 						24.0,
-						44.0,
+						36.0,
 						50.0
 					],
 					"varname": "Density",
@@ -3290,9 +3290,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						666.0,
+						650.0,
 						24.0,
-						44.0,
+						36.0,
 						50.0
 					],
 					"varname": "Length",
@@ -3363,12 +3363,276 @@
 			{
 				"box": {
 					"id": "obj-130",
+					"maxclass": "live.dial",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						880.0,
+						600.0,
+						44.0,
+						48.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						693.0,
+						24.0,
+						36.0,
+						50.0
+					],
+					"varname": "Macro",
+					"parameter_enable": 1,
+					"annotation": "All files at once: 0 = clean (every knob toward neutral), 100 = as set, up to 175 = exaggerated.",
+					"annotation_name": "Macro",
+					"fontsize": 8.5,
+					"activedialcolor": [
+						0.941,
+						0.627,
+						0.314,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.941,
+						0.627,
+						0.314,
+						1.0
+					],
+					"dialcolor": [
+						0.055,
+						0.055,
+						0.063,
+						1.0
+					],
+					"textcolor": [
+						0.925,
+						0.925,
+						0.925,
+						1.0
+					],
+					"showname": 1,
+					"shownumber": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Macro",
+							"parameter_shortname": "Macro",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 175,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-131",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						880.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend macro"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-132",
+					"maxclass": "live.dial",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						940.0,
+						600.0,
+						44.0,
+						48.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						732.0,
+						24.0,
+						36.0,
+						50.0
+					],
+					"varname": "Chaos",
+					"parameter_enable": 1,
+					"annotation": "How much the per-hit ranges vary every hit. 50 = as drawn, 0 = no variation, 100 = double.",
+					"annotation_name": "Chaos",
+					"fontsize": 8.5,
+					"activedialcolor": [
+						0.941,
+						0.627,
+						0.314,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.941,
+						0.627,
+						0.314,
+						1.0
+					],
+					"dialcolor": [
+						0.055,
+						0.055,
+						0.063,
+						1.0
+					],
+					"textcolor": [
+						0.925,
+						0.925,
+						0.925,
+						1.0
+					],
+					"showname": 1,
+					"shownumber": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Chaos",
+							"parameter_shortname": "Chaos",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								50
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-133",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						940.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend chaos"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-134",
+					"maxclass": "live.dial",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1000.0,
+						600.0,
+						44.0,
+						48.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						771.0,
+						24.0,
+						36.0,
+						50.0
+					],
+					"varname": "Mutate",
+					"parameter_enable": 1,
+					"annotation": "Locked loops slowly change: after each pass, this share of hits gets a new slice and new values.",
+					"annotation_name": "Mutate",
+					"fontsize": 8.5,
+					"activedialcolor": [
+						0.941,
+						0.627,
+						0.314,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.941,
+						0.627,
+						0.314,
+						1.0
+					],
+					"dialcolor": [
+						0.055,
+						0.055,
+						0.063,
+						1.0
+					],
+					"textcolor": [
+						0.925,
+						0.925,
+						0.925,
+						1.0
+					],
+					"showname": 1,
+					"shownumber": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Mutate",
+							"parameter_shortname": "Mutate",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-135",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1000.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend mutate"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-136",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1200.0,
-						169.0,
+						175.0,
 						60.0,
 						18.0
 					],
@@ -3377,7 +3641,7 @@
 					"presentation_rect": [
 						570.0,
 						80.0,
-						48.0,
+						118.0,
 						13.0
 					],
 					"textcolor": [
@@ -3392,67 +3656,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-131",
-					"maxclass": "live.comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						1200.0,
-						170.0,
-						60.0,
-						18.0
-					],
-					"text": "Mode",
-					"presentation": 1,
-					"presentation_rect": [
-						617.0,
-						80.0,
-						48.0,
-						13.0
-					],
-					"textcolor": [
-						0.925,
-						0.925,
-						0.925,
-						1.0
-					],
-					"fontsize": 8.5,
-					"textjustification": 1
-				}
-			},
-			{
-				"box": {
-					"id": "obj-132",
-					"maxclass": "live.comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						1200.0,
-						171.0,
-						60.0,
-						18.0
-					],
-					"text": "Bars",
-					"presentation": 1,
-					"presentation_rect": [
-						664.0,
-						80.0,
-						48.0,
-						13.0
-					],
-					"textcolor": [
-						0.925,
-						0.925,
-						0.925,
-						1.0
-					],
-					"fontsize": 8.5,
-					"textjustification": 1
-				}
-			},
-			{
-				"box": {
-					"id": "obj-133",
+					"id": "obj-137",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -3470,12 +3674,12 @@
 					"presentation": 1,
 					"presentation_rect": [
 						572.0,
-						95.0,
-						44.0,
-						27.0
+						92.0,
+						114.0,
+						13.0
 					],
-					"num_lines_patching": 2,
-					"num_lines_presentation": 2,
+					"num_lines_patching": 1,
+					"num_lines_presentation": 1,
 					"varname": "Quant To",
 					"annotation": "The grid Quant pulls hits onto. Triplet waits use triplet lines when Trip is allowed.",
 					"annotation_name": "Quant To",
@@ -3538,7 +3742,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-134",
+					"id": "obj-138",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3556,7 +3760,37 @@
 			},
 			{
 				"box": {
-					"id": "obj-135",
+					"id": "obj-139",
+					"maxclass": "live.comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1200.0,
+						178.0,
+						60.0,
+						18.0
+					],
+					"text": "Mode",
+					"presentation": 1,
+					"presentation_rect": [
+						570.0,
+						108.0,
+						118.0,
+						13.0
+					],
+					"textcolor": [
+						0.925,
+						0.925,
+						0.925,
+						1.0
+					],
+					"fontsize": 8.5,
+					"textjustification": 1
+				}
+			},
+			{
+				"box": {
+					"id": "obj-140",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -3573,13 +3807,13 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						619.0,
-						95.0,
-						44.0,
-						27.0
+						572.0,
+						120.0,
+						114.0,
+						13.0
 					],
-					"num_lines_patching": 2,
-					"num_lines_presentation": 2,
+					"num_lines_patching": 1,
+					"num_lines_presentation": 1,
 					"varname": "Lock Mode",
 					"annotation": "Free / Lock for every file at once (each file can still be switched on its own).",
 					"annotation_name": "Lock Mode",
@@ -3640,7 +3874,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-136",
+					"id": "obj-141",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3658,7 +3892,37 @@
 			},
 			{
 				"box": {
-					"id": "obj-137",
+					"id": "obj-142",
+					"maxclass": "live.comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1200.0,
+						181.0,
+						60.0,
+						18.0
+					],
+					"text": "Bars",
+					"presentation": 1,
+					"presentation_rect": [
+						570.0,
+						136.0,
+						118.0,
+						13.0
+					],
+					"textcolor": [
+						0.925,
+						0.925,
+						0.925,
+						1.0
+					],
+					"fontsize": 8.5,
+					"textjustification": 1
+				}
+			},
+			{
+				"box": {
+					"id": "obj-143",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -3675,13 +3939,13 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						666.0,
-						95.0,
-						44.0,
-						27.0
+						572.0,
+						148.0,
+						114.0,
+						13.0
 					],
-					"num_lines_patching": 2,
-					"num_lines_presentation": 2,
+					"num_lines_patching": 1,
+					"num_lines_presentation": 1,
 					"varname": "Lock Bars",
 					"annotation": "How many bars Lock keeps as a loop.",
 					"annotation_name": "Lock Bars",
@@ -3744,7 +4008,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-138",
+					"id": "obj-144",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3758,270 +4022,6 @@
 						""
 					],
 					"text": "prepend locklen"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-139",
-					"maxclass": "live.dial",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						880.0,
-						600.0,
-						44.0,
-						48.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						717.0,
-						24.0,
-						44.0,
-						50.0
-					],
-					"varname": "Macro",
-					"parameter_enable": 1,
-					"annotation": "All files at once: 0 = clean (every knob toward neutral), 100 = as set, up to 175 = exaggerated.",
-					"annotation_name": "Macro",
-					"fontsize": 8.5,
-					"activedialcolor": [
-						0.941,
-						0.627,
-						0.314,
-						1.0
-					],
-					"activeneedlecolor": [
-						0.941,
-						0.627,
-						0.314,
-						1.0
-					],
-					"dialcolor": [
-						0.055,
-						0.055,
-						0.063,
-						1.0
-					],
-					"textcolor": [
-						0.925,
-						0.925,
-						0.925,
-						1.0
-					],
-					"showname": 1,
-					"shownumber": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Macro",
-							"parameter_shortname": "Macro",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 175,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								100
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-140",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						880.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend macro"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-141",
-					"maxclass": "live.dial",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						940.0,
-						600.0,
-						44.0,
-						48.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						764.0,
-						24.0,
-						44.0,
-						50.0
-					],
-					"varname": "Chaos",
-					"parameter_enable": 1,
-					"annotation": "How much the per-hit ranges vary every hit. 50 = as drawn, 0 = no variation, 100 = double.",
-					"annotation_name": "Chaos",
-					"fontsize": 8.5,
-					"activedialcolor": [
-						0.941,
-						0.627,
-						0.314,
-						1.0
-					],
-					"activeneedlecolor": [
-						0.941,
-						0.627,
-						0.314,
-						1.0
-					],
-					"dialcolor": [
-						0.055,
-						0.055,
-						0.063,
-						1.0
-					],
-					"textcolor": [
-						0.925,
-						0.925,
-						0.925,
-						1.0
-					],
-					"showname": 1,
-					"shownumber": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Chaos",
-							"parameter_shortname": "Chaos",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								50
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-142",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						940.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend chaos"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-143",
-					"maxclass": "live.dial",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1000.0,
-						600.0,
-						44.0,
-						48.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						811.0,
-						24.0,
-						44.0,
-						50.0
-					],
-					"varname": "Mutate",
-					"parameter_enable": 1,
-					"annotation": "Locked loops slowly change: after each pass, this share of hits gets a new slice and new values.",
-					"annotation_name": "Mutate",
-					"fontsize": 8.5,
-					"activedialcolor": [
-						0.941,
-						0.627,
-						0.314,
-						1.0
-					],
-					"activeneedlecolor": [
-						0.941,
-						0.627,
-						0.314,
-						1.0
-					],
-					"dialcolor": [
-						0.055,
-						0.055,
-						0.063,
-						1.0
-					],
-					"textcolor": [
-						0.925,
-						0.925,
-						0.925,
-						1.0
-					],
-					"showname": 1,
-					"shownumber": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Mutate",
-							"parameter_shortname": "Mutate",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								0
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-144",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1000.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend mutate"
 				}
 			},
 			{
@@ -4042,10 +4042,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						717.0,
+						693.0,
 						82.0,
-						44.0,
-						50.0
+						36.0,
+						56.0
 					],
 					"varname": "Pitch",
 					"parameter_enable": 1,
@@ -4127,9 +4127,9 @@
 					"text": "Scale",
 					"presentation": 1,
 					"presentation_rect": [
-						762.0,
+						730.0,
 						80.0,
-						48.0,
+						79.0,
 						13.0
 					],
 					"textcolor": [
@@ -4161,10 +4161,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						764.0,
-						95.0,
-						44.0,
-						14.0
+						732.0,
+						93.0,
+						75.0,
+						15.0
 					],
 					"varname": "Scale",
 					"parameter_enable": 1,
@@ -4252,9 +4252,9 @@
 					"text": "Allow",
 					"presentation": 1,
 					"presentation_rect": [
-						809.0,
-						80.0,
-						48.0,
+						730.0,
+						109.0,
+						79.0,
 						13.0
 					],
 					"textcolor": [
@@ -4286,17 +4286,17 @@
 					"text": "Trip",
 					"presentation": 1,
 					"presentation_rect": [
-						811.0,
-						95.0,
-						20.5,
-						12.0
+						732.0,
+						124.0,
+						23.0,
+						16.5
 					],
 					"texton": "Trip",
 					"mode": 1,
 					"varname": "Allow Trip",
 					"annotation": "Allow triplet waits (and triplet repeat spacing).",
 					"annotation_name": "Allow Trip",
-					"fontsize": 7.0,
+					"fontsize": 7.5,
 					"activebgoncolor": [
 						0.941,
 						0.627,
@@ -4398,17 +4398,17 @@
 					"text": "Dot",
 					"presentation": 1,
 					"presentation_rect": [
-						834.5,
-						95.0,
-						20.5,
-						12.0
+						758.0,
+						124.0,
+						23.0,
+						16.5
 					],
 					"texton": "Dot",
 					"mode": 1,
 					"varname": "Allow Dot",
 					"annotation": "Allow dotted waits.",
 					"annotation_name": "Allow Dot",
-					"fontsize": 7.0,
+					"fontsize": 7.5,
 					"activebgoncolor": [
 						0.941,
 						0.627,
@@ -4510,17 +4510,17 @@
 					"text": "Pitch",
 					"presentation": 1,
 					"presentation_rect": [
-						811.0,
-						110.0,
-						20.5,
-						12.0
+						784.0,
+						124.0,
+						23.0,
+						16.5
 					],
 					"texton": "Pitch",
 					"mode": 1,
 					"varname": "Allow Pitch",
 					"annotation": "Allow pitch changes: file pitch, per-hit pitch, pitch envelope, glide, repeat steps. The global Pitch dial still transposes.",
 					"annotation_name": "Allow Pitch",
-					"fontsize": 7.0,
+					"fontsize": 7.5,
 					"activebgoncolor": [
 						0.941,
 						0.627,
@@ -4622,17 +4622,17 @@
 					"text": "Rev",
 					"presentation": 1,
 					"presentation_rect": [
-						834.5,
-						110.0,
-						20.5,
-						12.0
+						732.0,
+						143.5,
+						23.0,
+						16.5
 					],
 					"texton": "Rev",
 					"mode": 1,
 					"varname": "Allow Rev",
 					"annotation": "Allow reverse playback.",
 					"annotation_name": "Allow Rev",
-					"fontsize": 7.0,
+					"fontsize": 7.5,
 					"activebgoncolor": [
 						0.941,
 						0.627,
@@ -4734,17 +4734,17 @@
 					"text": "Buzz",
 					"presentation": 1,
 					"presentation_rect": [
-						811.0,
-						125.0,
-						20.5,
-						12.0
+						758.0,
+						143.5,
+						23.0,
+						16.5
 					],
 					"texton": "Buzz",
 					"mode": 1,
 					"varname": "Allow Buzz",
 					"annotation": "Allow buzz: repeats faster than 30 ms, loops shorter than 50 ms and evenly spaced grains, which turn into a pitched tone. Off = they stay rhythmic.",
 					"annotation_name": "Allow Buzz",
-					"fontsize": 7.0,
+					"fontsize": 7.5,
 					"activebgoncolor": [
 						0.941,
 						0.627,
@@ -4846,17 +4846,17 @@
 					"text": "Rep",
 					"presentation": 1,
 					"presentation_rect": [
-						834.5,
-						125.0,
-						20.5,
-						12.0
+						784.0,
+						143.5,
+						23.0,
+						16.5
 					],
 					"texton": "Rep",
 					"mode": 1,
 					"varname": "Allow Rep",
 					"annotation": "Allow repeating: the bursts (Repeat tab) and Loop (Play tab). Off = every hit plays once; the settings are kept.",
 					"annotation_name": "Allow Rep",
-					"fontsize": 7.0,
+					"fontsize": 7.5,
 					"activebgoncolor": [
 						0.941,
 						0.627,
@@ -5070,9 +5070,9 @@
 					"text": "Undo",
 					"presentation": 1,
 					"presentation_rect": [
-						717.0,
+						693.0,
 						146.0,
-						44.0,
+						36.0,
 						15.0
 					],
 					"texton": "Undo",
@@ -5178,7 +5178,7 @@
 					"text": "RANDOM",
 					"presentation": 1,
 					"presentation_rect": [
-						869.0,
+						821.0,
 						5.0,
 						81.0,
 						14.0
@@ -5208,7 +5208,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						872.0,
+						824.0,
 						19.0,
 						75.0,
 						2.0
@@ -5243,7 +5243,7 @@
 					"text": "All",
 					"presentation": 1,
 					"presentation_rect": [
-						872.0,
+						824.0,
 						37.0,
 						38.0,
 						18.0
@@ -5354,7 +5354,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						913.0,
+						865.0,
 						24.0,
 						34.0,
 						44.0
@@ -5443,7 +5443,7 @@
 					"text": "Sound",
 					"presentation": 1,
 					"presentation_rect": [
-						872.0,
+						824.0,
 						83.0,
 						38.0,
 						18.0
@@ -5554,7 +5554,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						913.0,
+						865.0,
 						70.0,
 						34.0,
 						44.0
@@ -5643,7 +5643,7 @@
 					"text": "Rhythm",
 					"presentation": 1,
 					"presentation_rect": [
-						872.0,
+						824.0,
 						129.0,
 						38.0,
 						18.0
@@ -5754,7 +5754,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						913.0,
+						865.0,
 						116.0,
 						34.0,
 						44.0
@@ -5841,10 +5841,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						964.0,
+						914.0,
 						8.0,
-						91.0,
-						112.0
+						71.0,
+						106.0
 					],
 					"filename": "wanderer.memory.js",
 					"parameter_enable": 0,
@@ -5868,9 +5868,9 @@
 					"text": "Slide",
 					"presentation": 1,
 					"presentation_rect": [
-						962.0,
-						125.0,
-						48.0,
+						912.0,
+						114.0,
+						75.0,
 						13.0
 					],
 					"textcolor": [
@@ -5902,9 +5902,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1011.0,
-						126.0,
-						44.0,
+						914.0,
+						129.0,
+						71.0,
 						14.0
 					],
 					"varname": "Slide",
@@ -5992,9 +5992,9 @@
 					"text": "Store",
 					"presentation": 1,
 					"presentation_rect": [
-						964.0,
+						914.0,
 						146.0,
-						44.0,
+						34.0,
 						15.0
 					],
 					"texton": "Store",
@@ -6104,9 +6104,9 @@
 					"text": "Clear",
 					"presentation": 1,
 					"presentation_rect": [
-						1011.0,
+						951.0,
 						146.0,
-						44.0,
+						34.0,
 						15.0
 					],
 					"texton": "Clear",
@@ -6212,7 +6212,7 @@
 					"text": "DETECT",
 					"presentation": 1,
 					"presentation_rect": [
-						1069.0,
+						997.0,
 						5.0,
 						50.0,
 						14.0
@@ -6242,7 +6242,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1072.0,
+						1000.0,
 						19.0,
 						44.0,
 						2.0
@@ -6276,7 +6276,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1072.0,
+						1000.0,
 						24.0,
 						44.0,
 						50.0
@@ -6364,7 +6364,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1072.0,
+						1000.0,
 						82.0,
 						44.0,
 						50.0
@@ -6453,7 +6453,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1072.0,
+						1000.0,
 						146.0,
 						44.0,
 						15.0
@@ -6551,9 +6551,9 @@
 					"text": "OUT",
 					"presentation": 1,
 					"presentation_rect": [
-						1130.0,
+						1056.0,
 						5.0,
-						97.0,
+						77.0,
 						14.0
 					],
 					"textcolor": [
@@ -6581,9 +6581,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1133.0,
+						1059.0,
 						19.0,
-						91.0,
+						71.0,
 						2.0
 					],
 					"bgcolor": [
@@ -6615,9 +6615,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1133.0,
+						1059.0,
 						24.0,
-						44.0,
+						34.0,
 						50.0
 					],
 					"varname": "Even",
@@ -6703,9 +6703,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1180.0,
+						1096.0,
 						24.0,
-						44.0,
+						34.0,
 						50.0
 					],
 					"varname": "Comp",
@@ -6787,9 +6787,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1186.0,
+						1102.0,
 						71.0,
-						32.0,
+						22.0,
 						3.0
 					],
 					"filename": "wanderer.gr.js",
@@ -6815,9 +6815,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1133.0,
+						1059.0,
 						82.0,
-						44.0,
+						34.0,
 						50.0
 					],
 					"varname": "Stereo",
@@ -6903,9 +6903,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1180.0,
+						1096.0,
 						82.0,
-						44.0,
+						34.0,
 						50.0
 					],
 					"varname": "Volume",
@@ -6991,10 +6991,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1133.0,
-						146.0,
-						44.0,
-						15.0
+						1059.0,
+						134.0,
+						71.0,
+						13.0
 					],
 					"varname": "Limiter",
 					"parameter_enable": 1,
@@ -7072,9 +7072,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1180.0,
-						148.0,
-						44.0,
+						1059.0,
+						149.0,
+						71.0,
 						5.0
 					],
 					"orientation": 1,
@@ -7122,9 +7122,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1180.0,
-						155.0,
-						44.0,
+						1059.0,
+						156.0,
+						71.0,
 						5.0
 					],
 					"orientation": 1,
@@ -9055,11 +9055,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-133",
+						"obj-130",
 						0
 					],
 					"destination": [
-						"obj-134",
+						"obj-131",
 						0
 					]
 				}
@@ -9067,7 +9067,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-134",
+						"obj-131",
 						0
 					],
 					"destination": [
@@ -9079,11 +9079,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-135",
+						"obj-132",
 						0
 					],
 					"destination": [
-						"obj-136",
+						"obj-133",
 						0
 					]
 				}
@@ -9091,7 +9091,31 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-136",
+						"obj-133",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-134",
+						0
+					],
+					"destination": [
+						"obj-135",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-135",
 						0
 					],
 					"destination": [
@@ -9127,23 +9151,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-139",
-						0
-					],
-					"destination": [
-						"obj-140",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-140",
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-141",
 						0
 					]
 				}
@@ -9152,18 +9164,6 @@
 				"patchline": {
 					"source": [
 						"obj-141",
-						0
-					],
-					"destination": [
-						"obj-142",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-142",
 						0
 					],
 					"destination": [
@@ -10019,7 +10019,7 @@
 						2
 					],
 					"destination": [
-						"obj-133",
+						"obj-130",
 						0
 					]
 				}
@@ -10031,7 +10031,19 @@
 						2
 					],
 					"destination": [
-						"obj-135",
+						"obj-132",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-134",
 						0
 					]
 				}
@@ -10055,19 +10067,7 @@
 						2
 					],
 					"destination": [
-						"obj-139",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-141",
+						"obj-140",
 						0
 					]
 				}
@@ -10511,7 +10511,7 @@
 						0
 					],
 					"destination": [
-						"obj-139",
+						"obj-130",
 						0
 					]
 				}
@@ -10547,7 +10547,7 @@
 						3
 					],
 					"destination": [
-						"obj-133",
+						"obj-137",
 						0
 					]
 				}
@@ -10571,7 +10571,7 @@
 						5
 					],
 					"destination": [
-						"obj-141",
+						"obj-132",
 						0
 					]
 				}
@@ -10607,7 +10607,7 @@
 						8
 					],
 					"destination": [
-						"obj-143",
+						"obj-134",
 						0
 					]
 				}
@@ -10703,7 +10703,7 @@
 						16
 					],
 					"destination": [
-						"obj-135",
+						"obj-140",
 						0
 					]
 				}
@@ -10715,7 +10715,7 @@
 						17
 					],
 					"destination": [
-						"obj-137",
+						"obj-143",
 						0
 					]
 				}

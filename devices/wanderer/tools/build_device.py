@@ -220,8 +220,13 @@ ROWA, ROWB, STRIP_Y = Y0 + 16, Y0 + 74, Y0 + 138
 SH = 15                       # strip height
 IP = 6                        # panel inner padding
 RBW, RDW = 38, 34             # Random panel: button and depth dial widths (just wide enough for "Rhythm" and "100 %")
-PANEL_W = {"files": 2 * IP + FC, "wave": 2 * IP + WAVE_W, "page": 2 * IP + PAGE_W, "master": 2 * IP + 3 * CELL + 2 * CG + 3 + 1 + 3 + 3 * CELL + 2 * CG,
-           "random": 2 * IP + RBW + CG + RDW, "memory": 2 * IP + 2 * CELL + CG, "detect": 2 * IP + CELL, "out": 2 * IP + 2 * CELL + CG}
+MC = 36                       # Groove / Shape dial cell (labels such as Density, Mutate need about 31 px)
+MH = 3 * MC + 2 * CG          # one half (Groove or Shape): 114
+OC = 34                       # Out and Memory cell (the Random dials are 34 and show their names fine)
+OIP = 4                       # their panel padding
+PIP = {"out": OIP, "memory": OIP}   # panel padding where it is not IP
+PANEL_W = {"files": 2 * IP + FC, "wave": 2 * IP + WAVE_W, "page": 2 * IP + PAGE_W, "master": 2 * IP + 2 * MH + 3 + 1 + 3,
+           "random": 2 * IP + RBW + CG + RDW, "memory": 2 * OIP + 2 * OC + CG, "detect": 2 * IP + CELL, "out": 2 * OIP + 2 * OC + CG}
 ORDER = ["files", "wave", "page", "master", "random", "memory", "detect", "out"]
 PX = {}
 x = 6
@@ -238,16 +243,17 @@ for k in ORDER:
         rounded=6, background=1, ignoreclick=1, mode=0)
 
 
-def cellx(panel, i, offset=0):
-    return PX[panel] + IP + offset + i * (CELL + CG)
+def cellx(panel, i, offset=0, cell=CELL, ip=IP):
+    return PX[panel] + ip + offset + i * (cell + CG)
 
 
 def header(panel, title, color, offset=0, width=None):
-    w = width if width is not None else PANEL_W[panel] - 2 * IP
+    ip = PIP.get(panel, IP)
+    w = width if width is not None else PANEL_W[panel] - 2 * ip
     box("live.comment", (1000, 40 + len(boxes), 80, 18), text=title, ins=1, outs=0,
-        pres=(PX[panel] + IP + offset - 3, Y0 - 3, w + 6, 14), textcolor=rgba(color), fontname="Ableton Sans Bold",
+        pres=(PX[panel] + ip + offset - 3, Y0 - 3, w + 6, 14), textcolor=rgba(color), fontname="Ableton Sans Bold",
         fontsize=9.5, fontface=1)
-    box("panel", (1100, 40 + len(boxes), 80, 2), ins=1, outs=0, pres=(PX[panel] + IP + offset, Y0 + 11, w, 2),
+    box("panel", (1100, 40 + len(boxes), 80, 2), ins=1, outs=0, pres=(PX[panel] + ip + offset, Y0 + 11, w, 2),
         bgcolor=rgba(color, 0.55), border=0, rounded=1, ignoreclick=1)
 
 
@@ -353,27 +359,34 @@ page = box("jsui", (400, 500, PAGE_W, 153), ins=1, outs=1, pres=(pgx, Y0, PAGE_W
 
 # ---- groove + shape ----
 G0 = 0
-S0 = 3 * CELL + 2 * CG + 3 + 1 + 3
-header("master", "GROOVE", C["groove"], G0, 3 * CELL + 2 * CG)
-header("master", "SHAPE", C["shape"], S0, 3 * CELL + 2 * CG)
-box("panel", (1100, 900, 2, 40), ins=1, outs=0, pres=(PX["master"] + IP + 3 * CELL + 2 * CG + 3, ROWA, 1, 2 * 56 + 2),
+S0 = MH + 7                   # Shape starts after Groove, a 7 px gap with the divider in the middle
+header("master", "GROOVE", C["groove"], G0, MH)
+header("master", "SHAPE", C["shape"], S0, MH)
+box("panel", (1100, 900, 2, 40), ins=1, outs=0, pres=(PX["master"] + IP + MH + 3, ROWA, 1, PH - 8 - 16),
     bgcolor=rgba((0.18, 0.184, 0.204)), border=0, rounded=0, ignoreclick=1)
 DH = 50
-dial("quant", "Quant", "Quant", 0, 100, 0, 5, C["groove"], (cellx("master", 0, G0), ROWA, CELL, DH), at=(0, 0))
-dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (cellx("master", 1, G0), ROWA, CELL, DH), at=(60, 0))
-dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (cellx("master", 2, G0), ROWA, CELL, DH), at=(120, 0))
-for i, (t, n) in enumerate((("Quant to", "qhit"), ("Mode", "glock"), ("Bars", "locklen"))):
-    label(t, cellx("master", i, G0), ROWB, CELL)
-tab("qhit", "Quant To", "Quant to", ["1/4", "1/8", "1/16", "1/32"], 2, C["groove"], (cellx("master", 0, G0), ROWB + 13, CELL, 27), 2, at=(0, 0))
-tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 0, C["amber"], (cellx("master", 1, G0), ROWB + 13, CELL, 27), 2, at=(80, 0))
-tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 1, C["amber"], (cellx("master", 2, G0), ROWB + 13, CELL, 27), 2, at=(160, 0))
-dial("macro", "Macro", "Macro", 0, 175, 100, 5, C["shape"], (cellx("master", 0, S0), ROWA, CELL, DH), at=(180, 0))
-dial("chaos", "Chaos", "Chaos", 0, 100, 50, 5, C["shape"], (cellx("master", 1, S0), ROWA, CELL, DH), at=(240, 0))
-dial("mutate", "Mutate", "Mutate", 0, 100, 0, 5, C["shape"], (cellx("master", 2, S0), ROWA, CELL, DH), at=(300, 0))
-dial("gpitch", "Pitch", "Pitch", -24, 24, 0, 7, C["shape"], (cellx("master", 0, S0), ROWB, CELL, DH), at=(360, 0))
-label("Scale", cellx("master", 1, S0), ROWB, CELL)
+mx_ = lambda i, off: cellx("master", i, off, MC)
+# row 1: the six dials
+dial("quant", "Quant", "Quant", 0, 100, 0, 5, C["groove"], (mx_(0, G0), ROWA, MC, DH), at=(0, 0))
+dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (mx_(1, G0), ROWA, MC, DH), at=(60, 0))
+dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (mx_(2, G0), ROWA, MC, DH), at=(120, 0))
+dial("macro", "Macro", "Macro", 0, 175, 100, 5, C["shape"], (mx_(0, S0), ROWA, MC, DH), at=(180, 0))
+dial("chaos", "Chaos", "Chaos", 0, 100, 50, 5, C["shape"], (mx_(1, S0), ROWA, MC, DH), at=(240, 0))
+dial("mutate", "Mutate", "Mutate", 0, 100, 0, 5, C["shape"], (mx_(2, S0), ROWA, MC, DH), at=(300, 0))
+# Groove, rows 2-4: three full-width selector rows (label above, one row of buttons below), 28 px pitch
+for i, (t, nm, ln, sn, items, init, color, at) in enumerate((
+        ("Quant to", "qhit", "Quant To", "Quant to", ["1/4", "1/8", "1/16", "1/32"], 2, C["groove"], (0, 0)),
+        ("Mode", "glock", "Lock Mode", "Mode", ["Free", "Lock"], 0, C["amber"], (80, 0)),
+        ("Bars", "locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 1, C["amber"], (160, 0)))):
+    y = ROWB + i * 28
+    label(t, mx_(0, G0), y, MH)
+    tab(nm, ln, sn, items, init, color, (mx_(0, G0), y + 10, MH, 13), 1, at=at)
+# Shape, rows 2-4: Pitch under Macro; Scale and Allow share the right block (75 px)
+RX, RW = mx_(1, S0), 2 * MC + CG
+dial("gpitch", "Pitch", "Pitch", -24, 24, 0, 7, C["shape"], (mx_(0, S0), ROWB, MC, 56), at=(360, 0))
+label("Scale", RX, ROWB, RW)
 scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
-            pres=(cellx("master", 1, S0), ROWB + 13, CELL, 14), varname="Scale", parameter_enable=1, **info("gscale", "Scale"),
+            pres=(RX, ROWB + 11, RW, 15), varname="Scale", parameter_enable=1, **info("gscale", "Scale"),
             fontsize=8.0, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["shape"]),
             saved_attribute_attributes=valueof("Scale", "Scale", 2, 0, 11, 0, 9, enum=[
                 "Chrom", "Major", "Minor", "Dorian", "Phryg", "Lydian", "Mixo", "HarMin",
@@ -381,19 +394,19 @@ scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "
 ctl["gscale"] = scale
 bang_at_init.append(scale)
 to_engine("gscale", scale, 1400, 930)
-label("Allow", cellx("master", 2, S0), ROWB, CELL)
-aw = (CELL - CG) / 2
+label("Allow", RX, ROWB + 29, RW)
+aw = (RW - 2 * CG) / 3
 for i, (n, t) in enumerate((("gtrip", "Trip"), ("gdot", "Dot"), ("gptch", "Pitch"), ("grev", "Rev"), ("gbuzz", "Buzz"), ("grepeat", "Rep"))):
-    # a 2 x 3 block: Trip Dot / Pitch Rev / Buzz Rep; every switch starts off
-    button(n, t, (cellx("master", 2, S0) + (i % 2) * (aw + CG), ROWB + 13 + (i // 2) * 15, aw, 12), C["shape"], toggle=True,
+    # a 3 x 2 block: Trip Dot Pitch / Rev Buzz Rep; every switch starts off
+    button(n, t, (RX + (i % 3) * (aw + CG), ROWB + 42 + (i // 3) * 19.5, aw, 16.5), C["shape"], toggle=True,
            init=0, longn="Allow " + t, at=(i * 70, 200))
 for n in ("gtrip", "gdot", "gptch", "grev", "gbuzz", "grepeat"):
     for b in boxes:
         if b["box"]["id"] == ctl[n]:
-            b["box"]["fontsize"] = 7.0
+            b["box"]["fontsize"] = 7.5
 # strip: Undo (Clear all lives in the Files panel, the Random buttons in their own panel)
 clearall = button("clearall", "Clear all", (PX["files"] + IP, STRIP_Y, FC, SH), (0.75, 0.75, 0.77), at=(80, 300))
-undob = button("undo", "Undo", (cellx("master", 0, S0), STRIP_Y, CELL, SH), (0.75, 0.75, 0.77), at=(160, 300))
+undob = button("undo", "Undo", (mx_(0, S0), STRIP_Y, MC, SH), (0.75, 0.75, 0.77), at=(160, 300))
 
 # ---- random: three rows of [button | how far it moves]; Detect is never touched ----
 header("random", "RANDOM", C["groove"])
@@ -413,20 +426,22 @@ for i, (bn, bt, bl, dn, dl) in enumerate((("grand", "All", "Random all", "rdall"
     to_engine(dn, dd, 1700 + i * 60, 660)
 
 # ---- memory ----
-mx = PX["memory"] + IP
-mem = box("jsui", (700, 500, 75, 112), ins=1, outs=1, pres=(mx, Y0, 2 * CELL + CG, 112), filename="wanderer.memory.js",
+mx = PX["memory"] + OIP
+MW = 2 * OC + CG
+MEM_H = 106
+mem = box("jsui", (700, 500, 75, 112), ins=1, outs=1, pres=(mx, Y0, MW, MEM_H), filename="wanderer.memory.js",
           parameter_enable=0, border=0, **info("memory", "Memory"))
-label("Slide", mx, Y0 + 119, CELL)
+label("Slide", mx, Y0 + MEM_H + 2, MW)
 slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
-            pres=(mx + CELL + CG, Y0 + 118, CELL, 14), varname="Slide", parameter_enable=1, **info("slide", "Slide"),
+            pres=(mx, Y0 + MEM_H + 15, MW, 14), varname="Slide", parameter_enable=1, **info("slide", "Slide"),
             fontsize=8.0, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["memory"]),
             saved_attribute_attributes=valueof("Slide", "Slide", 2, 0, 6, 0, 9,
                                                enum=["Off", "1/4", "1 bar", "2 bar", "4 bar", "8 bar", "16 bar"]))
 ctl["slide"] = slide
 bang_at_init.append(slide)
 to_engine("slide", slide, 1400, 1030)
-button("store", "Store", (mx, STRIP_Y, CELL, SH), C["memory"], at=(160, 300))
-button("clearslot", "Clear", (mx + CELL + CG, STRIP_Y, CELL, SH), (0.85, 0.85, 0.85), longn="Clear Slot", at=(240, 300))
+button("store", "Store", (mx, STRIP_Y, OC, SH), C["memory"], at=(160, 300))
+button("clearslot", "Clear", (mx + OC + CG, STRIP_Y, OC, SH), (0.85, 0.85, 0.85), longn="Clear Slot", at=(240, 300))
 
 # ---- detect (all files) ----
 header("detect", "DETECT", C["detect"])
@@ -439,17 +454,18 @@ for b in boxes:
 
 # ---- out ----
 header("out", "OUT", C["out"])
-dial("even", "Even", "Even", 0, 100, 0, 5, C["out"], (cellx("out", 0), ROWA, CELL, DH), at=(540, 0))
-dial("comp", "Comp", "Comp", 0, 100, 0, 5, C["out"], (cellx("out", 1), ROWA, CELL, DH), at=(600, 0))
+dial("even", "Even", "Even", 0, 100, 0, 5, C["out"], (cellx("out", 0, 0, OC, OIP), ROWA, OC, DH), at=(540, 0))
+dial("comp", "Comp", "Comp", 0, 100, 0, 5, C["out"], (cellx("out", 1, 0, OC, OIP), ROWA, OC, DH), at=(600, 0))
 # the gain-reduction bar sits in the gap between Comp's value and the Volume label below
-gr = box("jsui", (900, 500, 30, 5), ins=1, outs=0, pres=(cellx("out", 1) + 6, ROWA + DH - 3, CELL - 12, 3),
+gr = box("jsui", (900, 500, 30, 5), ins=1, outs=0, pres=(cellx("out", 1, 0, OC, OIP) + 6, ROWA + DH - 3, OC - 12, 3),
          filename="wanderer.gr.js", parameter_enable=0, border=0)
-dial("stereo", "Stereo", "Stereo", 0, 200, 100, 5, C["out"], (cellx("out", 0), ROWB, CELL, DH), at=(660, 0))
-dial("volume", "Volume", "Volume", -70, 6, 0, 4, C["out"], (cellx("out", 1), ROWB, CELL, DH), at=(720, 0))
+dial("stereo", "Stereo", "Stereo", 0, 200, 100, 5, C["out"], (cellx("out", 0, 0, OC, OIP), ROWB, OC, DH), at=(660, 0))
+dial("volume", "Volume", "Volume", -70, 6, 0, 4, C["out"], (cellx("out", 1, 0, OC, OIP), ROWB, OC, DH), at=(720, 0))
 # Limit: a slider (0 off, 10 safety catch, up to 100 pushed hard). Its own parameter name, so sets saved with the old
 # on/off button open at the default instead of reading "on" (1) as 1 %.
+LIM_Y = ROWB + DH + 2            # the Limit box sits on top of the level meter, both the full width of the panel
 lim = box("live.numbox", (1760, 600, 44, 15), ins=1, outs=2, outtypes=["", "float"],
-          pres=(cellx("out", 0), STRIP_Y, CELL, SH), varname="Limiter", parameter_enable=1,
+          pres=(PX["out"] + OIP, LIM_Y, 2 * OC + CG, 13), varname="Limiter", parameter_enable=1,
           **info("limit", "Limiter"), fontsize=8.0, activeslidercolor=rgba(C["out"]), textcolor=rgba(TXT),
           bordercolor=rgba(BTN), appearance=1,
           saved_attribute_attributes=valueof("Limiter", "Limit", 1, 0, 100, 10, 9, units="Limit %d"))
@@ -458,7 +474,7 @@ bang_at_init.append(lim)
 to_engine("limit", lim, 1760, 630)
 for k in range(2):
     mt = box("live.meter~", (1000 + 40 * k, 360, 30, 6), ins=1, outs=1, outtypes=["list"],
-             pres=(cellx("out", 1), STRIP_Y + 2 + k * 7, CELL, 5), orientation=1, parameter_enable=0,
+             pres=(PX["out"] + OIP, LIM_Y + 15 + k * 7, 2 * OC + CG, 5), orientation=1, parameter_enable=0,
              coldcolor=rgba(C["green"]), warmcolor=rgba(C["amber"]), hotcolor=rgba(C["out"]), offcolor=rgba((0.055, 0.055, 0.063)))
     wire(eng, k, mt, 0)
 

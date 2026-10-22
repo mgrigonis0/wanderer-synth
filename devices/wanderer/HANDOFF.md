@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-10-21_
+_Last updated: 2026-10-22_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
@@ -10,12 +10,12 @@ Random (All / Sound / Rhythm), Macro, Mutate, 8 memory slots with Slide, Quant, 
 a Mix view and an output chain (Even, Comp, Stereo, Volume, Limit).
 
 ## Current state
-- Build **2026-10-18b** (Max window: `wanderer~ 2026-10-18b (engine) ready`, `wanderer: patch 2026-10-18b`).
+- Build **2026-10-22a** (Max window: `wanderer~ 2026-10-22a (engine) ready`, `wanderer: patch 2026-10-22a`). Layout-only change on top of 18b (engine untouched).
   Offline tests all pass, 0 warnings; CI green.
 - **Verified in Live (16a):** drop, slicing, playback, layout, buttons, Allow switches, Lock, Store/recall, Slide,
   Mutate (no clicks), two Wanderers side by side (no crosstalk), saving and reopening a set.
 - **Not yet tested in Live:** 16b (Solo, Undo, Mix view, Limit slider), 18a (Mute under the waveform),
-  18b (RANDOM panel, Clear all under Drop, device 1236 px). Very long sessions (hours).
+  18b (RANDOM panel, Clear all under Drop), 22a (narrower layout, device 1140 px, was 1236). Very long sessions (hours).
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`, scales), `types.h` (slice table,
@@ -31,7 +31,7 @@ a Mix view and an output chain (Even, Comp, Stereo, Volume, Limit).
 - `tools/tests/` (`harness.h` fake host, stores and audio; `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test
   engine_test.cpp -lpthread`; `./engine_test <group>` runs one (e.g. `stores`, `randgroups`), no name runs all.
 - `design/`: approved mockups. `ui-mockup.dc.html` (base UI), `ui-16b-mockup.html` (Solo, Undo, Mix, Limit),
-  `ui-18b-mockup.html` (RANDOM panel and Clear all, as built).
+  `ui-18b-mockup.html` (RANDOM panel and Clear all, as built), `ui-19-mockup.html` (22a: narrower Groove/Shape, OUT, Memory, as built).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
   Outlet 2 → every view and `[route fstate cleararm gset relink undo]`.
 - Saving: outlet 3 → `[route getstate st0 … st8]`; `getstate` bangs all 9 `[pattr st<k>]`, `st<k> <numbers>` sets
@@ -82,7 +82,11 @@ Limiter (0–100, default 10), Drop (file, invisible 2), State and Mem 1–8 (hi
 - Hits = plain + brightened energy (hats on kick tails); Notes = log spectral flux + local median.
 - UI: section panels only (`background 1`, first in the box list); 44 px cells so Live's labels fit.
   The device is 169 px tall and Groove/Shape is full, so Random has its own 87 px panel (buttons 38, dials 34).
-  Clear all sits on the strip line under Drop. Other panels have no spare width (checked for 18b).
+  Clear all sits on the strip line under Drop.
+  22a: Groove/Shape cells 36 px (`MC`), Groove selectors are three full-width rows (label above one row of tabs), Shape = Pitch under
+  Macro + Scale menu and Allow 3x2 in the right block; Out and Memory cells 34 px (`OC`, padding 4), Limit box on top of the level meter,
+  Slide label above a full-width menu, memory slots 34 x ~20. Device 1140 px. To watch in Live: Allow buttons are 25 px wide (7.5 pt),
+  Out/Memory labels at 34 px, "16 bar" in the Slide menu.
 
 ## Rejected approaches
 - A dict (or its name) in the pattr, a box-level-only `parameter_enable` on a pattr: Live saves an empty blob / a name.
@@ -100,7 +104,7 @@ Limiter (0–100, default 10), Drop (file, invisible 2), State and Mem 1–8 (hi
   `depth[1]`, which no control sets, so it is always 100 %. Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test, in one session: 18b RANDOM panel (All / Sound / Rhythm each change only their part, low depth = a nudge,
+Live test, in one session: 22a layout first (every label readable, nothing clipped in Groove / Shape / Out / Memory), then 18b RANDOM panel (All / Sound / Rhythm each change only their part, low depth = a nudge,
 Undo after each; Clear all under Drop asks twice); 18a Mute under the waveform (press twice = sound back);
 16b Solo (strip and Mix, several, back after reopening), Undo (greyed when empty), Mix faders and M / S,
 Limit at 0 / 10 / 60 / 100 (clipping only from 75, no crackle). If saving fails: `state: …` lines in the Max
