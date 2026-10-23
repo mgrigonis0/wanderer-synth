@@ -31,7 +31,7 @@ a Mix view and an output chain (Even, Comp, Stereo, Volume, Limit).
 - `tools/tests/` (`harness.h` fake host, stores and audio; `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test
   engine_test.cpp -lpthread`; `./engine_test <group>` runs one (e.g. `stores`, `randgroups`), no name runs all.
 - `design/`: approved mockups. `ui-mockup.dc.html` (base UI), `ui-16b-mockup.html` (Solo, Undo, Mix, Limit),
-  `ui-18b-mockup.html` (RANDOM panel and Clear all, as built), `ui-19-mockup.html` (22a: narrower Groove/Shape, OUT, Memory, as built).
+  `ui-18b-mockup.html` (RANDOM panel and Clear all, as built), `ui-19-mockup.html` (22a: narrower Groove/Shape, OUT, Memory, as built; the 23a fold tab is not drawn there).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
   Outlet 2 → every view and `[route fstate cleararm gset relink undo]`.
 - Saving: outlet 3 → `[route getstate st0 … st8]`; `getstate` bangs all 9 `[pattr st<k>]`, `st<k> <numbers>` sets
@@ -87,13 +87,13 @@ Limiter (0–100, default 10), Drop (file, invisible 2), State and Mem 1–8 (hi
 - Random: Loop on in about 1 roll of 5, then with its range; off = range 0.
 - Fades S-shaped (≥ 3 ms attack, 4 ms release, 5 ms cut); resonance fades out above ~10 kHz.
 - Hits = plain + brightened energy (hats on kick tails); Notes = log spectral flux + local median.
-- UI: section panels only (`background 1`, first in the box list); 44 px cells so Live's labels fit.
-  The device is 169 px tall and Groove/Shape is full, so Random has its own 87 px panel (buttons 38, dials 34).
-  Clear all sits on the strip line under Drop.
-  22a: Groove/Shape cells 36 px (`MC`), Groove selectors are three full-width rows (label above one row of tabs), Shape = Pitch under
-  Macro + Scale menu and Allow 3x2 in the right block; Out and Memory cells 34 px (`OC`, padding 4), Limit box on top of the level meter,
-  Slide label above a full-width menu, memory slots 34 x ~20. Device 1140 px. To watch in Live: Allow buttons are 25 px wide (7.5 pt),
-  Out/Memory labels at 34 px, "16 bar" in the Slide menu.
+- UI: section panels only (`background 1`, first in the box list). Cell widths: Files and Detect 44 px, Groove/Shape 36 (`MC`),
+  Out and Memory 34 (`OC`, padding 4), Random 38 + 34: as narrow as Live's labels allow. Device 169 px tall, 1159 px open, 927 folded.
+  Random has its own 87 px panel (Groove/Shape has no height for it). Clear all sits on the strip line under Drop.
+  Groove: three full-width selector rows (Quant to, Mode, Bars). Shape: Pitch under Macro, Scale menu and Allow 3x2 on the right.
+  Out: Limit box on top of the level meter. Memory: slots 34 x 20, Slide label above a full-width menu.
+  Tight spots to check in Live: Allow buttons (25 px, 7.5 pt), Out/Memory labels at 34 px, "16 bar" in the Slide menu.
+  The fold tab (see above) has no mockup; its look is a 14 px strip with < / >.
 
 ## Rejected approaches
 - A dict (or its name) in the pattr, a box-level-only `parameter_enable` on a pattr: Live saves an empty blob / a name.
