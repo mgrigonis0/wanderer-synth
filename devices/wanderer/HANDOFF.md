@@ -25,7 +25,7 @@ a Mix view and an output chain (Even, Comp, Stereo, Volume, Limit).
 - `source/projects/wanderer_tilde/wanderer_tilde.cpp`: Max wrapper (buffers `---w1..16`, slicing worker thread,
   `persistFile`, info outlet 2, store outlet 3). CMake + `.github/workflows/wanderer.yml`: tests, universal Mac build,
   release zip `wanderer-latest`.
-- `Wanderer/`: shipped folder. Views `wanderer.page.js`, `.wave.js`, `.files.js`, `.memory.js`, `.gr.js`;
+- `Wanderer/`: shipped folder. Views `wanderer.page.js`, `.wave.js`, `.files.js`, `.memory.js`, `.gr.js`, `.collapse.js`;
   `wanderer.drop.js` resolves dropped names. `Wanderer.amxd/.maxpat` come from `tools/build_device.py` (never
   hand-edit; it reads `version.h`; layout constants at "layout (1x)", panel order `ORDER`).
 - `tools/tests/` (`harness.h` fake host, stores and audio; `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test
