@@ -95,6 +95,7 @@ INFO = {
     "files": "The 16 file slots. Click one to show and edit it. Teal = loaded, red = not found (click to find it), amber bar = locked, grey bar = muted.",
     "drop": "Drop audio files here. A file goes into the selected slot if it is empty, otherwise into the next empty one.",
     "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader (double-click: 0 dB), with Mute (M) and Solo (S); click a number to select the file.",
+    "ptab": "Folds the file settings (Clock, Slice, Play ...) away: everything to the right slides left and the device gets shorter. Click again to open.",
     "page": "The selected file's settings. Left: the tabs. Drag a dial: its value. Drag its thin outer ring: how much it varies on every hit (scaled by Chaos). Click the text under a dial: fixed, rnd (a new value each hit) or walk (drifts from hit to hit). Double-click: default. Shift: fine.",
     "flock": "Free: this file keeps inventing new hits. Lock: it repeats the last bars it played as a loop (Bars sets the length).",
     "fmuteflip": "Silences this file (it keeps its place in time).",
@@ -224,10 +225,11 @@ MC = 36                       # Groove / Shape dial cell (labels such as Density
 MH = 3 * MC + 2 * CG          # one half (Groove or Shape): 114
 OC = 34                       # Out and Memory cell (the Random dials are 34 and show their names fine)
 OIP = 4                       # their panel padding
+PT = 14                       # the Page fold tab (stays visible when the Page panel is folded away)
 PIP = {"out": OIP, "memory": OIP}   # panel padding where it is not IP
 PANEL_W = {"files": 2 * IP + FC, "wave": 2 * IP + WAVE_W, "page": 2 * IP + PAGE_W, "master": 2 * IP + 2 * MH + 3 + 1 + 3,
-           "random": 2 * IP + RBW + CG + RDW, "memory": 2 * OIP + 2 * OC + CG, "detect": 2 * IP + CELL, "out": 2 * OIP + 2 * OC + CG}
-ORDER = ["files", "wave", "page", "master", "random", "memory", "detect", "out"]
+           "ptab": PT, "random": 2 * IP + RBW + CG + RDW, "memory": 2 * OIP + 2 * OC + CG, "detect": 2 * IP + CELL, "out": 2 * OIP + 2 * OC + CG}
+ORDER = ["files", "wave", "ptab", "page", "master", "random", "memory", "detect", "out"]
 PX = {}
 x = 6
 for k in ORDER:
@@ -356,6 +358,23 @@ button("frand", "Random", ((wx + 6 * (WC + 3)), STRIP_Y, WC, SH), C["teal"], par
 pgx = PX["page"] + IP
 page = box("jsui", (400, 500, PAGE_W, 153), ins=1, outs=1, pres=(pgx, Y0, PAGE_W, PH - 8), filename="wanderer.page.js",
            parameter_enable=0, border=0, **info("page", "File settings"))
+
+# ---- fold tab: hides the Page panel, slides everything to its right to the left, narrows the device ----
+# the tab stays put; wanderer.collapse.js finds the boxes by position (no renaming, so Live's parameter names stay).
+# The value is a hidden stored parameter, so the set reopens the way it was left.
+ptab = box("live.text", (1500, 700, PT, 40), ins=1, outs=2, outtypes=["", ""],
+           pres=(PX["ptab"] + 1, PY + 2, PT - 2, PH - 4), text="<", texton=">", mode=1, varname="Page Folded",
+           parameter_enable=1, **info("ptab", "Fold file settings"), fontsize=11.0,
+           activebgoncolor=rgba(C["teal"], 0.35), activetextoncolor=rgba(C["teal"]), bgcolor=rgba(BTN), bgoncolor=rgba(BTN),
+           textcolor=rgba(C["teal"]), rounded=3,
+           saved_attribute_attributes=valueof("Page Folded", "Fold", 2, 0, 1, 0, 9, enum=["open", "folded"], invisible=1))
+bang_at_init.append(ptab)
+PSHIFT = PANEL_W["page"] + 5
+pcol = obj("js wanderer.collapse.js", (1500, 760, 150, 22), ins=1, outs=1)
+pcfg = msg(f"config {PX['page']} {PANEL_W['page']} {PX['master']} {PSHIFT} {DEVICE_W}", (1500, 730, 220, 22))
+wire(ptab, 0, pcol, 0)
+wire(thisdev, 0, pcfg, 0); wire(pcfg, 0, pcol, 0)
+wire(pcol, 0, thisdev, 0)
 
 # ---- groove + shape ----
 G0 = 0
@@ -525,7 +544,7 @@ patcher = {
         "boxes": boxes, "lines": lines,
         "dependency_cache": [
             {"name": n, "bootpath": ".", "patcherrelativepath": ".", "type": "TEXT", "implicit": 1}
-            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js")
+            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js", "wanderer.collapse.js")
         ] + [{"name": "wanderer~.mxo", "type": "iLaX"}],
         "latency": 0, "is_mpe": 0, "minimum_live_version": "", "minimum_max_version": "",
         "platform_compatibility": 0,

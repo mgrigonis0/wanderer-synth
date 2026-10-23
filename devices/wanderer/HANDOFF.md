@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-10-22_
+_Last updated: 2026-10-23_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
@@ -10,12 +10,12 @@ Random (All / Sound / Rhythm), Macro, Mutate, 8 memory slots with Slide, Quant, 
 a Mix view and an output chain (Even, Comp, Stereo, Volume, Limit).
 
 ## Current state
-- Build **2026-10-22a** (Max window: `wanderer~ 2026-10-22a (engine) ready`, `wanderer: patch 2026-10-22a`). Layout-only change on top of 18b (engine untouched).
+- Build **2026-10-23a** (Max window: `wanderer~ 2026-10-23a (engine) ready`, `wanderer: patch 2026-10-23a`). Layout and UI only on top of 18b (engine untouched).
   Offline tests all pass, 0 warnings; CI green.
 - **Verified in Live (16a):** drop, slicing, playback, layout, buttons, Allow switches, Lock, Store/recall, Slide,
   Mutate (no clicks), two Wanderers side by side (no crosstalk), saving and reopening a set.
 - **Not yet tested in Live:** 16b (Solo, Undo, Mix view, Limit slider), 18a (Mute under the waveform),
-  18b (RANDOM panel, Clear all under Drop), 22a (narrower layout, device 1140 px, was 1236). Very long sessions (hours).
+  18b (RANDOM panel, Clear all under Drop), 22a (narrower layout, device 1140 px, was 1236), 23a (fold tab for the file settings: device 1159 px open, 927 px folded). Very long sessions (hours).
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`, scales), `types.h` (slice table,
@@ -67,6 +67,13 @@ Limiter (0–100, default 10), Drop (file, invisible 2), State and Mem 1–8 (hi
   Depths saved in `depth` (Sound/Rhythm appended last, so older sets keep 100 %); Clear all resets them.
 - Undo (`pushUndo/undo`, 8 steps, not saved): before any Random, Init and a slot recall; restores settings,
   Free/Lock + loop and weights, never files or slicing. "undo <steps>" greys the button.
+- Fold tab (23a): a 14 px tab left of the Page panel (hidden stored parameter "Page Folded") sends 0 / 1 to `wanderer.collapse.js`.
+  It hides the Page boxes, moves every presentation box right of the Page panel left by panel width + 5 and sends `setwidth` to
+  `live.thisdevice`. Boxes are found by position (`firstobject` / `getboxattr("presentation_rect")`), grouped once from the expanded
+  layout; nothing is renamed, so Live's parameter names stay. The patch file is always the expanded layout; the saved state is re-applied
+  at load. Verified in Live with a test device: `setwidth` to `live.thisdevice` resizes the device (editor closed); `devicewidth` to
+  `thispatcher` and `patcher.devicewidth` from js do nothing. Moving boxes with `setboxattr` and `hidden` is NOT yet verified in Live:
+  the Max window prints `wanderer: page folded (moved N, hidden M ...)` with any errors.
 - Mix view (`wanderer.wave.js`): faders = each file's VOL ("fvol"), M / S ("mmute", "msolo"); not saved.
 - Limit (`Player::limit`): 0 off; ≤ 10 a catch at −0.3 dB; 10→100 drive 0→+18 dB, release 80→15 ms; tanh clipping
   blended in from 75. 2 ms lookahead in every setting. GR bar = Comp + Limit. Named "Limiter" so old sets don't
@@ -104,7 +111,7 @@ Limiter (0–100, default 10), Drop (file, invisible 2), State and Mem 1–8 (hi
   `depth[1]`, which no control sets, so it is always 100 %. Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test, in one session: 22a layout first (every label readable, nothing clipped in Groove / Shape / Out / Memory), then 18b RANDOM panel (All / Sound / Rhythm each change only their part, low depth = a nudge,
+Live test, in one session: 23a fold tab first (click it: Page hides, everything right slides left, device shortens; click again; fold, save, reopen), then 22a layout (every label readable, nothing clipped in Groove / Shape / Out / Memory), then 18b RANDOM panel (All / Sound / Rhythm each change only their part, low depth = a nudge,
 Undo after each; Clear all under Drop asks twice); 18a Mute under the waveform (press twice = sound back);
 16b Solo (strip and Mix, several, back after reopening), Undo (greyed when empty), Mix faders and M / S,
 Limit at 0 / 10 / 60 / 100 (clipping only from 75, no crackle). If saving fails: `state: …` lines in the Max
