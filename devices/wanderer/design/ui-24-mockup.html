@@ -1,0 +1,223 @@
+<title>Wanderer 24a Mockup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one card per change; each shows the waveform panel (250 x 134 px in the device) at 3x, before and after. */
+:root {
+  --bg: #26272a;
+  --surface: #2f3034;
+  --line: #3f4045;
+  --fg: #ececec;
+  --dim: #a7a8ad;
+  --teal: #4fc3c0;
+  --new: #f2b84b;
+  --font-ui: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font-ui); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 24px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+h1 { margin: 0; font-size: 28px; font-weight: 700; text-wrap: balance; }
+h1 span { color: var(--teal); }
+.lede { margin: 0; max-width: 70ch; color: var(--dim); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.card h2 { margin: 0; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--new); color: #1b1b1b; font: 600 12px/1 var(--font-mono); flex: none; }
+.pair { display: flex; flex-wrap: wrap; gap: 18px; }
+.pair figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
+.pair figcaption { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.pair figcaption b { color: var(--new); font-weight: 500; }
+.zoom { overflow-x: auto; background: #1a1b1d; border-radius: 6px; padding: 10px; max-width: 100%; }
+.zoom canvas { display: block; touch-action: none; }
+.card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 75ch; }
+.card li { color: var(--dim); }
+.card li b { color: var(--fg); font-weight: 600; }
+code { font-family: var(--font-mono); font-size: 13px; color: var(--fg); }
+.try { font-size: 13px; color: var(--new); margin: 0; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Wanderer · proposal for build 24a</div>
+    <h1>Per-file <span>Stereo</span>, name fit, weight bars</h1>
+    <p class="lede">The waveform panel at 3× zoom. Only the panel changes; nothing else on the device moves. The master Stereo knob in OUT stays as it is.</p>
+  </header>
+
+  <section class="card">
+    <h2><span class="num">1</span>Stereo per file, in the Mix view</h2>
+    <div class="pair">
+      <figure><figcaption>Now</figcaption><div class="zoom"><canvas id="mixOld"></canvas></div></figure>
+      <figure><figcaption><b>Proposed</b></figcaption><div class="zoom"><canvas id="mixNew"></canvas></div></figure>
+    </div>
+    <p class="try">Try it on the right: drag a stereo cell up or down, double-click it for 100 %.</p>
+    <ul>
+      <li><b>A stereo cell per file</b> above M and S. The bar's width is the file's stereo image: a thin line = mono, half = as recorded (100 %), full = extra wide (200 %). Same 0–200 % range as the master Stereo.</li>
+      <li><b>Drag up / down</b> to change it, <b>double-click</b> for 100 %. The header shows the selected file's value next to its volume.</li>
+      <li><b>It works on the file's whole output</b>, after every hit is panned and mixed. At 0 % the file is mono and centred: per-hit pan and the Env tab's Width can no longer spread it. That is what "mono the kick" needs.</li>
+      <li><b>Not the same as Env → Width</b>, which stays: that one is per hit (has a range, Random rolls it) and shapes each sample's own image. The new one is a plain mixer setting: no range, Random never touches it.</li>
+      <li><b>Saved</b> with the set and in the memory slots (like the Volume fader), included in Undo. Old sets open at 100 %, so they sound the same.</li>
+      <li>The faders get 13 px shorter (65 instead of 78 px) to make room.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>Long file names no longer run into Wave / Mix</h2>
+    <div class="pair">
+      <figure><figcaption>Now (Mix)</figcaption><div class="zoom"><canvas id="hdrMixOld"></canvas></div></figure>
+      <figure><figcaption><b>Proposed</b> (Mix)</figcaption><div class="zoom"><canvas id="hdrMixNew"></canvas></div></figure>
+      <figure><figcaption>Now (Wave)</figcaption><div class="zoom"><canvas id="hdrWaveOld"></canvas></div></figure>
+      <figure><figcaption><b>Proposed</b> (Wave)</figcaption><div class="zoom"><canvas id="hdrWaveNew"></canvas></div></figure>
+    </div>
+    <ul>
+      <li>The name is measured and cut with "…" so it ends before what sits to its right. The dB / stereo values and the slice count always stay whole.</li>
+      <li>The Wave view had the same problem with the slice count; it gets the same fix.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>Weight bars left behind after Random</h2>
+    <ul>
+      <li><b>Cause:</b> Random only tells the waveform to redraw when it <i>picks</i> Weighted (<code>model.h</code>, <code>randomizeTabs</code>). When it rolls away from Weighted, the view is never told, so the old bars stay. Clicking the order by hand works because that path does redraw.</li>
+      <li><b>Same gap:</b> recalling a memory slot (<code>recall</code>) never redraws the waveform either, so a slot with a different slice order would show stale bars too.</li>
+      <li><b>Fix:</b> redraw the waveform whenever Random touches the Slice tab or a slot is recalled, for the selected file. No visual change beyond the bars disappearing as they should. An offline test checks it.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function () {
+  var Z = 3, W = 250, H = 134, HEAD = 14;
+  var FONT = '500 {s}px Archivo, "Helvetica Neue", Arial, sans-serif';
+  var BG = [0.11, 0.114, 0.125], WBG = [0.078, 0.082, 0.094];
+  var TEAL = [0.31, 0.765, 0.753], LIGHT = [0.5, 0.88, 0.867], DIM = [0.66, 0.66, 0.68];
+  var BLUE = [0.416, 0.659, 0.941], BTN = [0.165, 0.169, 0.184], INK = [0.08, 0.08, 0.08], TRACKC = [0.055, 0.055, 0.063];
+  var AMBER = [0.949, 0.722, 0.294];
+  var NAME = "Acid Techno Beat Loop 09 125bpm.aif";
+  var vols = [0, -3, -6, -1.5, -9, 0, -4.5, -12, 0, 0, 0, 0, 0, 0, 0, 0];
+  var loaded = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0];
+  var widths = [0, 60, 100, 140, 100, 200, 100, 80, 100, 100, 100, 100, 100, 100, 100, 100];
+
+  function rgba(c, a) { return "rgba(" + Math.round(c[0] * 255) + "," + Math.round(c[1] * 255) + "," + Math.round(c[2] * 255) + "," + (a === undefined ? 1 : a) + ")"; }
+  function setup(id, h) {
+    var cv = document.getElementById(id); cv.width = W * Z * 2; cv.height = h * Z * 2;
+    cv.style.width = W * Z + "px"; cv.style.height = h * Z + "px";
+    var g = cv.getContext("2d"); g.scale(Z * 2, Z * 2); return { cv: cv, g: g, h: h };
+  }
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
+  function text(g, s, x, y, size, c, a, align, w) {
+    g.font = FONT.replace("{s}", size); var m = g.measureText(s).width;
+    var tx = align === "r" ? x + w - m : (align === "c" ? x + (w - m) / 2 : x);
+    g.fillStyle = rgba(c, a); g.fillText(s, tx, y);
+  }
+  function measure(g, s, size) { g.font = FONT.replace("{s}", size); return g.measureText(s).width; }
+  function fit(g, s, size, maxw) {
+    if (measure(g, s, size) <= maxw) return s;
+    var lo = 0, hi = s.length;
+    while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (measure(g, s.slice(0, mid) + "…", size) <= maxw) lo = mid; else hi = mid - 1; }
+    return s.slice(0, lo).replace(/\s+$/, "") + "…";
+  }
+  function tabsX() { return W - 2 * 25 - 2; }
+  function drawTabs(g, view) {
+    var tx = tabsX(), lab = ["Wave", "Mix"];
+    for (var k = 0; k < 2; k++) {
+      var x = tx + k * 27, on = view === k;
+      g.fillStyle = rgba(on ? TEAL : BTN); rr(g, x, 0, 25, 11, 2.5); g.fill();
+      if (!on) { g.strokeStyle = rgba(TEAL, 0.7); g.lineWidth = 0.8; rr(g, x + 0.4, 0.4, 24.2, 10.2, 2.5); g.stroke(); }
+      text(g, lab[k], x, 8.3, 7.5, on ? INK : TEAL, 1, "c", 25);
+    }
+  }
+  function dbText(v) { return (v > 0 ? "+" : "") + v.toFixed(1) + " dB"; }
+  function underline(g) { g.fillStyle = rgba(TEAL, 0.55); rr(g, 0, HEAD - 3, W, 2, 1); g.fill(); }
+
+  function header(g, view, fixed) {
+    g.fillStyle = rgba(BG); g.fillRect(0, 0, W, HEAD + 2);
+    drawTabs(g, view);
+    var tx = tabsX();
+    if (view === 1) {
+      text(g, "MIX", 0, 10, 9.5, TEAL);
+      if (!fixed) text(g, "1  " + NAME + "   " + dbText(0), 26, 10, 8, DIM);
+      else {
+        var right = dbText(0) + "  ·  " + widths[0] + " %", rw = measure(g, right, 8);
+        text(g, right, 0, 10, 8, DIM, 1, "r", tx - 6);
+        text(g, fit(g, "1  " + NAME, 8, tx - 6 - rw - 8 - 26), 26, 10, 8, DIM);
+      }
+    } else {
+      var info = "24 slices";
+      if (!fixed) text(g, "1  " + NAME, 0, 10, 9.5, TEAL);
+      else { var iw = measure(g, info, 8); text(g, fit(g, "1  " + NAME, 9.5, tx - 6 - iw - 8), 0, 10, 9.5, TEAL); }
+      text(g, info, 0, 10, 8, DIM, 1, "r", tx - 6);
+    }
+    underline(g);
+  }
+
+  function geom(fixed) {
+    var a = { x: 0, y: HEAD + 2, w: W, h: H - HEAD - 2 }, gap = 2, sw = (a.w - 15 * gap) / 16;
+    var m = { a: a, gap: gap, sw: sw, numY: a.y, numH: 10, fy: a.y + 13, mY: a.y + a.h - 25, sY: a.y + a.h - 12, bh: 11 };
+    if (fixed) { m.wY = a.y + a.h - 38; m.fh = a.h - 13 - 40; } else m.fh = a.h - 13 - 27;
+    return m;
+  }
+  function volN(v) { return (v + 36) / 42; }
+
+  function paintMix(c, fixed) {
+    var g = c.g, m = geom(fixed);
+    g.fillStyle = rgba(BG); g.fillRect(0, 0, W, H);
+    header(g, 1, fixed);
+    for (var f = 0; f < 16; f++) {
+      var x = f * (m.sw + m.gap), ld = loaded[f];
+      g.fillStyle = ld ? rgba([0.122, 0.227, 0.227]) : rgba([0.133, 0.137, 0.149]); rr(g, x, m.numY, m.sw, m.numH, 2); g.fill();
+      if (f === 0) { g.strokeStyle = rgba(LIGHT); g.lineWidth = 1.2; rr(g, x + 0.6, m.numY + 0.6, m.sw - 1.2, m.numH - 1.2, 2); g.stroke(); }
+      text(g, "" + (f + 1), x, m.numY + 7.6, 7, ld ? [0.85, 0.96, 0.96] : [0.42, 0.42, 0.44], 1, "c", m.sw);
+      g.fillStyle = rgba(TRACKC); rr(g, x, m.fy, m.sw, m.fh, 2); g.fill();
+      g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(x, m.fy + m.fh * (1 - volN(0)), m.sw, 0.6);
+      if (ld) {
+        var lv = m.fy + m.fh * (1 - volN(vols[f]));
+        g.fillStyle = rgba(TEAL, 0.7); rr(g, x + 1.5, lv, m.sw - 3, m.fy + m.fh - lv, 1.5); g.fill();
+        g.fillStyle = rgba(LIGHT); g.fillRect(x + 1, lv - 0.8, m.sw - 2, 1.6);
+      }
+      if (fixed) {
+        // stereo cell: the bar's width is the stereo image (line = mono, half = 100 %, full = 200 %)
+        g.fillStyle = rgba(TRACKC); rr(g, x, m.wY, m.sw, m.bh, 2); g.fill();
+        var cx = x + m.sw / 2, half = (m.sw / 2 - 1.5) * widths[f] / 200;
+        g.fillStyle = "rgba(255,255,255,.22)"; g.fillRect(x + m.sw / 4 + 0.4, m.wY + 2, 0.5, m.bh - 4); g.fillRect(x + 3 * m.sw / 4 - 0.9, m.wY + 2, 0.5, m.bh - 4);
+        var wc = widths[f] === 100 ? TEAL : LIGHT;
+        g.fillStyle = rgba(wc, ld ? (widths[f] === 100 ? 0.6 : 0.95) : 0.2);
+        rr(g, cx - Math.max(0.6, half), m.wY + 2.5, Math.max(1.2, half * 2), m.bh - 5, 1); g.fill();
+      }
+      var bs = [["M", m.mY, [0.85, 0.85, 0.85]], ["S", m.sY, BLUE]];
+      for (var k = 0; k < 2; k++) {
+        var b = bs[k];
+        g.fillStyle = rgba(BTN); rr(g, x, b[1], m.sw, m.bh, 2); g.fill();
+        g.strokeStyle = rgba(b[2], ld ? 0.55 : 0.2); g.lineWidth = 0.7; rr(g, x + 0.35, b[1] + 0.35, m.sw - 0.7, m.bh - 0.7, 2); g.stroke();
+        text(g, b[0], x, b[1] + 8, 7, b[2], ld ? 1 : 0.3, "c", m.sw);
+      }
+    }
+  }
+  function paintHeaderOnly(c, view, fixed) { c.g.fillStyle = rgba(BG); c.g.fillRect(0, 0, W, c.h); header(c.g, view, fixed); }
+
+  var mo = setup("mixOld", H), mn = setup("mixNew", H);
+  var h1 = setup("hdrMixOld", 18), h2 = setup("hdrMixNew", 18), h3 = setup("hdrWaveOld", 18), h4 = setup("hdrWaveNew", 18);
+  function all() { paintMix(mo, false); paintMix(mn, true); paintHeaderOnly(h1, 1, false); paintHeaderOnly(h2, 1, true); paintHeaderOnly(h3, 0, false); paintHeaderOnly(h4, 0, true); }
+
+  // drag a stereo cell on the proposed mixer
+  var drag = null;
+  function hitCell(ev) {
+    var r = mn.cv.getBoundingClientRect(), x = (ev.clientX - r.left) / Z, y = (ev.clientY - r.top) / Z, m = geom(true);
+    if (y < m.wY || y > m.wY + m.bh) return -1;
+    var f = Math.floor(x / (m.sw + m.gap)); return f >= 0 && f < 16 && loaded[f] ? f : -1;
+  }
+  mn.cv.addEventListener("pointerdown", function (ev) { var f = hitCell(ev); if (f < 0) return; drag = { f: f, y: ev.clientY, w: widths[f] }; mn.cv.setPointerCapture(ev.pointerId); });
+  mn.cv.addEventListener("pointermove", function (ev) {
+    if (!drag) return;
+    widths[drag.f] = Math.max(0, Math.min(200, Math.round((drag.w + (drag.y - ev.clientY) * 1.5) / 5) * 5));
+    paintMix(mn, true); paintHeaderOnly(h2, 1, true);
+  });
+  mn.cv.addEventListener("pointerup", function () { drag = null; });
+  mn.cv.addEventListener("dblclick", function (ev) { var f = hitCell(ev); if (f < 0) return; widths[f] = 100; paintMix(mn, true); paintHeaderOnly(h2, 1, true); });
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+  all();
+})();
+</script>
