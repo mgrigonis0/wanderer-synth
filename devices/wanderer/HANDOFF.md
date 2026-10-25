@@ -1,21 +1,22 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-10-23_
+_Last updated: 2026-10-25_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
 each file's stochastic clock plays its slices in time with Live (Free) or repeats a captured/generated loop (Lock).
 Per-file settings have a value, a per-hit range (outer ring, scaled by Chaos) and a mode (fixed / rnd / walk).
 Random (All / Sound / Rhythm), Macro, Mutate, 8 memory slots with Slide, Quant, Allow switches, Solo/Mute, Undo,
-a Mix view and an output chain (Even, Comp, Stereo, Volume, Limit).
+a Mix view (Volume, Stereo, M / S per file) and an output chain (Even, Comp, Stereo, Volume, Limit).
 
 ## Current state
-- Build **2026-10-23a** (Max window: `wanderer~ 2026-10-23a (engine) ready`, `wanderer: patch 2026-10-23a`). Layout and UI only on top of 18b (engine untouched).
-  Offline tests all pass, 0 warnings; CI green.
+- Build **2026-10-25a** (Max window: `wanderer~ 2026-10-25a (engine) ready`, `wanderer: patch 2026-10-25a`). 25a adds a
+  Stereo per file (Mix view), cuts long names with "…" in the waveform header, and fixes the weight bars staying after
+  Random / a slot recall (approved mockup: `design/ui-25a-mockup.html`). Offline tests all pass, 0 warnings.
 - **Verified in Live (16a):** drop, slicing, playback, layout, buttons, Allow switches, Lock, Store/recall, Slide,
   Mutate (no clicks), two Wanderers side by side (no crosstalk), saving and reopening a set.
 - **Not yet tested in Live:** 16b (Solo, Undo, Mix view, Limit slider), 18a (Mute under the waveform),
-  18b (RANDOM panel, Clear all under Drop), 22a (narrower layout, device 1140 px, was 1236), 23a (fold tab for the file settings: device 1159 px open, 927 px folded). Very long sessions (hours).
+  18b (RANDOM panel, Clear all under Drop), 22a (narrower layout, device 1140 px, was 1236), 23a (fold tab for the file settings: device 1159 px open, 927 px folded), 25a. Very long sessions (hours).
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`, scales), `types.h` (slice table,
@@ -29,9 +30,10 @@ a Mix view and an output chain (Even, Comp, Stereo, Volume, Limit).
   `wanderer.drop.js` resolves dropped names. `Wanderer.amxd/.maxpat` come from `tools/build_device.py` (never
   hand-edit; it reads `version.h`; layout constants at "layout (1x)", panel order `ORDER`).
 - `tools/tests/` (`harness.h` fake host, stores and audio; `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test
-  engine_test.cpp -lpthread`; `./engine_test <group>` runs one (e.g. `stores`, `randgroups`), no name runs all.
+  engine_test.cpp -lpthread`; `./engine_test <group>` runs one (e.g. `stores`, `randgroups`, `stereo`), no name runs all.
 - `design/`: approved mockups. `ui-mockup.dc.html` (base UI), `ui-16b-mockup.html` (Solo, Undo, Mix, Limit),
-  `ui-18b-mockup.html` (RANDOM panel and Clear all, as built), `ui-19-mockup.html` (22a: narrower Groove/Shape, OUT, Memory, as built; the 23a fold tab is not drawn there).
+  `ui-18b-mockup.html` (RANDOM panel and Clear all, as built), `ui-19-mockup.html` (22a: narrower Groove/Shape, OUT, Memory, as built; the 23a fold tab is not drawn there),
+  `ui-25a-mockup.html` (Mix stereo cells, name fit).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
   Outlet 2 → every view and `[route fstate cleararm gset relink undo]`.
 - Saving: outlet 3 → `[route getstate st0 … st8]`; `getstate` bangs all 9 `[pattr st<k>]`, `st<k> <numbers>` sets
@@ -74,7 +76,18 @@ Limiter (0–100, default 10), Drop (file, invisible 2), State and Mem 1–8 (hi
   at load. Verified in Live with a test device: `setwidth` to `live.thisdevice` resizes the device (editor closed); `devicewidth` to
   `thispatcher` and `patcher.devicewidth` from js do nothing. Moving boxes with `setboxattr` and `hidden` is NOT yet verified in Live:
   the Max window prints `wanderer: page folded (moved N, hidden M ...)` with any errors.
-- Mix view (`wanderer.wave.js`): faders = each file's VOL ("fvol"), M / S ("mmute", "msolo"); not saved.
+- Mix view (`wanderer.wave.js`): faders = each file's VOL ("fvol"), stereo cells = MSTEREO ("fstereo", drag up / down,
+  double-click 100 %), M / S ("mmute", "msolo"); the model answers "mixvol" / "mixwid". The view choice is not saved.
+- Per-file Stereo = param `MSTEREO` ("mstereo", tab "mix", KNOB0 0–200 %, default 100), **last in `PDEF`** so sets
+  saved before 25a (one value fewer per file) load at 100 %. Applied in `Player::renderFile` on the file's summed
+  output, after per-hit pan (mid/side, smoothed like Mute; follows Slide): 0 = mono and centred, which per-hit Pan and
+  Env → Width can't undo. Env → Width stays: per hit, with a range, rolled by Random. MSTEREO has no range, Random and
+  Macro never touch it; saved with the set and in slots, restored by Undo, reset by Init (like Volume).
+- The waveform shows weight bars from the "wave" message's Weighted flag, so every path that can change the slice
+  order sends `sendWave()` for the selected file: `setValue(SMODE)`, Random touching the Slice tab (`randomizeTabs`),
+  `recall`, `undo`.
+- Waveform header: names are cut with "…" (`fit` in `wanderer.wave.js`) so they end before the values on the right
+  (Mix: dB · stereo %; Wave: slice count, which keeps at most 60 % of the width).
 - Limit (`Player::limit`): 0 off; ≤ 10 a catch at −0.3 dB; 10→100 drive 0→+18 dB, release 80→15 ms; tanh clipping
   blended in from 75. 2 ms lookahead in every setting. GR bar = Comp + Limit. Named "Limiter" so old sets don't
   read the old button's "on" as 1.
@@ -111,7 +124,9 @@ Limiter (0–100, default 10), Drop (file, invisible 2), State and Mem 1–8 (hi
   `depth[1]`, which no control sets, so it is always 100 %. Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test, in one session: 23a fold tab first (click it: Page hides, everything right slides left, device shortens; click again; fold, save, reopen), then 22a layout (every label readable, nothing clipped in Groove / Shape / Out / Memory), then 18b RANDOM panel (All / Sound / Rhythm each change only their part, low depth = a nudge,
+Live test, in one session: 25a first (Mix: a file's stereo cell at 0 = mono kick, 200 = wider, double-click = 100 %,
+header shows "dB · %"; a long name ends in "…" before the values and the Wave / Mix buttons; Random until the order
+leaves Weighted: the violet bars go; save, reopen: the stereo values come back), then 23a fold tab (click it: Page hides, everything right slides left, device shortens; click again; fold, save, reopen), then 22a layout (every label readable, nothing clipped in Groove / Shape / Out / Memory), then 18b RANDOM panel (All / Sound / Rhythm each change only their part, low depth = a nudge,
 Undo after each; Clear all under Drop asks twice); 18a Mute under the waveform (press twice = sound back);
 16b Solo (strip and Mix, several, back after reopening), Undo (greyed when empty), Mix faders and M / S,
 Limit at 0 / 10 / 60 / 100 (clipping only from 75, no crackle). If saving fails: `state: …` lines in the Max

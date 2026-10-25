@@ -2116,7 +2116,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-10-23a"
+					"text": "patch 2026-10-25a"
 				}
 			},
 			{
@@ -2275,7 +2275,7 @@
 					"filename": "wanderer.wave.js",
 					"parameter_enable": 0,
 					"border": 0,
-					"annotation": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader (double-click: 0 dB), with Mute (M) and Solo (S); click a number to select the file.",
+					"annotation": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader (double-click: 0 dB); under it the file's Stereo: drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide (double-click: 100 %); then Mute (M) and Solo (S); click a number to select the file.",
 					"annotation_name": "Waveform"
 				}
 			},

@@ -26,6 +26,7 @@ enum P {
     FTVAR = NK, SENS, MINLEN,   // knobs without a range
     V1, V2, V4, V8, V16, V32, TRIP, DOT, DERIVED,
     SMODE, ENGINE, FTYPE, RSPACE, METHOD,
+    MSTEREO,                    // the Mix view's Stereo: one value per file, on its whole output (last: old sets load at 100 %)
     NP
 };
 
@@ -97,6 +98,7 @@ inline const ParamDef PDEF[NP] = {
     {"ftype",  "filter", ENUM, 0, 2, 1, 0,         0, 0, 0, 3, {0.7, 0.15, 0.15}, 0, 0, 0, false},
     {"rspace", "repeat", ENUM, 0, 2, 1, 0,         0, 0, 0, 3, {0.55, 0.2, 0.25}, 0, 0, 0, false},
     {"method", "detect", ENUM, 0, 1, 1, 0,         -1, -1, 0, 2, {0}, 0, 0, 0, false},
+    {"mstereo","mix",    KNOB0, 0, 200, 1, 100,    -1, -1, 0, 0, {0}, 0, 0, 0, false},
 };
 // clang-format on
 

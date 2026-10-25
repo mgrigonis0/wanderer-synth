@@ -1,10 +1,12 @@
 // wanderer.wave.js — the selected file: name, waveform, slices; or (Mix) all 16 files as faders (jsui, Max 8 / ES5).
 // Wave: click a slice: on / off. In Weighted order, drag up / down inside a slice: its weight.
-// Mix: drag a fader: that file's Volume (double-click: 0 dB); M / S: its Mute / Solo; click a number: select it.
+// Mix: drag a fader: that file's Volume (double-click: 0 dB); drag a stereo cell up / down: its Stereo (double-click:
+// 100 %); M / S: its Mute / Solo; click a number: select it. Long names are cut with "…" before the values on the right.
 // in:  "wave <f> <state> <frames> <gen> <ns> <weighted> <name>", "wstarts ...", "wen ...", "ww ...",
 //      "wpeaks <max min ...>", "hit <f> <slice>", "status <f> <text>",
-//      "files <16 states>", "fmutes <16>", "fsolos <16>", "mixvol <16 dB>"
-// out: "slicetoggle <i>", "sliceweight <i> <w>", "select <f>", "fvol <f> <dB>", "mmute <f> <0|1>", "msolo <f> <0|1>"
+//      "files <16 states>", "fmutes <16>", "fsolos <16>", "mixvol <16 dB>", "mixwid <16 %>"
+// out: "slicetoggle <i>", "sliceweight <i> <w>", "select <f>", "fvol <f> <dB>", "fstereo <f> <%>",
+//      "mmute <f> <0|1>", "msolo <f> <0|1>"
 
 inlets = 1;
 outlets = 1;
@@ -26,9 +28,9 @@ var flash = -1, flashT = 0, hover = -1;
 var drag = null;
 // Mix
 var view = 0;                       // 0 = Wave, 1 = Mix (this view only; not saved)
-var fst = [], fmu = [], fso = [], vol = [], act = [];
-for (var q = 0; q < 16; q++) { fst[q] = 0; fmu[q] = 0; fso[q] = 0; vol[q] = 0; act[q] = 0; }
-var mdrag = null;
+var fst = [], fmu = [], fso = [], vol = [], wid = [], act = [];
+for (var q = 0; q < 16; q++) { fst[q] = 0; fmu[q] = 0; fso[q] = 0; vol[q] = 0; wid[q] = 100; act[q] = 0; }
+var mdrag = null, wdrag = null;
 var fadeTask = new Task(fadeTick, this);
 fadeTask.interval = 40;
 
@@ -41,6 +43,14 @@ function text(s, x, y, size, c, a, align, w) {
     col(c, a);
     mgraphics.move_to(tx, y);
     mgraphics.show_text(s);
+}
+function measure(s, size) { mgraphics.select_font_face(FONT); mgraphics.set_font_size(size); return mgraphics.text_measure(s)[0]; }
+// s cut with "…" so it is at most maxw wide
+function fit(s, size, maxw) {
+    if (measure(s, size) <= maxw) return s;
+    var lo = 0, hi = s.length;
+    while (lo < hi) { var mid = Math.floor((lo + hi + 1) / 2); if (measure(s.slice(0, mid) + "\u2026", size) <= maxw) lo = mid; else hi = mid - 1; }
+    return s.slice(0, lo).replace(/\s+$/, "") + "\u2026";
 }
 function area() { var s = mgraphics.size; return { x: 0, y: HEAD + 2, w: s[0], h: s[1] - HEAD - 2 }; }
 function sx(a, fr) { return a.x + fr / Math.max(1, frames) * a.w; }
@@ -65,16 +75,19 @@ function paint() {
     var t = tabs();
     if (view === 1) {
         text("MIX", 0, 10, 9.5, TEAL);
-        text((file + 1) + "  " + (fst[file] ? name + "   " + dbText(vol[file]) : "empty slot"), 26, 10, 8, DIM);
+        var right = fst[file] ? dbText(vol[file]) + "  \u00b7  " + Math.round(wid[file]) + " %" : "", rw = right ? measure(right, 8) + 8 : 0;
+        if (right) text(right, 0, 10, 8, DIM, 1, "r", t.x - 6);
+        text(fit((file + 1) + "  " + (fst[file] ? name : "empty slot"), 8, t.x - 6 - rw - 26), 26, 10, 8, DIM);
         col(TEAL, 0.55); mgraphics.rectangle_rounded(0, HEAD - 3, s[0], 2, 1, 1); mgraphics.fill();
         paintMix(a);
         return;
     }
     // header: number + name, then what the slot is doing
-    text((file + 1) + "  " + (name || "empty slot"), 0, 10, 9.5, TEAL);
     var info = state === 1 ? ns + " slices" + (statusText && statusText.indexOf("slices") < 0 ? "  ·  " + statusText : "") : (STATES[state] || statusText);
     if (state === 0) info = "drop a file on the strip at the left";
-    text(info, 0, 10, 8, DIM, 1, "r", t.x - 6);
+    var room = t.x - 6, iw = Math.min(measure(info, 8), room * 0.6);   // the name keeps at least 40 %
+    text(fit(info, 8, iw + 0.5), 0, 10, 8, DIM, 1, "r", room);
+    text(fit((file + 1) + "  " + (name || "empty slot"), 9.5, room - iw - 8), 0, 10, 9.5, TEAL);
     col(TEAL, 0.55); mgraphics.rectangle_rounded(0, HEAD - 3, s[0], 2, 1, 1); mgraphics.fill();
     // waveform
     col(WBG); mgraphics.rectangle_rounded(a.x, a.y, a.w, a.h, 3, 3); mgraphics.fill();
@@ -102,7 +115,7 @@ function paint() {
 // ---------------------------------------------------------------------------------------------------- Mix
 function mixGeom(a) {
     var gap = 2, sw = (a.w - 15 * gap) / 16;
-    return { gap: gap, sw: sw, numY: a.y, numH: 10, fy: a.y + 13, fh: a.h - 13 - 27, mY: a.y + a.h - 25, sY: a.y + a.h - 12, bh: 11 };
+    return { gap: gap, sw: sw, numY: a.y, numH: 10, fy: a.y + 13, fh: a.h - 13 - 40, wY: a.y + a.h - 38, mY: a.y + a.h - 25, sY: a.y + a.h - 12, bh: 11 };
 }
 function volN(v) { return (v + 36) / 42; }
 function anySolo() { for (var i = 0; i < 16; i++) if (fso[i]) return true; return false; }
@@ -129,6 +142,17 @@ function paintMix(a) {
                 col([0.92, 1, 1], 0.85); mgraphics.rectangle(x + m.sw / 2 - 0.5, m.fy + m.fh - mh, 1, mh); mgraphics.fill();
             }
         }
+        // Stereo: the bar's width is the file's stereo image (a line = mono, half = 100 %, full = 200 %);
+        // faint ticks mark 100 %
+        col(TRACKC); mgraphics.rectangle_rounded(x, m.wY, m.sw, m.bh, 2, 2); mgraphics.fill();
+        col([1, 1, 1], 0.22);
+        mgraphics.rectangle(x + m.sw / 4 + 0.4, m.wY + 2, 0.5, m.bh - 4); mgraphics.fill();
+        mgraphics.rectangle(x + 3 * m.sw / 4 - 0.9, m.wY + 2, 0.5, m.bh - 4); mgraphics.fill();
+        if (fst[f] !== 0) {
+            var half = Math.max(0.6, (m.sw / 2 - 1.5) * wid[f] / 200), plain = Math.round(wid[f]) === 100;
+            col(plain ? TEAL : LIGHT, on ? (plain ? 0.6 : 0.95) : 0.3);
+            mgraphics.rectangle_rounded(x + m.sw / 2 - half, m.wY + 2.5, half * 2, m.bh - 5, 1, 1); mgraphics.fill();
+        }
         // M and S
         var bs = [["M", m.mY, fmu[f], [0.85, 0.85, 0.85]], ["S", m.sY, fso[f], BLUE]];
         for (var k = 0; k < 2; k++) {
@@ -145,7 +169,7 @@ function mixAt(x, y) {
     if (y < a.y || x < a.x) return null;
     var f = Math.floor((x - a.x) / (m.sw + m.gap));
     if (f < 0 || f > 15) return null;
-    var part = y < m.numY + m.numH ? "num" : (y >= m.sY ? "s" : (y >= m.mY ? "m" : (y >= m.fy && y <= m.fy + m.fh ? "fader" : null)));
+    var part = y < m.numY + m.numH ? "num" : (y >= m.sY ? "s" : (y >= m.mY ? "m" : (y >= m.wY ? (y < m.wY + m.bh ? "w" : null) : (y >= m.fy && y <= m.fy + m.fh ? "fader" : null))));
     return part ? { f: f, part: part, m: m } : null;
 }
 function faderTo(f, y, m) {
@@ -153,6 +177,12 @@ function faderTo(f, y, m) {
     n = n < 0 ? 0 : (n > 1 ? 1 : n);
     var v = Math.round((n * 42 - 36) * 2) / 2;
     if (v !== vol[f]) { vol[f] = v; outlet(0, "fvol", f, v); mgraphics.redraw(); }
+}
+
+function stereoTo(f, y) {
+    var v = Math.round((wdrag.w0 + (wdrag.y0 - y) * 1.5) / 5) * 5;
+    v = v < 0 ? 0 : (v > 200 ? 200 : v);
+    if (v !== wid[f]) { wid[f] = v; outlet(0, "fstereo", f, v); mgraphics.redraw(); }
 }
 
 function sliceAt(x) {
@@ -165,7 +195,7 @@ function sliceAt(x) {
 
 function onclick(x, y) {
     var a = area(), t = tabs();
-    if (y <= t.y + t.h + 1 && x >= t.x) { view = x < t.x + t.w + 1 ? 0 : 1; mdrag = null; drag = null; mgraphics.redraw(); return; }
+    if (y <= t.y + t.h + 1 && x >= t.x) { view = x < t.x + t.w + 1 ? 0 : 1; mdrag = null; wdrag = null; drag = null; mgraphics.redraw(); return; }
     if (view === 1) {
         var h = mixAt(x, y);
         if (!h) return;
@@ -173,6 +203,7 @@ function onclick(x, y) {
         if (fst[h.f] === 0) return;
         if (h.part === "m") { fmu[h.f] = fmu[h.f] ? 0 : 1; outlet(0, "mmute", h.f, fmu[h.f]); mgraphics.redraw(); return; }
         if (h.part === "s") { fso[h.f] = fso[h.f] ? 0 : 1; outlet(0, "msolo", h.f, fso[h.f]); mgraphics.redraw(); return; }
+        if (h.part === "w") { wdrag = { f: h.f, y0: y, w0: wid[h.f] }; if (h.f !== file) outlet(0, "select", h.f); return; }
         mdrag = { f: h.f, m: h.m };
         if (h.f !== file) outlet(0, "select", h.f);
         faderTo(h.f, y, h.m);
@@ -186,7 +217,8 @@ function onclick(x, y) {
 function ondrag(x, y, but) {
     if (view === 1) {
         if (mdrag && but) faderTo(mdrag.f, y, mdrag.m);
-        if (!but) mdrag = null;
+        if (wdrag && but) stereoTo(wdrag.f, y);
+        if (!but) { mdrag = null; wdrag = null; }
         return;
     }
     if (!drag) return;
@@ -208,6 +240,7 @@ function ondblclick(x, y) {
     if (view !== 1) return;
     var h = mixAt(x, y);
     if (h && h.part === "fader" && fst[h.f] !== 0) { vol[h.f] = 0; outlet(0, "fvol", h.f, 0); mgraphics.redraw(); }
+    if (h && h.part === "w" && fst[h.f] !== 0) { wid[h.f] = 100; outlet(0, "fstereo", h.f, 100); mgraphics.redraw(); }
 }
 function onidle(x, y) { if (view === 1) return; var k = y > HEAD ? sliceAt(x) : -1; if (k !== hover) { hover = k; mgraphics.redraw(); } }
 function onidleout() { if (hover !== -1) { hover = -1; mgraphics.redraw(); } }
@@ -244,6 +277,7 @@ function files() { var a = arrayfromargs(arguments); for (var i = 0; i < 16 && i
 function fmutes() { setArr(fmu, arrayfromargs(arguments), false); }
 function fsolos() { setArr(fso, arrayfromargs(arguments), false); }
 function mixvol() { setArr(vol, arrayfromargs(arguments), true); }
+function mixwid() { setArr(wid, arrayfromargs(arguments), true); }
 function status(f) { var a = arrayfromargs(arguments); if (Math.round(f) === file) { statusText = a.slice(1).join(" "); mgraphics.redraw(); } }
 function anything() { }
 function bang() { mgraphics.redraw(); }

@@ -94,7 +94,7 @@ TXT = (0.925, 0.925, 0.925)
 INFO = {
     "files": "The 16 file slots. Click one to show and edit it. Teal = loaded, red = not found (click to find it), amber bar = locked, grey bar = muted.",
     "drop": "Drop audio files here. A file goes into the selected slot if it is empty, otherwise into the next empty one.",
-    "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader (double-click: 0 dB), with Mute (M) and Solo (S); click a number to select the file.",
+    "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader (double-click: 0 dB); under it the file's Stereo: drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide (double-click: 100 %); then Mute (M) and Solo (S); click a number to select the file.",
     "ptab": "Folds the file settings (Clock, Slice, Play ...) away: everything to the right slides left and the device gets shorter. Click again to open.",
     "page": "The selected file's settings. Left: the tabs. Drag a dial: its value. Drag its thin outer ring: how much it varies on every hit (scaled by Chaos). Click the text under a dial: fixed, rnd (a new value each hit) or walk (drifts from hit to hit). Double-click: default. Shift: fine.",
     "flock": "Free: this file keeps inventing new hits. Lock: it repeats the last bars it played as a loop (Bars sets the length).",

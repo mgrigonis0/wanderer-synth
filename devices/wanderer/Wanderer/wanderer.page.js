@@ -31,7 +31,7 @@ var P = { dens: 0, cont: 1, swing: 2, spread: 3, wstr: 4, start: 5, length: 6, r
     rchance: 24, rcount: 25, rshape: 26, rfade: 27, rstep: 28, gsize: 29, gdens: 30, scan: 31, gjit: 32, gspread: 33,
     ftvar: 34, sens: 35, minlen: 36, v1: 37, v2: 38, v4: 39, v8: 40, v16: 41, v32: 42, trip: 43, dot: 44, derived: 45,
     smode: 46, engine: 47, ftype: 48, rspace: 49, method: 50 };
-var NK = 34, NP = 51;
+var NK = 34, NP = 52;
 // knob ranges: [lo, hi, exponent, default, label, unit]
 var K = {};
 K[P.dens] = [0, 100, 1, 50, "Density", "%"];      K[P.cont] = [-100, 100, 1, 0, "Contour", "+"];

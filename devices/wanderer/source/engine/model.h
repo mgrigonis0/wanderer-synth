@@ -217,6 +217,7 @@ public:
         // the mixer: <file> <value>
         if (m == "mmute") { const int f = (int)n(0, -1); if (f >= 0 && f < NF) setMute(f, n(1) != 0); return; }
         if (m == "msolo") { const int f = (int)n(0, -1); if (f >= 0 && f < NF) setSolo(f, n(1) != 0); return; }
+        if (m == "fstereo") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, MSTEREO, "b", clampd(n(1), 0, 200)); return; }
         if (m == "fvol") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, VOL, "b", clampd(n(1), -36, 6)); return; }
         if (m == "undo") { if (n(0, 1) != 0) undo(); return; }
         if (m == "slicetoggle") { sliceToggle((int)n(0)); return; }
@@ -702,7 +703,7 @@ public:
         if (!std::strcmp(q.tab, "detect")) scheduleReslice(f, 400);
         if (p == SMODE && f == sel) sendWave();
         if (f == sel) sendPageValue(p);
-        if (p == VOL) sendMix();
+        if (p == VOL || p == MSTEREO) sendMix();
         dirty();
     }
 
@@ -1049,7 +1050,9 @@ public:
         bool newWeights = false;
         if (tabIs("slice") && (int)ps.b[SMODE] == 2 && F.state == F_READY) { drawWeights(f); F.wroll = true; newWeights = true; }
         sendParams(f, 3);
-        if (newWeights) { sendTable(f); if (f == sel) sendWave(); }
+        if (newWeights) sendTable(f);
+        // the waveform shows the weight bars only in Weighted order: redraw it whenever the order may have changed
+        if (tabIs("slice") && f == sel) sendWave();
     }
 
     // ================================================================ memory slots and Slide
@@ -1093,6 +1096,7 @@ public:
         }
         Cmd c; c.type = C_SLIDE; c.a = (float)dur; push(c);
         sendFiles();
+        sendWave();   // the slot's slice order may differ (weight bars on / off)
         sendPage();
         sendMix();
         dirty();
@@ -1239,11 +1243,12 @@ public:
         v.push_back(curSlot);
         ui("slots", v);
     }
-    // the mixer: every file's Volume (dB)
+    // the mixer: every file's Volume (dB) and Stereo (%)
     void sendMix() {
-        std::vector<double> v;
-        for (int f = 0; f < NF; f++) v.push_back(denormOf(VOL, files[f].ps.b[VOL]));
+        std::vector<double> v, w;
+        for (int f = 0; f < NF; f++) { v.push_back(denormOf(VOL, files[f].ps.b[VOL])); w.push_back(denormOf(MSTEREO, files[f].ps.b[MSTEREO])); }
         ui("mixvol", v);
+        ui("mixwid", w);
     }
     void sendAll() {
         sendFiles(); sendWave(); sendPage(); sendSlots(); sendMix(); sendUndo();
@@ -1258,6 +1263,10 @@ private:
         d.num[k + "r"] = std::vector<double>(ps.r, ps.r + NK);
         d.num[k + "m"] = std::vector<double>(ps.m, ps.m + NK);
     }
+public:
+    static void getParamsForTest(const StateDoc& d, const std::string& k, ParamSet& ps) { getParams(d, k, ps); }
+
+private:
     static void getParams(const StateDoc& d, const std::string& k, ParamSet& ps) {
         ps.reset();
         if (auto b = d.get(k + "b")) for (size_t p = 0; p < b->size() && p < (size_t)NP; p++) ps.b[p] = (float)(*b)[p];

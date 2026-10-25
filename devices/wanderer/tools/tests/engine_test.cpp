@@ -549,6 +549,76 @@ static void testSoloUndo() {
     fails += expect(b.m->files[2].solo && b.pl->fp[0].mute && !b.pl->fp[2].mute, "Solo comes back with the set");
 }
 
+// the Mix view's Stereo per file: 0 = mono (per-hit pan can't spread it), 200 = wider; saved; old sets at 100 %.
+// The waveform's weight bars follow the slice order after Random and a slot recall.
+static void testFileStereo() {
+    std::printf("file stereo, weight bars\n");
+    auto side = [](Rig& r, double sec) {
+        r.L.clear(); r.R.clear();
+        r.run(sec);
+        double sm = 0, ss = 0;
+        for (size_t i = 0; i < r.L.size(); i++) { const double m = (r.L[i] + r.R[i]) * 0.5, s = (r.L[i] - r.R[i]) * 0.5; sm += m * m; ss += s * s; }
+        return std::sqrt(ss / std::max(1e-12, sm));   // side relative to mid
+    };
+    Rig a;
+    a.tempo(120);
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    fails += expect(std::fabs(denormOf(MSTEREO, a.m->files[0].ps.b[MSTEREO]) - 100) < 0.01, "a new file starts at 100 %");
+    a.m->files[0].ps.b[PAN] = (float)normOf(PAN, 40); a.m->files[0].ps.r[PAN] = 1; a.m->files[0].ps.m[PAN] = 1;   // hits spread wide
+    a.m->sendParams(0, 3);
+    a.msg("stereo", {100});
+    a.play(true);
+    a.run(1);
+    const double s100 = side(a, 4);
+    a.msg("fstereo", {0, 0}); a.run(0.2);
+    const double s0 = side(a, 4);
+    a.msg("fstereo", {0, 200}); a.run(0.2);
+    const double s200 = side(a, 4);
+    std::printf("    side / mid: 100 %% %.3f, 0 %% %.5f, 200 %% %.3f\n", s100, s0, s200);
+    fails += expect(s100 > 0.1 && s0 < 1e-3, "Stereo 0 makes the file mono, whatever its hits' pan");
+    fails += expect(s200 > s100 * 1.5, "Stereo 200 makes it wider than 100");
+    bool sent = false;
+    for (auto it = a.host.outs.rbegin(); it != a.host.outs.rend(); ++it)
+        if (it->sel == "mixwid") { sent = it->nums.size() == NF && std::fabs(it->nums[0] - 200) < 0.01; break; }
+    fails += expect(sent, "the mixer is told each file's Stereo");
+    a.msg("fstereo", {0, 40});
+    a.run(3);
+    Rig b(false);
+    b.disk = a.disk;
+    b.openSet(a.host);
+    b.run(0.3);
+    fails += expect(std::fabs(denormOf(MSTEREO, b.m->files[0].ps.b[MSTEREO]) - 40) < 0.5, "Stereo comes back with the set");
+    {   // a set saved before 24a holds one value fewer per file: Stereo reads as 100 %
+        StateDoc d; ParamSet ps; ps.reset(); ps.b[MSTEREO] = 0;
+        d.num["xb"] = std::vector<double>(ps.b, ps.b + NP - 1);
+        ParamSet back; back.b[MSTEREO] = 0;
+        Model::getParamsForTest(d, "x", back);
+        fails += expect(std::fabs(denormOf(MSTEREO, back.b[MSTEREO]) - 100) < 0.01, "an older set opens at 100 %");
+    }
+
+    // weight bars: the last "wave" message always matches the selected file's slice order
+    auto waveWeighted = [&a]() {
+        for (auto it = a.host.outs.rbegin(); it != a.host.outs.rend(); ++it)
+            if (it->sel == "wave") return it->nums.size() > 5 && it->nums[5] != 0;
+        return false;
+    };
+    a.msg("select", {0});
+    bool match = true, sawOn = false, sawOff = false;
+    for (int k = 0; k < 40; k++) {
+        a.m->rng.reseed(900 + k);
+        a.msg(k % 2 ? "grsound" : "grand");
+        const bool w = (int)a.m->files[0].ps.b[SMODE] == 2;
+        (w ? sawOn : sawOff) = true;
+        match = match && waveWeighted() == w;
+    }
+    fails += expect(sawOn && sawOff && match, "after Random, the weight bars show exactly when the order is Weighted");
+    a.m->files[0].ps.b[SMODE] = 2; a.m->sendParams(0, 3);
+    a.msg("slot", {3}); a.msg("store");
+    a.m->files[0].ps.b[SMODE] = 0; a.m->sendParams(0, 3); a.m->sendWave();
+    a.msg("slot", {3});
+    fails += expect(waveWeighted(), "recalling a slot in Weighted order brings the bars back");
+}
+
 // Random Sound / Random Rhythm: each changes only its own tabs (never Detect), has its own depth, is undoable
 static void testRandomGroups() {
     std::printf("random sound / rhythm\n");
@@ -691,6 +761,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "stores") testStores();
     if (only.empty() || only == "solo") testSoloUndo();
     if (only.empty() || only == "randgroups") testRandomGroups();
+    if (only.empty() || only == "stereo") testFileStereo();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

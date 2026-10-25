@@ -55,6 +55,7 @@ struct FilePlayer {
     double rseed = 0, rfade = 0;
     float O[NK] = {}, OP[NK] = {}, WK[NK] = {};
     double mgain = 1;
+    double wS = 1;                // the file's Stereo (Mix view), smoothed: 0 mono .. 1 as is .. 2 wide
     Rng rng;
 };
 
@@ -803,8 +804,11 @@ private:
             R += (mid - sid) * amp * v.pr;
             if (outr) v.act = false;
         }
-        outL += L * F.mgain;
-        outR += R * F.mgain;
+        // the file's Stereo (Mix view) on everything it plays, after pan: 0 = mono and centred, 1 = as is, 2 = wide
+        F.wS += (denormOf(MSTEREO, mixd(F.A.b[MSTEREO], F.B.b[MSTEREO], sl)) / 100 - F.wS) * 0.002;
+        const double fm = (L + R) * 0.5, fs = (L - R) * 0.5 * F.wS;
+        outL += (fm + fs) * F.mgain;
+        outR += (fm - fs) * F.mgain;
     }
 
     static inline double sstep(double t) { return t * t * (3 - 2 * t); }
