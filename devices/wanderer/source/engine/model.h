@@ -125,6 +125,7 @@ struct FileModel {
     std::vector<unsigned char> keepEn;  // on/off and weights carried across a re-slice
     std::vector<float> keepW;
     std::vector<long> keepStarts;
+    bool fresh = false;                 // loaded by the user (not restored): follows the global Lock mode when ready
     bool wroll = false;                 // weights were rolled by Random (re-drawn after a re-slice)
     bool lock = false, mute = false, solo = false;
     Pattern pat;
@@ -389,6 +390,7 @@ public:
         FileModel& F = files[f];
         if (gen != F.gen || (F.state != F_ANALYZING && F.state != F_READY)) return;   // the slot changed meanwhile
         const int ns = std::min((int)r.starts.size(), MAXS);
+        const bool first = F.state == F_ANALYZING;
         SliceTable& t = F.tab;
         t = SliceTable();
         t.ns = ns; t.frames = r.frames; t.sr = r.sr;
@@ -419,6 +421,8 @@ public:
         F.state = F_READY;
         sendTable(f);
         sendTiming(f);
+        if (first && F.fresh && gLock && !F.lock) lockFile(f, true);   // dragged in while the mode is Lock
+        F.fresh = false;
         status(f, std::to_string(ns) + " slices");
         sendFiles();
         if (f == sel) sendWave();
@@ -587,6 +591,7 @@ public:
             if (v != std::string::npos) F.name = F.name.substr(v + 1);
         }
         F.gen++;
+        F.fresh = !keepSlicing;
         if (!keepSlicing) { F.savedStarts.clear(); }
         cmd(C_SILENCE, f, 0);
         if (!host->fileExists(path)) {
@@ -621,7 +626,7 @@ public:
         host->clearBuffer(f);
         host->forgetFile(f);
         F.livePath.clear();
-        for (int p = SWPLAY; p <= SWGRAIN; p++) F.ps.b[p] = 1;   // Clear turns every section switch back on
+        for (int p = SWPLAY; p <= SWGRAIN; p++) F.ps.b[p] = (float)defaultStored(p);   // Clear puts every section switch back to its default
         sendParams(f, 3);
         sendFiles();
         if (f == sel) { sendWave(); sendPage(); }
@@ -937,6 +942,7 @@ public:
         if (offTabs(files[sel].ps) & (1u << t)) return;   // the section is switched off: nothing to roll
         if (files[sel].state == F_READY) pushUndo();
         randomize(sel, t, depth[2 + t]);
+        if (!std::strcmp(TABS[t], "clock") || !std::strcmp(TABS[t], "repeat")) { freshPattern(sel); cmd(C_NUDGE, sel, 0); }   // a locked loop is re-drawn
         sendPage();
         dirty();
     }
@@ -1279,7 +1285,10 @@ public:
 private:
     static void getParams(const StateDoc& d, const std::string& k, ParamSet& ps) {
         ps.reset();
-        if (auto b = d.get(k + "b")) for (size_t p = 0; p < b->size() && p < (size_t)NP; p++) ps.b[p] = (float)(*b)[p];
+        if (auto b = d.get(k + "b")) {
+            for (size_t p = 0; p < b->size() && p < (size_t)NP; p++) ps.b[p] = (float)(*b)[p];
+            if (b->size() <= (size_t)SWGRAIN) for (int p = SWPLAY; p <= SWGRAIN; p++) ps.b[p] = 1;   // saved before the switches: all sections keep sounding
+        }
         if (auto r = d.get(k + "r")) for (size_t p = 0; p < r->size() && p < (size_t)NK; p++) ps.r[p] = (float)(*r)[p];
         if (auto m = d.get(k + "m")) for (size_t p = 0; p < m->size() && p < (size_t)NK; p++) ps.m[p] = (unsigned char)(*m)[p];
         for (int p = 0; p < NK; p++) if (PDEF[p].steady) { ps.r[p] = 0; ps.m[p] = 0; }

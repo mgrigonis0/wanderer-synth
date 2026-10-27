@@ -84,7 +84,7 @@ var cur = 0, depth = 100;
 var B = [], R = [], M = [];
 for (var i = 0; i < NP; i++) { B[i] = 0; }
 for (i = 0; i < NK; i++) { R[i] = 0; M[i] = 0; }
-for (var sk in SWITCH) B[SWITCH[sk]] = 1;     // every section starts on
+for (var sk in SWITCH) B[SWITCH[sk]] = sk === "grain" ? 0 : 1;     // every section starts on, Grain off
 var oldEngine = 0;                            // the engine sent fewer values than this patch expects (an older wanderer~)
 var hot = [];          // clickable regions, rebuilt on every paint
 var drag = null;
@@ -302,7 +302,7 @@ function pb() {
     if (a.length < NP) {
         if (!oldEngine) post("wanderer: the engine (wanderer~) sent " + a.length + " settings, this patch expects " + NP + ": it is older than the patch. Quit Live completely and load the whole new Wanderer folder.\n");
         oldEngine = 1;
-        for (var sk in SWITCH) B[SWITCH[sk]] = 1;   // the old engine knows no switches: show them on
+        for (var sk in SWITCH) B[SWITCH[sk]] = sk === "grain" ? 0 : 1;   // the old engine knows no switches: show them as defaults
     } else oldEngine = 0;
     mgraphics.redraw();
 }

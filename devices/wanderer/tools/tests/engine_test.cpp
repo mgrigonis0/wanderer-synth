@@ -651,8 +651,9 @@ static void testSectionSwitches() {
     a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
     ParamSet& ps = a.m->files[0].ps;
     bool allOn = true;
-    for (int p = SWPLAY; p <= SWGRAIN; p++) allOn = allOn && ps.b[p] > 0.5f;
-    fails += expect(allOn, "a new file starts with every section on");
+    for (int p = SWPLAY; p <= SWGRAIN; p++) allOn = allOn && (ps.b[p] > 0.5f) == (p != SWGRAIN);
+    fails += expect(allOn, "a new file starts with every section on but Grain");
+    a.m->setValue(0, SWGRAIN, "b", 1);   // the tests below start with every section on
     {   // per file: switching a section off on one file leaves every other file alone, and the page follows the selection
         Rig d;
         d.load(0, "/d0.wav", drumLoop(120, 2, nullptr));
@@ -661,7 +662,7 @@ static void testSectionSwitches() {
         d.m->setValue(0, SWFILTER, "b", 0);
         d.m->setValue(0, SWPLAY, "b", 0);
         bool others = true;
-        for (int f = 1; f < NF; f++) for (int p = SWPLAY; p <= SWGRAIN; p++) others = others && d.m->files[f].ps.b[p] > 0.5f;
+        for (int f = 1; f < NF; f++) for (int p = SWPLAY; p <= SWGRAIN; p++) others = others && (d.m->files[f].ps.b[p] > 0.5f) == (p != SWGRAIN);
         fails += expect(others, "a switch changed on one file leaves every other file on");
         auto lastPb = [&d](int p) {
             for (auto it = d.host.outs.rbegin(); it != d.host.outs.rend(); ++it)
@@ -711,6 +712,18 @@ static void testSectionSwitches() {
     off(SWREPEAT, "Repeat", [&](const VS& v) { return v.hits * 1.0 < on.hits * 0.75; },
         [](const VS& v) { return v.semi > 11.9 && v.cut < 400; });
 
+    {   // Pitch off also keeps the global Pitch away from this file
+        a.msg("gpitch", {7});
+        a.run(0.3);
+        const VS g7 = sample(a, 6);
+        a.m->setValue(0, SWPITCH, "b", 0);
+        a.run(0.3);
+        const VS g0 = sample(a, 6);
+        fails += expect(g7.semi > 18.9 && g0.semi < 0.01, "Pitch off: the global Pitch leaves this file alone too");
+        a.m->setValue(0, SWPITCH, "b", 1);
+        a.msg("gpitch", {0});
+        a.run(0.3);
+    }
     // Random never touches an off section and never flips a switch; the other sections still change
     a.play(false);
     a.m->setValue(0, SWFILTER, "b", 0); a.m->setValue(0, SWREPEAT, "b", 0);
@@ -775,13 +788,13 @@ static void testSectionSwitches() {
     fails += expect(ps.b[SWENV] < 0.5f, "Undo brings a switch back to what it was before Random");
     a.msg("finit", {1});
     bool init1 = true;
-    for (int p = SWPLAY; p <= SWGRAIN; p++) init1 = init1 && ps.b[p] > 0.5f;
-    fails += expect(init1, "Init turns every section back on");
+    for (int p = SWPLAY; p <= SWGRAIN; p++) init1 = init1 && (ps.b[p] > 0.5f) == (p != SWGRAIN);
+    fails += expect(init1, "Init puts every section back to its default (Grain off)");
     a.m->setValue(0, SWPITCH, "b", 0); a.m->setValue(0, SWGRAIN, "b", 0);
     a.msg("fclear", {1});
     bool clr1 = true;
-    for (int p = SWPLAY; p <= SWGRAIN; p++) clr1 = clr1 && a.m->files[0].ps.b[p] > 0.5f;
-    fails += expect(clr1, "Clear turns every section back on");
+    for (int p = SWPLAY; p <= SWGRAIN; p++) clr1 = clr1 && (a.m->files[0].ps.b[p] > 0.5f) == (p != SWGRAIN);
+    fails += expect(clr1, "Clear puts every section back to its default (Grain off)");
 
     // new start settings: Lock for 1 bar; Clear all puts Quant 100 %, Lock, 1 bar back
     Rig c;
@@ -920,6 +933,37 @@ static void testCpu() {
     fails += expect(s / 10 < 0.35, "16 busy files stay well under a core");
 }
 
+static void testLockFixes() {
+    std::printf("Lock mode at drag-in, Random clock in Lock\n");
+    Rig a;
+    a.tempo(120);
+    a.msg("glock", {1});                     // the device as dragged in: Mode Lock, no files yet
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    FileModel& F = a.m->files[0];
+    fails += expect(F.lock && F.pat.cnt > 0, "a file dragged in while the Mode is Lock plays a locked loop");
+    auto same = [](const Pattern& x, const Pattern& y) {
+        if (x.cnt != y.cnt) return false;
+        for (int i = 0; i < x.cnt; i++) if (x.hits[i].ph != y.hits[i].ph || x.hits[i].slice != y.hits[i].slice) return false;
+        return true;
+    };
+    bool changed = false;
+    for (int k = 0; k < 6 && !changed; k++) {
+        const Pattern before = F.pat;
+        a.m->rng.reseed(900 + k);
+        a.m->diceTab(tabIndex("clock"));
+        changed = !same(before, F.pat);
+    }
+    fails += expect(F.lock && changed, "Random clock on a locked file re-draws its loop");
+    const Pattern kept = F.pat;
+    a.m->rng.reseed(77);
+    a.m->diceTab(tabIndex("env"));
+    fails += expect(same(kept, F.pat), "Random env leaves the locked loop as it is");
+    Rig b;
+    b.tempo(120);
+    b.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    fails += expect(!b.m->files[0].lock, "with the Mode on Free a new file plays free");
+}
+
 int main(int argc, char** argv) {
     std::string only = argc > 1 ? argv[1] : "";
     if (only.empty() || only == "detect") testDetection();
@@ -937,6 +981,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "randgroups") testRandomGroups();
     if (only.empty() || only == "stereo") testFileStereo();
     if (only.empty() || only == "switches") testSectionSwitches();
+    if (only.empty() || only == "lockfix") testLockFixes();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

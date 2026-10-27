@@ -106,7 +106,7 @@ inline const ParamDef PDEF[NP] = {
     {"swenv",  "sw",     TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
     {"swfilter","sw",    TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
     {"swrepeat","sw",    TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
-    {"swgrain","sw",     TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
+    {"swgrain","sw",     TOGGLE, 0, 1, 1, 0,       0, 0, 0, 0, {0}, 0, 0, 0, false},
 };
 // clang-format on
 

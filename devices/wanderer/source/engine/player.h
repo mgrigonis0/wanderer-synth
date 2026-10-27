@@ -465,6 +465,7 @@ private:
         const bool swPlay = HV[SWPLAY] > 0.5, swPitch = HV[SWPITCH] > 0.5, swEnv = HV[SWENV] > 0.5, swFilter = HV[SWFILTER] > 0.5,
                    swRepeat = HV[SWREPEAT] > 0.5, swGrain = HV[SWGRAIN] > 0.5;
         if (!swPlay) { hvStart = 0; hvLen = 1; hvRev = 0; hvLoop = 0; }
+        swPitchNow = swPitch;   // off: the global Pitch and repeat pitch steps leave this file alone too
         if (!swPitch) { hvPenv = 0; hvGlide = 0; pfile = 0; pitchoff = 0; }
         if (!swEnv) { hvAtt = 0; hvDec = PDEF[DEC].def; hvGate = 1; hvPan = 0; hvWidth = 1; }
         const bool ptch = g[G_PTCH] > 0.5;
@@ -591,6 +592,7 @@ private:
                    hvCut, hvRes, hvFenv, hvFdec, hvTrack, hvGsize, hvGdens, hvScan, hvGjit, hvGspread, hvEngine, hvFtype);
     }
 
+    bool swPitchNow = true;
     void startVoice(int f, FilePlayer& F, int hit, int hk, int hslice, double hseed, bool dorep, double spc, double pfile, int rq,
                     double qa, double hvStart, double hvLen, double hvRev, double hvLoop, double hvPenv, double hvPdec,
                     double hvGlide, double hvAtt, double hvDec, double hvGate, double hvVol, double hvPan, double hvWidth,
@@ -615,7 +617,7 @@ private:
         if (sad <= rsnap) ra0 = sab;
         const double rb0 = std::min<double>(s1, ra0 + std::max(64.0, hvLen * (s1 - ra0)));
         const int ndr = hash2(hseed, 1.37) < hvRev ? -1 : 1;
-        const double semis = g[G_GPITCH] + (g[G_PTCH] > 0.5 ? pfile + rq : 0);
+        const double semis = swPitchNow ? g[G_GPITCH] + (g[G_PTCH] > 0.5 ? pfile + rq : 0) : 0;
         const double spd = hvEngine == 1 ? hvScan : std::pow(2.0, semis / 12);
         const double spdur = hvEngine == 1 ? 1 : spd;
         const double durs = (rb0 - ra0) / std::max(1e-4, spdur * bsrr);

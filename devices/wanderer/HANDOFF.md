@@ -11,8 +11,13 @@ a Mix view (Volume, Stereo, M / S per file), an output chain (Even, Comp, Stereo
 that hides the per-file settings panel and shortens the device.
 
 ## Current state
-- Build **2026-10-27b** (Max window: `wanderer~ 2026-10-27b (engine) ready`, `wanderer: patch 2026-10-27b`).
+- Build **2026-10-27c** (Max window: `wanderer~ 2026-10-27c (engine) ready`, `wanderer: patch 2026-10-27c`).
   Offline tests all pass, 0 warnings. Device 169 px tall, 1173 px wide, 927 px with the file settings folded.
+  27c fixes: a file dragged in while Mode is Lock now locks when its slicing is done (before, only files already
+  loaded followed the Mode, so a fresh device showed Lock but played free); Random on the Clock or Repeat tab re-draws a
+  locked file's loop (before it changed the knobs but the loop kept playing); per-file Pitch off also blocks the global
+  Pitch and repeat pitch steps for that file; Grain's switch is off by default (new files, Init, Clear, Clear all; sets
+  saved before 27a open with every section on). Tests: group `lockfix`, plus a global-Pitch check in `switches`.
   27b: the page view warns in the Max window when the engine (wanderer~) is older than the patch (fewer values than it expects)
   and shows the switches inert; two-file test for per-file switches.
   27a adds per-file section switches (Play, Pitch, Env, Filter, Repeat, Grain) and new start settings (Quant 100 %,
@@ -135,7 +140,12 @@ Mem 1–8 (hidden blobs, Stored Only, no initial value).
   `depth[1]`, which no control sets, so it is always 100 %. Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test, in one session, newest first: 27a (a fresh device starts at Quant 100 %, Lock, Bars 1; the squares on the Play / Pitch /
+Open with the user (asked 2026-10-27, not decided): (1) more aggressive filter Random and maybe a global filter
+"aggression" control; current Random ranges: cutoff LP ~3.3-20 kHz, HP ~87 Hz-1.5 kHz, BP ~0.56-3.9 kHz, resonance
+0-40 %, filter env +-20 %, type LP/HP/BP 70/15/15 %. (2) Per-file Random lock vs a slot matrix in the Random panel
+(recommended: the matrix). Mockups first.
+Live test, in one session, newest first: 27c (drag a file into a fresh device: it plays a locked loop; Random clock on a
+locked kick changes its rhythm; Pitch off on a file ignores the global Pitch; Grain square starts off); 27a (a fresh device starts at Quant 100 %, Lock, Bars 1; the squares on the Play / Pitch /
 Env / Filter / Repeat / Grain tabs: off = hollow square, dimmed dials, the sound loses that section (kick with Filter off stays
 unfiltered), Random All / Sound / Rhythm / file never changes an off section, save and reopen, memory slots, Undo, Init / Clear
 turn them on; the page panel is 14 px wider and fold still works); 25a (Mix: a file's stereo cell at 0 = mono, 200 = wider, double-click = 100 %,
