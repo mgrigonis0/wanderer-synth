@@ -964,6 +964,97 @@ static void testLockFixes() {
     fails += expect(!b.m->files[0].lock, "with the Mode on Free a new file plays free");
 }
 
+static double bandRms(const std::vector<float>& x, size_t from, bool high) {
+    // crude: high = first difference (treble), low = the signal itself
+    double s = 0; size_t n = 0;
+    for (size_t i = from + 1; i < x.size(); i++) { const double v = high ? x[i] - x[i - 1] : x[i]; s += v * v; n++; }
+    return n ? std::sqrt(s / n) : 0;
+}
+
+static void testGlobalFilter() {
+    std::printf("Global Filter (live) and the Random slot panel\n");
+    double c, r, e, w;
+    filterScaled(0, 20000, 0.2, 0.3, 1, c, r, e, w);
+    fails += expect(c > 19999 && w == 1, "an open low-pass stays open at +100 %");
+    filterScaled(0, 5000, 0.2, 0.2, 1, c, r, e, w);
+    fails += expect(c < 400 && r > 0.6 && e > 0.55, "+100 %: a 5 kHz low-pass goes far darker, resonance and envelope go up");
+    filterScaled(0, 5000, 0.4, 0.2, -1, c, r, e, w);
+    fails += expect(c > 19999 && r == 0 && e == 0, "-100 %: a low-pass opens fully, no resonance or envelope");
+    filterScaled(0, 5000, 0.4, 0.2, -0.5, c, r, e, w);
+    fails += expect(c > 5000 && c < 20000 && std::fabs(r - 0.2) < 1e-9, "-50 %: halfway back");
+    filterScaled(1, 400, 0, 0, 1, c, r, e, w);
+    fails += expect(c > 5000, "+100 %: a 400 Hz high-pass goes far higher");
+    filterScaled(1, 400, 0, 0, -1, c, r, e, w);
+    fails += expect(c < 20.001, "-100 %: a high-pass opens to the bottom");
+    filterScaled(2, 1000, 0.3, 0, -1, c, r, e, w);
+    fails += expect(w == 0 && c == 1000, "-100 %: a band-pass fades to dry");
+    filterScaled(0, 3000, 0.3, 0.1, 0, c, r, e, w);
+    fails += expect(c == 3000 && r == 0.3 && e == 0.1 && w == 1, "0 %: nothing changes");
+
+    // in the audio: a low-pass file is darker at +100, brighter at -100; a file with Filter off sounds the same at any setting
+    auto render = [](double gf, bool sw) {
+        Rig a;
+        a.tempo(120);
+        a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+        ParamSet& ps = a.m->files[0].ps;
+        ps.b[CUT] = (float)normOf(CUT, 3000); ps.b[FTYPE] = 0; ps.r[CUT] = 0; ps.b[RES] = 0;
+        ps.b[SWFILTER] = sw ? 1.f : 0.f;
+        a.m->sendParams(0, 3);
+        a.msg("gfilter", {gf});
+       
+        a.play(true);
+        const size_t from = a.L.size();
+        a.run(2);
+        return std::make_pair(bandRms(a.L, from, true), bandRms(a.L, from, false));
+    };
+    const auto z = render(0, true), up = render(100, true), dn = render(-100, true);
+    std::printf("    treble: 0 %% %.5f, +100 %% %.5f, -100 %% %.5f\n", z.first, up.first, dn.first);
+    fails += expect(up.first < z.first * 0.5, "+100 % takes treble away from a low-passed file");
+    fails += expect(dn.first > z.first * 1.3, "-100 % opens it up");
+    const auto o0 = render(0, false), o1 = render(100, false);
+    fails += expect(std::fabs(o0.first - o1.first) < 1e-9 && std::fabs(o0.second - o1.second) < 1e-9, "a file with Filter off sounds the same at any setting");
+
+    // Random slot panel: an off slot is left alone by Random All / Sound / Rhythm, but not by Random file or a tab
+    Rig b;
+    b.tempo(120);
+    b.load(0, "/a.wav", drumLoop(120, 2, nullptr));
+    b.load(1, "/b.wav", drumLoop(120, 2, nullptr));
+    b.msg("rsel", {0, 0});
+    const ParamSet keep = b.m->files[0].ps;
+    bool kept = true, moved = false;
+    for (int k = 0; k < 6; k++) {
+        const ParamSet before1 = b.m->files[1].ps;
+        b.m->rng.reseed(300 + k);
+        b.msg(k % 3 == 0 ? "grand" : (k % 3 == 1 ? "grsound" : "grrhythm"), {1});
+        kept = kept && std::memcmp(keep.b, b.m->files[0].ps.b, sizeof keep.b) == 0 && std::memcmp(keep.r, b.m->files[0].ps.r, sizeof keep.r) == 0;
+        moved = moved || std::memcmp(before1.b, b.m->files[1].ps.b, sizeof before1.b) != 0;
+    }
+    fails += expect(kept, "Random All / Sound / Rhythm leave an off slot alone");
+    fails += expect(moved, "...and still change the slots that are on");
+    b.m->select(0);
+    b.m->rng.reseed(9);
+    b.msg("frand", {1});
+    fails += expect(std::memcmp(keep.b, b.m->files[0].ps.b, sizeof keep.b) != 0, "Random file still changes an off slot (aimed at it on purpose)");
+    b.msg("rsel", {3});   // no value: toggles
+    fails += expect(!b.m->rsel[3] && !b.m->rsel[0] && b.m->rsel[1], "a click toggles one slot");
+    b.m->save();
+    {
+        Rig c(false);
+        c.openSet(b.host);
+        c.run(0.5);
+        fails += expect(!c.m->rsel[0] && !c.m->rsel[3] && c.m->rsel[1] && c.m->rsel[2], "the slot panel comes back with the set");
+    }
+    b.msg("store", {1});
+    b.msg("rsel", {0, 1});
+    b.msg("slot", {0});
+    b.run(0.3);
+    fails += expect(b.m->rsel[0], "memory slots don't hold the slot panel");
+    b.msg("clearall", {1}); b.msg("clearall", {1});
+    bool all = true;
+    for (int f = 0; f < NF; f++) all = all && b.m->rsel[f];
+    fails += expect(all, "Clear all turns every slot back on");
+}
+
 int main(int argc, char** argv) {
     std::string only = argc > 1 ? argv[1] : "";
     if (only.empty() || only == "detect") testDetection();
@@ -982,6 +1073,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "stereo") testFileStereo();
     if (only.empty() || only == "switches") testSectionSwitches();
     if (only.empty() || only == "lockfix") testLockFixes();
+    if (only.empty() || only == "gfilter") testGlobalFilter();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

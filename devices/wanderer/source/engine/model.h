@@ -165,6 +165,7 @@ public:
     double gv[NGLOBAL] = {};
     double mutate = 0, msens = 0, mlen = 1;
     int gMethod = 0, gLock = 0, lockBars = 1;
+    unsigned char rsel[NF] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};   // slots Random All / Sound / Rhythm may change
     // Random depth: all, file, one per tab, then the Sound and Rhythm groups (added last: older sets keep 1 there)
     static constexpr int D_SOUND = 2 + NTAB, D_RHYTHM = 3 + NTAB, NDEPTH = 4 + NTAB;
     double depth[NDEPTH];
@@ -236,6 +237,7 @@ public:
         if (m == "grand") { if (n(0, 1) != 0) randomAll(); return; }
         if (m == "rdall") { depth[0] = clampd(n(0) / 100, 0, 1); dirty(); return; }
         if (m == "grsound") { if (n(0, 1) != 0) randomGroup(SOUND_TABS, depth[D_SOUND], false); return; }
+        if (m == "rsel") { const int f = (int)n(0, -1); if (f >= 0 && f < NF) { rsel[f] = n(1, rsel[f] ? 0 : 1) != 0; sendRsel(); dirty(); } return; }
         if (m == "grrhythm") { if (n(0, 1) != 0) randomGroup(RHYTHM_TABS, depth[D_RHYTHM], true); return; }
         if (m == "rdsound") { depth[D_SOUND] = clampd(n(0) / 100, 0, 1); dirty(); return; }
         if (m == "rdrhythm") { depth[D_RHYTHM] = clampd(n(0) / 100, 0, 1); dirty(); return; }
@@ -251,7 +253,7 @@ public:
             {"chaos", G_CHAOS}, {"gdensity", G_GDENS}, {"gpitch", G_GPITCH}, {"gscale", G_GSCALE}, {"macro", G_MACRO},
             {"gtrip", G_TRIP}, {"gdot", G_DOT}, {"gptch", G_PTCH}, {"grev", G_REV}, {"quant", G_QUANT}, {"qhit", G_QHIT},
             {"glen", G_GLEN}, {"even", G_EVEN}, {"comp", G_COMP}, {"stereo", G_STEREO}, {"volume", G_VOLUME},
-            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}};
+            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}};
         for (auto& gl : GL) if (m == gl.first) { global(gl.second, n(0)); return; }
     }
 
@@ -440,6 +442,7 @@ public:
         d.num["misc"] = {(double)sel, (double)curTab, (double)curSlot, (double)slideIdx, msens, mlen, (double)gMethod,
                          (double)gLock, (double)lockBars};
         d.num["depth"] = std::vector<double>(depth, depth + NDEPTH);
+        d.num["rsel"] = std::vector<double>(rsel, rsel + NF);
         for (int f = 0; f < NF; f++) {
             const FileModel& F = files[f];
             const std::string k = "f" + std::to_string(f) + ".";
@@ -489,6 +492,8 @@ public:
                 gMethod = v[6] != 0; gLock = v[7] != 0; lockBars = (int)v[8];
             }
         }
+        for (int f = 0; f < NF; f++) rsel[f] = 1;
+        if (auto rs = d.get("rsel")) for (size_t f = 0; f < rs->size() && f < (size_t)NF; f++) rsel[f] = (*rs)[f] != 0;
         if (auto dp = d.get("depth")) for (size_t k = 0; k < dp->size() && k < (size_t)NDEPTH; k++) depth[k] = clampd((*dp)[k], 0, 1);
         int nfiles = 0;
         std::string names;
@@ -959,11 +964,11 @@ public:
     // every loaded file; timing groups (All, Rhythm) also give locked files a fresh loop and start on the next 1/16
     void randomGroup(unsigned mask, double amt, bool timing) {
         bool any = false;
-        for (int f = 0; f < NF; f++) any = any || files[f].state == F_READY;
+        for (int f = 0; f < NF; f++) any = any || (files[f].state == F_READY && rsel[f]);
         if (!any) return;
         pushUndo();
         for (int f = 0; f < NF; f++) {
-            if (files[f].state != F_READY) continue;
+            if (files[f].state != F_READY || !rsel[f]) continue;   // a slot switched off in the Random slot panel stays as it is
             randomizeTabs(f, mask, amt);
             if (timing) { freshPattern(f); cmd(C_NUDGE, f, 0); }
         }
@@ -1135,10 +1140,11 @@ public:
         sendUndo();
         curSlot = 0; slideIdx = 0; msens = 0; mlen = 1; gMethod = 0; gLock = 0; lockBars = 1; sel = 0; curTab = 0;
         for (int k = 0; k < NDEPTH; k++) depth[k] = 1;
+        for (int f = 0; f < NF; f++) rsel[f] = 1;
         // the global controls back to their defaults (Out stays as set: Even, Comp, Stereo, Volume, Limit)
         static const std::pair<const char*, double> D[] = {
             {"macro", 100}, {"quant", 100}, {"glen", 0}, {"qhit", 2}, {"gmethod", 0}, {"chaos", 50}, {"gdensity", 0},
-            {"gpitch", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
+            {"gpitch", 0}, {"gfilter", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
             {"glock", 1}, {"locklen", 0}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}};
         for (auto& d : D) { Out o; o.sel = "gset"; o.str = d.first; o.nums = {d.second}; host->ui(o); }
         sendAll();
@@ -1214,6 +1220,7 @@ public:
 
     // ================================================================ to the UI
     void ui(const std::string& s, std::vector<double> n, const std::string& str = "") { Out o; o.sel = s; o.nums = std::move(n); o.str = str; host->ui(o); }
+    void sendRsel() { std::vector<double> v(rsel, rsel + NF); for (int f = 0; f < NF; f++) v.push_back(files[f].state == F_READY ? 1 : 0); ui("rsel", v); }
     void status(int f, const std::string& t) { if (f == sel) ui("status", {(double)f}, t); }
 
     void sendFiles() {
@@ -1225,6 +1232,7 @@ public:
         ui("fsolos", so);
         ui("sel", {(double)sel});
         ui("fstate", {(double)files[sel].lock, (double)files[sel].mute, (double)files[sel].solo});
+        sendRsel();
     }
 
     void sendWave() {
@@ -1267,7 +1275,7 @@ public:
         ui("mixwid", w);
     }
     void sendAll() {
-        sendFiles(); sendWave(); sendPage(); sendSlots(); sendMix(); sendUndo();
+        sendFiles(); sendWave(); sendPage(); sendSlots(); sendMix(); sendUndo(); sendRsel();
         ui("misc", {(double)slideIdx, depth[0] * 100});
     }
 

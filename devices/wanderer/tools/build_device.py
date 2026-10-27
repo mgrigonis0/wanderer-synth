@@ -95,6 +95,9 @@ INFO = {
     "files": "The 16 file slots. Click one to show and edit it. Teal = loaded, red = not found (click to find it), amber bar = locked, grey bar = muted.",
     "drop": "Drop audio files here. A file goes into the selected slot if it is empty, otherwise into the next empty one.",
     "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader (double-click: 0 dB); under it the file's Stereo: drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide (double-click: 100 %); then Mute (M) and Solo (S); click a number to select the file.",
+    "rtab": "Opens the Random slot panel: which file slots Random All, Sound and Rhythm may change. Filled while any slot is left out.",
+    "rsel": "Which file slots Random All, Sound and Rhythm change. Click a slot: filled = Random changes it, outlined = Random leaves it alone. Random file and the tab Randoms still work on any slot. Saved with the set.",
+    "gfilter": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
     "ptab": "Folds the file settings (Clock, Slice, Play ...) away: everything to the right slides left and the device gets shorter. Click again to open.",
     "page": "The selected file's settings. Left: the tabs. Drag a dial: its value. Drag its thin outer ring: how much it varies on every hit (scaled by Chaos). Click the text under a dial: fixed, rnd (a new value each hit) or walk (drifts from hit to hit). Double-click: default. Shift: fine. The square on Play, Pitch, Env, Filter, Repeat and Grain switches that section off for this file: it then does nothing to the sound (its values stay), and Random leaves it alone.",
     "flock": "Free: this file keeps inventing new hits. Lock: it repeats the last bars it played as a loop (Bars sets the length).",
@@ -222,14 +225,15 @@ SH = 15                       # strip height
 IP = 6                        # panel inner padding
 RBW, RDW = 38, 34             # Random panel: button and depth dial widths (just wide enough for "Rhythm" and "100 %")
 MC = 36                       # Groove / Shape dial cell (labels such as Density, Mutate need about 31 px)
-MH = 3 * MC + 2 * CG          # one half (Groove or Shape): 114
+MH = 3 * MC + 2 * CG          # Shape: 114
+MG = 4 * MC + 3 * CG          # Groove: four columns (Quant, Density, Length, Filter): 153
 OC = 34                       # Out and Memory cell (the Random dials are 34 and show their names fine)
 OIP = 4                       # their panel padding
 PT = 14                       # the Page fold tab (stays visible when the Page panel is folded away)
 PIP = {"out": OIP, "memory": OIP}   # panel padding where it is not IP
-PANEL_W = {"files": 2 * IP + FC, "wave": 2 * IP + WAVE_W, "page": 2 * IP + PAGE_W, "master": 2 * IP + 2 * MH + 3 + 1 + 3,
-           "ptab": PT, "random": 2 * IP + RBW + CG + RDW, "memory": 2 * OIP + 2 * OC + CG, "detect": 2 * IP + CELL, "out": 2 * OIP + 2 * OC + CG}
-ORDER = ["files", "wave", "ptab", "page", "master", "random", "memory", "detect", "out"]
+PANEL_W = {"files": 2 * IP + FC, "wave": 2 * IP + WAVE_W, "page": 2 * IP + PAGE_W, "master": 2 * IP + MG + MH + 3 + 1 + 3,
+           "ptab": PT, "rtab": PT, "rsel": 2 * IP + FC, "random": 2 * IP + RBW + CG + RDW, "memory": 2 * OIP + 2 * OC + CG, "detect": 2 * IP + CELL, "out": 2 * OIP + 2 * OC + CG}
+ORDER = ["files", "wave", "ptab", "page", "master", "rtab", "rsel", "random", "memory", "detect", "out"]
 PX = {}
 x = 6
 for k in ORDER:
@@ -371,17 +375,21 @@ ptab = box("live.text", (1500, 700, PT, 40), ins=1, outs=2, outtypes=["", ""],
 bang_at_init.append(ptab)
 PSHIFT = PANEL_W["page"] + 5
 pcol = obj("js wanderer.collapse.js", (1500, 760, 150, 22), ins=1, outs=1)
-pcfg = msg(f"config {PX['page']} {PANEL_W['page']} {PX['master']} {PSHIFT} {DEVICE_W}", (1500, 730, 220, 22))
-wire(ptab, 0, pcol, 0)
+# fold 0: the Page panel; fold 1: the Random slot panel (each: its x, its width, where the part that slides starts, the shift)
+RSHIFT = PANEL_W["rsel"] + 5
+pcfg = msg(f"config {DEVICE_W} {PX['page']} {PANEL_W['page']} {PX['master']} {PSHIFT} "
+           f"{PX['rsel']} {PANEL_W['rsel']} {PX['random']} {RSHIFT}", (1500, 730, 320, 22))
+pfold = obj("prepend fold 0", (1500, 745, 90, 22))
+wire(ptab, 0, pfold, 0); wire(pfold, 0, pcol, 0)
 wire(thisdev, 0, pcfg, 0); wire(pcfg, 0, pcol, 0)
 wire(pcol, 0, thisdev, 0)
 
 # ---- groove + shape ----
 G0 = 0
-S0 = MH + 7                   # Shape starts after Groove, a 7 px gap with the divider in the middle
-header("master", "GROOVE", C["groove"], G0, MH)
+S0 = MG + 7                   # Shape starts after Groove, a 7 px gap with the divider in the middle
+header("master", "GROOVE", C["groove"], G0, MG)
 header("master", "SHAPE", C["shape"], S0, MH)
-box("panel", (1100, 900, 2, 40), ins=1, outs=0, pres=(PX["master"] + IP + MH + 3, ROWA, 1, PH - 8 - 16),
+box("panel", (1100, 900, 2, 40), ins=1, outs=0, pres=(PX["master"] + IP + MG + 3, ROWA, 1, PH - 8 - 16),
     bgcolor=rgba((0.18, 0.184, 0.204)), border=0, rounded=0, ignoreclick=1)
 DH = 50
 mx_ = lambda i, off: cellx("master", i, off, MC)
@@ -389,17 +397,18 @@ mx_ = lambda i, off: cellx("master", i, off, MC)
 dial("quant", "Quant", "Quant", 0, 100, 100, 5, C["groove"], (mx_(0, G0), ROWA, MC, DH), at=(0, 0))
 dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (mx_(1, G0), ROWA, MC, DH), at=(60, 0))
 dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (mx_(2, G0), ROWA, MC, DH), at=(120, 0))
+dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, C["groove"], (mx_(3, G0), ROWA, MC, DH), at=(420, 60))
 dial("macro", "Macro", "Macro", 0, 175, 100, 5, C["shape"], (mx_(0, S0), ROWA, MC, DH), at=(180, 0))
 dial("chaos", "Chaos", "Chaos", 0, 100, 50, 5, C["shape"], (mx_(1, S0), ROWA, MC, DH), at=(240, 0))
 dial("mutate", "Mutate", "Mutate", 0, 100, 0, 5, C["shape"], (mx_(2, S0), ROWA, MC, DH), at=(300, 0))
-# Groove, rows 2-4: three full-width selector rows (label above, one row of buttons below), 28 px pitch
+# Groove, rows 2-4: three full-width selector rows on the four-column grid (label above, one row of buttons below), 28 px pitch
 for i, (t, nm, ln, sn, items, init, color, at) in enumerate((
         ("Quant to", "qhit", "Quant To", "Quant to", ["1/4", "1/8", "1/16", "1/32"], 2, C["groove"], (0, 0)),
         ("Mode", "glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, C["amber"], (80, 0)),
         ("Bars", "locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, C["amber"], (160, 0)))):
     y = ROWB + i * 28
-    label(t, mx_(0, G0), y, MH)
-    tab(nm, ln, sn, items, init, color, (mx_(0, G0), y + 10, MH, 13), 1, at=at)
+    label(t, mx_(0, G0), y, MG)
+    tab(nm, ln, sn, items, init, color, (mx_(0, G0), y + 10, MG, 13), 1, at=at)
 # Shape, rows 2-4: Pitch under Macro; Scale and Allow share the right block (75 px)
 RX, RW = mx_(1, S0), 2 * MC + CG
 dial("gpitch", "Pitch", "Pitch", -24, 24, 0, 7, C["shape"], (mx_(0, S0), ROWB, MC, 56), at=(360, 0))
@@ -426,6 +435,20 @@ for n in ("gtrip", "gdot", "gptch", "grev", "gbuzz", "grepeat"):
 # strip: Undo (Clear all lives in the Files panel, the Random buttons in their own panel)
 clearall = button("clearall", "Clear all", (PX["files"] + IP, STRIP_Y, FC, SH), (0.75, 0.75, 0.77), at=(80, 300))
 undob = button("undo", "Undo", (mx_(0, S0), STRIP_Y, MC, SH), (0.75, 0.75, 0.77), at=(160, 300))
+
+# ---- the Random slot panel: which slots Random All / Sound / Rhythm change (folded by default) ----
+rtab = box("live.text", (1650, 700, PT, 40), ins=1, outs=2, outtypes=["", ""],
+           pres=(PX["rtab"] + 1, PY + 2, PT - 2, PH - 4), text="<", texton=">", mode=1, varname="Random Slots Folded",
+           parameter_enable=1, **info("rtab", "Random slots"), fontsize=11.0,
+           activebgoncolor=rgba(BTN), activetextoncolor=rgba(C["groove"]), bgcolor=rgba(BTN), bgoncolor=rgba(BTN),
+           textcolor=rgba(C["groove"]), rounded=3,
+           saved_attribute_attributes=valueof("Random Slots Folded", "Slots", 2, 0, 1, 1, 9, enum=["open", "folded"], invisible=1))
+bang_at_init.append(rtab)
+rfold = obj("prepend fold 1", (1650, 745, 90, 22))
+wire(rtab, 0, rfold, 0); wire(rfold, 0, pcol, 0)
+rsel = box("jsui", (800, 500, FC, 153), ins=1, outs=2, pres=(PX["rsel"] + IP, Y0, FC, STRIP_Y + SH - Y0),
+           filename="wanderer.rsel.js", parameter_enable=0, border=0, **info("rsel", "Random slots"))
+wire(rsel, 1, rtab, 0)   # tints the tab while any slot is left out
 
 # ---- random: three rows of [button | how far it moves]; Detect is never touched ----
 header("random", "RANDOM", C["groove"])
@@ -498,9 +521,9 @@ for k in range(2):
     wire(eng, k, mt, 0)
 
 # ---- wiring of the views ----
-for v in (files, wave, page, mem, gr):
+for v in (files, wave, page, mem, gr, rsel):
     wire(eng, 2, v, 0)
-for v in (files, wave, page, mem):
+for v in (files, wave, page, mem, rsel):
     wire(v, 0, eng, 0)
 for d in bang_at_init:
     wire(tinit, 2, d, 0)
@@ -521,7 +544,7 @@ sel = obj("sel 1 0", (300, 440, 60, 22), ins=3, outs=3, outtypes=["bang", "bang"
 m1 = msg("text Sure?", (300, 500, 70, 22)); m0 = msg("text Clear all", (380, 500, 80, 22))
 wire(route, 1, sel, 0); wire(sel, 0, m1, 0); wire(sel, 1, m0, 0); wire(m1, 0, clearall, 0); wire(m0, 0, clearall, 0)
 # Clear All resets the global controls
-GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "mutate", "gscale", "gtrip", "gdot",
+GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "gfilter", "mutate", "gscale", "gtrip", "gdot",
         "gptch", "grev", "gbuzz", "grepeat", "glock", "locklen", "slide", "msens", "mlen", "rdall", "rdsound", "rdrhythm"]
 rg = obj("route " + " ".join(GSET), (200, 540, 500, 22), ins=2, outs=len(GSET) + 1)
 wire(route, 2, rg, 0)
@@ -544,7 +567,7 @@ patcher = {
         "boxes": boxes, "lines": lines,
         "dependency_cache": [
             {"name": n, "bootpath": ".", "patcherrelativepath": ".", "type": "TEXT", "implicit": 1}
-            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js", "wanderer.collapse.js")
+            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js", "wanderer.collapse.js", "wanderer.rsel.js")
         ] + [{"name": "wanderer~.mxo", "type": "iLaX"}],
         "latency": 0, "is_mpe": 0, "minimum_live_version": "", "minimum_max_version": "",
         "platform_compatibility": 0,

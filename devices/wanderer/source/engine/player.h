@@ -8,6 +8,24 @@
 
 namespace wnd {
 
+// the global Filter (-1..1): live, on top of each file's own filter. Above 0 a filter moves further from open (low-pass
+// darker, high-pass thinner, at +1 three times as many octaves), with more resonance and envelope; below 0 it moves back toward
+// open (-1: low-pass at the top, high-pass at the bottom, band-pass faded to dry, no resonance or envelope).
+// A filter that is open stays open: it scales what the file does, it never adds a filter.
+inline void filterScaled(double ft, double cut, double res, double fe, double gs, double& oc, double& orr, double& ofe, double& wet) {
+    oc = cut; orr = res; ofe = fe; wet = 1;
+    gs = gs < -1 ? -1 : (gs > 1 ? 1 : gs);
+    if (gs == 0) return;
+    const double k = gs > 0 ? 1 + 2 * gs : 1 + gs;
+    const double c = cut < 20 ? 20 : (cut > 20000 ? 20000 : cut);
+    if (ft < 0.5) oc = 20000 * std::pow(2.0, -std::log2(20000 / c) * k);
+    else if (ft < 1.5) oc = 20 * std::pow(2.0, std::log2(c / 20) * k);
+    else if (gs < 0) wet = 1 + gs;
+    orr = gs > 0 ? res + (0.95 - res) * gs * 0.6 : res * (1 + gs);
+    ofe = fe * (gs > 0 ? 1 + 2 * gs : 1 + gs);
+    ofe = ofe < -1 ? -1 : (ofe > 1 ? 1 : ofe);
+}
+
 struct Voice {
     bool act = false, kill = false, isg = false;
     double pos = 0, a = 0, b = 0, la = 0, lb = 0;
@@ -29,6 +47,7 @@ struct Voice {
     int crc = 0;
     double ratio = 1, sm = 0, fg = 0, fk = 2, fa1 = 1, fa2 = 0, fa3 = 0;
     bool filt = false;
+    double fw = 1;                       // band-pass wet (the global Filter below 0 fades it toward dry)
 };
 
 struct FilePlayer {
@@ -720,10 +739,12 @@ private:
                 v.ratio = std::pow(2.0, v.sm / 12);
                 v.filt = v.ft > 0 || v.cut < 19000 || v.fe != 0 || v.trk != 0;
                 if (v.filt) {
-                    const double fc = clampd(v.cut * std::pow(2.0, v.fe * 4 * std::exp(-v.age / v.fd) + v.trk * v.sm / 12), 20, std::min(20000.0, sr * 0.45));
+                    double cut, res, fe;
+                    filterScaled(v.ft, v.cut, v.res, v.fe, g[G_GFILT] / 100, cut, res, fe, v.fw);
+                    const double fc = clampd(cut * std::pow(2.0, fe * 4 * std::exp(-v.age / v.fd) + v.trk * v.sm / 12), 20, std::min(20000.0, sr * 0.45));
                     v.fg = std::tan(M_PI * fc / sr);
                     // resonance fades out toward the top of the range: no ringing up near Nyquist
-                    v.fk = 2 - 1.96 * v.res * clampd((16000 - fc) / 6000, 0, 1);
+                    v.fk = 2 - 1.96 * res * clampd((16000 - fc) / 6000, 0, 1);
                     v.fa1 = 1 / (1 + v.fg * (v.fg + v.fk));
                     v.fa2 = v.fg * v.fa1;
                     v.fa3 = v.fg * v.fa2;
@@ -808,7 +829,8 @@ private:
                 const double hpr = xr - v.fk * v1 - v2;
                 const double yr = v.ft == 0 ? v2 : (v.ft == 1 ? hpr : v1);
                 v.s1r = 2 * v1 - v.s1r; v.s2r = 2 * v2 - v.s2r;
-                xl = yl; xr = yr;
+                if (v.fw < 1) { xl += (yl - xl) * v.fw; xr += (yr - xr) * v.fw; }
+                else { xl = yl; xr = yr; }
             }
             const double mid = (xl + xr) * 0.5, sid = (xl - xr) * 0.5 * v.wid;
             const double amp = env * edg * sstep(v.duck) * v.gain;

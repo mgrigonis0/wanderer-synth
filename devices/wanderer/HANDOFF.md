@@ -11,8 +11,19 @@ a Mix view (Volume, Stereo, M / S per file), an output chain (Even, Comp, Stereo
 that hides the per-file settings panel and shortens the device.
 
 ## Current state
-- Build **2026-10-27c** (Max window: `wanderer~ 2026-10-27c (engine) ready`, `wanderer: patch 2026-10-27c`).
-  Offline tests all pass, 0 warnings. Device 169 px tall, 1173 px wide, 927 px with the file settings folded.
+- Build **2026-10-27d** (Max window: `wanderer~ 2026-10-27d (engine) ready`, `wanderer: patch 2026-10-27d`).
+  Offline tests all pass, 0 warnings. Device 169 px tall: 1231 px wide as dragged in (slot panel folded), 1292 px with
+  everything open, 985 px with both folds folded.
+  27d (approved mockups `design/ui-28-mockup.html` for the fold-out idea, `ui-28b-` for Groove; the user then asked for
+  the slot panel as just 16 buttons in two columns like Files, no All / None, no Filter bar there):
+  live **Filter** knob in Groove (4th column, Groove 153 px; global `gfilter` -100..100, `G_GFILT`, applied at control
+  rate in the voice via `filterScaled` in player.h: above 0 a low-pass / high-pass goes up to 3x as many octaves from open,
+  more resonance and env; below 0 back to open, band-pass fades to dry at -100; an open filter or Filter switch off stays
+  as is; Clear all -> 0). **Random slot panel**: fold tab "Random Slots Folded" (folded by default) between Shape and
+  Random opens `wanderer.rsel.js` (16 toggles, 2 x 8 like Files); off slots are skipped by Random All / Sound / Rhythm
+  (`Model::rsel`, message `rsel <f> [0/1]`), not by Random file or the tab Randoms; saved in store 0 (`rsel`), not in
+  memory slots; Clear all turns all on; the tab turns filled blue while any slot is off. `wanderer.collapse.js` now
+  handles both folds (`config <fullW> {x w rightX shift}...`, `fold <i> <0/1>`). Tests: group `gfilter`.
   27c fixes: a file dragged in while Mode is Lock now locks when its slicing is done (before, only files already
   loaded followed the Mode, so a fresh device showed Lock but played free); Random on the Clock or Repeat tab re-draws a
   locked file's loop (before it changed the knobs but the loop kept playing); per-file Pitch off also blocks the global
@@ -38,12 +49,12 @@ that hides the per-file settings panel and shortens the device.
   `persistFile`, info outlet 2, store outlet 3). CMake + `.github/workflows/wanderer.yml`: tests, universal Mac build,
   release zip `wanderer-latest`.
 - `Wanderer/`: shipped folder. Views `wanderer.page.js`, `.wave.js`, `.files.js`, `.memory.js`, `.gr.js`;
-  `wanderer.collapse.js` folds the Page panel; `wanderer.drop.js` resolves dropped names. `Wanderer.amxd/.maxpat` come
+  `wanderer.rsel.js` (Random slot panel); `wanderer.collapse.js` folds the Page and Random slot panels; `wanderer.drop.js` resolves dropped names. `Wanderer.amxd/.maxpat` come
   from `tools/build_device.py` (never hand-edit; reads `version.h`; layout constants at "layout (1x)", panel order `ORDER`).
 - `tools/tests/` (`harness.h` fake host, stores and audio; `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test
   engine_test.cpp -lpthread`; `./engine_test <group>` runs one (e.g. `stores`, `randgroups`, `stereo`), none runs all.
 - `design/`: approved mockups: `ui-mockup.dc.html` (base), `ui-16b-` (Solo, Undo, Mix, Limit), `ui-18b-` (RANDOM panel),
-  `ui-19-` (22a layout), `ui-25a-` (Mix stereo, name fit), `ui-27-` (section switches, start settings). The 23a fold tab is not drawn (a 14 px strip, `<` / `>`).
+  `ui-19-` (22a layout), `ui-25a-` (Mix stereo, name fit), `ui-27-` (section switches, start settings), `ui-28-` / `ui-28b-` (Random slots, Groove Filter; see 27d for what changed after). The 23a fold tab is not drawn (a 14 px strip, `<` / `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
   Outlet 2 → every view and `[route fstate cleararm gset relink undo]`.
 - Saving: outlet 3 → `[route getstate st0 … st8]`; `getstate` bangs all 9 `[pattr st<k>]`, `st<k> <numbers>` sets
@@ -115,7 +126,8 @@ Mem 1–8 (hidden blobs, Stored Only, no initial value).
   87 px panel (Groove/Shape has no height for it). Clear all sits on the strip line under Drop. Groove: three
   full-width selector rows. Shape: Pitch under Macro, Scale and Allow (3x2) on the right. Out: Limit box on top of the
   level meter. Memory: slots 34 x 20, Slide label above a full-width menu.
-- Fold tab: a 14 px tab left of the Page panel (stored parameter "Page Folded") sends 0 / 1 to `wanderer.collapse.js`.
+- Fold tabs: a 14 px tab left of the Page panel (stored parameter "Page Folded") sends `fold 0 <0/1>` to
+  `wanderer.collapse.js`, the one left of the Random slot panel ("Random Slots Folded") `fold 1 <0/1>`; shifts add up.
   It hides the Page boxes, moves every presentation box right of the Page panel left by panel width + 5 and sends
   `setwidth` to `live.thisdevice`. Boxes are found by position and grouped once from the expanded layout (nothing is
   renamed, so parameter names stay); the patch file is always the expanded layout and the saved state is re-applied at
@@ -140,11 +152,12 @@ Mem 1–8 (hidden blobs, Stored Only, no initial value).
   `depth[1]`, which no control sets, so it is always 100 %. Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Open with the user (asked 2026-10-27, not decided): (1) more aggressive filter Random and maybe a global filter
-"aggression" control; current Random ranges: cutoff LP ~3.3-20 kHz, HP ~87 Hz-1.5 kHz, BP ~0.56-3.9 kHz, resonance
-0-40 %, filter env +-20 %, type LP/HP/BP 70/15/15 %. (2) Per-file Random lock vs a slot matrix in the Random panel
-(recommended: the matrix). Mockups first.
-Live test, in one session, newest first: 27c (drag a file into a fresh device: it plays a locked loop; Random clock on a
+Note: Random's own filter ranges stay as they were (LP ~3.3-20 kHz, HP ~87 Hz-1.5 kHz, BP ~0.56-3.9 kHz, resonance
+0-40 %, env +-20 %); the user wanted a live control instead, which is the Groove Filter knob.
+Live test, in one session, newest first: 27d (Groove Filter knob: a low-passed file goes darker turning right, opens
+turning left, a file with Filter switched off doesn't change; the slot tab opens / folds the 16 buttons and the device
+width follows, together with the page fold too; switch the kick's slot off: Random All / Sound / Rhythm leave it alone,
+the tab turns blue when folded; save and reopen; Clear all); 27c (drag a file into a fresh device: it plays a locked loop; Random clock on a
 locked kick changes its rhythm; Pitch off on a file ignores the global Pitch; Grain square starts off); 27a (a fresh device starts at Quant 100 %, Lock, Bars 1; the squares on the Play / Pitch /
 Env / Filter / Repeat / Grain tabs: off = hollow square, dimmed dials, the sound loses that section (kick with Filter off stays
 unfiltered), Random All / Sound / Rhythm / file never changes an off section, save and reopen, memory slots, Undo, Init / Clear
