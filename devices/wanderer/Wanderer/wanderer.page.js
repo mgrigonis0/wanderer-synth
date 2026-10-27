@@ -84,6 +84,8 @@ var cur = 0, depth = 100;
 var B = [], R = [], M = [];
 for (var i = 0; i < NP; i++) { B[i] = 0; }
 for (i = 0; i < NK; i++) { R[i] = 0; M[i] = 0; }
+for (var sk in SWITCH) B[SWITCH[sk]] = 1;     // every section starts on
+var oldEngine = 0;                            // the engine sent fewer values than this patch expects (an older wanderer~)
 var hot = [];          // clickable regions, rebuilt on every paint
 var drag = null;
 
@@ -139,9 +141,10 @@ function paint() {
         hot.push({ x: 0, y: y, w: TABW, h: th, kind: "tab", i: i });
         if (sw !== undefined) {   // the section switch: a filled square = on, an outline = off
             var qs = 7.5, qx = TABW - 4 - qs, qy = y + (th - qs) / 2, qc = on ? [0.08, 0.08, 0.08] : c;
-            if (swon) { col(qc); rrect(qx, qy, qs, qs, 1.5); mgraphics.fill(); }
+            if (oldEngine) { col(qc, 0.3); mgraphics.set_line_width(1.2); rrect(qx + 0.6, qy + 0.6, qs - 1.2, qs - 1.2, 1.5); mgraphics.stroke(); }
+            else if (swon) { col(qc); rrect(qx, qy, qs, qs, 1.5); mgraphics.fill(); }
             else { col(qc, on ? 1 : 0.7); mgraphics.set_line_width(1.2); rrect(qx + 0.6, qy + 0.6, qs - 1.2, qs - 1.2, 1.5); mgraphics.stroke(); }
-            hot.push({ x: TABW - 16, y: y, w: 16, h: th, kind: "sw", p: sw });
+            if (!oldEngine) hot.push({ x: TABW - 16, y: y, w: 16, h: th, kind: "sw", p: sw });
         }
     }
     var x0 = TABW + GAP;
@@ -293,7 +296,16 @@ function ondblclick(x, y) {
 
 // ---------------------------------------------------------------------------------------------------- messages
 function tab(i, d) { cur = clamp(Math.round(i), 0, 8); if (d !== undefined) depth = d; mgraphics.redraw(); }
-function pb() { var a = arrayfromargs(arguments); for (var i = 0; i < a.length && i < NP; i++) B[i] = a[i]; mgraphics.redraw(); }
+function pb() {
+    var a = arrayfromargs(arguments);
+    for (var i = 0; i < a.length && i < NP; i++) B[i] = a[i];
+    if (a.length < NP) {
+        if (!oldEngine) post("wanderer: the engine (wanderer~) sent " + a.length + " settings, this patch expects " + NP + ": it is older than the patch. Quit Live completely and load the whole new Wanderer folder.\n");
+        oldEngine = 1;
+        for (var sk in SWITCH) B[SWITCH[sk]] = 1;   // the old engine knows no switches: show them on
+    } else oldEngine = 0;
+    mgraphics.redraw();
+}
 function pr() { var a = arrayfromargs(arguments); for (var i = 0; i < a.length && i < NK; i++) R[i] = a[i]; mgraphics.redraw(); }
 function pm() { var a = arrayfromargs(arguments); for (var i = 0; i < a.length && i < NK; i++) M[i] = a[i]; mgraphics.redraw(); }
 function pv(p, b, r, m) { p = Math.round(p); if (p < 0 || p >= NP) return; B[p] = b; if (p < NK) { R[p] = r; M[p] = m; } mgraphics.redraw(); }

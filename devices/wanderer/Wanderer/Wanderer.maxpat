@@ -2116,7 +2116,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-10-27a"
+					"text": "patch 2026-10-27b"
 				}
 			},
 			{

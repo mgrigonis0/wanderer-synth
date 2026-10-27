@@ -11,8 +11,10 @@ a Mix view (Volume, Stereo, M / S per file), an output chain (Even, Comp, Stereo
 that hides the per-file settings panel and shortens the device.
 
 ## Current state
-- Build **2026-10-27a** (Max window: `wanderer~ 2026-10-27a (engine) ready`, `wanderer: patch 2026-10-27a`).
+- Build **2026-10-27b** (Max window: `wanderer~ 2026-10-27b (engine) ready`, `wanderer: patch 2026-10-27b`).
   Offline tests all pass, 0 warnings. Device 169 px tall, 1173 px wide, 927 px with the file settings folded.
+  27b: the page view warns in the Max window when the engine (wanderer~) is older than the patch (fewer values than it expects)
+  and shows the switches inert; two-file test for per-file switches.
   27a adds per-file section switches (Play, Pitch, Env, Filter, Repeat, Grain) and new start settings (Quant 100 %,
   Mode Lock, Bars 1); approved mockup `design/ui-27-mockup.html`.
 - **Verified in Live:** 16a (drop, slicing, playback, buttons, Allow, Lock, Store/recall, Slide, Mutate, two Wanderers

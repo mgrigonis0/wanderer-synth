@@ -653,6 +653,29 @@ static void testSectionSwitches() {
     bool allOn = true;
     for (int p = SWPLAY; p <= SWGRAIN; p++) allOn = allOn && ps.b[p] > 0.5f;
     fails += expect(allOn, "a new file starts with every section on");
+    {   // per file: switching a section off on one file leaves every other file alone, and the page follows the selection
+        Rig d;
+        d.load(0, "/d0.wav", drumLoop(120, 2, nullptr));
+        d.load(1, "/d1.wav", drumLoop(120, 2, nullptr));
+        d.m->select(0);
+        d.m->setValue(0, SWFILTER, "b", 0);
+        d.m->setValue(0, SWPLAY, "b", 0);
+        bool others = true;
+        for (int f = 1; f < NF; f++) for (int p = SWPLAY; p <= SWGRAIN; p++) others = others && d.m->files[f].ps.b[p] > 0.5f;
+        fails += expect(others, "a switch changed on one file leaves every other file on");
+        auto lastPb = [&d](int p) {
+            for (auto it = d.host.outs.rbegin(); it != d.host.outs.rend(); ++it)
+                if (it->sel == "pb") return it->nums.size() == (size_t)NP ? it->nums[(size_t)p] : -1.0;
+            return -2.0;
+        };
+        d.m->select(1);
+        fails += expect(lastPb(SWFILTER) == 1 && lastPb(SWPLAY) == 1, "selecting another file shows its own switches (all on)");
+        d.m->setValue(1, SWENV, "b", 0);
+        d.m->select(0);
+        fails += expect(lastPb(SWFILTER) == 0 && lastPb(SWPLAY) == 0 && lastPb(SWENV) == 1, "...and the first file shows its own again");
+        d.m->select(1);
+        fails += expect(lastPb(SWENV) == 0 && lastPb(SWFILTER) == 1, "...each file keeps its own");
+    }
     // a sound that every section changes
     ps.b[PITCH] = (float)normOf(PITCH, 12); ps.b[ATT] = (float)normOf(ATT, 500); ps.b[CUT] = (float)normOf(CUT, 300);
     ps.b[FTYPE] = 1; ps.b[ENGINE] = 1; ps.b[LENGTH] = (float)normOf(LENGTH, 10); ps.b[LOOP] = (float)normOf(LOOP, 60);
