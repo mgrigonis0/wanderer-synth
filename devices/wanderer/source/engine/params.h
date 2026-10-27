@@ -27,6 +27,8 @@ enum P {
     V1, V2, V4, V8, V16, V32, TRIP, DOT, DERIVED,
     SMODE, ENGINE, FTYPE, RSPACE, METHOD,
     MSTEREO,                    // the Mix view's Stereo: one value per file, on its whole output (last: old sets load at 100 %)
+    SWPLAY, SWPITCH, SWENV, SWFILTER, SWREPEAT, SWGRAIN,   // per-file section switches: off = that section's sound
+                                // processing is bypassed (last: old sets load all on). Never rolled by Random.
     NP
 };
 
@@ -99,6 +101,12 @@ inline const ParamDef PDEF[NP] = {
     {"rspace", "repeat", ENUM, 0, 2, 1, 0,         0, 0, 0, 3, {0.55, 0.2, 0.25}, 0, 0, 0, false},
     {"method", "detect", ENUM, 0, 1, 1, 0,         -1, -1, 0, 2, {0}, 0, 0, 0, false},
     {"mstereo","mix",    KNOB0, 0, 200, 1, 100,    -1, -1, 0, 0, {0}, 0, 0, 0, false},
+    {"swplay", "sw",     TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
+    {"swpitch","sw",     TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
+    {"swenv",  "sw",     TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
+    {"swfilter","sw",    TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
+    {"swrepeat","sw",    TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
+    {"swgrain","sw",     TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
 };
 // clang-format on
 
@@ -127,6 +135,19 @@ inline int tabIndex(const char* t) {
     for (int i = 0; i < NTAB; i++)
         if (!std::strcmp(TABS[i], t)) return i;
     return -1;
+}
+
+// the switch of a tab (play, pitch, env, filter, repeat, grain), or -1 (clock, slice, detect have none)
+inline int tabSwitch(int tab) {
+    switch (tab) {
+        case 2: return SWPLAY;
+        case 3: return SWPITCH;
+        case 4: return SWENV;
+        case 5: return SWFILTER;
+        case 6: return SWREPEAT;
+        case 7: return SWGRAIN;
+        default: return -1;
+    }
 }
 
 // ---- scales ----------------------------------------------------------------------------------------

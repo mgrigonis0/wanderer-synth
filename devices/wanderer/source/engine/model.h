@@ -163,7 +163,7 @@ public:
     int sel = 0, curTab = 0, curSlot = 0, slideIdx = 0;
     double gv[NGLOBAL] = {};
     double mutate = 0, msens = 0, mlen = 1;
-    int gMethod = 0, gLock = 0, lockBars = 2;
+    int gMethod = 0, gLock = 0, lockBars = 1;
     // Random depth: all, file, one per tab, then the Sound and Rhythm groups (added last: older sets keep 1 there)
     static constexpr int D_SOUND = 2 + NTAB, D_RHYTHM = 3 + NTAB, NDEPTH = 4 + NTAB;
     double depth[NDEPTH];
@@ -621,6 +621,8 @@ public:
         host->clearBuffer(f);
         host->forgetFile(f);
         F.livePath.clear();
+        for (int p = SWPLAY; p <= SWGRAIN; p++) F.ps.b[p] = 1;   // Clear turns every section switch back on
+        sendParams(f, 3);
         sendFiles();
         if (f == sel) { sendWave(); sendPage(); }
         dirty();
@@ -932,6 +934,7 @@ public:
 
     void diceTab(int t) {
         if (t < 0 || t >= NTAB || !std::strcmp(TABS[t], "detect")) return;   // Random never changes the slicing
+        if (offTabs(files[sel].ps) & (1u << t)) return;   // the section is switched off: nothing to roll
         if (files[sel].state == F_READY) pushUndo();
         randomize(sel, t, depth[2 + t]);
         sendPage();
@@ -972,10 +975,17 @@ public:
     void randomize(int f, int onlyTab, double amt) {
         randomizeTabs(f, onlyTab < 0 ? ALL_TABS : 1u << onlyTab, amt);
     }
+    // a section switched off (per file) is left alone by every Random; the switches themselves are never rolled
+    unsigned offTabs(const ParamSet& ps) const {
+        unsigned m = 0;
+        for (int t = 0; t < NTAB; t++) { const int s = tabSwitch(t); if (s >= 0 && ps.b[s] < 0.5f) m |= 1u << t; }
+        return m;
+    }
     void randomizeTabs(int f, unsigned mask, double amt) {
         if (amt <= 0) return;
         FileModel& F = files[f];
         ParamSet& ps = F.ps;
+        mask &= ~offTabs(ps);
         auto tabIs = [&](const char* t) { return (mask & tabBit(t)) != 0; };
         auto inTab = [&](int p) { return tabIs(PDEF[p].tab); };
         auto rollMode = [&](int p) { if (rng.u() < amt) ps.m[p] = ps.r[p] < 0.005 ? 0 : (rng.u() < 0.7 ? 1 : 2); };
@@ -1117,13 +1127,13 @@ public:
         for (int s = 0; s < NSLOT; s++) slots[s].reset();
         undos.clear();
         sendUndo();
-        curSlot = 0; slideIdx = 0; msens = 0; mlen = 1; gMethod = 0; gLock = 0; lockBars = 2; sel = 0; curTab = 0;
+        curSlot = 0; slideIdx = 0; msens = 0; mlen = 1; gMethod = 0; gLock = 0; lockBars = 1; sel = 0; curTab = 0;
         for (int k = 0; k < NDEPTH; k++) depth[k] = 1;
         // the global controls back to their defaults (Out stays as set: Even, Comp, Stereo, Volume, Limit)
         static const std::pair<const char*, double> D[] = {
-            {"macro", 100}, {"quant", 0}, {"glen", 0}, {"qhit", 2}, {"gmethod", 0}, {"chaos", 50}, {"gdensity", 0},
+            {"macro", 100}, {"quant", 100}, {"glen", 0}, {"qhit", 2}, {"gmethod", 0}, {"chaos", 50}, {"gdensity", 0},
             {"gpitch", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
-            {"glock", 0}, {"locklen", 1}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}};
+            {"glock", 1}, {"locklen", 0}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}};
         for (auto& d : D) { Out o; o.sel = "gset"; o.str = d.first; o.nums = {d.second}; host->ui(o); }
         sendAll();
         dirty(500);

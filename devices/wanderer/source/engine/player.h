@@ -448,7 +448,8 @@ private:
             HV[p] = denormOf(p, nn);
             if (p == PITCH) { pfile = denormOf(p, bb); pitchoff = oo * rr * cs * 48; }
         }
-        for (int p = NK; p < NP; p++) HV[p] = F.rng.u() < sl ? F.B.b[p] : F.A.b[p];
+        for (int p = NK; p < SWPLAY; p++) HV[p] = F.rng.u() < sl ? F.B.b[p] : F.A.b[p];
+        for (int p = SWPLAY; p < NP; p++) HV[p] = sl < 0.5 ? F.A.b[p] : F.B.b[p];   // switches: no random draw (streams unchanged)
 
         double hvSpread = HV[SPREAD] / 100, hvWstr = HV[WSTR] / 100, hvStart = HV[START] / 100, hvLen = HV[LENGTH] / 100;
         double hvRev = HV[REV] / 100, hvLoop = HV[LOOP] / 100, hvPenv = HV[PENV], hvPdec = HV[PDEC], hvGlide = HV[GLIDE];
@@ -460,6 +461,12 @@ private:
         int hvTrip = HV[TRIP] > 0.5 && g[G_TRIP] > 0.5, hvDot = HV[DOT] > 0.5 && g[G_DOT] > 0.5, hvDerived = HV[DERIVED] > 0.5;
         int hvSmode = (int)std::lround(HV[SMODE]), hvEngine = (int)std::lround(HV[ENGINE]), hvFtype = (int)std::lround(HV[FTYPE]);
         int hvRspace = (int)std::lround(HV[RSPACE]);
+        // section switches (per file): an off section does nothing to the sound; its values stay stored
+        const bool swPlay = HV[SWPLAY] > 0.5, swPitch = HV[SWPITCH] > 0.5, swEnv = HV[SWENV] > 0.5, swFilter = HV[SWFILTER] > 0.5,
+                   swRepeat = HV[SWREPEAT] > 0.5, swGrain = HV[SWGRAIN] > 0.5;
+        if (!swPlay) { hvStart = 0; hvLen = 1; hvRev = 0; hvLoop = 0; }
+        if (!swPitch) { hvPenv = 0; hvGlide = 0; pfile = 0; pitchoff = 0; }
+        if (!swEnv) { hvAtt = 0; hvDec = PDEF[DEC].def; hvGate = 1; hvPan = 0; hvWidth = 1; }
         const bool ptch = g[G_PTCH] > 0.5;
         if (!ptch) { hvPenv = 0; hvGlide = 0; hvGspread = 0; }    // Pitch off: no pitch change of any kind (global Pitch still applies)
         if (g[G_REV] < 0.5) hvRev = 0;
@@ -494,6 +501,9 @@ private:
         const int rsteps = hit == 3 ? hk * F.rstepv : 0;
         const int rq = noteOfDegree(qdeg + rsteps, mask);
 
+        if (!swFilter) { hvFtype = 0; hvCut = 20000; hvRes = 0; hvFenv = 0; hvTrack = 0; }   // the filter is bypassed
+        if (!swGrain) hvEngine = 0;                                                         // Tape engine
+
         // ---- slice ----
         const SliceTable* st = F.st;
         const int ns = st ? st->ns : 0;
@@ -524,7 +534,7 @@ private:
             F.rstepv = (int)std::floor(hvRstep + 0.5);
             F.rfade = hvRfade; F.rtotal = rcnt;
         }
-        const bool dorep = prim && g[G_REP] > 0.5 && hurep < hvRchance && hslice >= 0;
+        const bool dorep = prim && swRepeat && g[G_REP] > 0.5 && hurep < hvRchance && hslice >= 0;
         double spc = hvRspace == 0 ? 0.03125 : (hvRspace == 1 ? 0.015625 : 0.0208333);
         if (dorep) {
             // Buzz off: a burst never gets faster than its spacing (Shape > 0 starts slower and speeds up TO it),

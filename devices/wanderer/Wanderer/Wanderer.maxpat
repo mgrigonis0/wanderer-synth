@@ -18,7 +18,7 @@
 		"openrect": [
 			0.0,
 			0.0,
-			1159.0,
+			1173.0,
 			169.0
 		],
 		"bglocked": 0,
@@ -38,7 +38,7 @@
 		"boxanimatetime": 200,
 		"enablehscroll": 1,
 		"enablevscroll": 1,
-		"devicewidth": 1159.0,
+		"devicewidth": 1173.0,
 		"description": "Wanderer",
 		"digest": "",
 		"tags": "",
@@ -157,7 +157,7 @@
 					"presentation_rect": [
 						353.0,
 						4.0,
-						227.0,
+						241.0,
 						161.0
 					],
 					"bgcolor": [
@@ -187,7 +187,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						585.0,
+						599.0,
 						4.0,
 						247.0,
 						161.0
@@ -219,7 +219,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						837.0,
+						851.0,
 						4.0,
 						87.0,
 						161.0
@@ -251,7 +251,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						929.0,
+						943.0,
 						4.0,
 						79.0,
 						161.0
@@ -283,7 +283,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1013.0,
+						1027.0,
 						4.0,
 						56.0,
 						161.0
@@ -315,7 +315,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1074.0,
+						1088.0,
 						4.0,
 						79.0,
 						161.0
@@ -2116,7 +2116,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-10-25a"
+					"text": "patch 2026-10-27a"
 				}
 			},
 			{
@@ -2956,7 +2956,7 @@
 					"patching_rect": [
 						400.0,
 						500.0,
-						215.0,
+						229.0,
 						153.0
 					],
 					"outlettype": [
@@ -2966,13 +2966,13 @@
 					"presentation_rect": [
 						359.0,
 						8.0,
-						215.0,
+						229.0,
 						153.0
 					],
 					"filename": "wanderer.page.js",
 					"parameter_enable": 0,
 					"border": 0,
-					"annotation": "The selected file's settings. Left: the tabs. Drag a dial: its value. Drag its thin outer ring: how much it varies on every hit (scaled by Chaos). Click the text under a dial: fixed, rnd (a new value each hit) or walk (drifts from hit to hit). Double-click: default. Shift: fine.",
+					"annotation": "The selected file's settings. Left: the tabs. Drag a dial: its value. Drag its thin outer ring: how much it varies on every hit (scaled by Chaos). Click the text under a dial: fixed, rnd (a new value each hit) or walk (drifts from hit to hit). Double-click: default. Shift: fine. The square on Play, Pitch, Env, Filter, Repeat and Grain switches that section off for this file: it then does nothing to the sound (its values stay), and Random leaves it alone.",
 					"annotation_name": "File settings"
 				}
 			},
@@ -3092,7 +3092,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "config 353 227 585 232 1159"
+					"text": "config 353 241 599 246 1173"
 				}
 			},
 			{
@@ -3110,7 +3110,7 @@
 					"text": "GROOVE",
 					"presentation": 1,
 					"presentation_rect": [
-						588.0,
+						602.0,
 						5.0,
 						120.0,
 						14.0
@@ -3140,7 +3140,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						591.0,
+						605.0,
 						19.0,
 						114.0,
 						2.0
@@ -3171,7 +3171,7 @@
 					"text": "SHAPE",
 					"presentation": 1,
 					"presentation_rect": [
-						709.0,
+						723.0,
 						5.0,
 						120.0,
 						14.0
@@ -3201,7 +3201,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						712.0,
+						726.0,
 						19.0,
 						114.0,
 						2.0
@@ -3231,7 +3231,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						708.0,
+						722.0,
 						24.0,
 						1.0,
 						137.0
@@ -3265,7 +3265,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						591.0,
+						605.0,
 						24.0,
 						36.0,
 						50.0
@@ -3311,7 +3311,7 @@
 							"parameter_initial_enable": 1,
 							"parameter_unitstyle": 5,
 							"parameter_initial": [
-								0
+								100
 							]
 						}
 					}
@@ -3353,7 +3353,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						630.0,
+						644.0,
 						24.0,
 						36.0,
 						50.0
@@ -3441,7 +3441,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						669.0,
+						683.0,
 						24.0,
 						36.0,
 						50.0
@@ -3529,7 +3529,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						712.0,
+						726.0,
 						24.0,
 						36.0,
 						50.0
@@ -3617,7 +3617,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						751.0,
+						765.0,
 						24.0,
 						36.0,
 						50.0
@@ -3705,7 +3705,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						790.0,
+						804.0,
 						24.0,
 						36.0,
 						50.0
@@ -3790,7 +3790,7 @@
 					"text": "Quant to",
 					"presentation": 1,
 					"presentation_rect": [
-						589.0,
+						603.0,
 						80.0,
 						118.0,
 						13.0
@@ -3824,7 +3824,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						591.0,
+						605.0,
 						92.0,
 						114.0,
 						13.0
@@ -3924,7 +3924,7 @@
 					"text": "Mode",
 					"presentation": 1,
 					"presentation_rect": [
-						589.0,
+						603.0,
 						108.0,
 						118.0,
 						13.0
@@ -3958,7 +3958,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						591.0,
+						605.0,
 						120.0,
 						114.0,
 						13.0
@@ -4013,7 +4013,7 @@
 							"parameter_initial_enable": 1,
 							"parameter_unitstyle": 9,
 							"parameter_initial": [
-								0
+								1
 							],
 							"parameter_enum": [
 								"Free",
@@ -4056,7 +4056,7 @@
 					"text": "Bars",
 					"presentation": 1,
 					"presentation_rect": [
-						589.0,
+						603.0,
 						136.0,
 						118.0,
 						13.0
@@ -4090,7 +4090,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						591.0,
+						605.0,
 						148.0,
 						114.0,
 						13.0
@@ -4145,7 +4145,7 @@
 							"parameter_initial_enable": 1,
 							"parameter_unitstyle": 9,
 							"parameter_initial": [
-								1
+								0
 							],
 							"parameter_enum": [
 								"1",
@@ -4193,7 +4193,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						712.0,
+						726.0,
 						82.0,
 						36.0,
 						56.0
@@ -4278,7 +4278,7 @@
 					"text": "Scale",
 					"presentation": 1,
 					"presentation_rect": [
-						749.0,
+						763.0,
 						80.0,
 						79.0,
 						13.0
@@ -4312,7 +4312,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						751.0,
+						765.0,
 						93.0,
 						75.0,
 						15.0
@@ -4403,7 +4403,7 @@
 					"text": "Allow",
 					"presentation": 1,
 					"presentation_rect": [
-						749.0,
+						763.0,
 						109.0,
 						79.0,
 						13.0
@@ -4437,7 +4437,7 @@
 					"text": "Trip",
 					"presentation": 1,
 					"presentation_rect": [
-						751.0,
+						765.0,
 						124.0,
 						23.0,
 						16.5
@@ -4549,7 +4549,7 @@
 					"text": "Dot",
 					"presentation": 1,
 					"presentation_rect": [
-						777.0,
+						791.0,
 						124.0,
 						23.0,
 						16.5
@@ -4661,7 +4661,7 @@
 					"text": "Pitch",
 					"presentation": 1,
 					"presentation_rect": [
-						803.0,
+						817.0,
 						124.0,
 						23.0,
 						16.5
@@ -4773,7 +4773,7 @@
 					"text": "Rev",
 					"presentation": 1,
 					"presentation_rect": [
-						751.0,
+						765.0,
 						143.5,
 						23.0,
 						16.5
@@ -4885,7 +4885,7 @@
 					"text": "Buzz",
 					"presentation": 1,
 					"presentation_rect": [
-						777.0,
+						791.0,
 						143.5,
 						23.0,
 						16.5
@@ -4997,7 +4997,7 @@
 					"text": "Rep",
 					"presentation": 1,
 					"presentation_rect": [
-						803.0,
+						817.0,
 						143.5,
 						23.0,
 						16.5
@@ -5221,7 +5221,7 @@
 					"text": "Undo",
 					"presentation": 1,
 					"presentation_rect": [
-						712.0,
+						726.0,
 						146.0,
 						36.0,
 						15.0
@@ -5329,7 +5329,7 @@
 					"text": "RANDOM",
 					"presentation": 1,
 					"presentation_rect": [
-						840.0,
+						854.0,
 						5.0,
 						81.0,
 						14.0
@@ -5359,7 +5359,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						843.0,
+						857.0,
 						19.0,
 						75.0,
 						2.0
@@ -5394,7 +5394,7 @@
 					"text": "All",
 					"presentation": 1,
 					"presentation_rect": [
-						843.0,
+						857.0,
 						37.0,
 						38.0,
 						18.0
@@ -5505,7 +5505,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						884.0,
+						898.0,
 						24.0,
 						34.0,
 						44.0
@@ -5594,7 +5594,7 @@
 					"text": "Sound",
 					"presentation": 1,
 					"presentation_rect": [
-						843.0,
+						857.0,
 						83.0,
 						38.0,
 						18.0
@@ -5705,7 +5705,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						884.0,
+						898.0,
 						70.0,
 						34.0,
 						44.0
@@ -5794,7 +5794,7 @@
 					"text": "Rhythm",
 					"presentation": 1,
 					"presentation_rect": [
-						843.0,
+						857.0,
 						129.0,
 						38.0,
 						18.0
@@ -5905,7 +5905,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						884.0,
+						898.0,
 						116.0,
 						34.0,
 						44.0
@@ -5992,7 +5992,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						933.0,
+						947.0,
 						8.0,
 						71.0,
 						106.0
@@ -6019,7 +6019,7 @@
 					"text": "Slide",
 					"presentation": 1,
 					"presentation_rect": [
-						931.0,
+						945.0,
 						114.0,
 						75.0,
 						13.0
@@ -6053,7 +6053,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						933.0,
+						947.0,
 						129.0,
 						71.0,
 						14.0
@@ -6143,7 +6143,7 @@
 					"text": "Store",
 					"presentation": 1,
 					"presentation_rect": [
-						933.0,
+						947.0,
 						146.0,
 						34.0,
 						15.0
@@ -6255,7 +6255,7 @@
 					"text": "Clear",
 					"presentation": 1,
 					"presentation_rect": [
-						970.0,
+						984.0,
 						146.0,
 						34.0,
 						15.0
@@ -6363,7 +6363,7 @@
 					"text": "DETECT",
 					"presentation": 1,
 					"presentation_rect": [
-						1016.0,
+						1030.0,
 						5.0,
 						50.0,
 						14.0
@@ -6393,7 +6393,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1019.0,
+						1033.0,
 						19.0,
 						44.0,
 						2.0
@@ -6427,7 +6427,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1019.0,
+						1033.0,
 						24.0,
 						44.0,
 						50.0
@@ -6515,7 +6515,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1019.0,
+						1033.0,
 						82.0,
 						44.0,
 						50.0
@@ -6604,7 +6604,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1019.0,
+						1033.0,
 						146.0,
 						44.0,
 						15.0
@@ -6702,7 +6702,7 @@
 					"text": "OUT",
 					"presentation": 1,
 					"presentation_rect": [
-						1075.0,
+						1089.0,
 						5.0,
 						77.0,
 						14.0
@@ -6732,7 +6732,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1078.0,
+						1092.0,
 						19.0,
 						71.0,
 						2.0
@@ -6766,7 +6766,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1078.0,
+						1092.0,
 						24.0,
 						34.0,
 						50.0
@@ -6854,7 +6854,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1115.0,
+						1129.0,
 						24.0,
 						34.0,
 						50.0
@@ -6938,7 +6938,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1121.0,
+						1135.0,
 						71.0,
 						22.0,
 						3.0
@@ -6966,7 +6966,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1078.0,
+						1092.0,
 						82.0,
 						34.0,
 						50.0
@@ -7054,7 +7054,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1115.0,
+						1129.0,
 						82.0,
 						34.0,
 						50.0
@@ -7142,7 +7142,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1078.0,
+						1092.0,
 						134.0,
 						71.0,
 						13.0
@@ -7223,7 +7223,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1078.0,
+						1092.0,
 						149.0,
 						71.0,
 						5.0
@@ -7273,7 +7273,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1078.0,
+						1092.0,
 						156.0,
 						71.0,
 						5.0

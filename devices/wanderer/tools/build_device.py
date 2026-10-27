@@ -96,7 +96,7 @@ INFO = {
     "drop": "Drop audio files here. A file goes into the selected slot if it is empty, otherwise into the next empty one.",
     "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader (double-click: 0 dB); under it the file's Stereo: drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide (double-click: 100 %); then Mute (M) and Solo (S); click a number to select the file.",
     "ptab": "Folds the file settings (Clock, Slice, Play ...) away: everything to the right slides left and the device gets shorter. Click again to open.",
-    "page": "The selected file's settings. Left: the tabs. Drag a dial: its value. Drag its thin outer ring: how much it varies on every hit (scaled by Chaos). Click the text under a dial: fixed, rnd (a new value each hit) or walk (drifts from hit to hit). Double-click: default. Shift: fine.",
+    "page": "The selected file's settings. Left: the tabs. Drag a dial: its value. Drag its thin outer ring: how much it varies on every hit (scaled by Chaos). Click the text under a dial: fixed, rnd (a new value each hit) or walk (drifts from hit to hit). Double-click: default. Shift: fine. The square on Play, Pitch, Env, Filter, Repeat and Grain switches that section off for this file: it then does nothing to the sound (its values stay), and Random leaves it alone.",
     "flock": "Free: this file keeps inventing new hits. Lock: it repeats the last bars it played as a loop (Bars sets the length).",
     "fmuteflip": "Silences this file (it keeps its place in time).",
     "fsoloflip": "Only soloed files play (several can be soloed). The others keep their place in time.",
@@ -215,7 +215,7 @@ Y0 = PY + 4                   # inner top
 CELL, CG = 44, 3              # global sections: wide enough for Live's labels (1/16, Notes, Pitch)
 FC = CELL                     # files column: the same cell width as everywhere else
 DROPH = 30                    # the Drop strip: tall enough for Live's legend + the file name
-WAVE_W, PAGE_W = 250, 215     # the two jsui views (page: tabs 36 + 4 + 6 + 4 cells of 40 + gaps)
+WAVE_W, PAGE_W = 250, 229     # the two jsui views (page: tabs 50 + 4 + 6 + 4 cells of 40 + gaps)
 WC = (WAVE_W - 6 * 3) / 7     # the strip under the waveform: 7 cells
 ROWA, ROWB, STRIP_Y = Y0 + 16, Y0 + 74, Y0 + 138
 SH = 15                       # strip height
@@ -386,7 +386,7 @@ box("panel", (1100, 900, 2, 40), ins=1, outs=0, pres=(PX["master"] + IP + MH + 3
 DH = 50
 mx_ = lambda i, off: cellx("master", i, off, MC)
 # row 1: the six dials
-dial("quant", "Quant", "Quant", 0, 100, 0, 5, C["groove"], (mx_(0, G0), ROWA, MC, DH), at=(0, 0))
+dial("quant", "Quant", "Quant", 0, 100, 100, 5, C["groove"], (mx_(0, G0), ROWA, MC, DH), at=(0, 0))
 dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (mx_(1, G0), ROWA, MC, DH), at=(60, 0))
 dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (mx_(2, G0), ROWA, MC, DH), at=(120, 0))
 dial("macro", "Macro", "Macro", 0, 175, 100, 5, C["shape"], (mx_(0, S0), ROWA, MC, DH), at=(180, 0))
@@ -395,8 +395,8 @@ dial("mutate", "Mutate", "Mutate", 0, 100, 0, 5, C["shape"], (mx_(2, S0), ROWA, 
 # Groove, rows 2-4: three full-width selector rows (label above, one row of buttons below), 28 px pitch
 for i, (t, nm, ln, sn, items, init, color, at) in enumerate((
         ("Quant to", "qhit", "Quant To", "Quant to", ["1/4", "1/8", "1/16", "1/32"], 2, C["groove"], (0, 0)),
-        ("Mode", "glock", "Lock Mode", "Mode", ["Free", "Lock"], 0, C["amber"], (80, 0)),
-        ("Bars", "locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 1, C["amber"], (160, 0)))):
+        ("Mode", "glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, C["amber"], (80, 0)),
+        ("Bars", "locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, C["amber"], (160, 0)))):
     y = ROWB + i * 28
     label(t, mx_(0, G0), y, MH)
     tab(nm, ln, sn, items, init, color, (mx_(0, G0), y + 10, MH, 13), 1, at=at)

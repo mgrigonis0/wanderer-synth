@@ -11,13 +11,16 @@ a Mix view (Volume, Stereo, M / S per file), an output chain (Even, Comp, Stereo
 that hides the per-file settings panel and shortens the device.
 
 ## Current state
-- Build **2026-10-25a** (Max window: `wanderer~ 2026-10-25a (engine) ready`, `wanderer: patch 2026-10-25a`).
-  Offline tests all pass, 0 warnings; CI green. Device 169 px tall, 1159 px wide, 927 px with the file settings folded.
+- Build **2026-10-27a** (Max window: `wanderer~ 2026-10-27a (engine) ready`, `wanderer: patch 2026-10-27a`).
+  Offline tests all pass, 0 warnings. Device 169 px tall, 1173 px wide, 927 px with the file settings folded.
+  27a adds per-file section switches (Play, Pitch, Env, Filter, Repeat, Grain) and new start settings (Quant 100 %,
+  Mode Lock, Bars 1); approved mockup `design/ui-27-mockup.html`.
 - **Verified in Live:** 16a (drop, slicing, playback, buttons, Allow, Lock, Store/recall, Slide, Mutate, two Wanderers
   side by side, saving and reopening a set), 22a (narrower layout) and 23a (fold tab: panel hides, the right part slides
   left, device narrows).
 - **Not yet tested in Live:** 16b (Solo, Undo, Mix view, Limit slider), 18a (Mute under the waveform), 18b (RANDOM panel,
-  Clear all under Drop), 25a (per-file Stereo in Mix, name fit, weight bars). Very long sessions (hours).
+  Clear all under Drop), 25a (per-file Stereo in Mix, name fit, weight bars), 27a (section switches, new start settings).
+  Very long sessions (hours).
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`, scales), `types.h` (slice table,
@@ -33,7 +36,7 @@ that hides the per-file settings panel and shortens the device.
 - `tools/tests/` (`harness.h` fake host, stores and audio; `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test
   engine_test.cpp -lpthread`; `./engine_test <group>` runs one (e.g. `stores`, `randgroups`, `stereo`), none runs all.
 - `design/`: approved mockups: `ui-mockup.dc.html` (base), `ui-16b-` (Solo, Undo, Mix, Limit), `ui-18b-` (RANDOM panel),
-  `ui-19-` (22a layout), `ui-25a-` (Mix stereo, name fit). The 23a fold tab is not drawn (a 14 px strip, `<` / `>`).
+  `ui-19-` (22a layout), `ui-25a-` (Mix stereo, name fit), `ui-27-` (section switches, start settings). The 23a fold tab is not drawn (a 14 px strip, `<` / `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
   Outlet 2 → every view and `[route fstate cleararm gset relink undo]`.
 - Saving: outlet 3 → `[route getstate st0 … st8]`; `getstate` bangs all 9 `[pattr st<k>]`, `st<k> <numbers>` sets
@@ -42,7 +45,7 @@ that hides the per-file settings panel and shortens the device.
 
 ## Parameters
 Per file: tabs clock, slice, play, pitch, env, filter, repeat, grain, detect (`PDEF`; page layout `PAGES` in
-`wanderer.page.js`), plus the Mix values VOL and MSTEREO. Global Live parameters: Quant, Density, Length, Quant To,
+`wanderer.page.js`), the Mix values VOL and MSTEREO, and the section switches SWPLAY / SWPITCH / SWENV / SWFILTER / SWREPEAT / SWGRAIN. Global Live parameters: Quant, Density, Length, Quant To,
 Lock Mode, Lock Bars, Macro, Chaos, Mutate, Pitch, Scale, Allow Trip/Dot/Pitch/Rev/Buzz/Rep, Random all / Sound /
 Rhythm, Random / Sound / Rhythm Depth, Clear all, Undo, Slide, Store, Clear Slot, Detect Sens / Min Len / Method, Even,
 Comp, Stereo, Volume, Limiter (0–100, default 10), Drop (file, invisible 2), Page Folded (0/1, invisible 1), State and
@@ -79,6 +82,16 @@ Mem 1–8 (hidden blobs, Stored Only, no initial value).
   `Player::renderFile` on the file's summed output, after per-hit pan (mid/side, smoothed like Mute): 0 = mono and
   centred, which per-hit Pan and Env → Width can't undo. No range; Random and Macro never touch it; saved with the set
   and in slots, restored by Undo, reset by Init.
+- Section switches (27a): per file, last in `PDEF` (tab "sw", TOGGLE, default 1) so older sets open with everything on.
+  Off = that section's sound processing is bypassed in `Player::trigger` (values stay stored): Play start 0 / full length /
+  no reverse / no loop; Pitch no transposition, envelope or glide; Env neutral attack, decay, gate, pan, width (Volume stays);
+  Filter bypassed; Repeat no bursts; Grain Tape engine. `randomizeTabs` masks off sections out (`offTabs`), so no Random
+  button touches them and the switches are never rolled; "Random <tab>" does nothing on an off tab. Saved in the state and
+  in memory slots, restored by Undo, reset to on by Init, Clear and Clear all. The switches take no random draw in the
+  player (`sl < 0.5 ? A : B`), so existing random streams and the click test stay as they were. Page view
+  (`wanderer.page.js`): a square on each switchable tab (`SWITCH`), dimmed dials when off, tab column 50 px.
+- Start settings (27a): Quant 100 %, Mode Lock, Lock Bars 1 are the Live parameter initial values (`build_device.py`) and
+  what Clear all sets (`clearAllPress`); `lockBars` starts at 1. Saved sets keep what they stored.
 - Weight bars follow the "wave" message's Weighted flag, so every path that can change the slice order calls
   `sendWave()`: `setValue(SMODE)`, `randomizeTabs`, `recall`, `undo`.
 - Waveform header names are cut with "…" (`fit` in `wanderer.wave.js`) so they end before the values on the right.
@@ -90,7 +103,7 @@ Mem 1–8 (hidden blobs, Stored Only, no initial value).
   ±25 %; Rep off = no bursts, no Loop (settings kept).
 - Fades S-shaped (≥ 3 ms attack, 4 ms release, 5 ms cut); resonance fades out above ~10 kHz.
 - Hits = plain + brightened energy (hats on kick tails); Notes = log spectral flux + local median.
-- UI: section panels only (`background 1`, first in the box list). Cells: Files and Detect 44 px, Groove/Shape 36
+- UI: section panels only (`background 1`, first in the box list). Page tab column 50 px (`TABW`, room for the switch squares). Cells: Files and Detect 44 px, Groove/Shape 36
   (`MC`), Out and Memory 34 (`OC`, padding 4), Random 38 + 34: as narrow as Live's labels allow. Random has its own
   87 px panel (Groove/Shape has no height for it). Clear all sits on the strip line under Drop. Groove: three
   full-width selector rows. Shape: Pitch under Macro, Scale and Allow (3x2) on the right. Out: Limit box on top of the
@@ -120,7 +133,10 @@ Mem 1–8 (hidden blobs, Stored Only, no initial value).
   `depth[1]`, which no control sets, so it is always 100 %. Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test, in one session, newest first: 25a (Mix: a file's stereo cell at 0 = mono, 200 = wider, double-click = 100 %,
+Live test, in one session, newest first: 27a (a fresh device starts at Quant 100 %, Lock, Bars 1; the squares on the Play / Pitch /
+Env / Filter / Repeat / Grain tabs: off = hollow square, dimmed dials, the sound loses that section (kick with Filter off stays
+unfiltered), Random All / Sound / Rhythm / file never changes an off section, save and reopen, memory slots, Undo, Init / Clear
+turn them on; the page panel is 14 px wider and fold still works); 25a (Mix: a file's stereo cell at 0 = mono, 200 = wider, double-click = 100 %,
 header shows "dB · %"; a long name ends in "…" before the values; Random until the order leaves Weighted: the violet
 bars go; save, reopen: stereo values come back); 18b RANDOM panel (All / Sound / Rhythm each change only their part,
 low depth = a nudge, Undo after each; Clear all under Drop asks twice); 18a Mute (press twice = sound back); 16b Solo

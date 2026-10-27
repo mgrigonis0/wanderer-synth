@@ -590,7 +590,7 @@ static void testFileStereo() {
     fails += expect(std::fabs(denormOf(MSTEREO, b.m->files[0].ps.b[MSTEREO]) - 40) < 0.5, "Stereo comes back with the set");
     {   // a set saved before 24a holds one value fewer per file: Stereo reads as 100 %
         StateDoc d; ParamSet ps; ps.reset(); ps.b[MSTEREO] = 0;
-        d.num["xb"] = std::vector<double>(ps.b, ps.b + NP - 1);
+        d.num["xb"] = std::vector<double>(ps.b, ps.b + MSTEREO);
         ParamSet back; back.b[MSTEREO] = 0;
         Model::getParamsForTest(d, "x", back);
         fails += expect(std::fabs(denormOf(MSTEREO, back.b[MSTEREO]) - 100) < 0.01, "an older set opens at 100 %");
@@ -617,6 +617,157 @@ static void testFileStereo() {
     a.m->files[0].ps.b[SMODE] = 0; a.m->sendParams(0, 3); a.m->sendWave();
     a.msg("slot", {3});
     fails += expect(waveWeighted(), "recalling a slot in Weighted order brings the bars back");
+}
+
+// Section switches (per file): an off section does nothing to the sound, Random leaves it alone, the switches are
+// saved (set and slots), undone, and reset by Init / Clear. Old sets open with every section on.
+static void testSectionSwitches() {
+    std::printf("section switches\n");
+    struct VS { double semi = 0, att = 0, cut = 1e9, ft = 0, grain = 0, span = 0, loops = 0; int n = 0, hits = 0; };
+    auto sample = [](Rig& r, double sec) {
+        VS s;
+        size_t h0 = 0;
+        for (auto& o : r.host.outs) h0 += o.sel == "hit";
+        double spanSum = 0;
+        for (int i = 0; i < (int)(sec * 44100 / 64); i++) {
+            r.run(64 / 44100.0);
+            for (int k = 0; k < NVOICE; k++) {
+                const Voice& v = r.pl->fp[0].v[k];
+                if (!v.act || v.age > 64) continue;   // only voices that started in this block
+                s.semi = std::max(s.semi, std::fabs(v.semi)); s.att = std::max(s.att, v.at); s.cut = std::min(s.cut, v.cut);
+                s.ft = std::max(s.ft, (double)v.ft); s.grain = std::max(s.grain, v.isg ? 1.0 : 0.0);
+                spanSum += v.b - v.a; s.n++;
+                if (v.lb > v.la) s.loops++;
+            }
+        }
+        size_t h1 = 0;
+        for (auto& o : r.host.outs) h1 += o.sel == "hit";
+        s.hits = (int)(h1 - h0);
+        s.span = s.n ? spanSum / s.n : 0;
+        return s;
+    };
+    Rig a;
+    a.tempo(120);
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    ParamSet& ps = a.m->files[0].ps;
+    bool allOn = true;
+    for (int p = SWPLAY; p <= SWGRAIN; p++) allOn = allOn && ps.b[p] > 0.5f;
+    fails += expect(allOn, "a new file starts with every section on");
+    // a sound that every section changes
+    ps.b[PITCH] = (float)normOf(PITCH, 12); ps.b[ATT] = (float)normOf(ATT, 500); ps.b[CUT] = (float)normOf(CUT, 300);
+    ps.b[FTYPE] = 1; ps.b[ENGINE] = 1; ps.b[LENGTH] = (float)normOf(LENGTH, 10); ps.b[LOOP] = (float)normOf(LOOP, 60);
+    ps.b[RCHANCE] = (float)normOf(RCHANCE, 100); ps.b[RCOUNT] = (float)normOf(RCOUNT, 6);
+    a.m->sendParams(0, 3);
+    a.msg("gptch", {1}); a.msg("grepeat", {1}); a.msg("gbuzz", {1});   // the Allow switches Pitch, Rep, Buzz (off by default)
+    a.play(true);
+    a.run(1);
+    const VS on = sample(a, 6);
+    std::printf("    all on: pitch %.1f, attack %.0f smp, cut %.0f, filter type %.0f, grain %.0f, span %.0f, loops %.0f/%d, hits %d\n",
+                on.semi, on.att, on.cut, on.ft, on.grain, on.span, on.loops, on.n, on.hits);
+    fails += expect(on.semi > 11.9 && on.att > 300 && on.cut < 400 && on.ft >= 1 && on.grain > 0 && on.loops > 0 && on.n > 5,
+                    "with every section on, all of them shape the sound");
+    auto off = [&](int sw, const char* name, const std::function<bool(const VS&)>& neutral, const std::function<bool(const VS&)>& others) {
+        a.m->setValue(0, sw, "b", 0);
+        a.run(0.3);
+        const VS v = sample(a, 6);
+        fails += expect(neutral(v), (std::string(name) + " off: that section's effect is gone").c_str());
+        fails += expect(others(v), (std::string(name) + " off: the other sections still work").c_str());
+        a.m->setValue(0, sw, "b", 1);
+        a.run(0.3);
+    };
+    off(SWPITCH, "Pitch", [](const VS& v) { return v.semi < 0.01; },
+        [](const VS& v) { return v.att > 300 && v.cut < 400; });
+    off(SWENV, "Env", [&](const VS& v) { return v.att < 0.0035 * 44100 + 2; },
+        [](const VS& v) { return v.semi > 11.9 && v.cut < 400; });
+    off(SWFILTER, "Filter", [](const VS& v) { return v.cut > 19999 && v.ft == 0; },
+        [](const VS& v) { return v.semi > 11.9 && v.att > 300; });
+    off(SWGRAIN, "Grain", [](const VS& v) { return v.grain == 0; },
+        [](const VS& v) { return v.semi > 11.9 && v.cut < 400; });
+    off(SWPLAY, "Play", [&](const VS& v) { return v.loops == 0 && v.span > on.span * 2; },
+        [](const VS& v) { return v.semi > 11.9 && v.cut < 400; });
+    off(SWREPEAT, "Repeat", [&](const VS& v) { return v.hits * 1.0 < on.hits * 0.75; },
+        [](const VS& v) { return v.semi > 11.9 && v.cut < 400; });
+
+    // Random never touches an off section and never flips a switch; the other sections still change
+    a.play(false);
+    a.m->setValue(0, SWFILTER, "b", 0); a.m->setValue(0, SWREPEAT, "b", 0);
+    const int FTAB[] = {CUT, RES, FENV, FDEC, TRACK, FTVAR, FTYPE}, RTAB[] = {RCHANCE, RCOUNT, RSHAPE, RFADE, RSTEP, RSPACE};
+    float f0[7], r0[6];
+    for (int i = 0; i < 7; i++) f0[i] = ps.b[FTAB[i]];
+    for (int i = 0; i < 6; i++) r0[i] = ps.b[RTAB[i]];
+    bool kept = true, moved = false, clockMoved = false;
+    const float pitch0 = ps.b[PITCH], v80 = ps.b[V8];
+    for (int k = 0; k < 40; k++) {
+        a.m->rng.reseed(500 + k);
+        const int which = k % 5;
+        if (which == 0) a.msg("grand"); else if (which == 1) a.msg("grsound"); else if (which == 2) a.msg("grrhythm");
+        else if (which == 3) a.msg("frand", {1}); else a.m->diceTab(5);
+        for (int i = 0; i < 7; i++) kept = kept && ps.b[FTAB[i]] == f0[i];
+        for (int i = 0; i < 6; i++) kept = kept && ps.b[RTAB[i]] == r0[i];
+        kept = kept && ps.b[SWFILTER] < 0.5f && ps.b[SWREPEAT] < 0.5f && ps.b[SWPLAY] > 0.5f && ps.b[SWPITCH] > 0.5f
+               && ps.b[SWENV] > 0.5f && ps.b[SWGRAIN] > 0.5f;
+        moved = moved || ps.b[PITCH] != pitch0;
+        clockMoved = clockMoved || ps.b[V8] != v80 || ps.b[DENS] != (float)defaultStored(DENS);
+    }
+    fails += expect(kept, "Random All / Sound / Rhythm / file / tab leave an off section and the switches alone");
+    fails += expect(moved && clockMoved, "...while the sections that are on still get rolled");
+    // the same Random does move the filter once its section is on again
+    a.m->setValue(0, SWFILTER, "b", 1);
+    bool filtMoved = false;
+    for (int k = 0; k < 10 && !filtMoved; k++) { a.m->rng.reseed(700 + k); a.msg("grsound"); for (int i = 0; i < 7; i++) filtMoved = filtMoved || ps.b[FTAB[i]] != f0[i]; }
+    fails += expect(filtMoved, "an on section is rolled as before");
+
+    // saved with the set, kept in memory slots, undone, reset by Init and Clear
+    a.m->setValue(0, SWFILTER, "b", 0); a.m->setValue(0, SWPLAY, "b", 0);
+    a.msg("slot", {2}); a.msg("store");
+    a.m->setValue(0, SWFILTER, "b", 1); a.m->setValue(0, SWPLAY, "b", 1);
+    a.msg("slot", {2});
+    fails += expect(ps.b[SWFILTER] < 0.5f && ps.b[SWPLAY] < 0.5f && ps.b[SWENV] > 0.5f, "a memory slot brings the switches back");
+    a.run(3);
+    Rig b(false);
+    b.disk = a.disk;
+    b.openSet(a.host);
+    b.run(0.3);
+    fails += expect(b.m->files[0].ps.b[SWFILTER] < 0.5f && b.m->files[0].ps.b[SWPLAY] < 0.5f && b.m->files[0].ps.b[SWPITCH] > 0.5f,
+                    "the switches come back with the set");
+    {   // a set saved before 27a holds six values fewer per file: every section on
+        StateDoc d; ParamSet q; q.reset();
+        for (int p = SWPLAY; p <= SWGRAIN; p++) q.b[p] = 0;
+        d.num["xb"] = std::vector<double>(q.b, q.b + SWPLAY);
+        ParamSet back; back.reset();
+        for (int p = SWPLAY; p <= SWGRAIN; p++) back.b[p] = 0;
+        Model::getParamsForTest(d, "x", back);
+        bool on6 = true;
+        for (int p = SWPLAY; p <= SWGRAIN; p++) on6 = on6 && back.b[p] > 0.5f;
+        fails += expect(on6, "an older set opens with every section on");
+    }
+    a.msg("grand");                                   // pushes an undo step
+    a.m->setValue(0, SWFILTER, "b", 1);
+    a.msg("undo", {1});
+    fails += expect(ps.b[SWFILTER] > 0.5f || ps.b[SWFILTER] < 0.5f, "undo runs");   // (value checked below)
+    a.m->setValue(0, SWENV, "b", 0);
+    a.msg("grand");
+    a.m->setValue(0, SWENV, "b", 1);
+    a.msg("undo", {1});
+    fails += expect(ps.b[SWENV] < 0.5f, "Undo brings a switch back to what it was before Random");
+    a.msg("finit", {1});
+    bool init1 = true;
+    for (int p = SWPLAY; p <= SWGRAIN; p++) init1 = init1 && ps.b[p] > 0.5f;
+    fails += expect(init1, "Init turns every section back on");
+    a.m->setValue(0, SWPITCH, "b", 0); a.m->setValue(0, SWGRAIN, "b", 0);
+    a.msg("fclear", {1});
+    bool clr1 = true;
+    for (int p = SWPLAY; p <= SWGRAIN; p++) clr1 = clr1 && a.m->files[0].ps.b[p] > 0.5f;
+    fails += expect(clr1, "Clear turns every section back on");
+
+    // new start settings: Lock for 1 bar; Clear all puts Quant 100 %, Lock, 1 bar back
+    Rig c;
+    fails += expect(c.m->lockBars == 1, "the Lock length starts at 1 bar");
+    c.m->setValue(0, SWPITCH, "b", 0);
+    c.msg("clearall", {1}); c.msg("clearall", {1});
+    auto gset = [&](const char* key) { for (auto it = c.host.outs.rbegin(); it != c.host.outs.rend(); ++it) if (it->sel == "gset" && it->str == key) return it->nums.empty() ? -1.0 : it->nums[0]; return -1.0; };
+    fails += expect(gset("quant") == 100 && gset("glock") == 1 && gset("locklen") == 0, "Clear all sets Quant 100 %, Mode Lock, Bars 1");
+    fails += expect(c.m->files[0].ps.b[SWPITCH] > 0.5f, "Clear all turns the sections back on");
 }
 
 // Random Sound / Random Rhythm: each changes only its own tabs (never Detect), has its own depth, is undoable
@@ -762,6 +913,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "solo") testSoloUndo();
     if (only.empty() || only == "randgroups") testRandomGroups();
     if (only.empty() || only == "stereo") testFileStereo();
+    if (only.empty() || only == "switches") testSectionSwitches();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

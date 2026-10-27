@@ -30,8 +30,11 @@ var P = { dens: 0, cont: 1, swing: 2, spread: 3, wstr: 4, start: 5, length: 6, r
     glide: 12, att: 13, dec: 14, gate: 15, vol: 16, pan: 17, width: 18, cut: 19, res: 20, fenv: 21, fdec: 22, track: 23,
     rchance: 24, rcount: 25, rshape: 26, rfade: 27, rstep: 28, gsize: 29, gdens: 30, scan: 31, gjit: 32, gspread: 33,
     ftvar: 34, sens: 35, minlen: 36, v1: 37, v2: 38, v4: 39, v8: 40, v16: 41, v32: 42, trip: 43, dot: 44, derived: 45,
-    smode: 46, engine: 47, ftype: 48, rspace: 49, method: 50 };
-var NK = 34, NP = 52;
+    smode: 46, engine: 47, ftype: 48, rspace: 49, method: 50, mstereo: 51,
+    swplay: 52, swpitch: 53, swenv: 54, swfilter: 55, swrepeat: 56, swgrain: 57 };
+var NK = 34, NP = 58;
+// the section switch of each tab (Clock, Slice and Detect have none): off = that section does nothing to the sound
+var SWITCH = { play: P.swplay, pitch: P.swpitch, env: P.swenv, filter: P.swfilter, repeat: P.swrepeat, grain: P.swgrain };
 // knob ranges: [lo, hi, exponent, default, label, unit]
 var K = {};
 K[P.dens] = [0, 100, 1, 50, "Density", "%"];      K[P.cont] = [-100, 100, 1, 0, "Contour", "+"];
@@ -76,7 +79,7 @@ var PAGES = {
 };
 
 // geometry (1x): tabs column, then 4 cells
-var TABW = 36, GAP = 4, CELL = 40, CGAP = 3, HEAD = 14, ROWH = 56, STRIP = 15;
+var TABW = 50, GAP = 4, CELL = 40, CGAP = 3, HEAD = 14, ROWH = 56, STRIP = 15;
 var cur = 0, depth = 100;
 var B = [], R = [], M = [];
 for (var i = 0; i < NP; i++) { B[i] = 0; }
@@ -130,15 +133,24 @@ function paint() {
     var th = (h - 8 * 3) / 9;
     for (var i = 0; i < 9; i++) {
         var y = i * (th + 3), on = i === cur, c = TABS[i][2];
+        var sw = SWITCH[TABS[i][0]], swon = sw === undefined ? true : B[sw] > 0.5;
         col(on ? c : BTN); rrect(0, y, TABW, th, 3); mgraphics.fill();
-        text(TABS[i][1], 5, y + th / 2 + 3.5, 9, on ? [0.08, 0.08, 0.08] : c);
+        text(TABS[i][1], 4, y + th / 2 + 3.5, 9, on ? [0.08, 0.08, 0.08] : c, swon || on ? 1 : 0.45);
         hot.push({ x: 0, y: y, w: TABW, h: th, kind: "tab", i: i });
+        if (sw !== undefined) {   // the section switch: a filled square = on, an outline = off
+            var qs = 7.5, qx = TABW - 4 - qs, qy = y + (th - qs) / 2, qc = on ? [0.08, 0.08, 0.08] : c;
+            if (swon) { col(qc); rrect(qx, qy, qs, qs, 1.5); mgraphics.fill(); }
+            else { col(qc, on ? 1 : 0.7); mgraphics.set_line_width(1.2); rrect(qx + 0.6, qy + 0.6, qs - 1.2, qs - 1.2, 1.5); mgraphics.stroke(); }
+            hot.push({ x: TABW - 16, y: y, w: 16, h: th, kind: "sw", p: sw });
+        }
     }
     var x0 = TABW + GAP;
     // colour line beside the page, header
     col(tc, 0.7); rrect(x0, 0, 2, h, 1); mgraphics.fill();
     var px = x0 + 6, pw = w - px;
     text(TABS[cur][1].toUpperCase(), px, 10, 9.5, tc);
+    var cursw = SWITCH[TABS[cur][0]], curoff = cursw !== undefined && B[cursw] < 0.5;
+    if (cursw !== undefined) text(curoff ? "OFF · bypassed" : "ON", px, 10, 7.5, curoff ? DIM : tc, 1, "r", pw);
     col(tc, 0.55); rrect(px, HEAD - 3, pw, 2, 1); mgraphics.fill();
     // the two rows
     var rows = PAGES[TABS[cur][0]];
@@ -169,6 +181,8 @@ function paint() {
         text(Math.round(depth) + "%", bx, sy + 10, 7, [0.08, 0.08, 0.08], depth > 30 ? 1 : 0, "c", bw2);
         hot.push({ x: bx, y: sy, w: bw2, h: STRIP, kind: "depth" });
     }
+    // a switched-off section: its dials stay editable (set them up in advance) but are dimmed
+    if (curoff) { col(BG, 0.62); mgraphics.rectangle(px - 2, HEAD, pw + 2, h - HEAD); mgraphics.fill(); }
 }
 
 function drawDial(p, x, y, c) {
@@ -234,6 +248,7 @@ function onclick(x, y, but, cmd, shift) {
     drag = null;
     if (!h) return;
     if (h.kind === "tab") { cur = h.i; outlet(0, "tab", cur); mgraphics.redraw(); return; }
+    if (h.kind === "sw") { var sv = B[h.p] > 0.5 ? 0 : 1; B[h.p] = sv; outlet(0, "set", h.p, "b", sv); mgraphics.redraw(); return; }
     if (h.kind === "rnd") { outlet(0, "rndtab", 1); return; }
     if (h.kind === "depth") { drag = { kind: "depth", x0: x, v0: depth, bx: h.x, bw: h.w }; setDepthAt(x, h); return; }
     if (h.kind === "tog") { var nv = B[h.p] > 0.5 ? 0 : 1; B[h.p] = nv; outlet(0, "set", h.p, "b", nv); mgraphics.redraw(); return; }
