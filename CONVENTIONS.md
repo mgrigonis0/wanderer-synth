@@ -23,6 +23,7 @@ Stable rules for every device in this repo. Device-specific state lives in `devi
 ## Naming and isolation
 
 - Every buffer, dict, send/receive, Global and named object that is shared inside a device starts with `---` (Live replaces it with a per-device id). Nothing device-wide may use a fixed name: duplicate devices must never crosstalk.
+  The one exception, on purpose: the Drumgen ↔ Wanderer bus `drumgen_wanderer_bus` is shared by every Drumgen and Wanderer in Live; every message on it names its sender and target by device id (each device's `---` prefix, compared as text).
 - UI → `prepend <name>` → one receiver per role (e.g. `---brain`).
 
 ## Threads (C++ engines)

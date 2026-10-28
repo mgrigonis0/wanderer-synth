@@ -1055,6 +1055,120 @@ static void testGlobalFilter() {
     fails += expect(all, "Clear all turns every slot back on");
 }
 
+// ---- the Drumgen bus ----
+static void busSend(Rig& r, const std::vector<std::string>& words) {
+    std::vector<Model::Atom> a;
+    for (const std::string& w : words) { Model::Atom x; x.num = false; x.s = w; a.push_back(x); }
+    r.m->message("bus", a);
+}
+static std::vector<std::string> busLine(const Out& o) {
+    std::vector<std::string> w = o.words;
+    for (double v : o.nums) { char b[32]; std::snprintf(b, sizeof b, "%g", v); w.push_back(b); }
+    return w;
+}
+static std::vector<std::vector<std::string>> busOuts(Rig& r, size_t from = 0) {
+    std::vector<std::vector<std::string>> v;
+    for (size_t i = from; i < r.host.outs.size(); i++) if (r.host.outs[i].sel == "bus") v.push_back(busLine(r.host.outs[i]));
+    return v;
+}
+static std::string joined(const std::vector<std::string>& w) {
+    std::string s;
+    for (size_t i = 0; i < w.size(); i++) s += (i ? " " : "") + w[i];
+    return s;
+}
+
+static void testBus() {
+    std::printf("Drumgen bus\n");
+    {   // here: once the device has loaded, on every who, when the track is renamed
+        Rig a;
+        a.run(0.1);
+        auto o = busOuts(a);
+        fails += expect(o.size() == 1 && joined(o[0]) == "here 012", "a new device says here once it has loaded");
+        size_t k = a.host.outs.size();
+        { Model::Atom x; x.num = false; x.s = "Drums"; a.m->message("trackname", {x}); }
+        o = busOuts(a, k);
+        fails += expect(o.size() == 1 && joined(o[0]) == "here 012 Drums", "...again with the new name when the track is renamed");
+        k = a.host.outs.size();
+        { Model::Atom x; x.num = false; x.s = "Drums"; a.m->message("trackname", {x}); }
+        fails += expect(busOuts(a, k).empty(), "...not when the name stays the same");
+        k = a.host.outs.size();
+        busSend(a, {"who", "077"});
+        busSend(a, {"who", "078"});
+        o = busOuts(a, k);
+        fails += expect(o.size() == 2 && joined(o[0]) == "here 012 Drums" && joined(o[1]) == "here 012 Drums", "...and on every who");
+        k = a.host.outs.size();
+        busSend(a, {"here", "013", "Bass"}); busSend(a, {"bye", "013"}); busSend(a, {"loaded", "077", "013", "1", "0"});
+        a.run(0.1);
+        fails += expect(busOuts(a, k).empty(), "here / bye / loaded from the bus are ignored");
+    }
+    {   // a set opening: here only after it has loaded; loads while it loads are refused
+        Rig b;
+        b.load(0, "/k.wav", drumLoop(120, 1, nullptr));
+        b.run(3);
+        b.m->save();
+        Rig c(false);
+        c.disk = b.disk;
+        c.disk["/s.wav"] = drumLoop(120, 1, nullptr);
+        c.openSet(b.host);
+        c.run(0.1);
+        fails += expect(busOuts(c).empty(), "an opening set says nothing yet");
+        busSend(c, {"load", "012", "077", "1", "/s.wav"});
+        auto o = busOuts(c);
+        fails += expect(o.size() == 1 && joined(o[0]) == "loaded 077 012 0 1", "a load while the set loads: nothing loaded, all skipped");
+        fails += expect(c.m->files[1].state == F_EMPTY, "...and no slot changed");
+        c.run(2);
+        o = busOuts(c);
+        fails += expect(o.size() == 2 && joined(o[1]) == "here 012", "here once the set has loaded");
+        fails += expect(c.m->files[0].state == F_READY && c.m->files[1].state == F_EMPTY, "the set's own file is back, nothing else");
+        Rig d(false);   // not even asked for its state yet
+        busSend(d, {"load", "012", "077", "2", "/a.wav", "/b.wav"});
+        o = busOuts(d);
+        fails += expect(o.size() == 1 && joined(o[0]) == "loaded 077 012 0 2", "a device that hasn't loaded refuses too");
+    }
+    {   // load: into the empty slots in order, never over a file
+        Rig e;
+        e.tempo(120);
+        e.load(0, "/one.wav", drumLoop(120, 1, nullptr));
+        e.load(2, "/three.wav", drumLoop(120, 1, nullptr, 3));
+        const std::string p1 = "/Users/me/Drumgen Out/kick 01.wav", p2 = "/Users/me/Drumgen Out/snare.wav", p3 = "/Users/me/Drumgen Out/hat.wav";
+        e.disk[p1] = drumLoop(120, 1, nullptr, 11); e.disk[p2] = drumLoop(120, 1, nullptr, 12); e.disk[p3] = drumLoop(120, 1, nullptr, 13);
+        e.m->select(2);
+        size_t k = e.host.outs.size();
+        busSend(e, {"load", "012", "077", "3", p1, p2, p3});
+        e.run(0.5);
+        auto o = busOuts(e, k);
+        fails += expect(!o.empty() && joined(o[0]) == "loaded 077 012 3 0", "the answer: 3 loaded, 0 skipped");
+        fails += expect(e.m->files[1].path == p1 && e.m->files[3].path == p2 && e.m->files[4].path == p3,
+                        "the files go into the first empty slots, in order (a path with spaces is one file)");
+        fails += expect(e.m->files[0].path == "/one.wav" && e.m->files[2].path == "/three.wav", "slots holding a file are never replaced");
+        fails += expect(e.m->files[1].state == F_READY && e.m->files[3].state == F_READY && e.m->files[4].state == F_READY, "...and they load and slice");
+        fails += expect(e.host.holder.count(1) && e.host.holder[1] == p1, "...and are kept in the set like a dropped file");
+        // full: the rest is skipped
+        for (int f = 5; f < NF - 1; f++) e.load(f, "/fill" + std::to_string(f) + ".wav", drumLoop(120, 1, nullptr, 20 + f));
+        k = e.host.outs.size();
+        e.disk["/x1.wav"] = drumLoop(120, 1, nullptr); e.disk["/x2.wav"] = drumLoop(120, 1, nullptr);
+        busSend(e, {"load", "012", "077", "3", "/x1.wav", "/x2.wav", "/x1.wav"});
+        o = busOuts(e, k);
+        fails += expect(!o.empty() && joined(o[0]) == "loaded 077 012 1 2", "one empty slot left: 1 loaded, 2 skipped");
+        fails += expect(e.m->files[NF - 1].path == "/x1.wav", "...into the last empty slot");
+        k = e.host.outs.size();
+        busSend(e, {"load", "012", "077", "1", "/x2.wav"});
+        o = busOuts(e, k);
+        fails += expect(!o.empty() && joined(o[0]) == "loaded 077 012 0 1", "full: everything skipped");
+        // other ids
+        Rig g;
+        g.disk["/y.wav"] = drumLoop(120, 1, nullptr);
+        g.run(0.1);   // its own "here" first
+        k = g.host.outs.size();
+        busSend(g, {"load", "013", "077", "1", "/y.wav"});
+        busSend(g, {"load", "12", "077", "1", "/y.wav"});   // ids are text: "12" is not "012"
+        g.run(0.3);
+        bool none = true;
+        for (int f = 0; f < NF; f++) none = none && g.m->files[f].state == F_EMPTY;
+        fails += expect(none && busOuts(g, k).empty(), "a load for another Wanderer is ignored (no files, no answer)");
+    }
+}
+
 int main(int argc, char** argv) {
     std::string only = argc > 1 ? argv[1] : "";
     if (only.empty() || only == "detect") testDetection();
@@ -1074,6 +1188,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "switches") testSectionSwitches();
     if (only.empty() || only == "lockfix") testLockFixes();
     if (only.empty() || only == "gfilter") testGlobalFilter();
+    if (only.empty() || only == "bus") testBus();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

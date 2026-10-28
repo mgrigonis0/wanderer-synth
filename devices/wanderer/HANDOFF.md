@@ -11,9 +11,20 @@ a Mix view (Volume, Stereo, M / S per file), an output chain (Even, Comp, Stereo
 that hides the per-file settings panel and shortens the device.
 
 ## Current state
-- Build **2026-10-27d** (Max window: `wanderer~ 2026-10-27d (engine) ready`, `wanderer: patch 2026-10-27d`).
+- Build **2026-10-28a** (Max window: `wanderer~ 2026-10-28a (engine) ready`, `wanderer: patch 2026-10-28a`).
   Offline tests all pass, 0 warnings. Device 169 px tall: 1231 px wide as dragged in (slot panel folded), 1292 px with
   everything open, 985 px with both folds folded.
+  28a: **Drumgen bus** (no UI change). Max name `drumgen_wanderer_bus`, shared by every Drumgen and Wanderer on purpose
+  (CONVENTIONS exception); ids = each device's `---` prefix (wanderer~ already keeps it), compared as text. Patch:
+  `[r drumgen_wanderer_bus] -> [prepend bus] -> wanderer~` (the prepend keeps the bus apart from wanderer~'s own
+  messages: "loaded <slot>" is a buffer~ report); outlet 2 -> `[route bus] -> [s drumgen_wanderer_bus]`; track name
+  from `live.path` "this_device canonical_parent" + `live.observer` "name" -> `prepend trackname`. Engine
+  (`Model::busMessage`, `trackNamed`, `settling()`): `who` -> `here <id> <track name>`; also sent once loading finished
+  (restored and the 1.5 s new-device window over, i.e. when loads are taken) and when the track is renamed; `load <id>
+  <drumgen id> <n> <paths>`: only for our id; while the set loads -> `loaded <dg> <id> 0 <n>`; else each path into the
+  first EMPTY slot exactly like a drop (`loadDropped`: fresh slicing, Live file holder), never over a file, full =
+  skipped; answer `loaded <dg> <id> <loaded> <skipped>`; selection unchanged. `bye <id>` is sent by `wnd_free` straight
+  to the bus symbol's receivers. Paths go through the same `resolve_path` as drops. Tests: group `bus`.
   27d (approved mockups `design/ui-28-mockup.html` for the fold-out idea, `ui-28b-` for Groove; the user then asked for
   the slot panel as just 16 buttons in two columns like Files, no All / None, no Filter bar there):
   live **Filter** knob in Groove (4th column, Groove 153 px; global `gfilter` -100..100, `G_GFILT`, applied at control
@@ -154,7 +165,10 @@ Mem 1–8 (hidden blobs, Stored Only, no initial value).
 ## Next step
 Note: Random's own filter ranges stay as they were (LP ~3.3-20 kHz, HP ~87 Hz-1.5 kHz, BP ~0.56-3.9 kHz, resonance
 0-40 %, env +-20 %); the user wanted a live control instead, which is the Groove Filter knob.
-Live test, in one session, newest first: 27d (Groove Filter knob: a low-passed file goes darker turning right, opens
+Live test, in one session, newest first: 28a (needs Drumgen: its "who" gets "here <id> <track name>"; rename the
+track: a new "here"; Drumgen's load fills empty slots only, answer counts right, a full Wanderer skips; reopening a set:
+no load taken in the first ~1.5 s; deleting the device sends "bye" — Live may keep a deleted device alive for its undo,
+then "bye" comes later or not at all); 27d (Groove Filter knob: a low-passed file goes darker turning right, opens
 turning left, a file with Filter switched off doesn't change; the slot tab opens / folds the 16 buttons and the device
 width follows, together with the page fold too; switch the kick's slot off: Random All / Sound / Rhythm leave it alone,
 the tab turns blue when folded; save and reopen; Clear all); 27c (drag a file into a fresh device: it plays a locked loop; Random clock on a

@@ -10,6 +10,10 @@
 //   files/flocks/fmutes/sel/fstate, wave/wstarts/wen/ww, tab/pb/pr/pm/pv, slots, misc, status, hit, meter,
 //   cleararm, gset <name> <value>, relink
 // 3 the stores (Saving in the Live set): getstate (bang every store), st<k> <numbers> (put this list into store k)
+// The Drumgen bus (Max name "drumgen_wanderer_bus", shared by every Drumgen and Wanderer on purpose):
+//   in  "bus <message>" ([r drumgen_wanderer_bus] -> [prepend bus]): who / load, see Model::busMessage
+//   out "bus here|loaded ..." on outlet 2 -> [route bus] -> [s drumgen_wanderer_bus]; "bye <id>" straight to the
+//   receivers when the object is freed. Our id is the prefix below (what Live put in place of "---").
 #include "ext.h"
 #include "ext_obex.h"
 #include "ext_buffer.h"
@@ -120,7 +124,9 @@ void Glue::ui(const Out& o) {
     a.reserve(o.nums.size() + 1);
     t_atom t;
     if (o.sel == "gset") { atom_setsym(&t, gensym(o.str.c_str())); a.push_back(t); }
-    for (double v : o.nums) { atom_setfloat(&t, v); a.push_back(t); }
+    for (const std::string& w : o.words) { atom_setsym(&t, gensym(w.c_str())); a.push_back(t); }   // ids stay text ("012")
+    const bool counts = o.sel == "bus";
+    for (double v : o.nums) { if (counts) atom_setlong(&t, (t_atom_long)v); else atom_setfloat(&t, v); a.push_back(t); }
     if (o.sel != "gset" && !o.str.empty()) { atom_setsym(&t, gensym(o.str.c_str())); a.push_back(t); }
     outlet_anything(x->infoOut, gensym(o.sel.c_str()), (short)a.size(), a.data());
 }
@@ -330,6 +336,14 @@ static void wnd_anything(t_wanderer* x, t_symbol* s, long argc, t_atom* argv) {
         object_post((t_object*)x, "loading %s", full.c_str());
         a[0].s = full;
     }
+    // Drumgen: "bus load <wanderer id> <drumgen id> <n> <path 1> ... <path n>": each path as a drop's would be
+    if (s == gensym("bus") && a.size() > 4 && !a[0].num && a[0].s == "load") {
+        for (size_t i = 4; i < a.size(); i++) {
+            if (a[i].num) continue;
+            const std::string full = resolve_path(a[i].s);
+            if (!full.empty()) a[i].s = full;
+        }
+    }
     std::lock_guard<std::recursive_mutex> g(*x->mx);
     x->model->message(s->s_name, a);
 }
@@ -435,6 +449,7 @@ static void* wnd_new(t_symbol*, long argc, t_atom* argv) {
     x->pl = new Player();
     x->glue = new Glue(x);
     x->model = new Model(x->pl, x->glue);
+    x->model->busId = x->prefix->s_name;   // our id on the Drumgen bus
     x->wk = new Worker();
     x->wk->th = std::thread(worker_run, x);
     x->meterAt = 0;
@@ -446,6 +461,14 @@ static void* wnd_new(t_symbol*, long argc, t_atom* argv) {
 }
 
 static void wnd_free(t_wanderer* x) {
+    {   // tell Drumgen this Wanderer is gone: straight to the bus's receivers (the patch may be half taken down by now)
+        t_symbol* bus = gensym("drumgen_wanderer_bus");
+        if (bus->s_thing && !NOGOOD(bus->s_thing)) {
+            t_atom id;
+            atom_setsym(&id, x->prefix);
+            typedmess(bus->s_thing, gensym("bye"), 1, &id);
+        }
+    }
     dsp_free((t_pxobject*)x);
     clock_unset(x->tickClock);
     object_free(x->tickClock);

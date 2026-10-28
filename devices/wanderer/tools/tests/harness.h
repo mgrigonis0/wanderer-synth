@@ -118,7 +118,9 @@ struct Rig {
     std::vector<Report> seen;               // (copies of the R_PLAYED reports would be consumed by the model)
 
     // fresh = a new device (no set to load); otherwise call openSet()
-    explicit Rig(bool fresh = true) { host.rig = this; m.reset(new Model(pl.get(), &host)); if (fresh) m->noState(); }
+    explicit Rig(bool fresh = true, const std::string& id = "012") {
+        host.rig = this; m.reset(new Model(pl.get(), &host)); m->busId = id; if (fresh) m->noState();
+    }
 
     // the device loads in a set that holds what `from`'s stores hold
     void openSet(const TestHost& from) {

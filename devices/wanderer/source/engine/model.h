@@ -5,6 +5,7 @@
 #include <array>
 #include <chrono>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <deque>
@@ -24,6 +25,7 @@ namespace wnd {
 // ---- what the model asks of its host (the Max object, or a test) ---------------------------------
 struct Out {
     std::string sel;
+    std::vector<std::string> words;   // symbols, sent first (the Drumgen bus: "here <id> <name>", "loaded <ids>")
     std::vector<double> nums;
     std::string str;
 };
@@ -191,6 +193,8 @@ public:
     struct Atom { bool num = true; double d = 0; std::string s; };
 
     void message(const std::string& m, const std::vector<Atom>& a) {
+        if (m == "bus") { busMessage(a); return; }
+        if (m == "trackname") { trackNamed(a); return; }
         // a button's "bang" (or any word) counts as the default: "grand bang" = "grand 1"
         auto n = [&](size_t i, double def = 0) {
             if (i >= a.size()) return def;
@@ -270,6 +274,78 @@ public:
             if (ms >= initAt + NEW_DEVICE_MS) noState();
         }
         if (saveAt >= 0 && ms >= saveAt && restored) { saveAt = -1; save(); }
+        if (!announced && !busId.empty() && !settling()) { announced = true; sendHere(); }   // loaded: tell Drumgen
+    }
+
+    // ================================================================ the Drumgen bus
+    // One Max send/receive name shared by every Drumgen and Wanderer in Live (on purpose: the one exception to "---");
+    // every message names its sender and target by device id (the prefix Live put in place of "---"), compared as text.
+    //   in:  who <drumgen id>                         -> here
+    //        load <wanderer id> <drumgen id> <n> <path 1> ... <path n>   (each path one atom)
+    //   out: here <own id> <track name ...>           (when loaded, on every who, when the track is renamed)
+    //        loaded <drumgen id> <own id> <loaded> <skipped>
+    //        bye <own id>                             (sent by the Max wrapper when the object is freed)
+    // here / bye / loaded coming back (from this or another Wanderer) are ignored.
+    std::string busId;                       // set by the host: this device's id
+    std::vector<std::string> trackName;      // the track's name, as Live's observer gave it
+    bool announced = false;                  // "here" sent once loading finished
+
+    // the set is still opening: drops and bus loads are not taken (the state brings the files)
+    bool settling() const { return !restored || (initAt >= 0 && nowMs < initAt + NEW_DEVICE_MS); }
+
+    static std::string atomText(const Atom& x) {
+        if (!x.num) return x.s;
+        char b[64];
+        if (x.d == std::floor(x.d) && std::fabs(x.d) < 1e15) std::snprintf(b, sizeof b, "%.0f", x.d);
+        else std::snprintf(b, sizeof b, "%g", x.d);
+        return b;
+    }
+
+    void busOut(std::vector<std::string> w, std::vector<double> n = {}) {
+        Out o; o.sel = "bus"; o.words = std::move(w); o.nums = std::move(n); host->ui(o);
+    }
+
+    void sendHere() {
+        if (busId.empty()) return;
+        std::vector<std::string> w{"here", busId};
+        w.insert(w.end(), trackName.begin(), trackName.end());
+        busOut(w);
+    }
+
+    void trackNamed(const std::vector<Atom>& a) {
+        std::vector<std::string> w;
+        for (const Atom& x : a) w.push_back(atomText(x));
+        if (w == trackName) return;
+        trackName = w;
+        if (announced) sendHere();   // renamed
+    }
+
+    void busMessage(const std::vector<Atom>& a) {
+        if (a.empty()) return;
+        const std::string k = atomText(a[0]);
+        if (k == "who") { sendHere(); return; }
+        if (k != "load" || a.size() < 4 || busId.empty()) return;
+        if (atomText(a[1]) != busId) return;                     // for another Wanderer
+        const std::string dg = atomText(a[2]);
+        const int n = a[3].num ? (int)std::max(0.0, std::floor(a[3].d)) : std::max(0, std::atoi(a[3].s.c_str()));
+        if (settling()) {
+            host->log("Drumgen: " + std::to_string(n) + " files not loaded, the set is still loading");
+            busOut({"loaded", dg, busId}, {0, (double)n});
+            return;
+        }
+        int loaded = 0;
+        for (int i = 0; i < n && 4 + (size_t)i < a.size(); i++) {
+            const std::string path = atomText(a[4 + (size_t)i]);
+            if (path.empty() || path == "none" || path == "bang") continue;
+            int f = -1;
+            for (int j = 0; j < NF; j++) if (files[j].state == F_EMPTY) { f = j; break; }
+            if (f < 0) break;                                    // full: the rest is skipped
+            loadDropped(f, path);
+            loaded++;
+        }
+        host->log("Drumgen: loaded " + std::to_string(loaded) + ", skipped " + std::to_string(n - loaded));
+        busOut({"loaded", dg, busId}, {(double)loaded, (double)(n - loaded)});
+        if (loaded) { select(sel); dirty(); }
     }
 
     // ================================================================ loading and saving (Live set)
@@ -555,17 +631,22 @@ public:
     void drop(const std::string& path) {
         if (path.empty() || path == "none" || path == "bang") return;   // not a file (a stray bang, an empty strip)
         // the Drop strip repeats its last file when a set opens: that is not a new drop (the state has the files)
-        if (!restored || (initAt >= 0 && nowMs < initAt + NEW_DEVICE_MS)) { host->log("drop ignored while the set is loading: " + path); return; }
+        if (settling()) { host->log("drop ignored while the set is loading: " + path); return; }
         int f = -1;
         if (files[sel].state == F_EMPTY) f = sel;
         else for (int i = 0; i < NF; i++) if (files[i].state == F_EMPTY) { f = i; break; }
         if (f < 0) f = sel;
+        loadDropped(f, path);
+        sel = f;
+        select(sel);
+    }
+
+    // a new file into slot f, as a drop does: fresh slicing and weights, kept in the set by Live's file holder
+    void loadDropped(int f, const std::string& path) {
         FileModel& F = files[f];
         F.keepEn.clear(); F.keepW.clear(); F.keepStarts.clear(); F.savedStarts.clear(); F.wroll = false;
         loadFile(f, path);
         host->keepFile(f, path);
-        sel = f;
-        select(sel);
     }
 
     void relink(const std::string& path) {

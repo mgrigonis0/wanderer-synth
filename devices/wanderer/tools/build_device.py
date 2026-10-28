@@ -172,6 +172,24 @@ for k, (prop, name) in enumerate((("is_playing", "playing"), ("tempo", "tempo"))
     pre = obj(f"prepend {name}", (250 + 140 * k, 170, 100, 22))
     wire(tinit, 1, pm, 0); wire(pm, 0, ob, 0); wire(lpath, 0, ob, 1); wire(ob, 0, pre, 0); wire(pre, 0, eng, 0)
 
+# the Drumgen bus: one Max name shared by every Drumgen and Wanderer in Live, on purpose (the one exception to "---");
+# every message names its sender and target by device id. In: who / load (wanderer~ ignores here / bye / loaded).
+# "prepend bus" keeps the bus apart from wanderer~'s own messages ("loaded <slot>" is a buffer~ report).
+brx = obj("r drumgen_wanderer_bus", (1000, 20, 140, 22), ins=0, outs=1)
+bpre = obj("prepend bus", (1000, 50, 80, 22))
+wire(brx, 0, bpre, 0); wire(bpre, 0, eng, 0)
+broute = obj("route bus", (1000, 230, 70, 22), ins=2, outs=2)
+btx = obj("s drumgen_wanderer_bus", (1000, 260, 140, 22), ins=1, outs=0)
+wire(eng, 2, broute, 0); wire(broute, 0, btx, 0)
+# the track's name, for "here <id> <track name>": this device's parent, observed like the tempo
+tpm = msg("path this_device canonical_parent", (1160, 80, 190, 22))
+tpath = obj("live.path", (1160, 110, 70, 22), ins=1, outs=3)
+tprop = msg("property name", (1160, 140, 90, 22))
+tob = obj("live.observer", (1160, 170, 90, 22), ins=2, outs=2)
+tpre = obj("prepend trackname", (1160, 200, 110, 22))
+wire(tinit, 1, tpm, 0); wire(tpm, 0, tpath, 0); wire(tinit, 1, tprop, 0); wire(tprop, 0, tob, 0)
+wire(tpath, 0, tob, 1); wire(tob, 0, tpre, 0); wire(tpre, 0, eng, 0)
+
 # the 16 audio buffers: loaded by wanderer~ through [r ---ld<n>]
 for i in range(1, NF + 1):
     x, y = 40 + (i - 1) % 8 * 120, 1100 + (i - 1) // 8 * 110
