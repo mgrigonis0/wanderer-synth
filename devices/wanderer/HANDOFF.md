@@ -68,7 +68,9 @@ Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Fol
 - A hit reads at least 10 ms of the file (or the rest of its slice): shorter was a blip between the 2 ms edge fades.
 - Global Filter / Length / Attack are live controls, never saved in slots; per-file Pitch off also blocks global Pitch.
 - Section switches and MSTEREO are last in `PDEF` so older sets open with everything on / 100 %. Switches take no
-  random draw in the player, so random streams stay put.
+  random draw in the player, so random streams stay put. Page view: a filled square = on, outline = off; a selected
+  tab whose section is off is muted (colour at 35 %, coloured border) instead of filled, because on the filled tab the
+  dark square vs dark outline couldn't be told apart (`design/ui-switch-mockup.html`).
 - Undo (8 steps, not saved): before any Random, Init and a clicked slot recall; never files or slicing.
 - Mute / Solo send "fmuteflip" / "fsoloflip"; the engine answers "fstate" (a switch sending its own on/off fell out
   of step in Live). Solo saved with the set, not in slots.
@@ -101,4 +103,4 @@ Live test 11-06a: drag in a fresh copy (1270 px wide). Attack: +30 % softens a k
 with a slow Attack makes it snap, a file with Env off doesn't change, Clear all → 0. Slot: store slots 1 and 3, draw
 the Slot envelope in a clip (1 → 3 → –), play: settings follow, with Slide; Undo stays greyed / unchanged; arm
 automation and click cells: the clicks are recorded; reopen the set: nothing is recalled on load. Random a few times:
-some files come out short as a whole. Listen for clicks on looped hits. Then whatever the user wants next.
+some files come out short as a whole. Listen for clicks on looped hits. Switch off the selected tab's section: the tab turns muted with an outline. Then whatever the user wants next.

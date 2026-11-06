@@ -136,11 +136,18 @@ function paint() {
     for (var i = 0; i < 9; i++) {
         var y = i * (th + 3), on = i === cur, c = TABS[i][2];
         var sw = SWITCH[TABS[i][0]], swon = sw === undefined ? true : B[sw] > 0.5;
-        col(on ? c : BTN); rrect(0, y, TABW, th, 3); mgraphics.fill();
-        text(TABS[i][1], 4, y + th / 2 + 3.5, 9, on ? [0.08, 0.08, 0.08] : c, swon || on ? 1 : 0.45);
+        // the selected tab is filled in its colour; if its section is switched off it is muted instead (its colour at
+        // 35 % with a coloured border), so on / off can be told apart on the selected tab too
+        var muted = on && !swon && !oldEngine;
+        if (muted) {
+            col(BTN); rrect(0, y, TABW, th, 3); mgraphics.fill();
+            col(c, 0.35); rrect(0, y, TABW, th, 3); mgraphics.fill();
+            col(c); mgraphics.set_line_width(1.2); rrect(0.6, y + 0.6, TABW - 1.2, th - 1.2, 2.5); mgraphics.stroke();
+        } else { col(on ? c : BTN); rrect(0, y, TABW, th, 3); mgraphics.fill(); }
+        text(TABS[i][1], 4, y + th / 2 + 3.5, 9, on && !muted ? [0.08, 0.08, 0.08] : c, swon || on ? 1 : 0.45);
         hot.push({ x: 0, y: y, w: TABW, h: th, kind: "tab", i: i });
         if (sw !== undefined) {   // the section switch: a filled square = on, an outline = off
-            var qs = 7.5, qx = TABW - 4 - qs, qy = y + (th - qs) / 2, qc = on ? [0.08, 0.08, 0.08] : c;
+            var qs = 7.5, qx = TABW - 4 - qs, qy = y + (th - qs) / 2, qc = on && !muted ? [0.08, 0.08, 0.08] : c;
             if (oldEngine) { col(qc, 0.3); mgraphics.set_line_width(1.2); rrect(qx + 0.6, qy + 0.6, qs - 1.2, qs - 1.2, 1.5); mgraphics.stroke(); }
             else if (swon) { col(qc); rrect(qx, qy, qs, qs, 1.5); mgraphics.fill(); }
             else { col(qc, on ? 1 : 0.7); mgraphics.set_line_width(1.2); rrect(qx + 0.6, qy + 0.6, qs - 1.2, qs - 1.2, 1.5); mgraphics.stroke(); }
