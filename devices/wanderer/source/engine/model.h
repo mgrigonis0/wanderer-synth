@@ -164,6 +164,7 @@ public:
     std::unique_ptr<Slot> slots[NSLOT];
     std::deque<std::unique_ptr<UndoStep>> undos;   // newest last, at most NUNDO
     int sel = 0, curTab = 0, curSlot = 0, slideIdx = 0;
+    int slotEcho = -1;          // the Slot parameter value a cell click is about to echo back
     double gv[NGLOBAL] = {};
     double mutate = 0, msens = 0, mlen = 1;
     int gMethod = 0, gLock = 0, lockBars = 1;
@@ -235,6 +236,16 @@ public:
         // ---- memory ----
         if (m == "store") { if (n(0, 1) != 0) store(); return; }
         if (m == "slot") { recall((int)n(0)); return; }
+        // a click on a cell: recall now (with Undo), then the cell sets the automatable "Slot" parameter, whose
+        // echo ("aslot") is skipped; "slotclickdone" ends the click (in case Live sent no echo for an unchanged value)
+        if (m == "slotclick") { recall((int)n(0)); slotEcho = (int)n(0) + 1; return; }
+        if (m == "slotclickdone") { slotEcho = -1; return; }
+        if (m == "aslot") {   // the "Slot" parameter (0 = none, 1..8) moved by automation: recall, no Undo step
+            const int v = (int)std::lround(n(0));
+            if (v == slotEcho) { slotEcho = -1; return; }
+            if (!settling() && v >= 1 && v <= NSLOT) recall(v - 1, true);
+            return;
+        }
         if (m == "clearslot") { if (n(0, 1) != 0) clearSlot(); return; }
         if (m == "slide") { slideIdx = (int)clampd(n(0), 0, 6); dirty(); return; }
         // ---- whole device ----
@@ -257,7 +268,7 @@ public:
             {"chaos", G_CHAOS}, {"gdensity", G_GDENS}, {"gpitch", G_GPITCH}, {"gscale", G_GSCALE}, {"macro", G_MACRO},
             {"gtrip", G_TRIP}, {"gdot", G_DOT}, {"gptch", G_PTCH}, {"grev", G_REV}, {"quant", G_QUANT}, {"qhit", G_QHIT},
             {"glen", G_GLEN}, {"even", G_EVEN}, {"comp", G_COMP}, {"stereo", G_STEREO}, {"volume", G_VOLUME},
-            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}};
+            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}, {"gattack", G_GATT}};
         for (auto& gl : GL) if (m == gl.first) { global(gl.second, n(0)); return; }
     }
 
@@ -1121,15 +1132,18 @@ public:
                 }
             }
         }
-        // Start, Length and Gate share one "how much of the slice is heard" (leaning toward most of it),
-        // so they are rarely all short at once
+        // Start and Gate share one "how much of the slice is heard" (leaning toward most of it), so they are rarely
+        // both short. Length is rolled on its own, evenly from 15 to 100 % (its PDEF range): about 3 rolls in 10 give
+        // a file that is short as a whole (29a; before, the shared budget kept Length above ~35 %).
         const bool doPlay = tabIs("play"), doEnv = tabIs("env");
         if (doPlay || doEnv) {
             const double keepAll = 0.3 + 0.7 * (1 - std::pow(rng.u(), 1.5));
             const double wS = std::pow(rng.u(), 3), wL = std::pow(rng.u(), 3), wG = std::pow(rng.u(), 3), wSum = wS + wL + wG + 1e-6;
             const double cS = std::pow(keepAll, wS / wSum), cL = std::pow(keepAll, wL / wSum), cG = std::pow(keepAll, wG / wSum);
             std::vector<std::pair<int, double>> trio;
-            if (doPlay) { trio.push_back({START, std::min(0.5, 1 - cS)}); trio.push_back({LENGTH, (100 * cL - 1) / 99}); }
+            (void)cL;
+            const double lenRoll = PDEF[LENGTH].rlo + rng.u() * (PDEF[LENGTH].rhi - PDEF[LENGTH].rlo);
+            if (doPlay) { trio.push_back({START, std::min(0.5, 1 - cS)}); trio.push_back({LENGTH, lenRoll}); }
             if (doEnv) trio.push_back({GATE, (100 * cG - 1) / 99});
             for (auto& t : trio) {
                 const double trr = rng.u() < 0.4 ? 0 : rng.u() * 0.5;
@@ -1174,11 +1188,16 @@ public:
 
     static constexpr double SLIDES[7] = {0, 0.25, 1, 2, 4, 8, 16};
 
-    void recall(int i) {
-        curSlot = (int)clampd(i, 0, NSLOT - 1);
+    // fromAuto: the Slot parameter (automation). An empty slot is then ignored (the selection stays), and no Undo
+    // step is taken, so a clip's automation can't push out the user's own Undo history.
+    void recall(int i, bool fromAuto = false) {
+        i = (int)clampd(i, 0, NSLOT - 1);
+        const bool used = slots[i] && slots[i]->used;
+        if (fromAuto && !used) return;
+        curSlot = i;
         sendSlots();
-        if (!slots[curSlot] || !slots[curSlot]->used) { dirty(); return; }
-        pushUndo();
+        if (!used) { dirty(); return; }
+        if (!fromAuto) pushUndo();
         Slot& S = *slots[curSlot];
         const double dur = SLIDES[slideIdx];
         for (int f = 0; f < NF; f++) {
@@ -1225,7 +1244,7 @@ public:
         // the global controls back to their defaults (Out stays as set: Even, Comp, Stereo, Volume, Limit)
         static const std::pair<const char*, double> D[] = {
             {"macro", 100}, {"quant", 100}, {"glen", 0}, {"qhit", 2}, {"gmethod", 0}, {"chaos", 50}, {"gdensity", 0},
-            {"gpitch", 0}, {"gfilter", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
+            {"gpitch", 0}, {"gfilter", 0}, {"gattack", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
             {"glock", 1}, {"locklen", 0}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}};
         for (auto& d : D) { Out o; o.sel = "gset"; o.str = d.first; o.nums = {d.second}; host->ui(o); }
         sendAll();

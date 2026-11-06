@@ -55,7 +55,7 @@ inline const ParamDef PDEF[NP] = {
     {"spread", "slice",  KNOB, 0, 100, 1, 30,      0, 1, 0, 0, {0}, 0.3, 0, 1, false},
     {"wstr",   "slice",  KNOB, 0, 100, 1, 100,     0, 1, 0, 0, {0}, 1.0, 0, 1, false},
     {"start",  "play",   KNOB, 0, 100, 1, 0,       0, 0.3, 0, 0, {0}, 0.0, 3, 1, false},
-    {"length", "play",   KNOB, 1, 100, 1, 100,     0.4, 1, 0, 0, {0}, 1.0, 3, 1, false},
+    {"length", "play",   KNOB, 1, 100, 1, 100,     0.141414, 1, 0, 0, {0}, 1.0, 3, 1, false},
     {"rev",    "play",   KNOB, 0, 100, 1, 0,       0, 0.25, 0, 0, {0}, 0.0, 1, 1, false},
     {"loop",   "play",   KNOB, 0, 100, 1, 0,       0, 0.25, 0, 0, {0}, 0.0, 1, 1, false},
     {"pitch",  "pitch",  KNOB, -24, 24, 1, 0,      0.44, 0.56, 0, 0, {0}, 0.5, 2, 0, false},

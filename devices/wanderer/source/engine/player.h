@@ -43,6 +43,7 @@ struct Voice {
     double gph[4] = {}, gst[4] = {}, grt[4] = {}, gln[4] = {1, 1, 1, 1};
     bool buzz = false;
     bool gal[4] = {};
+    bool wrapped = false;                // the loop has gone round at least once (for the crossfade at its start)
     // control rate (every CR samples)
     int crc = 0;
     double ratio = 1, sm = 0, fg = 0, fk = 2, fa1 = 1, fa2 = 0, fa3 = 0;
@@ -487,6 +488,7 @@ private:
         swPitchNow = swPitch;   // off: the global Pitch and repeat pitch steps leave this file alone too
         if (!swPitch) { hvPenv = 0; hvGlide = 0; pfile = 0; pitchoff = 0; }
         if (!swEnv) { hvAtt = 0; hvDec = PDEF[DEC].def; hvGate = 1; hvPan = 0; hvWidth = 1; }
+        gAttNow = swEnv ? clampd(g[G_GATT] / 100, -1, 1) : 0;   // global Attack; Env off: the file stays as it is
         const bool ptch = g[G_PTCH] > 0.5;
         if (!ptch) { hvPenv = 0; hvGlide = 0; hvGspread = 0; }    // Pitch off: no pitch change of any kind (global Pitch still applies)
         if (g[G_REV] < 0.5) hvRev = 0;
@@ -612,6 +614,7 @@ private:
     }
 
     bool swPitchNow = true;
+    double gAttNow = 0;         // global Attack for the hit being started (-1..1)
     void startVoice(int f, FilePlayer& F, int hit, int hk, int hslice, double hseed, bool dorep, double spc, double pfile, int rq,
                     double qa, double hvStart, double hvLen, double hvRev, double hvLoop, double hvPenv, double hvPdec,
                     double hvGlide, double hvAtt, double hvDec, double hvGate, double hvVol, double hvPan, double hvWidth,
@@ -634,7 +637,9 @@ private:
         }
         const double rsnap = std::max(qa * (s1 - s0), std::min(0.15 * (s1 - s0), 0.04 * bsr));
         if (sad <= rsnap) ra0 = sab;
-        const double rb0 = std::min<double>(s1, ra0 + std::max(64.0, hvLen * (s1 - ra0)));
+        // at least 10 ms of the file (or the rest of the slice): a shorter part is only a blip between its 2 ms edge
+        // fades, which clicks (29a: Random's Length now reaches 15 %, and its per-hit range down to 1 %)
+        const double rb0 = std::min<double>(s1, ra0 + std::max(std::max(64.0, 0.010 * bsr), hvLen * (s1 - ra0)));
         const int ndr = hash2(hseed, 1.37) < hvRev ? -1 : 1;
         const double semis = swPitchNow ? g[G_GPITCH] + (g[G_PTCH] > 0.5 ? pfile + rq : 0) : 0;
         const double spd = hvEngine == 1 ? hvScan : std::pow(2.0, semis / 12);
@@ -645,7 +650,11 @@ private:
         if (hit == 3 || dorep) ngl = std::min(ngl, std::max(128.0, rgw / std::max(1e-9, wnps)));   // a burst stays clean
         if (hvLoop > 0) ngl = std::min(ngl, std::max(128.0, 1 / std::max(1e-9, wnps)));            // Loop: at most one bar
         double nat = std::max(0.003 * sr, hvAtt * sr / 1000);
-        nat = mixd(nat, std::min(nat, 0.015 * sr), qa);                            // Quant: slow fade-ins shortened
+        // (Quant only decides where hits start; it doesn't touch the fade-in.)
+        // global Attack: right toward 1 s (squared: fine near 0),
+        // left toward the quickest fade-in. The squeeze below keeps it inside the hit (a swell into the release).
+        if (gAttNow > 0) nat += (1.0 * sr - nat) * gAttNow * gAttNow;
+        else if (gAttNow < 0) nat = std::max(0.003 * sr, nat * (1 + gAttNow));
         double ndc = std::max(0.004 * sr, hvDec * sr / 1000);
         if (nat + ndc > ngl) { double k2 = ngl / (nat + ndc); nat = std::max(0.002 * sr, nat * k2); ndc = std::max(0.003 * sr, ndc * k2); }
         const double th = (hvPan + 1) * M_PI * 0.25;
@@ -686,7 +695,7 @@ private:
         v.gfrom = F.lastsemis; v.gt = hvGlide * sr / 1000;
         v.cut = hvCut; v.res = hvRes; v.fe = hvFenv; v.fd = std::max(1.0, hvFdec * sr / 1000); v.trk = hvTrack; v.ft = hvFtype;
         v.isg = hvEngine == 1;
-        v.la = nla; v.lb = nlb;
+        v.la = nla; v.lb = nlb; v.wrapped = false;
         v.duck = 1; v.ddir = 0; v.kill = false;
         v.scan = hvScan; v.gsz = std::max(64.0, hvGsize * sr / 1000);
         v.gd = (int)clampd(std::floor(hvGdens + 0.5), 1, 4);
@@ -760,11 +769,20 @@ private:
                 const double lspan = v.lb - v.la;
                 if (lspan > 0) {
                     const double lxf = clampd(0.005 * sr * ratio * bsrr, 32, std::max(32.0, lspan * 0.4));
-                    const double xzf = v.dir > 0 ? (v.pos - (v.lb - lxf)) / lxf : ((v.la + lxf) - v.pos) / lxf;
+                    // normally the end fades into what comes before the loop's start (so the wrap is seamless). A loop
+                    // at the very start of the file (or, reversed, at its very end) has nothing there: then the wrap
+                    // jumps first and the start fades in from where the end would have gone on (29a: a loop at sample
+                    // 0 dipped toward the first sample on every pass).
+                    const bool before = v.dir > 0 ? v.la - lxf >= 0 : v.lb + lxf <= nfr - 2;
+                    const bool after = v.dir > 0 ? v.lb + lxf <= nfr - 2 : v.la - lxf >= 0;
+                    double xzf = 0;
+                    if (before) xzf = v.dir > 0 ? (v.pos - (v.lb - lxf)) / lxf : ((v.la + lxf) - v.pos) / lxf;
+                    else if (after && v.wrapped) xzf = v.dir > 0 ? 1 - (v.pos - v.la) / lxf : 1 - (v.lb - v.pos) / lxf;
                     const double xz = sstep(clampd(xzf, 0, 1));
                     if (xz > 0) {
                         double ul, ur;
-                        readAt(w, nfr, nch, clampd(v.dir > 0 ? v.pos - lspan : v.pos + lspan, 0, nfr - 2), ul, ur);
+                        const double other = before ? (v.dir > 0 ? v.pos - lspan : v.pos + lspan) : (v.dir > 0 ? v.pos + lspan : v.pos - lspan);
+                        readAt(w, nfr, nch, clampd(other, 0, nfr - 2), ul, ur);
                         tl += (ul - tl) * xz; tr += (ur - tr) * xz;
                     }
                 }
@@ -811,8 +829,8 @@ private:
             bool outr = false;
             if (looping) {
                 const double span = v.lb - v.la;
-                if (v.dir > 0 && v.pos >= v.lb) v.pos -= span;
-                else if (v.dir < 0 && v.pos < v.la) v.pos += span;
+                if (v.dir > 0 && v.pos >= v.lb) { v.pos -= span; v.wrapped = true; }
+                else if (v.dir < 0 && v.pos < v.la) { v.pos += span; v.wrapped = true; }
             } else outr = v.pos >= v.b || v.pos < v.a;
             double edg = 1;
             if (!looping) {

@@ -97,6 +97,7 @@ INFO = {
     "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader (double-click: 0 dB); under it the file's Stereo: drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide (double-click: 100 %); then Mute (M) and Solo (S); click a number to select the file.",
     "rtab": "Opens the Random slot panel: which file slots Random All, Sound and Rhythm may change. Filled while any slot is left out.",
     "rsel": "Which file slots Random All, Sound and Rhythm change. Click a slot: filled = Random changes it, outlined = Random leaves it alone. Random file and the tab Randoms still work on any slot. Saved with the set.",
+    "gattack": "Every file's fade-in, for the next hits: above 0 each hit fades in slower (+100: up to about 1 s, a swell that becomes the whole hit on short sounds), below 0 back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
     "gfilter": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
     "ptab": "Folds the file settings (Clock, Slice, Play ...) away: everything to the right slides left and the device gets shorter. Click again to open.",
     "page": "The selected file's settings. Left: the tabs. Drag a dial: its value. Drag its thin outer ring: how much it varies on every hit (scaled by Chaos). Click the text under a dial: fixed, rnd (a new value each hit) or walk (drifts from hit to hit). Double-click: default. Shift: fine. The square on Play, Pitch, Env, Filter, Repeat and Grain switches that section off for this file: it then does nothing to the sound (its values stay), and Random leaves it alone.",
@@ -131,7 +132,7 @@ INFO = {
     "grrhythm": "New random rhythm for every file: Clock and Repeat (and fresh loops for locked files). The sound stays. Undo steps back.",
     "rdrhythm": "How far Random Rhythm moves the settings: 100 % = a completely new roll, lower = a nudge.",
     "clearall": "Empties every slot and memory and resets the device. Press twice within 2 seconds.",
-    "memory": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it.",
+    "memory": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it. Automatable: draw the Slot parameter in a clip (- / 1-8) and the device recalls that slot (with the Slide time); empty slots are skipped; these recalls are not added to Undo.",
     "slide": "Recall glides from the old settings to the new over this time.",
     "store": "Saves everything into the selected memory slot.",
     "clearslot": "Empties the selected memory slot.",
@@ -244,7 +245,7 @@ IP = 6                        # panel inner padding
 RBW, RDW = 38, 34             # Random panel: button and depth dial widths (just wide enough for "Rhythm" and "100 %")
 MC = 36                       # Groove / Shape dial cell (labels such as Density, Mutate need about 31 px)
 MH = 3 * MC + 2 * CG          # Shape: 114
-MG = 4 * MC + 3 * CG          # Groove: four columns (Quant, Density, Length, Filter): 153
+MG = 5 * MC + 4 * CG          # Groove: five columns (Quant, Density, Length, Attack, Filter): 192
 OC = 34                       # Out and Memory cell (the Random dials are 34 and show their names fine)
 OIP = 4                       # their panel padding
 PT = 14                       # the Page fold tab (stays visible when the Page panel is folded away)
@@ -415,7 +416,8 @@ mx_ = lambda i, off: cellx("master", i, off, MC)
 dial("quant", "Quant", "Quant", 0, 100, 100, 5, C["groove"], (mx_(0, G0), ROWA, MC, DH), at=(0, 0))
 dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (mx_(1, G0), ROWA, MC, DH), at=(60, 0))
 dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (mx_(2, G0), ROWA, MC, DH), at=(120, 0))
-dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, C["groove"], (mx_(3, G0), ROWA, MC, DH), at=(420, 60))
+dial("gattack", "Attack", "Attack", -100, 100, 0, 5, C["groove"], (mx_(3, G0), ROWA, MC, DH), at=(480, 60))
+dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, C["groove"], (mx_(4, G0), ROWA, MC, DH), at=(420, 60))
 dial("macro", "Macro", "Macro", 0, 175, 100, 5, C["shape"], (mx_(0, S0), ROWA, MC, DH), at=(180, 0))
 dial("chaos", "Chaos", "Chaos", 0, 100, 50, 5, C["shape"], (mx_(1, S0), ROWA, MC, DH), at=(240, 0))
 dial("mutate", "Mutate", "Mutate", 0, 100, 0, 5, C["shape"], (mx_(2, S0), ROWA, MC, DH), at=(300, 0))
@@ -489,7 +491,7 @@ for i, (bn, bt, bl, dn, dl) in enumerate((("grand", "All", "Random all", "rdall"
 mx = PX["memory"] + OIP
 MW = 2 * OC + CG
 MEM_H = 106
-mem = box("jsui", (700, 500, 75, 112), ins=1, outs=1, pres=(mx, Y0, MW, MEM_H), filename="wanderer.memory.js",
+mem = box("jsui", (700, 500, 75, 112), ins=1, outs=2, pres=(mx, Y0, MW, MEM_H), filename="wanderer.memory.js",
           parameter_enable=0, border=0, **info("memory", "Memory"))
 label("Slide", mx, Y0 + MEM_H + 2, MW)
 slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
@@ -500,6 +502,15 @@ slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", 
 ctl["slide"] = slide
 bang_at_init.append(slide)
 to_engine("slide", slide, 1400, 1030)
+# Slot: the automatable memory slot (- / 1..8), not drawn. A click on a cell sets it (so armed automation records the
+# clicks); a change from Live (automation) -> "aslot" -> the engine recalls it without an Undo step. Never re-sent at
+# load (not in bang_at_init) and ignored by the engine while the set loads, so opening a set doesn't recall anything.
+slotp = box("live.menu", (1500, 1000, 60, 15), ins=1, outs=3, outtypes=["", "", "float"], varname="Slot",
+            parameter_enable=1, **info("memory", "Slot"),
+            saved_attribute_attributes=valueof("Slot", "Slot", 2, 0, 8, 0, 9, enum=["-", "1", "2", "3", "4", "5", "6", "7", "8"]))
+ctl["aslot"] = slotp
+to_engine("aslot", slotp, 1500, 1030)
+wire(mem, 1, slotp, 0)
 button("store", "Store", (mx, STRIP_Y, OC, SH), C["memory"], at=(160, 300))
 button("clearslot", "Clear", (mx + OC + CG, STRIP_Y, OC, SH), (0.85, 0.85, 0.85), longn="Clear Slot", at=(240, 300))
 
@@ -562,7 +573,7 @@ sel = obj("sel 1 0", (300, 440, 60, 22), ins=3, outs=3, outtypes=["bang", "bang"
 m1 = msg("text Sure?", (300, 500, 70, 22)); m0 = msg("text Clear all", (380, 500, 80, 22))
 wire(route, 1, sel, 0); wire(sel, 0, m1, 0); wire(sel, 1, m0, 0); wire(m1, 0, clearall, 0); wire(m0, 0, clearall, 0)
 # Clear All resets the global controls
-GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "gfilter", "mutate", "gscale", "gtrip", "gdot",
+GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "gfilter", "gattack", "mutate", "gscale", "gtrip", "gdot",
         "gptch", "grev", "gbuzz", "grepeat", "glock", "locklen", "slide", "msens", "mlen", "rdall", "rdsound", "rdrhythm"]
 rg = obj("route " + " ".join(GSET), (200, 540, 500, 22), ins=2, outs=len(GSET) + 1)
 wire(route, 2, rg, 0)

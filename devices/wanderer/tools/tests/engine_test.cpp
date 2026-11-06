@@ -1055,6 +1055,105 @@ static void testGlobalFilter() {
     fails += expect(all, "Clear all turns every slot back on");
 }
 
+// ---- 29a: the automatable Slot parameter, global Attack, Random's Length floor ----
+static void testSlotAuto() {
+    std::printf("Slot automation\n");
+    Rig a;
+    a.tempo(120);
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    ParamSet& ps = a.m->files[0].ps;
+    auto dens = [&]() { return a.m->files[0].ps.b[DENS]; };
+    a.msg("slot", {0}); ps.b[DENS] = 0.2f; a.msg("store", {1});
+    a.msg("slot", {2}); ps.b[DENS] = 0.8f; a.msg("store", {1});
+    ps.b[DENS] = 0.5f;
+    const size_t u0 = a.m->undos.size();
+    a.msg("aslot", {1});
+    fails += expect(std::fabs(dens() - 0.2f) < 1e-6 && a.m->curSlot == 0, "Slot 1 from automation recalls slot 1");
+    a.msg("aslot", {3});
+    fails += expect(std::fabs(dens() - 0.8f) < 1e-6 && a.m->curSlot == 2, "Slot 3 recalls slot 3");
+    fails += expect(a.m->undos.size() == u0, "automation recalls take no Undo step");
+    a.msg("aslot", {5});
+    fails += expect(std::fabs(dens() - 0.8f) < 1e-6 && a.m->curSlot == 2, "an empty slot is ignored (selection stays)");
+    a.msg("aslot", {0});
+    fails += expect(a.m->curSlot == 2, "Slot - does nothing");
+    a.msg("slotclick", {0});
+    fails += expect(std::fabs(dens() - 0.2f) < 1e-6 && a.m->undos.size() == u0 + 1, "a click recalls with an Undo step");
+    ps.b[DENS] = 0.5f;
+    a.msg("aslot", {1});
+    fails += expect(std::fabs(dens() - 0.5f) < 1e-6, "...and its echo through the Slot parameter is skipped");
+    a.msg("slotclickdone");
+    a.msg("aslot", {1});
+    fails += expect(std::fabs(dens() - 0.2f) < 1e-6, "after the click, automation on the same value recalls again");
+    a.msg("slotclick", {2}); a.msg("slotclickdone");   // Live sent no echo (unchanged value)
+    ps.b[DENS] = 0.5f;
+    a.msg("aslot", {3});
+    fails += expect(std::fabs(dens() - 0.8f) < 1e-6, "a click without echo leaves nothing pending");
+    a.msg("slotclick", {6}); a.msg("slotclickdone");
+    fails += expect(a.m->curSlot == 6, "a click on an empty cell still selects it (for Store)");
+    a.m->save();
+    {
+        Rig c(false);
+        c.msg("aslot", {1});   // Live restoring the parameter as the set opens
+        c.openSet(a.host);
+        c.run(0.5);
+        fails += expect(c.m->undos.empty() && c.m->curSlot == 6, "a Slot value while the set loads is ignored");
+    }
+}
+
+static void testGlobalAttack() {
+    std::printf("Global Attack\n");
+    auto render = [](double ga, bool env, double quant, double ownAtt) {
+        Rig a;
+        a.tempo(120);
+        a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+        ParamSet& ps = a.m->files[0].ps;
+        ps.b[ATT] = (float)normOf(ATT, ownAtt); ps.r[ATT] = 0;
+        ps.b[SWENV] = env ? 1.f : 0.f;
+        a.m->sendParams(0, 3);
+        a.msg("quant", {quant});
+        a.msg("gattack", {ga});
+        a.play(true);
+        const size_t from = a.L.size();
+        a.run(2);
+        double pk = 0;
+        for (size_t i = from; i < a.L.size(); i++) pk = std::max(pk, (double)std::fabs(a.L[i]));
+        return pk;
+    };
+    const double z = render(0, true, 100, 0), up = render(100, true, 100, 0), half = render(40, true, 100, 0);
+    std::printf("    peak: 0 %% %.4f, +40 %% %.4f, +100 %% %.4f\n", z, half, up);
+    fails += expect(up < z * 0.6, "+100 % softens the hits (at Quant 100 %)");
+    fails += expect(half < z && half > up, "+40 % in between");
+    const double own = render(0, true, 0, 300), tight = render(-100, true, 0, 300);
+    std::printf("    own 300 ms attack: 0 %% %.4f, -100 %% %.4f\n", own, tight);
+    fails += expect(tight > own * 1.3, "-100 % takes a file's own slow attack back to quick");
+    fails += expect(std::fabs(render(0, false, 100, 0) - render(100, false, 100, 0)) < 1e-9, "a file with Env off sounds the same at any setting");
+    Rig b;
+    b.msg("gattack", {70});
+    b.msg("clearall", {1}); b.msg("clearall", {1});
+    bool reset = false;
+    for (auto& o : b.host.outs) if (o.sel == "gset" && o.str == "gattack" && !o.nums.empty() && o.nums[0] == 0) reset = true;
+    fails += expect(reset, "Clear all sets Attack to 0");
+}
+
+static void testLengthFloor() {
+    std::printf("Random Length floor\n");
+    Rig a;
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    a.m->select(0);
+    int shortRolls = 0, n = 400;
+    double lo = 1e9;
+    for (int k = 0; k < n; k++) {
+        a.m->rng.reseed(1000 + k);
+        a.msg("frand", {1});
+        const double pct = denormOf(LENGTH, a.m->files[0].ps.b[LENGTH]);
+        lo = std::min(lo, pct);
+        if (pct < 40) shortRolls++;
+    }
+    std::printf("    lowest %.1f %%, under 40 %%: %d of %d\n", lo, shortRolls, n);
+    fails += expect(lo >= 14.9, "Random never rolls Length under 15 %");
+    fails += expect(shortRolls > n / 5 && shortRolls < n * 2 / 5, "about 3 rolls in 10 come out under 40 %");
+}
+
 // ---- the Drumgen bus ----
 static void busSend(Rig& r, const std::vector<std::string>& words) {
     std::vector<Model::Atom> a;
@@ -1189,6 +1288,9 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "lockfix") testLockFixes();
     if (only.empty() || only == "gfilter") testGlobalFilter();
     if (only.empty() || only == "bus") testBus();
+    if (only.empty() || only == "slotauto") testSlotAuto();
+    if (only.empty() || only == "gattack") testGlobalAttack();
+    if (only.empty() || only == "lenfloor") testLengthFloor();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);
