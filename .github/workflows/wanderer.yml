@@ -20,7 +20,7 @@ jobs:
           ./engine_test
 
   mac:
-    runs-on: macos-14
+    runs-on: macos-15   # macos-14 is no longer offered by GitHub (Nov 2026)
     needs: engine-test
     defaults:
       run:
