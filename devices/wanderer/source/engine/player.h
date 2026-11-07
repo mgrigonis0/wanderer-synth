@@ -90,10 +90,11 @@ struct Dynamics {
     float lL[LL] = {}, lR[LL] = {}, rawL[LL] = {}, rawR[LL] = {}, pk[LL] = {};
     int lw = 0;
     double genv = 1, drv = 1, clip = 0, mx = 1, limGr = 0;
+    float pmax = 0; int page = 1 << 30;   // the loudest peak in the limiter's lookahead window and its age (samples)
     void reset() {
         std::memset(dlL, 0, sizeof dlL); std::memset(dlR, 0, sizeof dlR); w = 0; grs = 0;
         std::memset(lL, 0, sizeof lL); std::memset(lR, 0, sizeof lR); std::memset(rawL, 0, sizeof rawL);
-        std::memset(rawR, 0, sizeof rawR); std::memset(pk, 0, sizeof pk); lw = 0; genv = 1; limGr = 0;
+        std::memset(rawR, 0, sizeof rawR); std::memset(pk, 0, sizeof pk); lw = 0; genv = 1; limGr = 0; pmax = 0; page = 1 << 30;
     }
 };
 
@@ -126,6 +127,7 @@ public:
         this->sr = sr;
         smooth20 = 1 - std::exp(-1 / (0.02 * sr));
         drainCommands();
+        blockDynamics();
         const bool playing = g[G_PLAYING] > 0.5;
         const int lan = (int)std::floor(LOOKAHEAD_S * sr + 0.5);
         double peakL = 0, peakR = 0;
@@ -175,6 +177,7 @@ public:
         }
         posNow.store(P);
         if (wnps > 0) tempoNow.store(wnps * sr * 240.0);
+        dyn.limGr = dyn.mx * -20 * std::log10(std::max(1e-6, dyn.genv));   // the GR bar reads it once per block
         grNow.store((float)(dyn.grs + dyn.limGr));
         lvlL.store((float)std::max<double>(peakL, lvlL.load() * 0.85));
         lvlR.store((float)std::max<double>(peakR, lvlR.load() * 0.85));
@@ -188,10 +191,41 @@ public:
     double minRepGapMs = 1e9, minLoopMs = 1e9;   // measured by the tests
     bool sliding = false;
 
+    // the object is going away (no audio thread any more): free everything still owned or in flight
+    void releaseAll() {
+        Report r;
+        while (reps.pop(r)) freePayload(r.type == R_GARBAGE_SLICES ? C_SLICES : r.type == R_GARBAGE_PATTERN ? C_PATTERN : r.type == R_GARBAGE_PARAMS ? C_PARAMS : -1, r.ptr);
+        Cmd c;
+        while (cmds.pop(c)) freePayload(c.type, c.ptr);
+        for (int f = 0; f < NF; f++) {
+            delete fp[f].st; delete fp[f].pat; delete fp[f].pending;
+            fp[f].st = nullptr; fp[f].pat = fp[f].pending = nullptr;
+        }
+    }
+    static void freePayload(int cmdType, void* p) {
+        if (!p) return;
+        if (cmdType == C_SLICES) delete (SliceTable*)p;
+        else if (cmdType == C_PATTERN) delete (Pattern*)p;
+        else if (cmdType == C_PARAMS) delete (ParamSet*)p;
+    }
+
 private:
     Dynamics dyn;
     double volS = 1, stereoS = 1;
     double smooth20 = 1 - std::exp(-1 / (0.02 * 44100));
+    // Comp / Limit coefficients: they depend only on the sample rate and the Limit knob, which can change only
+    // between blocks, so they are worked out once per block instead of per sample (same values, same output)
+    struct DynK { int cLa = 0, lLa = 8; double cAc = 0, cRc = 0, lMx = 0, lAc = 0, lRc = 0, lDrv = 1, lClip = 0, lPush = 0, lV = 0; } dk;
+    void blockDynamics() {
+        dk.cLa = (int)std::floor(LOOKAHEAD_S * sr + 0.5);
+        dk.cAc = 1 - std::exp(-1 / (0.003 * sr)); dk.cRc = 1 - std::exp(-1 / (0.12 * sr));
+        const double v = g[G_LIMIT], push = clampd((v - 10) / 90, 0, 1);
+        dk.lV = v; dk.lPush = push;
+        dk.lDrv = dbtoa(18 * push); dk.lClip = clampd((v - 75) / 25, 0, 1);
+        dk.lMx = 1 - std::exp(-1 / (0.01 * sr));
+        dk.lLa = std::max(8, std::min(Dynamics::LL - 2, (int)std::floor(0.002 * sr + 0.5)));
+        dk.lAc = 1 - std::exp(-4.6 / dk.lLa); dk.lRc = 1 - std::exp(-1 / ((0.08 - 0.065 * push) * sr));
+    }
     static constexpr int CR = 8;   // voice control rate (samples)
 
     static bool anyActive(const FilePlayer& F) {
@@ -199,11 +233,13 @@ private:
         return false;
     }
 
-    void report(const Report& r) { reps.push(r); }
+    // hit reports leave room for garbage: if the main thread is held up (Live busy loading, a dialog open), hits are
+    // dropped first, so the objects handed back for freeing still fit (a full ring would leak them)
+    void report(const Report& r) { if (reps.freeSpace() > 1024) reps.push(r); }
     void garbage(int type, void* p) {
         if (!p) return;
         Report r; r.type = type; r.ptr = p;
-        if (!reps.push(r)) { /* the main thread is behind: leak rather than free on the audio thread */ }
+        if (!reps.push(r)) { /* the main thread is far behind: leak rather than free on the audio thread */ }
     }
 
     // ---- commands ------------------------------------------------------------------------------
@@ -880,16 +916,15 @@ private:
     // ---- output ----------------------------------------------------------------------------------
     void compress(double& l, double& r) {
         Dynamics& d = dyn;
-        const double sr = this->sr;
-        const int la = (int)std::floor(LOOKAHEAD_S * sr + 0.5);
-        const double ac = 1 - std::exp(-1 / (0.003 * sr)), rc = 1 - std::exp(-1 / (0.12 * sr));
+        const int la = dk.cLa;
+        const double ac = dk.cAc, rc = dk.cRc;
         d.amtS += (clampd(g[G_COMP] / 100, 0, 1) - d.amtS) * smooth20;
-        const double amt = d.amtS, thr = -6 - 24 * amt, ratio = 1 + 5 * amt, sl = 1 - 1 / ratio, kw = 10;
-        const double mk = std::max(0.0, -10 - thr) * sl * 0.8;
+        const double amt = d.amtS, thr = -6 - 24 * amt, ratio = 1 + 5 * amt, slope = 1 - 1 / ratio, kw = 10;
+        const double mk = std::max(0.0, -10 - thr) * slope * 0.8;
         const double pk = std::max(std::fabs(l), std::fabs(r));
         const double lvl = 20 * std::log10(std::max(pk, 1e-6));
         const double ov = lvl - thr;
-        double tgt = ov > kw / 2 ? ov * sl : sl * (ov + kw / 2) * (ov + kw / 2) / (2 * kw);
+        double tgt = ov > kw / 2 ? ov * slope : slope * (ov + kw / 2) * (ov + kw / 2) / (2 * kw);
         if (ov < -kw / 2) tgt = 0;
         d.grs += (tgt - d.grs) * (tgt > d.grs ? ac : rc);
         d.dlL[d.w] = (float)l; d.dlR[d.w] = (float)r;
@@ -904,13 +939,12 @@ private:
     // The output never passes -0.3 dB. The signal is 2 ms late in every setting (no jump when it's switched).
     void limit(double& l, double& r) {
         Dynamics& d = dyn;
-        const double sr = this->sr, v = g[G_LIMIT];
-        const double ceil = dbtoa(-0.3), kn = ceil * 0.85, kw = ceil - kn;
-        const double push = clampd((v - 10) / 90, 0, 1);
-        d.drv += (dbtoa(18 * push) - d.drv) * smooth20;
-        d.clip += (clampd((v - 75) / 25, 0, 1) - d.clip) * smooth20;
-        d.mx += ((v > 0.5 ? 1.0 : 0.0) - d.mx) * (1 - std::exp(-1 / (0.01 * sr)));
-        const int la = std::max(8, std::min(Dynamics::LL - 2, (int)std::floor(0.002 * sr + 0.5)));
+        const double v = dk.lV;
+        static const double ceil = dbtoa(-0.3), kn = ceil * 0.85, kw = ceil - kn;
+        d.drv += (dk.lDrv - d.drv) * smooth20;
+        d.clip += (dk.lClip - d.clip) * smooth20;
+        d.mx += ((v > 0.5 ? 1.0 : 0.0) - d.mx) * dk.lMx;
+        const int la = dk.lLa;
         double xl = l * d.drv, xr = r * d.drv;
         if (d.clip > 1e-4) {   // soft clipping: rounds the peaks before the limiter catches them
             xl += (ceil * std::tanh(xl / ceil) - xl) * d.clip;
@@ -920,18 +954,23 @@ private:
         d.lL[d.lw] = (float)xl; d.lR[d.lw] = (float)xr;
         d.rawL[d.lw] = (float)l; d.rawR[d.lw] = (float)r;
         d.pk[d.lw] = (float)std::max(std::fabs(xl), std::fabs(xr));
-        float m = 0;   // the loudest peak still ahead of the output (la samples)
-        for (int k = 0, i = d.lw; k <= la; k++, i = i == 0 ? N - 1 : i - 1) m = std::max(m, d.pk[i]);
+        // the loudest peak still ahead of the output (the newest la + 1 samples): a running maximum, rescanned only
+        // when the loudest one leaves the window (was a scan of the whole window every sample)
+        if (d.pk[d.lw] >= d.pmax) { d.pmax = d.pk[d.lw]; d.page = 0; }
+        else if (++d.page > la) {
+            d.pmax = 0; d.page = 0;
+            for (int k = 0, i = d.lw; k <= la; k++, i = i == 0 ? N - 1 : i - 1) if (d.pk[i] > d.pmax) { d.pmax = d.pk[i]; d.page = k; }
+        }
+        const float m = d.pmax;
         const int ri = (d.lw - la + N) % N;
         d.lw = (d.lw + 1) % N;
         const double tg = m > ceil ? ceil / m : 1.0;
-        const double ac = 1 - std::exp(-4.6 / la), rc = 1 - std::exp(-1 / ((0.08 - 0.065 * push) * sr));
+        const double ac = dk.lAc, rc = dk.lRc;
         d.genv += (tg - d.genv) * (tg < d.genv ? ac : rc);
         double yl = d.lL[ri] * d.genv, yr = d.lR[ri] * d.genv;
         const double al = std::fabs(yl), ar = std::fabs(yr);
         if (al > kn) yl = (yl < 0 ? -1 : 1) * (kn + kw * std::tanh((al - kn) / kw));
         if (ar > kn) yr = (yr < 0 ? -1 : 1) * (kn + kw * std::tanh((ar - kn) / kw));
-        d.limGr = d.mx * -20 * std::log10(std::max(1e-6, d.genv));
         l = d.rawL[ri] + (yl - d.rawL[ri]) * d.mx;
         r = d.rawR[ri] + (yr - d.rawR[ri]) * d.mx;
     }

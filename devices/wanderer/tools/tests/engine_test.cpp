@@ -1076,20 +1076,15 @@ static void testSlotAuto() {
     fails += expect(std::fabs(dens() - 0.8f) < 1e-6 && a.m->curSlot == 2, "an empty slot is ignored (selection stays)");
     a.msg("aslot", {0});
     fails += expect(a.m->curSlot == 2, "Slot - does nothing");
-    a.msg("slotclick", {0});
+    a.msg("slot", {0});
     fails += expect(std::fabs(dens() - 0.2f) < 1e-6 && a.m->undos.size() == u0 + 1, "a click recalls with an Undo step");
-    ps.b[DENS] = 0.5f;
-    a.msg("aslot", {1});
-    fails += expect(std::fabs(dens() - 0.5f) < 1e-6, "...and its echo through the Slot parameter is skipped");
-    a.msg("slotclickdone");
-    a.msg("aslot", {1});
-    fails += expect(std::fabs(dens() - 0.2f) < 1e-6, "after the click, automation on the same value recalls again");
-    a.msg("slotclick", {2}); a.msg("slotclickdone");   // Live sent no echo (unchanged value)
-    ps.b[DENS] = 0.5f;
-    a.msg("aslot", {3});
-    fails += expect(std::fabs(dens() - 0.8f) < 1e-6, "a click without echo leaves nothing pending");
-    a.msg("slotclick", {6}); a.msg("slotclickdone");
-    fails += expect(a.m->curSlot == 6, "a click on an empty cell still selects it (for Store)");
+    // the 11-06a bug: click a cell, Store, click a new cell, Store: each Store goes into the clicked cell
+    a.msg("slot", {4}); a.msg("store", {1});
+    a.msg("slot", {5}); a.msg("store", {1});
+    fails += expect(a.m->curSlot == 5 && a.m->slots[4] && a.m->slots[4]->used && a.m->slots[5] && a.m->slots[5]->used,
+                    "Store after clicking a new cell stores there (no jump back)");
+    a.msg("slot", {6});
+    fails += expect(a.m->curSlot == 6, "a click on an empty cell selects it (for Store)");
     a.m->save();
     {
         Rig c(false);
@@ -1152,6 +1147,25 @@ static void testLengthFloor() {
     std::printf("    lowest %.1f %%, under 40 %%: %d of %d\n", lo, shortRolls, n);
     fails += expect(lo >= 14.9, "Random never rolls Length under 15 %");
     fails += expect(shortRolls > n / 5 && shortRolls < n * 2 / 5, "about 3 rolls in 10 come out under 40 %");
+}
+
+// ---- a full command ring (Live's audio off for a while): nothing is lost, order is kept ----
+static void testBacklog() {
+    std::printf("Command backlog\n");
+    Rig a;
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    a.m->select(0);
+    for (int k = 0; k <= 12000; k++) {   // no audio runs: more than the ring holds (8192)
+        Model::Atom p; p.d = DENS;
+        Model::Atom w; w.num = false; w.s = "b";
+        Model::Atom v; v.d = denormOf(DENS, (k % 100) / 100.0);
+        a.m->message("set", {p, w, v});
+    }
+    fails += expect(!a.m->backlog.empty(), "commands past a full ring wait in the backlog");
+    a.run(0.5);
+    fails += expect(a.m->backlog.empty(), "...and reach the player once audio runs");
+    fails += expect(std::fabs(a.pl->fp[0].A.b[DENS] - 0.0f) < 1e-6 && std::fabs(a.m->files[0].ps.b[DENS] - 0.0f) < 1e-6,
+                    "the player ends on the last value sent");
 }
 
 // ---- the Drumgen bus ----
@@ -1291,6 +1305,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "slotauto") testSlotAuto();
     if (only.empty() || only == "gattack") testGlobalAttack();
     if (only.empty() || only == "lenfloor") testLengthFloor();
+    if (only.empty() || only == "backlog") testBacklog();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

@@ -2343,7 +2343,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-11-06a"
+					"text": "patch 2026-11-07a"
 				}
 			},
 			{
@@ -6532,7 +6532,7 @@
 					"id": "obj-204",
 					"maxclass": "jsui",
 					"numinlets": 1,
-					"numoutlets": 2,
+					"numoutlets": 1,
 					"patching_rect": [
 						700.0,
 						500.0,
@@ -6540,7 +6540,6 @@
 						112.0
 					],
 					"outlettype": [
-						"",
 						""
 					],
 					"presentation": 1,
@@ -6553,7 +6552,7 @@
 					"filename": "wanderer.memory.js",
 					"parameter_enable": 0,
 					"border": 0,
-					"annotation": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it. Automatable: draw the Slot parameter in a clip (- / 1-8) and the device recalls that slot (with the Slide time); empty slots are skipped; these recalls are not added to Undo.",
+					"annotation": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it. Automatable: draw the Slot parameter in a clip (- / 1-8) and the device recalls that slot (with the Slide time); empty slots are skipped; these recalls are not added to Undo. Clicking a cell doesn't change Slot.",
 					"annotation_name": "Memory"
 				}
 			},
@@ -6696,7 +6695,7 @@
 					],
 					"varname": "Slot",
 					"parameter_enable": 1,
-					"annotation": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it. Automatable: draw the Slot parameter in a clip (- / 1-8) and the device recalls that slot (with the Slide time); empty slots are skipped; these recalls are not added to Undo.",
+					"annotation": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it. Automatable: draw the Slot parameter in a clip (- / 1-8) and the device recalls that slot (with the Slide time); empty slots are skipped; these recalls are not added to Undo. Clicking a cell doesn't change Slot.",
 					"annotation_name": "Slot",
 					"saved_attribute_attributes": {
 						"valueof": {
@@ -10672,18 +10671,6 @@
 					],
 					"destination": [
 						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-204",
-						1
-					],
-					"destination": [
-						"obj-208",
 						0
 					]
 				}

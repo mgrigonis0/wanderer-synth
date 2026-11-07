@@ -164,7 +164,6 @@ public:
     std::unique_ptr<Slot> slots[NSLOT];
     std::deque<std::unique_ptr<UndoStep>> undos;   // newest last, at most NUNDO
     int sel = 0, curTab = 0, curSlot = 0, slideIdx = 0;
-    int slotEcho = -1;          // the Slot parameter value a cell click is about to echo back
     double gv[NGLOBAL] = {};
     double mutate = 0, msens = 0, mlen = 1;
     int gMethod = 0, gLock = 0, lockBars = 1;
@@ -183,6 +182,9 @@ public:
     double saveAt = -1, clearArmUntil = -1;
     Rng rng;
 
+    ~Model() { for (const Cmd& c : backlog) Player::freePayload(c.type, c.ptr); }
+    Model(const Model&) = delete;
+    Model& operator=(const Model&) = delete;
     Model(Player* p, Host* h) : pl(p), host(h) {
         for (int f = 0; f < NF; f++) files[f].ps.reset();
         for (int k = 0; k < NDEPTH; k++) depth[k] = 1;
@@ -236,13 +238,8 @@ public:
         // ---- memory ----
         if (m == "store") { if (n(0, 1) != 0) store(); return; }
         if (m == "slot") { recall((int)n(0)); return; }
-        // a click on a cell: recall now (with Undo), then the cell sets the automatable "Slot" parameter, whose
-        // echo ("aslot") is skipped; "slotclickdone" ends the click (in case Live sent no echo for an unchanged value)
-        if (m == "slotclick") { recall((int)n(0)); slotEcho = (int)n(0) + 1; return; }
-        if (m == "slotclickdone") { slotEcho = -1; return; }
         if (m == "aslot") {   // the "Slot" parameter (0 = none, 1..8) moved by automation: recall, no Undo step
             const int v = (int)std::lround(n(0));
-            if (v == slotEcho) { slotEcho = -1; return; }
             if (!settling() && v >= 1 && v <= NSLOT) recall(v - 1, true);
             return;
         }
@@ -275,6 +272,7 @@ public:
     // called by the host about every 15 ms: reports from the player, debounced work, saving
     void tick(double ms) {
         nowMs = ms;
+        flushBacklog();
         drainReports();
         for (int f = 0; f < NF; f++)
             if (files[f].resliceAt >= 0 && ms >= files[f].resliceAt) { files[f].resliceAt = -1; reslice(f); }
@@ -1273,8 +1271,14 @@ public:
     }
 
     // ================================================================ to the player
+    // commands wait here if the ring is full (Live's audio off for a while: nobody drains it). They were dropped
+    // before, leaving the player out of step with the settings and leaking what they carried. Order is kept.
+    std::deque<Cmd> backlog;
     void push(const Cmd& c) {
-        for (int tries = 0; tries < 1000 && !pl->cmds.pushLocked(c); tries++) {}
+        if (!backlog.empty() || !pl->cmds.pushLocked(c)) backlog.push_back(c);
+    }
+    void flushBacklog() {
+        while (!backlog.empty() && pl->cmds.pushLocked(backlog.front())) backlog.pop_front();
     }
     void cmd(int type, int f, int i, void* ptr = nullptr, float a = 0) { Cmd c; c.type = type; c.f = f; c.i = i; c.ptr = ptr; c.a = a; push(c); }
     void sendParam(int f, int p) {

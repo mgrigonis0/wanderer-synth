@@ -115,11 +115,13 @@ inline double clampd(double x, double lo, double hi) { return x < lo ? lo : (x >
 inline float clampf(float x, float lo, float hi) { return x < lo ? lo : (x > hi ? hi : x); }
 inline double normOf(int p, double v) {
     const ParamDef& q = PDEF[p];
-    return std::pow(clampd((v - q.lo) / (q.hi - q.lo), 0, 1), 1.0 / q.ex);
+    const double x = clampd((v - q.lo) / (q.hi - q.lo), 0, 1);
+    return q.ex == 1 ? x : std::pow(x, 1.0 / q.ex);   // linear knobs skip pow (it runs per sample in the player)
 }
 inline double denormOf(int p, double n) {
     const ParamDef& q = PDEF[p];
-    return q.lo + (q.hi - q.lo) * std::pow(clampd(n, 0, 1), q.ex);
+    const double x = clampd(n, 0, 1);
+    return q.lo + (q.hi - q.lo) * (q.ex == 1 ? x : std::pow(x, q.ex));
 }
 inline double defaultStored(int p) { return isKnob(p) ? normOf(p, PDEF[p].def) : PDEF[p].def; }
 inline int paramIndex(const char* key) {

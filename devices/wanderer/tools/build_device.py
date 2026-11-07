@@ -132,7 +132,7 @@ INFO = {
     "grrhythm": "New random rhythm for every file: Clock and Repeat (and fresh loops for locked files). The sound stays. Undo steps back.",
     "rdrhythm": "How far Random Rhythm moves the settings: 100 % = a completely new roll, lower = a nudge.",
     "clearall": "Empties every slot and memory and resets the device. Press twice within 2 seconds.",
-    "memory": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it. Automatable: draw the Slot parameter in a clip (- / 1-8) and the device recalls that slot (with the Slide time); empty slots are skipped; these recalls are not added to Undo.",
+    "memory": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it. Automatable: draw the Slot parameter in a clip (- / 1-8) and the device recalls that slot (with the Slide time); empty slots are skipped; these recalls are not added to Undo. Clicking a cell doesn't change Slot.",
     "slide": "Recall glides from the old settings to the new over this time.",
     "store": "Saves everything into the selected memory slot.",
     "clearslot": "Empties the selected memory slot.",
@@ -491,7 +491,7 @@ for i, (bn, bt, bl, dn, dl) in enumerate((("grand", "All", "Random all", "rdall"
 mx = PX["memory"] + OIP
 MW = 2 * OC + CG
 MEM_H = 106
-mem = box("jsui", (700, 500, 75, 112), ins=1, outs=2, pres=(mx, Y0, MW, MEM_H), filename="wanderer.memory.js",
+mem = box("jsui", (700, 500, 75, 112), ins=1, outs=1, pres=(mx, Y0, MW, MEM_H), filename="wanderer.memory.js",
           parameter_enable=0, border=0, **info("memory", "Memory"))
 label("Slide", mx, Y0 + MEM_H + 2, MW)
 slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
@@ -502,15 +502,14 @@ slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", 
 ctl["slide"] = slide
 bang_at_init.append(slide)
 to_engine("slide", slide, 1400, 1030)
-# Slot: the automatable memory slot (- / 1..8), not drawn. A click on a cell sets it (so armed automation records the
-# clicks); a change from Live (automation) -> "aslot" -> the engine recalls it without an Undo step. Never re-sent at
-# load (not in bang_at_init) and ignored by the engine while the set loads, so opening a set doesn't recall anything.
+# Slot: the automatable memory slot (- / 1..8), not drawn. Only Live moves it (a clip envelope, automation, the
+# device's parameter list): "aslot" -> the engine recalls that slot without an Undo step. Cell clicks don't touch it
+# (Live sent its earlier value back and the selection jumped). Not in bang_at_init; ignored while the set loads.
 slotp = box("live.menu", (1500, 1000, 60, 15), ins=1, outs=3, outtypes=["", "", "float"], varname="Slot",
             parameter_enable=1, **info("memory", "Slot"),
             saved_attribute_attributes=valueof("Slot", "Slot", 2, 0, 8, 0, 9, enum=["-", "1", "2", "3", "4", "5", "6", "7", "8"]))
 ctl["aslot"] = slotp
 to_engine("aslot", slotp, 1500, 1030)
-wire(mem, 1, slotp, 0)
 button("store", "Store", (mx, STRIP_Y, OC, SH), C["memory"], at=(160, 300))
 button("clearslot", "Clear", (mx + OC + CG, STRIP_Y, OC, SH), (0.85, 0.85, 0.85), longn="Clear Slot", at=(240, 300))
 

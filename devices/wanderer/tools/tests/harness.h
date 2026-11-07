@@ -114,6 +114,7 @@ struct Rig {
     long sample = 0;
     double ms = 0;
     std::vector<float> L, R;                // everything rendered
+    ~Rig() { m.reset(); pl->releaseAll(); }   // free what is in flight (keeps sanitizer runs clean)
     bool keep = true;
     std::vector<Report> seen;               // (copies of the R_PLAYED reports would be consumed by the model)
 

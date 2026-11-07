@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-11-06_
+_Last updated: 2026-11-07_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
@@ -11,13 +11,17 @@ per-section switches. Random (All / Sound / Rhythm, a slot panel choosing which 
 Attack / Filter, an output chain (Even, Comp, Stereo, Volume, Limit), two fold tabs, and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-06a** (Max window: `wanderer~ 2026-11-06a (engine) ready`, `wanderer: patch 2026-11-06a`). Offline
-  tests all pass, 0 warnings. Device 169 px tall: 1270 px as dragged in (slot panel folded), 1331 open, 1024 both folded.
-  11-06a: global **Attack** knob (Groove, 4th of 5 columns; approved mockup `design/ui-29-mockup.html`), automatable
-  **Slot** parameter, Random rolls Length 15–100 % on its own, Quant no longer shortens fade-ins, two click fixes
-  (loop crossfade at the file's edges, 10 ms minimum read region).
-- **The user reports everything up to 2026-10-28a working in Live.** Not yet tested in Live: 11-06a; 28a against a
-  real Drumgen if not done. Very long sessions (hours).
+- Build **2026-11-07a** (Max window: `wanderer~ 2026-11-07a (engine) ready`, `wanderer: patch 2026-11-07a`). Offline
+  tests all pass, 0 warnings; clean under AddressSanitizer + UBSan (no leaks). Device 169 px tall: 1270 px as dragged
+  in (slot panel folded), 1331 open, 1024 both folded.
+- 11-07a: memory cells no longer touch the Slot parameter (fixes Store jumping back to the first stored cell);
+  command backlog when the ring is full; hit reports leave room for garbage; limiter/comp per-block coefficients and
+  a running-max lookahead (audio thread about 18 % less work, output bit-identical: reference hash test below).
+- **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
+  Not yet tested in Live: 11-07a (Store into several cells in a row; Slot automation). Very long sessions.
+- **Open:** global Attack only softens transients on short hits (a hit can't outlast its audio: ~85 ms on the test
+  drum loop, so +50 and +100 sound alike). Proposed A: Attack lengthens the hit (fade-in added before the hit, reading
+  on past the slice end); B: a swell into the transient (lands late unless hits start early). Waiting for the user.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -31,7 +35,8 @@ Attack / Filter, an output chain (Even, Comp, Stereo, Volume, Limit), two fold t
   `wanderer.collapse.js` (both folds), `wanderer.drop.js`. `Wanderer.amxd/.maxpat` come from `tools/build_device.py`
   (never hand-edit; reads `version.h`; layout constants at "layout (1x)", panel order `ORDER`, Clear-all list `GSET`).
 - `tools/tests/` (`harness.h`, `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test engine_test.cpp -lpthread`;
-  `./engine_test <group>` (e.g. `clicks`, `slotauto`, `gattack`, `lenfloor`, `gfilter`, `bus`), none runs all.
+  `./engine_test <group>` (e.g. `clicks`, `slotauto`, `gattack`, `lenfloor`, `backlog`, `gfilter`, `bus`), none runs
+  all. Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
 - `design/`: approved mockups, newest `ui-29-mockup.html` (Attack). Fold tabs are not drawn (14 px strips, `<` / `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
   Outlet 2 → every view, `[route fstate cleararm gset relink undo]` and `[route bus]`.
@@ -48,13 +53,20 @@ Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Fol
 ## Decisions (and why)
 - C++ engine, not gen~ (gen~ compiled silently to zero; C++ is tested offline). One object for all 16 files.
 - Model on the main thread, player on the audio thread, rings between; no allocation on the audio thread.
+  A command that doesn't fit the ring waits in `Model::backlog` (flushed each tick, order kept): Live's audio off for
+  a while used to drop commands. Hit reports are skipped when the report ring has < 1024 free, so garbage still fits.
+  `Player::releaseAll()` frees everything at teardown (wrapper and test rig).
+- Comp/Limit coefficients depend only on sr and the Limit knob: `blockDynamics()` once per block. The limiter's
+  lookahead peak is a running max (rescanned only when it expires); `limGr` is computed once per block for the GR bar.
+  `normOf`/`denormOf` skip `pow` for linear knobs. Changes that must not alter the sound are checked against a render
+  hash of three scenes (`tools/tests/render_hash.cpp`; 11-07a: `9749b946b71aa590` with -O2 on x86-64 Linux).
 - Saving = 9 stores (a full session ~67 000 numbers, one Max message 32 767). Load asks at 0/300/800 ms, "new device"
   at 1.5 s; own echo skipped; nothing saved or loaded (drops, bus loads, Slot) while `settling()`.
-- Slot automation: memory cell click → "slotclick i" (recall with Undo) → `live.menu` "Slot" gets i+1 (so armed
-  automation records clicks) → its echo "aslot" is skipped → "slotclickdone" clears the skip (Live may send no echo
-  for an unchanged value). "aslot" from Live = `recall(i, fromAuto)`: no Undo step (a clip can't flush the user's
-  Undo), empty slot ignored (selection stays). Slot is not in `bang_at_init`. Clicking during playback of an
-  envelope overrides it (Live's normal Re-enable Automation).
+- Slot automation: the `live.menu` "Slot" (not drawn) is moved only by Live (clip envelope, automation, the device's
+  parameter list): "aslot" → `recall(i, fromAuto)`: no Undo step (a clip can't flush the user's Undo), empty slot
+  ignored (selection stays). Cell clicks send "slot" and never touch the parameter: in 11-06a they did, Live sent an
+  older value back, and the selection jumped (Store went into the wrong cell). Not in `bang_at_init`; ignored while
+  `settling()`.
 - Global Attack (`G_GATT`, "gattack" −100..100): per hit in `startVoice` after the file's own Attack + range; right:
   `nat += (1 s − nat)·g²` (+10 % ≈ 10 ms, +50 % ≈ 250 ms), left: scaled toward 3 ms; the existing squeeze keeps it
   inside the hit. Env switched off = untouched (like Filter). Clear all → 0.
@@ -99,8 +111,7 @@ Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Fol
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-06a: drag in a fresh copy (1270 px wide). Attack: +30 % softens a kick, +100 % swells, −100 % on a file
-with a slow Attack makes it snap, a file with Env off doesn't change, Clear all → 0. Slot: store slots 1 and 3, draw
-the Slot envelope in a clip (1 → 3 → –), play: settings follow, with Slide; Undo stays greyed / unchanged; arm
-automation and click cells: the clicks are recorded; reopen the set: nothing is recalled on load. Random a few times:
-some files come out short as a whole. Listen for clicks on looped hits. Switch off the selected tab's section: the tab turns muted with an outline. Then whatever the user wants next.
+1. The user's answer on Attack (A or B above); A touches `startVoice` in `player.h` (`ngl`, `rb0`, the squeeze).
+2. Live test 11-07a: click cell 1, Store, cell 2, Store, cell 3, Store: three filled cells, each recalls its own
+   settings. Slot: draw it in a clip (1 → 3 → –), play: settings follow with Slide, Undo unchanged; reopen the set:
+   nothing recalled on load. If a set holds Slot automation recorded with 11-06a, delete it.

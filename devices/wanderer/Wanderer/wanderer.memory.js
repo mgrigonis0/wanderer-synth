@@ -1,11 +1,11 @@
 // wanderer.memory.js — the 8 memory slots (jsui, Max 8 / ES5). Click: recall that slot (and make it the one
 // Store and Clear act on). Filled = stored, dashed = empty, outlined = selected.
-// in: "slots <8 used flags> <current>"
-// out 0 (engine): "slotclick <i>", then "slotclickdone"; out 1: <i + 1> to the automatable "Slot" parameter (live.menu),
-// so arming automation records the clicks; the engine skips that echo (it already recalled with an Undo step)
+// in: "slots <8 used flags> <current>"     out: "slot <i>"
+// A click never touches the automatable "Slot" parameter: when it did (11-06a), Live sent the parameter's earlier
+// value back and the selection jumped to an older slot, so Store wrote into the wrong one.
 
 inlets = 1;
-outlets = 2;
+outlets = 1;
 mgraphics.init();
 mgraphics.relative_coords = 0;
 mgraphics.autofill = 0;
@@ -50,7 +50,7 @@ function paint() {
 function onclick(x, y) {
     for (var i = 0; i < 8; i++) {
         var c = cell(i);
-        if (x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h) { cur = i; outlet(0, "slotclick", i); outlet(1, i + 1); outlet(0, "slotclickdone"); mgraphics.redraw(); return; }
+        if (x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h) { cur = i; outlet(0, "slot", i); mgraphics.redraw(); return; }
     }
 }
 

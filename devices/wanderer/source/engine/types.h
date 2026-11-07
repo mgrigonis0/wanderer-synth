@@ -102,6 +102,7 @@ struct Ring {
         return true;
     }
     bool pushLocked(const T& x) { std::lock_guard<std::mutex> g(pushLock); return push(x); }
+    int freeSpace() const { const int h = head.load(std::memory_order_acquire), t = tail.load(std::memory_order_acquire); return (t - h - 1 + N) % N; }
     bool pop(T& x) {
         int t = tail.load(std::memory_order_relaxed);
         if (t == head.load(std::memory_order_acquire)) return false;

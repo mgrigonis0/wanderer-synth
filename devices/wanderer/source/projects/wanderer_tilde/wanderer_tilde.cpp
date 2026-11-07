@@ -480,26 +480,7 @@ static void wnd_free(t_wanderer* x) {
     if (x->wk->th.joinable()) x->wk->th.join();
     delete x->wk;
     for (int f = 0; f < NF; f++) object_free(x->bref[f]);
-    {
-        // anything still queued between the threads
-        Report r;
-        while (x->pl->reps.pop(r)) {
-            if (r.type == R_GARBAGE_SLICES) delete (SliceTable*)r.ptr;
-            else if (r.type == R_GARBAGE_PATTERN) delete (Pattern*)r.ptr;
-            else if (r.type == R_GARBAGE_PARAMS) delete (ParamSet*)r.ptr;
-        }
-        Cmd c;
-        while (x->pl->cmds.pop(c)) {
-            if (c.type == C_SLICES) delete (SliceTable*)c.ptr;
-            else if (c.type == C_PATTERN) delete (Pattern*)c.ptr;
-            else if (c.type == C_PARAMS) delete (ParamSet*)c.ptr;
-        }
-        for (int f = 0; f < NF; f++) {
-            delete x->pl->fp[f].st;
-            delete x->pl->fp[f].pat;
-            delete x->pl->fp[f].pending;
-        }
-    }
+    x->pl->releaseAll();   // anything still queued between the threads, and what the player holds
     delete x->model;
     delete x->glue;
     delete x->pl;
