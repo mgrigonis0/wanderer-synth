@@ -1114,10 +1114,39 @@ static void testGlobalAttack() {
         for (size_t i = from; i < a.L.size(); i++) pk = std::max(pk, (double)std::fabs(a.L[i]));
         return pk;
     };
-    const double z = render(0, true, 100, 0), up = render(100, true, 100, 0), half = render(40, true, 100, 0);
-    std::printf("    peak: 0 %% %.4f, +40 %% %.4f, +100 %% %.4f\n", z, half, up);
-    fails += expect(up < z * 0.6, "+100 % softens the hits (at Quant 100 %)");
-    fails += expect(half < z && half > up, "+40 % in between");
+    // right: the fade-in is added in front of the hit, so hits get longer and swell (they read on past the slice)
+    auto hits = [](double ga, double& lenMs, double& atMs, double& readMs) {
+        Rig a;
+        a.tempo(120);
+        a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+        ParamSet& ps = a.m->files[0].ps;
+        ps.b[ATT] = (float)normOf(ATT, 0); ps.r[ATT] = 0; ps.b[LOOP] = 0; ps.r[LOOP] = 0;
+        ps.b[RCHANCE] = 0; ps.r[RCHANCE] = 0;
+        a.m->sendParams(0, 3);
+        a.msg("gattack", {ga});
+        a.play(true);
+        lenMs = atMs = readMs = 0;
+        for (int b = 0; b < 400; b++) {
+            a.run(0.005);
+            for (int k = 0; k < NVOICE; k++) {
+                const Voice& v = a.pl->fp[0].v[k];
+                if (!v.act || v.age > 300) continue;
+                lenMs = std::max(lenMs, v.gl / a.sr * 1000); atMs = std::max(atMs, v.at / a.sr * 1000);
+                readMs = std::max(readMs, (v.b - v.a) / a.sr * 1000);
+            }
+        }
+    };
+    double l0, a0, r0, l5, a5, r5, l1, a1, r1;
+    hits(0, l0, a0, r0); hits(50, l5, a5, r5); hits(100, l1, a1, r1);
+    std::printf("    longest hit / fade-in / audio read (ms): 0 %%: %.0f / %.0f / %.0f, +50 %%: %.0f / %.0f / %.0f, +100 %%: %.0f / %.0f / %.0f\n",
+                l0, a0, r0, l5, a5, r5, l1, a1, r1);
+    fails += expect(l1 > l0 + 900 && a1 > 900, "+100 %: hits about 1 s longer, nearly all of it fade-in (a swell)");
+    fails += expect(l5 > l0 + 200 && l5 < l1 - 500 && a5 > 200, "+50 %: about 250 ms longer");
+    fails += expect(r1 > r0 + 900, "a longer hit reads on past its slice (it has audio to swell)");
+    // the swell: in the first 80 ms of a +100 % hit the level stays far below a hit at 0 (render: the first hits only)
+    const double z = render(0, true, 100, 0), up = render(100, true, 100, 0);
+    std::printf("    peak over the first hits: 0 %% %.4f, +100 %% %.4f\n", z, up);
+    fails += expect(up < z * 0.5, "+100 % hits start quiet and swell");
     const double own = render(0, true, 0, 300), tight = render(-100, true, 0, 300);
     std::printf("    own 300 ms attack: 0 %% %.4f, -100 %% %.4f\n", own, tight);
     fails += expect(tight > own * 1.3, "-100 % takes a file's own slow attack back to quick");

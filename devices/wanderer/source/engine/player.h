@@ -675,22 +675,26 @@ private:
         if (sad <= rsnap) ra0 = sab;
         // at least 10 ms of the file (or the rest of the slice): a shorter part is only a blip between its 2 ms edge
         // fades, which clicks (29a: Random's Length now reaches 15 %, and its per-hit range down to 1 %)
-        const double rb0 = std::min<double>(s1, ra0 + std::max(std::max(64.0, 0.010 * bsr), hvLen * (s1 - ra0)));
+        double rb0 = std::min<double>(s1, ra0 + std::max(std::max(64.0, 0.010 * bsr), hvLen * (s1 - ra0)));
         const int ndr = hash2(hseed, 1.37) < hvRev ? -1 : 1;
         const double semis = swPitchNow ? g[G_GPITCH] + (g[G_PTCH] > 0.5 ? pfile + rq : 0) : 0;
         const double spd = hvEngine == 1 ? hvScan : std::pow(2.0, semis / 12);
         const double spdur = hvEngine == 1 ? 1 : spd;
         const double durs = (rb0 - ra0) / std::max(1e-4, spdur * bsrr);
         double ngl = clampd(hvGate * durs, 0.03 * sr, sr * 60);                 // at least 30 ms: never just a click
+        // global Attack, right: the fade-in is added in front of the hit, so the hit gets longer (up to +1 s at +100,
+        // squared: fine near 0) and swells instead of only losing its transient (11-06a squeezed the fade into the
+        // hit: on 85 ms drum hits +50 and +100 sounded alike). Bursts stay clean: their cap below still applies.
+        const double natAdd = gAttNow > 0 ? 1.0 * sr * gAttNow * gAttNow : 0;
+        ngl += natAdd;
         double rgw = hit == 3 ? F.rgap[std::max(0, hk - 1)] : spc;
         if (hit == 3 || dorep) ngl = std::min(ngl, std::max(128.0, rgw / std::max(1e-9, wnps)));   // a burst stays clean
         if (hvLoop > 0) ngl = std::min(ngl, std::max(128.0, 1 / std::max(1e-9, wnps)));            // Loop: at most one bar
         double nat = std::max(0.003 * sr, hvAtt * sr / 1000);
         // (Quant only decides where hits start; it doesn't touch the fade-in.)
-        // global Attack: right toward 1 s (squared: fine near 0),
-        // left toward the quickest fade-in. The squeeze below keeps it inside the hit (a swell into the release).
-        if (gAttNow > 0) nat += (1.0 * sr - nat) * gAttNow * gAttNow;
-        else if (gAttNow < 0) nat = std::max(0.003 * sr, nat * (1 + gAttNow));
+        // global Attack: right adds natAdd (above); left takes the file's own fade-in toward the quickest
+        nat += natAdd;
+        if (gAttNow < 0) nat = std::max(0.003 * sr, nat * (1 + gAttNow));
         double ndc = std::max(0.004 * sr, hvDec * sr / 1000);
         if (nat + ndc > ngl) { double k2 = ngl / (nat + ndc); nat = std::max(0.002 * sr, nat * k2); ndc = std::max(0.003 * sr, ndc * k2); }
         const double th = (hvPan + 1) * M_PI * 0.25;
@@ -718,6 +722,9 @@ private:
             for (int k = 0; k < NVOICE; k++) if (F.v[k].kill && F.v[k].duck < qd) { qd = F.v[k].duck; nv = k; }
             if (nv < 0) nv = oldest >= 0 ? oldest : 0;
         }
+        // a hit made longer by Attack needs more audio: it reads on past its slice (reversed: starts further in), up to
+        // the file's end. A looping hit has its audio already (the loop part is set from the slice above).
+        if (natAdd > 0 && nlb <= nla) rb0 = std::max(rb0, std::min((double)st->frames - 1, ra0 + ngl * spdur * bsrr));
         Voice& v = F.v[nv];
         v = Voice();
         v.act = true;

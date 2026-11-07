@@ -2343,7 +2343,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-11-07a"
+					"text": "patch 2026-11-07b"
 				}
 			},
 			{
@@ -3781,7 +3781,7 @@
 					],
 					"varname": "Attack",
 					"parameter_enable": 1,
-					"annotation": "Every file's fade-in, for the next hits: above 0 each hit fades in slower (+100: up to about 1 s, a swell that becomes the whole hit on short sounds), below 0 back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
+					"annotation": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits get longer and swell up (+50: about 250 ms, +100: about 1 s), playing on past their slice into the audio that follows; bursts stay short. Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
 					"annotation_name": "Attack",
 					"fontsize": 8.5,
 					"activedialcolor": [
