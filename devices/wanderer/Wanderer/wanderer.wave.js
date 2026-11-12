@@ -24,6 +24,9 @@ var STATES = ["empty", "", "file not found: click its slot to find it", "loading
 
 var file = 0, state = 0, frames = 0, ns = 0, weighted = 0, name = "", statusText = "";
 var starts = [], en = [], wts = [], peaks = [];
+var notes = [], keyOn = 0;           // Key mode: per slice note * 4 + state (0 none, 1 unsure, 2 sure); Key menu set
+var NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+var RED = [0.91, 0.44, 0.41];
 var flash = -1, flashT = 0, hover = -1;
 var drag = null;
 // Mix
@@ -109,7 +112,18 @@ function paint() {
         if (i === flash && flashT > 0) { col(AMBER, 0.28 * flashT); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
         if (i > 0) { col([1, 1, 1], 0.3); mgraphics.rectangle(x0, a.y, 0.6, a.h); mgraphics.fill(); }
         if (weighted) { var wh = Math.max(1.5, wts[i] * 22); col(VIOLET, 0.85); mgraphics.rectangle(x0 + 1.5, a.y + a.h - wh - 1.5, Math.max(1, x1 - x0 - 3), wh); mgraphics.fill(); }
+        if (keyOn && i < notes.length) noteLabel(notes[i], en[i], x0, x1, a);
     }
+}
+// Key mode: the slice's note at its top left. White = one clear note, red with "?" = unsure (chord, mix; the
+// strongest note heard), nothing = no pitch. Grey on a switched-off slice (grey means off everywhere). Left out
+// when the slice is too narrow for it.
+function noteLabel(v, on, x0, x1, a) {
+    var st = ((v % 4) + 4) % 4;
+    if (st === 0) return;
+    var m = (v - st) / 4, nm = NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1) + (st === 1 ? "?" : "");
+    if (measure(nm, 7.5) > x1 - x0 - 3) return;
+    text(nm, x0 + 2, a.y + 8, 7.5, on ? (st === 2 ? [0.92, 0.92, 0.93] : RED) : DIM, on ? 1 : 0.6);
 }
 
 // ---------------------------------------------------------------------------------------------------- Mix
@@ -266,6 +280,8 @@ function wstarts() { starts = arrayfromargs(arguments); mgraphics.redraw(); }
 function wen() { en = arrayfromargs(arguments); mgraphics.redraw(); }
 function ww() { wts = arrayfromargs(arguments); mgraphics.redraw(); }
 function wpeaks() { peaks = arrayfromargs(arguments); mgraphics.redraw(); }
+function wnotes() { notes = arrayfromargs(arguments); mgraphics.redraw(); }
+function key(k) { var on = Math.round(k) > 0 ? 1 : 0; if (on !== keyOn) { keyOn = on; mgraphics.redraw(); } }
 function hit(f, k) {
     f = Math.round(f);
     if (f >= 0 && f < 16) act[f] = 1;

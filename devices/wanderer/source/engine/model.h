@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "analysis.h"
+#include "pitch.h"
 #include "player.h"
 #include "state.h"
 #include "version.h"
@@ -44,6 +45,7 @@ struct SliceResult {
     std::vector<long> starts;
     std::vector<float> gain;
     std::vector<std::array<float, NATK>> atk;
+    std::vector<SliceNote> notes;   // Key mode: each slice's note (pitch.h)
     std::vector<float> peaks;   // waveform overview: NPEAK columns of (max, min)
 };
 
@@ -109,6 +111,7 @@ inline SliceResult runSliceJob(Analysis& an, const SliceJob& job) {
         std::array<float, NATK> at{};
         an.innerAttacks(a, b, at.data());
         res.atk.push_back(at);
+        res.notes.push_back(detectNote(an.mono.data() + a, b - a, an.sr));
     }
     return res;
 }
@@ -265,7 +268,8 @@ public:
             {"chaos", G_CHAOS}, {"gdensity", G_GDENS}, {"gpitch", G_GPITCH}, {"gscale", G_GSCALE}, {"macro", G_MACRO},
             {"gtrip", G_TRIP}, {"gdot", G_DOT}, {"gptch", G_PTCH}, {"grev", G_REV}, {"quant", G_QUANT}, {"qhit", G_QHIT},
             {"glen", G_GLEN}, {"even", G_EVEN}, {"comp", G_COMP}, {"stereo", G_STEREO}, {"volume", G_VOLUME},
-            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}, {"gattack", G_GATT}};
+            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}, {"gattack", G_GATT}, {"gkey", G_GKEY}};
+        if (m == "gkey") { global(G_GKEY, n(0)); ui("key", {gv[G_GKEY]}); return; }   // the waveform shows slice notes
         for (auto& gl : GL) if (m == gl.first) { global(gl.second, n(0)); return; }
     }
 
@@ -487,6 +491,7 @@ public:
             t.pos[i] = r.frames > 0 ? (float)((double)r.starts[(size_t)i] / r.frames) : 0;
             t.gain[i] = r.gain[(size_t)i];
             for (int k = 0; k < NATK; k++) t.atk[i][k] = r.atk[(size_t)i][(size_t)k];
+            if ((size_t)i < r.notes.size()) { t.note[i] = r.notes[(size_t)i].midi; t.ncls[i] = r.notes[(size_t)i].cls; }
         }
         // on/off and weights: kept when the slice count is the same; otherwise each new slice takes the values
         // of the old slice it starts in
@@ -1242,7 +1247,7 @@ public:
         // the global controls back to their defaults (Out stays as set: Even, Comp, Stereo, Volume, Limit)
         static const std::pair<const char*, double> D[] = {
             {"macro", 100}, {"quant", 100}, {"glen", 0}, {"qhit", 2}, {"gmethod", 0}, {"chaos", 50}, {"gdensity", 0},
-            {"gpitch", 0}, {"gfilter", 0}, {"gattack", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
+            {"gpitch", 0}, {"gfilter", 0}, {"gattack", 0}, {"gkey", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
             {"glock", 1}, {"locklen", 0}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}};
         for (auto& d : D) { Out o; o.sel = "gset"; o.str = d.first; o.nums = {d.second}; host->ui(o); }
         sendAll();
@@ -1348,6 +1353,9 @@ public:
         std::vector<double> st, en, w;
         for (int i = 0; i < F.tab.ns; i++) { st.push_back(F.tab.start[i]); en.push_back(F.tab.en[i]); w.push_back(F.tab.w[i]); }
         ui("wstarts", st); ui("wen", en); ui("ww", w);
+        std::vector<double> nt;   // Key mode labels: note * 4 + state (state 0 none, 1 unsure, 2 sure)
+        for (int i = 0; i < F.tab.ns; i++) nt.push_back(std::floor(F.tab.note[i] + 0.5) * 4 + F.tab.ncls[i]);
+        ui("wnotes", nt); ui("key", {gv[G_GKEY]});
         ui("wpeaks", std::vector<double>(F.peaks.begin(), F.peaks.end()));
         status(sel, std::to_string(F.tab.ns) + " slices");
     }

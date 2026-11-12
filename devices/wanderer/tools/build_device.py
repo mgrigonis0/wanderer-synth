@@ -118,7 +118,8 @@ INFO = {
     "chaos": "How much the per-hit ranges vary every hit. 50 = as drawn, 0 = no variation, 100 = double.",
     "mutate": "Locked loops slowly change: after each pass, this share of hits gets a new slice and new values.",
     "gpitch": "Transposes every file.",
-    "gscale": "Per-hit pitch changes and repeat steps snap to this scale.",
+    "gscale": "Per-hit pitch changes and repeat steps snap to this scale. With a Key set, it is the key's scale.",
+    "gkey": "Key mode. -: Scale counts from each slice's own pitch (as before). A key (C..B, with the Scale menu): each slice's detected note decides. A clear note lands in the key (an out-of-key note is nudged to the nearest key note even with no random pitch, and tuned to it); chords and mixes move only by octaves, fourths and fifths; drums and noise as without a key. The waveform shows the notes: white = clear, red ? = unsure, none = no pitch.",
     "gtrip": "Allow triplet waits (and triplet repeat spacing).",
     "gdot": "Allow dotted waits.",
     "gptch": "Allow pitch changes: file pitch, per-hit pitch, pitch envelope, glide, repeat steps. The global Pitch dial still transposes.",
@@ -432,9 +433,21 @@ for i, (t, nm, ln, sn, items, init, color, at) in enumerate((
 # Shape, rows 2-4: Pitch under Macro; Scale and Allow share the right block (75 px)
 RX, RW = mx_(1, S0), 2 * MC + CG
 dial("gpitch", "Pitch", "Pitch", -24, 24, 0, 7, C["shape"], (mx_(0, S0), ROWB, MC, 56), at=(360, 0))
-label("Scale", RX, ROWB, RW)
+# Key (- / C..B) and Scale share the row: Key 30 px, Scale the rest (42 px; "HarMin", "MajPen" still fit at 8 pt)
+KW = 30
+SX, SW = RX + KW + CG, RW - KW - CG
+label("Key", RX, ROWB, KW)
+keym = box("live.menu", (1500, 900, 60, 15), ins=1, outs=3, outtypes=["", "", "float"],
+           pres=(RX, ROWB + 11, KW, 15), varname="Key", parameter_enable=1, **info("gkey", "Key"),
+           fontsize=8.0, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["shape"]),
+           saved_attribute_attributes=valueof("Key", "Key", 2, 0, 12, 0, 9, enum=[
+               "-", "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]))
+ctl["gkey"] = keym
+bang_at_init.append(keym)
+to_engine("gkey", keym, 1500, 930)
+label("Scale", SX, ROWB, SW)
 scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
-            pres=(RX, ROWB + 11, RW, 15), varname="Scale", parameter_enable=1, **info("gscale", "Scale"),
+            pres=(SX, ROWB + 11, SW, 15), varname="Scale", parameter_enable=1, **info("gscale", "Scale"),
             fontsize=8.0, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["shape"]),
             saved_attribute_attributes=valueof("Scale", "Scale", 2, 0, 11, 0, 9, enum=[
                 "Chrom", "Major", "Minor", "Dorian", "Phryg", "Lydian", "Mixo", "HarMin",
@@ -572,7 +585,7 @@ sel = obj("sel 1 0", (300, 440, 60, 22), ins=3, outs=3, outtypes=["bang", "bang"
 m1 = msg("text Sure?", (300, 500, 70, 22)); m0 = msg("text Clear all", (380, 500, 80, 22))
 wire(route, 1, sel, 0); wire(sel, 0, m1, 0); wire(sel, 1, m0, 0); wire(m1, 0, clearall, 0); wire(m0, 0, clearall, 0)
 # Clear All resets the global controls
-GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "gfilter", "gattack", "mutate", "gscale", "gtrip", "gdot",
+GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "gfilter", "gattack", "gkey", "mutate", "gscale", "gtrip", "gdot",
         "gptch", "grev", "gbuzz", "grepeat", "glock", "locklen", "slide", "msens", "mlen", "rdall", "rdsound", "rdrhythm"]
 rg = obj("route " + " ".join(GSET), (200, 540, 500, 22), ins=2, outs=len(GSET) + 1)
 wire(route, 2, rg, 0)

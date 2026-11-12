@@ -1,30 +1,31 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-11-07_
+_Last updated: 2026-11-12_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
 each file's stochastic clock plays its slices in time with Live (Free) or repeats a captured/generated loop (Lock).
 Per-file settings have a value, a per-hit range (outer ring, scaled by Chaos) and a mode (fixed / rnd / walk), and
 per-section switches. Random (All / Sound / Rhythm, a slot panel choosing which files they touch), Macro, Mutate,
-8 memory slots with Slide (automatable), Quant, Allow switches, Solo/Mute, Undo, a Mix view, live global Length /
-Attack / Filter, an output chain (Even, Comp, Stereo, Volume, Limit), two fold tabs, and the Drumgen bus.
+8 memory slots with Slide (automatable), Quant, Key mode (Key + Scale), Allow switches, Solo/Mute, Undo, a Mix
+view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo, Volume, Limit), two fold tabs,
+and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-07b** (Max window: `wanderer~ 2026-11-07b (engine) ready`, `wanderer: patch 2026-11-07b`). Offline
-  tests all pass, 0 warnings; clean under AddressSanitizer + UBSan (no leaks). Device 169 px tall: 1270 px as dragged
-  in (slot panel folded), 1331 open, 1024 both folded.
-- 11-07b: global Attack lengthens hits into swells (option A, chosen by the user). 11-07a: memory cells no longer
-  touch the Slot parameter (Store jumped back to the first stored cell), command backlog, cheaper Comp/Limit.
+- Build **2026-11-12a** (Max window: `wanderer~ 2026-11-12a (engine) ready`, `wanderer: patch 2026-11-12a`). Offline
+  tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall: 1270 px as dragged in (slot
+  panel folded), 1331 open, 1024 both folded.
+- 11-12a: **Key mode** (approved mockup `design/ui-key-mockup.html`): a Key menu next to Scale; each slice's note is
+  detected while slicing (`pitch.h`) and hits land in the key; the waveform shows the notes. 11-07b: Attack swells.
+  11-07a: memory Store fix, command backlog, cheaper Comp/Limit.
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b (Store into several cells in a row; Slot automation; Attack swells). Very long
-  sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a. Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
   rings, globals `G_*`), `player.h` (audio thread: clock, Lock, bursts, 6 voices × tape/grain, SVF, comp, limiter),
-  `analysis.h` (Hits/Notes), `model.h` (main thread: files, Random, patterns, memory, Mutate, Solo, Undo, load/save,
-  bus), `state.h`, `version.h`.
+  `analysis.h` (Hits/Notes), `pitch.h` (each slice's note for Key mode), `model.h` (main thread: files, Random,
+  patterns, memory, Mutate, Solo, Undo, load/save, bus), `state.h`, `version.h`.
 - `source/projects/wanderer_tilde/wanderer_tilde.cpp`: Max wrapper (buffers `---w1..16`, slicing worker thread,
   `persistFile`, info outlet 2, store outlet 3). CMake + `.github/workflows/wanderer.yml`: tests, universal Mac build,
   release zip `wanderer-latest`.
@@ -32,9 +33,11 @@ Attack / Filter, an output chain (Even, Comp, Stereo, Volume, Limit), two fold t
   `wanderer.collapse.js` (both folds), `wanderer.drop.js`. `Wanderer.amxd/.maxpat` come from `tools/build_device.py`
   (never hand-edit; reads `version.h`; layout constants at "layout (1x)", panel order `ORDER`, Clear-all list `GSET`).
 - `tools/tests/` (`harness.h`, `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test engine_test.cpp -lpthread`;
-  `./engine_test <group>` (e.g. `clicks`, `slotauto`, `gattack`, `lenfloor`, `backlog`, `gfilter`, `bus`), none runs
-  all. Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
-- `design/`: approved mockups, newest `ui-29-mockup.html` (Attack). Fold tabs are not drawn (14 px strips, `<` / `>`).
+  `./engine_test <group>` (e.g. `clicks`, `key`, `slotauto`, `gattack`, `lenfloor`, `backlog`, `gfilter`, `bus`),
+  none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds; `--slice` on real .wav
+  files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
+- `design/`: approved mockups, newest `ui-key-mockup.html` (Key mode), `ui-29-mockup.html` (Attack). Fold tabs
+  are not drawn (14 px strips, `<` / `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
   Outlet 2 → every view, `[route fstate cleararm gset relink undo]` and `[route bus]`.
 - Saving: outlet 3 → `[route getstate st0 … st8]`; 9 hidden `[pattr st<k>]`; store 0 = `writeState`, 1–8 = one
@@ -43,8 +46,8 @@ Attack / Filter, an output chain (Even, Comp, Stereo, Volume, Limit), two fold t
 ## Parameters
 Per file: tabs clock, slice, play, pitch, env, filter, repeat, grain, detect (`PDEF`; page layout `PAGES` in
 `wanderer.page.js`), Mix VOL / MSTEREO, switches SWPLAY…SWGRAIN. Global Live parameters: Quant, Density, Length,
-Attack, Filter, Quant To, Lock Mode, Lock Bars, Macro, Chaos, Mutate, Pitch, Scale, Allow ×6, Random all / Sound /
-Rhythm + Depths, Clear all, Undo, Slide, Store, Clear Slot, **Slot** (– / 1–8, not drawn), Detect Sens / Min Len /
+Attack, Filter, Quant To, Lock Mode, Lock Bars, Macro, Chaos, Mutate, Pitch, Key (– / C–B), Scale, Allow ×6,
+Random all / Sound / Rhythm + Depths, Clear all, Undo, Slide, Store, Clear Slot, **Slot** (– / 1–8, not drawn), Detect Sens / Min Len /
 Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
 
 ## Decisions (and why)
@@ -70,6 +73,17 @@ Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Fol
   85 ms drum hit made +50 and +100 sound alike). Burst and Loop caps still apply after it (bursts stay clean; a
   looping hit already has its audio). At most 5 voices per file sound, so dense patterns cut the oldest swell short.
   Left: the file's own fade-in scaled toward 3 ms. Env switched off = untouched (like Filter). Clear all → 0.
+- Key mode (`G_GKEY`, "gkey", 0 = –, 1–12 = C–B; Key – = Scale as before, relative to each slice's own pitch).
+  `detectNote` (pitch.h) runs per slice in `runSliceJob` (also when a set opens: notes aren't saved, ~2 ms a slice)
+  and fills `SliceTable::note` / `ncls`. In `trigger`, before `startVoice`: a sure slice plays its note + the asked
+  move (global Pitch + file Pitch + per-hit offset) snapped to the key, so out-of-key notes are nudged and tuned
+  even with no random pitch; repeats step through the key's degrees. Unsure (chords, mixes, glides, notes that change
+  inside the slice): the asked move snapped to 0 / ±5 / ±7 / octaves. No pitch (noise, hats): as with Key –. Pitch
+  section off: untouched. Detector states: sure = periodic, windows agree, harmonics 1–2 carry energy (not a chord's
+  common fundamental), < 5 % energy off its harmonics (not a voice over a chord; one window up to 186 ms so low notes
+  resolve); unsure = tonal (flatness < 0.1); else none. Checked on real recordings against pYIN: every sure note
+  right, no chord sure. Waveform labels ("wnotes": note·4 + state; "key"): white sure, red "?" unsure, grey on an
+  off slice (grey = off everywhere), none for no pitch; only while a key is set.
 - Quant only decides where hits start (grid, swing out, start snapped to the transient); it does not touch fade-ins
   (the user's rule; it used to cap attacks at 15 ms).
 - Random: Start and Gate share one "how much is heard" budget (rarely both short); Length is rolled on its own,
@@ -111,8 +125,8 @@ Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Fol
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-07b: Attack at +30 / +60 / +100 on a drum loop: hits swell up (longer as it goes right), dense patterns
-stay clean; −100 tightens a file with a slow Attack; Env off: no change. Memory: click cell 1, Store, cell 2, Store,
-cell 3, Store: three filled cells, each recalls its own settings. Slot: draw it in a clip (1 → 3 → –), play:
-settings follow with Slide, Undo unchanged; reopen the set: nothing recalled on load. If a set holds Slot automation
-recorded with 11-06a, delete it.
+Live test 11-12a: drop a melodic one-note file (bass, lead, mallets): white note labels appear once Key is set;
+Key C# + Minor with no random pitch: off-key notes come out nudged; Random: every note stays in key. A chord / mix
+file: red "?" labels, only octave / fourth / fifth moves. Drums: no labels, unchanged. Key – : everything as before.
+Check the Key and Scale menus read well (30 / 42 px). Also still open from 11-07: Attack swells, Store into several
+cells in a row, Slot automation.

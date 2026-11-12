@@ -2,6 +2,7 @@
 #include <chrono>
 #include <cstring>
 
+#include <set>
 #include "harness.h"
 
 using namespace test;
@@ -1197,6 +1198,107 @@ static void testBacklog() {
                     "the player ends on the last value sent");
 }
 
+// ---- Key mode: each slice's note (pitch.h) and moves that land in the key ----
+static Audio noteFile(const std::vector<std::vector<double>>& events, double sec, uint32_t seed = 3) {
+    // each event: one note (one midi), a chord (several) or noise (empty); 'sec' each, 80 ms of silence after
+    Audio a; a.sr = 44100; a.chans = 1;
+    const long per = (long)(sec * a.sr), gap = (long)(0.08 * a.sr);
+    a.data.assign((size_t)((per + gap) * (long)events.size()), 0.f);
+    for (size_t e = 0; e < events.size(); e++) {
+        const long o = (long)e * (per + gap);
+        for (long j = 0; j < per; j++) {
+            const double t = j / a.sr, env = std::exp(-t * 2.5) * std::min(1.0, t / 0.003);
+            double v = 0;
+            if (events[e].empty()) v = noise(seed);
+            else for (double m : events[e]) {
+                const double f = 440 * std::pow(2.0, (m - 69) / 12);
+                for (int h = 1; h <= 6; h++) v += std::sin(2 * M_PI * f * h * t) / h;
+            }
+            if (!events[e].empty()) v /= events[e].size();
+            a.data[(size_t)(o + j)] = (float)(0.4 * v * env);
+        }
+    }
+    return a;
+}
+static int sliceAt(const SliceTable& t, double pos) {
+    for (int i = t.ns - 1; i >= 0; i--) if (t.start[i] <= pos + 1) return i;
+    return 0;
+}
+static void testKey() {
+    std::printf("Key mode\n");
+    // C#4 D4 E4 F4 G4 A#4 (some in C# minor, some not), +30 cents, a chord, noise
+    const std::vector<std::vector<double>> ev = {{61}, {62}, {64}, {65}, {67}, {70}, {66.3}, {60, 64, 67}, {}};
+    auto setup = [&](Rig& a, int key, double prange) {
+        a.tempo(120);
+        a.load(0, "/n.wav", noteFile(ev, 0.45));
+        ParamSet& ps = a.m->files[0].ps;
+        ps.b[PITCH] = (float)normOf(PITCH, 0); ps.r[PITCH] = (float)prange; ps.m[PITCH] = prange > 0 ? 1 : 0;
+        ps.b[LOOP] = 0; ps.r[LOOP] = 0; ps.b[RCHANCE] = 0; ps.r[RCHANCE] = 0; ps.b[SMODE] = 1;   // random slice order
+        a.m->sendParams(0, 3);
+        a.msg("gptch", {1}); a.msg("gscale", {2}); a.msg("gkey", {(double)key}); a.msg("chaos", {100});
+    };
+    {
+        Rig a; setup(a, 0, 0);
+        const SliceTable& t = a.m->files[0].tab;
+        int sure = 0, right = 0, chordSure = 0, noiseNone = 0;
+        for (int i = 0; i < t.ns; i++) {
+            const int e = (int)std::lround(t.start[i] / (0.53 * 44100));
+            if (e < 0 || e >= (int)ev.size()) continue;
+            if (ev[e].size() == 1) { if (t.ncls[i] == NOTE_SURE) { sure++; if (std::fabs(t.note[i] - ev[e][0]) < 0.25) right++; } }
+            else if (ev[e].size() > 1) { if (t.ncls[i] == NOTE_SURE) chordSure++; }
+            else if (t.ncls[i] == NOTE_NONE) noiseNone++;
+        }
+        std::printf("    %d slices; single notes sure %d (right %d), chord sure %d, noise none %d\n", t.ns, sure, right, chordSure, noiseNone);
+        fails += expect(sure >= 6 && right == sure, "single notes: detected, with their cents");
+        fails += expect(chordSure == 0, "a chord is never taken for one note");
+        fails += expect(noiseNone >= 1, "noise has no pitch");
+    }
+    const int CSM = 2741 /*major mask*/;   (void)CSM;
+    auto inCsMinor = [](double note) { const int pc = (((int)std::lround(note) - 1) % 12 + 12) % 12; return (SCALE_MASK[2] >> pc) & 1; };
+    for (int pass = 0; pass < 2; pass++) {
+        Rig a; setup(a, 2 /* C# */, pass == 0 ? 0.0 : 0.6);
+        a.play(true);
+        int sureHits = 0, outKey = 0, bigNudge = 0, chordHits = 0, chordBad = 0, noiseHits = 0, noiseMoved = 0, offCents = 0;
+        std::set<int> moves;
+        for (int b = 0; b < 1200; b++) {
+            a.run(0.005);
+            for (int k = 0; k < NVOICE; k++) {
+                const Voice& v = a.pl->fp[0].v[k];
+                if (!v.act || v.age > 220 || v.age < 1) continue;
+                const SliceTable& t = a.m->files[0].tab;
+                const int i = sliceAt(t, v.dir > 0 ? v.a : v.a);
+                if (t.ncls[i] == NOTE_SURE) {
+                    sureHits++;
+                    const double res = t.note[i] + v.semi;
+                    if (!inCsMinor(res)) outKey++;
+                    if (std::fabs(res - std::lround(res)) > 0.02) offCents++;
+                    if (pass == 0 && std::fabs(v.semi) > 1.5) bigNudge++;
+                    moves.insert((int)std::lround(v.semi));
+                } else if (t.ncls[i] == NOTE_UNSURE) {
+                    chordHits++;
+                    const int m = (((int)std::lround(v.semi)) % 12 + 12) % 12;
+                    if (std::fabs(v.semi - std::lround(v.semi)) > 1e-6 || !(m == 0 || m == 5 || m == 7)) chordBad++;
+                } else { noiseHits++; if (pass == 0 && std::fabs(v.semi) > 1e-6) noiseMoved++; }
+            }
+        }
+        std::printf("    %s: note hits %d (out of key %d, off-cents %d, nudged > 1.5 st %d, %zu different moves), chord hits %d (bad %d), noise hits %d\n",
+                    pass == 0 ? "no random pitch" : "random pitch", sureHits, outKey, offCents, bigNudge, moves.size(), chordHits, chordBad, noiseHits);
+        fails += expect(sureHits > 20 && outKey == 0 && offCents == 0, pass == 0 ? "every note lands in C# minor, in tune (no random pitch)" : "every note lands in C# minor (random pitch)");
+        if (pass == 0) fails += expect(bigNudge == 0, "out-of-key notes are nudged by at most a semitone");
+        else fails += expect(moves.size() >= 5, "random pitch still moves notes around");
+        fails += expect(chordHits > 0 && chordBad == 0, "a chord moves only by octaves, fourths and fifths");
+        if (pass == 0) fails += expect(noiseMoved == 0, "noise isn't moved");
+    }
+    {
+        Rig b;
+        b.msg("gkey", {5});
+        b.msg("clearall", {1}); b.msg("clearall", {1});
+        bool reset = false;
+        for (auto& o : b.host.outs) if (o.sel == "gset" && o.str == "gkey" && !o.nums.empty() && o.nums[0] == 0) reset = true;
+        fails += expect(reset, "Clear all sets Key to -");
+    }
+}
+
 // ---- the Drumgen bus ----
 static void busSend(Rig& r, const std::vector<std::string>& words) {
     std::vector<Model::Atom> a;
@@ -1335,6 +1437,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "gattack") testGlobalAttack();
     if (only.empty() || only == "lenfloor") testLengthFloor();
     if (only.empty() || only == "backlog") testBacklog();
+    if (only.empty() || only == "key") testKey();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

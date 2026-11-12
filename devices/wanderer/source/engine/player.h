@@ -5,6 +5,7 @@
 #include <cstring>
 
 #include "types.h"
+#include "pitch.h"
 
 namespace wnd {
 
@@ -644,12 +645,35 @@ private:
         }
 
         if (hslice < 0 || !st) return;
+        // ---- Key mode (Key menu set): moves follow the key, using the note detected for this slice (pitch.h) ----
+        //   sure:   its note + the move asked (global Pitch, file Pitch, the per-hit offset) snapped to the key, so an
+        //           out-of-key note is nudged even with no random pitch (cents corrected too); repeats step through
+        //           the key's degrees
+        //   unsure: (chords, mixes) the move asked snapped to octaves, fourths and fifths; repeats step through those
+        //   none:   (drums, noise) as without a key
+        keyOnNow = false;
+        const int key = (int)std::lround(g[G_GKEY]);
+        if (key >= 1 && key <= 12 && swPitch && st->ncls[hslice] != NOTE_NONE) {
+            const double asked = g[G_GPITCH] + (g[G_PTCH] > 0.5 ? pfile + pitchoff : 0);
+            if (st->ncls[hslice] == NOTE_SURE) {
+                const int root = key - 1;
+                const double nm = st->note[hslice];
+                const int t0 = quantToScale(nm + asked - root, mask);
+                keySemisNow = noteOfDegree(degreeOf(t0, mask) + rsteps, mask) + root - nm;
+            } else {
+                constexpr int SAFE = 1 | (1 << 5) | (1 << 7);   // octaves, fourths, fifths
+                keySemisNow = noteOfDegree(degreeOf(quantToScale(asked, SAFE), SAFE) + rsteps, SAFE);
+            }
+            keyOnNow = true;
+        }
         startVoice(f, F, hit, hk, hslice, hseed, dorep, spc, pfile, rq, qa,
                    hvStart, hvLen, hvRev, hvLoop, hvPenv, hvPdec, hvGlide, hvAtt, hvDec, hvGate, hvVol, hvPan, hvWidth,
                    hvCut, hvRes, hvFenv, hvFdec, hvTrack, hvGsize, hvGdens, hvScan, hvGjit, hvGspread, hvEngine, hvFtype);
     }
 
     bool swPitchNow = true;
+    bool keyOnNow = false;      // Key mode decided this hit's move (trigger -> startVoice)
+    double keySemisNow = 0;
     double gAttNow = 0;         // global Attack for the hit being started (-1..1)
     void startVoice(int f, FilePlayer& F, int hit, int hk, int hslice, double hseed, bool dorep, double spc, double pfile, int rq,
                     double qa, double hvStart, double hvLen, double hvRev, double hvLoop, double hvPenv, double hvPdec,
@@ -677,7 +701,7 @@ private:
         // fades, which clicks (29a: Random's Length now reaches 15 %, and its per-hit range down to 1 %)
         double rb0 = std::min<double>(s1, ra0 + std::max(std::max(64.0, 0.010 * bsr), hvLen * (s1 - ra0)));
         const int ndr = hash2(hseed, 1.37) < hvRev ? -1 : 1;
-        const double semis = swPitchNow ? g[G_GPITCH] + (g[G_PTCH] > 0.5 ? pfile + rq : 0) : 0;
+        const double semis = !swPitchNow ? 0 : keyOnNow ? keySemisNow : g[G_GPITCH] + (g[G_PTCH] > 0.5 ? pfile + rq : 0);
         const double spd = hvEngine == 1 ? hvScan : std::pow(2.0, semis / 12);
         const double spdur = hvEngine == 1 ? 1 : spd;
         const double durs = (rb0 - ra0) / std::max(1e-4, spdur * bsrr);

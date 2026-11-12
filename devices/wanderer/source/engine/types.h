@@ -18,6 +18,8 @@ struct SliceTable {
     float gain[MAXS] = {};       // Even: gain that brings the slice's opening to a common loudness
     float atk[MAXS][NATK] = {};  // attack points inside the slice (unused ones = the slice start)
     unsigned char en[MAXS] = {}; // slice on/off
+    float note[MAXS] = {};       // Key mode: the slice's detected note (MIDI, with cents)
+    unsigned char ncls[MAXS] = {};   // NOTE_NONE / NOTE_UNSURE / NOTE_SURE (pitch.h)
     float w[MAXS] = {};          // weight 0..1 (Weighted order)
 };
 
@@ -68,7 +70,7 @@ enum CmdType {
 
 enum Global {
     G_CHAOS, G_GDENS, G_GPITCH, G_GSCALE, G_MACRO, G_TRIP, G_DOT, G_PTCH, G_REV, G_QUANT, G_QHIT, G_GLEN,
-    G_EVEN, G_COMP, G_STEREO, G_VOLUME, G_LIMIT, G_PLAYING, G_TEMPO, G_LOCKLEN, G_BUZZ, G_REP, G_GFILT, G_GATT, NGLOBAL
+    G_EVEN, G_COMP, G_STEREO, G_VOLUME, G_LIMIT, G_PLAYING, G_TEMPO, G_LOCKLEN, G_BUZZ, G_REP, G_GFILT, G_GATT, G_GKEY, NGLOBAL
 };
 
 struct Cmd {
