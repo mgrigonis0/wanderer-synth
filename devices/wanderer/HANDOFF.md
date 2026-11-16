@@ -34,12 +34,10 @@ and the Drumgen bus.
   (never hand-edit; reads `version.h`; layout constants at "layout (1x)", panel order `ORDER`, Clear-all list `GSET`).
 - `tools/tests/` (`harness.h`, `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test engine_test.cpp -lpthread`;
   `./engine_test <group>` (e.g. `clicks`, `key`, `slotglobals`, `slotauto`, `gattack`, `lenfloor`, `backlog`,
-  `gfilter`, `bus`),
-  none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds; `--slice` on real .wav
-  files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
+  `gfilter`, `bus`), none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds; `--slice`
+  on real .wav files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
 - `design/`: approved mockups, newest `ui-slot-mockup.html` (Slot menu), `ui-key-mockup.html` (Key mode),
-  `ui-29-mockup.html` (Attack). Fold tabs
-  are not drawn (14 px strips, `<` / `>`).
+  `ui-29-mockup.html` (Attack). Fold tabs are not drawn (14 px strips, `<` / `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
   Outlet 2 → every view, `[route fstate cleararm gset relink undo]` and `[route bus]`.
 - Saving: outlet 3 → `[route getstate st0 … st8]`; 9 hidden `[pattr st<k>]`; store 0 = `writeState`, 1–8 = one
