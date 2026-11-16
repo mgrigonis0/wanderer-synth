@@ -74,9 +74,8 @@ Slots Folded, State and Mem 1–8 (hidden blobs).
   restores each file's own Free/Lock and loop, and the global Mode menu would re-apply one mode to every file. Recall
   moves only the controls that differ (`gset`, one Live change each). With Slide, the dials (Quant, Density, Length,
   Attack, Filter, Macro, Chaos) glide in the player with the slide (`C_GLIDEG`, pending until its `C_SLIDE`), menus
-  and
-  switches change at once; the device's echo of a moved dial is skipped by `global()` (`echoVal`/`echoUntil`, 3 s) so
-  it can't stop the glide; turning a dial by hand (`C_GLOBAL`) ends its glide. Undo restores them only for a recall's
+  and switches change at once; the device's echo of a moved dial is skipped by `global()` (`echoVal`/`echoUntil`,
+  3 s) so it can't stop the glide; turning a dial by hand (`C_GLOBAL`) ends its glide. Undo restores them only for a recall's
   step (`UndoStep::hasG`): Random never touches them. Slots stored before 11-16a have no "g": recall leaves them.
 - Global Attack (`G_GATT`, "gattack" −100..100), per hit in `startVoice`: right adds `natAdd = 1 s · g²` (+50 % ≈
   250 ms, +100 % ≈ 1 s) to both the fade-in and the hit length, and the hit reads on past its slice (reversed: starts
