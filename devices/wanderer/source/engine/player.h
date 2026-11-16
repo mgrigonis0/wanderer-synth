@@ -154,7 +154,25 @@ public:
                 for (int k = 0; k < gGlN; k++) g[gGlI[k]] = gFrom[k] + (gTo[k] - gFrom[k]) * sl;
                 if (sl >= 1) commitSlide();
             }
-            const double pos = P + sh;
+            // ---- Steps / Fine: the whole groove later (+) or earlier (-) than Live's grid. Everything that decides hits
+            // reads this shifted position, so locked loops rotate and Free mode's grid moves with it. Steps (16ths)
+            // switches only on a bar line (and at the play start); Fine (± half a 16th) follows its dial at no more
+            // than half the song's speed, so the shifted position never runs backwards (no doubled or skipped hits).
+            const double rawPos = P + sh;
+            offJump = false;
+            {
+                const double stT = std::round(clampd(g[G_GSTEPS], -32, 32)) / 16;
+                const bool newBar = playing && wasplayT && std::floor(rawPos) != std::floor(lastRawPos);
+                if (stT != offSteps && (!playing || !wasplayT || newBar)) {
+                    if (playing && wasplayT) offJump = true;   // each file's clock re-aligns there (nothing replayed / skipped)
+                    offSteps = stT;
+                }
+                lastRawPos = rawPos;
+                const double fT = clampd(g[G_GFINE], -50, 50) / 100 / 16;
+                if (!playing || !wasplayT) offFine = fT;
+                else { const double lim = 0.5 * std::max(d, 0.0); offFine += clampd(fT - offFine, -lim, lim); }
+            }
+            const double pos = rawPos - offSteps - offFine;
             if (playing && !wasplayF) { Report r; r.type = R_START; r.t = pos; report(r); }
 
             double L = 0, R = 0;
@@ -189,6 +207,8 @@ public:
     double sr = 44100;
     double P = 0, prevph = 0, wnps = 0;
     bool wasplayT = false, wasplayF = false;
+    double offSteps = 0, offFine = 0, lastRawPos = 0;   // Steps / Fine offset now (whole notes)
+    bool offJump = false;                               // Steps switched on this sample
     double sl = 0, sldur = 0;
     // memory recall: Groove / Shape dials gliding with the slide (C_GLIDEG waits in "pending" for its C_SLIDE)
     static constexpr int MAXGL = 16;
@@ -388,10 +408,16 @@ private:
         const bool started = playing && !wasplayF;
         const bool stopped = !playing && wasplayF;
         const double dp = pos - lastPos[f];
-        const bool backjump = playing && dp < -0.001;
+        const bool backjump = playing && dp < -0.001 && !offJump;
         lastPos[f] = pos;
         bool seek = F.seek;
         F.seek = false;
+        if (offJump && playing && !started) {   // Steps switched on this bar line: re-align, as after a jump
+            F.nextgrid = std::ceil(pos * 16 - 1e-6) / 16;   // the next 16th (Free); a locked loop re-seeks
+            F.firetime = F.nextgrid;
+            F.rn = F.ri = 0;
+            seek = true;
+        }
         if (started || backjump) {
             F.nextgrid = std::ceil(pos - 0.03125);
             F.firetime = F.nextgrid;

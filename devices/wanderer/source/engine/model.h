@@ -156,7 +156,8 @@ static const SlotGlobal SLOT_GLOBALS[] = {
     {"gfilter", G_GFILT, true}, {"qhit", G_QHIT, false}, {"locklen", G_LOCKLEN, false}, {"macro", G_MACRO, true},
     {"chaos", G_CHAOS, true}, {"mutate", -1, false}, {"gpitch", G_GPITCH, false}, {"gkey", G_GKEY, false},
     {"gscale", G_GSCALE, false}, {"gtrip", G_TRIP, false}, {"gdot", G_DOT, false}, {"gptch", G_PTCH, false},
-    {"grev", G_REV, false}, {"gbuzz", G_BUZZ, false}, {"grepeat", G_REP, false}};
+    {"grev", G_REV, false}, {"gbuzz", G_BUZZ, false}, {"grepeat", G_REP, false},
+    {"gsteps", G_GSTEPS, false}, {"gfine", G_GFINE, true}};   // 11-16c: Steps switches (on the next bar), Fine glides
 constexpr int NSG = (int)(sizeof(SLOT_GLOBALS) / sizeof(SLOT_GLOBALS[0]));
 
 struct UndoStep { UndoFile f[NF]; bool hasG = false; double g[NSG] = {}; };   // hasG: a recall's step (Random leaves Groove / Shape alone)
@@ -282,7 +283,7 @@ public:
             {"chaos", G_CHAOS}, {"gdensity", G_GDENS}, {"gpitch", G_GPITCH}, {"gscale", G_GSCALE}, {"macro", G_MACRO},
             {"gtrip", G_TRIP}, {"gdot", G_DOT}, {"gptch", G_PTCH}, {"grev", G_REV}, {"quant", G_QUANT}, {"qhit", G_QHIT},
             {"glen", G_GLEN}, {"even", G_EVEN}, {"comp", G_COMP}, {"stereo", G_STEREO}, {"volume", G_VOLUME},
-            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}, {"gattack", G_GATT}, {"gkey", G_GKEY}};
+            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}, {"gattack", G_GATT}, {"gkey", G_GKEY}, {"gsteps", G_GSTEPS}, {"gfine", G_GFINE}};
         if (m == "gkey") { global(G_GKEY, n(0)); ui("key", {gv[G_GKEY]}); return; }   // the waveform shows slice notes
         for (auto& gl : GL) if (m == gl.first) { global(gl.second, n(0)); return; }
     }
@@ -1295,7 +1296,7 @@ public:
         // the global controls back to their defaults (Out stays as set: Even, Comp, Stereo, Volume, Limit)
         static const std::pair<const char*, double> D[] = {
             {"macro", 100}, {"quant", 100}, {"glen", 0}, {"qhit", 2}, {"gmethod", 0}, {"chaos", 50}, {"gdensity", 0},
-            {"gpitch", 0}, {"gfilter", 0}, {"gattack", 0}, {"gkey", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
+            {"gpitch", 0}, {"gfilter", 0}, {"gattack", 0}, {"gkey", 0}, {"gsteps", 0}, {"gfine", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
             {"glock", 1}, {"locklen", 0}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}};
         for (auto& d : D) { Out o; o.sel = "gset"; o.str = d.first; o.nums = {d.second}; host->ui(o); }
         sendAll();
@@ -1387,6 +1388,11 @@ public:
         ui("flocks", lk);
         ui("fmutes", mu);
         ui("fsolos", so);
+        {   // the names in the SOURCE list ("-" for an empty slot; the view drops the path and the extension)
+            Out o; o.sel = "fnames";
+            for (int f = 0; f < NF; f++) o.words.push_back(files[f].name.empty() ? std::string("-") : files[f].name);
+            host->ui(o);
+        }
         ui("sel", {(double)sel});
         ui("fstate", {(double)files[sel].lock, (double)files[sel].mute, (double)files[sel].solo});
         sendRsel();

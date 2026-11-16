@@ -139,11 +139,12 @@ struct Rig {
     void tempo(double b) { bpm = b; msg("tempo", {b}); }
 
     // run for `sec` seconds
+    size_t played = 0;   // samples rendered so far (bar lines at multiples of a bar: the phase starts at 0)
     void run(double sec) {
         const int B = 64;
         const long n = (long)(sec * sr);
         std::vector<float> ph(B), l(B), r(B);
-        for (long done = 0; done < n; done += B) {
+        for (long done = 0; done < n; done += B, played += B) {
             const double inc = bpm / 60.0 / 4.0 / sr;   // bars per sample
             for (int i = 0; i < B; i++) {
                 ph[(size_t)i] = (float)phase;

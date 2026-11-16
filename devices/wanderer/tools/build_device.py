@@ -92,11 +92,13 @@ TXT = (0.925, 0.925, 0.925)
 
 # --------------------------------------------------------------------------------------------- Info View
 INFO = {
-    "files": "The 16 file slots. Click one to show and edit it. Teal = loaded, red = not found (click to find it), amber bar = locked, grey bar = muted.",
+    "files": "The 16 file slots with their names (1-8 left, 9-16 right). Click one to show and edit it. Teal = loaded, red = not found (click to find it), amber bar = locked, blue bar = soloed, grey bar = muted.",
     "drop": "Drop audio files here. A file goes into the selected slot if it is empty, otherwise into the next empty one.",
     "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader (double-click: 0 dB); under it the file's Stereo: drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide (double-click: 100 %); then Mute (M) and Solo (S); click a number to select the file.",
     "rtab": "Opens the Random slot panel: which file slots Random All, Sound and Rhythm may change. Filled while any slot is left out.",
     "rsel": "Which file slots Random All, Sound and Rhythm change. Click a slot: filled = Random changes it, outlined = Random leaves it alone. Random file and the tab Randoms still work on any slot. Saved with the set.",
+    "gsteps": "Steps: the whole groove later (+) or earlier (-), in 16ths (up to 2 bars). Locked loops rotate (they wrap at their length); Free mode's grid moves. A change lands on the next bar line, so nothing is doubled or skipped.",
+    "gfine": "Fine: the whole groove a little later (+) or earlier (-), up to half a 16th, to push or drag the feel. Applies smoothly while you turn it. Earlier works too: only a hit pushed before the moment you press Play comes right at the start.",
     "gattack": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits get longer and swell up (+50: about 250 ms, +100: about 1 s), playing on past their slice into the audio that follows; bursts stay short. Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
     "gfilter": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
     "ptab": "Folds the file settings (Clock, Slice, Play ...) away: everything to the right slides left and the device gets shorter. Click again to open.",
@@ -238,23 +240,28 @@ PY, PH = 4, 161               # panels
 Y0 = PY + 4                   # inner top
 CELL, CG = 44, 3              # global sections: wide enough for Live's labels (1/16, Notes, Pitch)
 FC = CELL                     # files column: the same cell width as everywhere else
-DROPH = 30                    # the Drop strip: tall enough for Live's legend + the file name
+DROPH = 20                    # the Drop strip: Live's legend + the file name on one line
+FLW = 104                     # SOURCE: the file list (2 columns of numbered, named cells)
 WAVE_W, PAGE_W = 250, 229     # the two jsui views (page: tabs 50 + 4 + 6 + 4 cells of 40 + gaps)
-WC = (WAVE_W - 6 * 3) / 7     # the strip under the waveform: 7 cells
+WGI, WGO = 2, 7               # the strip under the waveform: 7 cells in 4 groups (2 px inside a group, 7 between):
+_g = [0, 0, 1, 1, 2, 2, 3]     # Free | Lock  Mute | Solo  Init | Clear  Random
+WC = (WAVE_W - 3 * WGI - 3 * WGO) / 7
+WX = [k * WC + sum(WGI if _g[j] == _g[j + 1] else WGO for j in range(k)) for k in range(7)]
 ROWA, ROWB, STRIP_Y = Y0 + 16, Y0 + 74, Y0 + 138
 SH = 15                       # strip height
 IP = 6                        # panel inner padding
 RBW, RDW = 38, 34             # Random panel: button and depth dial widths (just wide enough for "Rhythm" and "100 %")
 MC = 36                       # Groove / Shape dial cell (labels such as Density, Mutate need about 31 px)
 MH = 3 * MC + 2 * CG          # Shape: 114
-MG = 5 * MC + 4 * CG          # Groove: five columns (Quant, Density, Length, Attack, Filter): 192
+GSIDE = 44
+MG = 4 * MC + 3 * CG + 7 + GSIDE   # Groove: 4 dial columns + the side column (Quant to / Mode / Bars): 204
 OC = 34                       # Out and Memory cell (the Random dials are 34 and show their names fine)
 OIP = 4                       # their panel padding
 PT = 14                       # the Page fold tab (stays visible when the Page panel is folded away)
 PIP = {"out": OIP, "memory": OIP}   # panel padding where it is not IP
-PANEL_W = {"files": 2 * IP + FC, "wave": 2 * IP + WAVE_W, "page": 2 * IP + PAGE_W, "master": 2 * IP + MG + MH + 3 + 1 + 3,
-           "ptab": PT, "rtab": PT, "rsel": 2 * IP + FC, "random": 2 * IP + RBW + CG + RDW, "memory": 2 * OIP + 2 * OC + CG, "detect": 2 * IP + CELL, "out": 2 * OIP + 2 * OC + CG}
-ORDER = ["files", "wave", "ptab", "page", "master", "rtab", "rsel", "random", "memory", "detect", "out"]
+PANEL_W = {"files": 2 * IP + FLW + 7 + CELL, "wave": 2 * IP + WAVE_W, "page": 2 * IP + PAGE_W, "master": 2 * IP + MG + MH + 3 + 1 + 3,
+           "ptab": PT, "rtab": PT, "rsel": 2 * IP + FC, "random": 2 * IP + RBW + CG + RDW, "memory": 2 * OIP + 2 * OC + CG, "out": 2 * OIP + 2 * OC + CG}
+ORDER = ["files", "wave", "ptab", "page", "master", "rtab", "rsel", "random", "memory", "out"]
 PX = {}
 x = 6
 for k in ORDER:
@@ -274,11 +281,11 @@ def cellx(panel, i, offset=0, cell=CELL, ip=IP):
     return PX[panel] + ip + offset + i * (cell + CG)
 
 
-def header(panel, title, color, offset=0, width=None):
+def header(panel, title, color, offset=0, width=None, textw=None):
     ip = PIP.get(panel, IP)
     w = width if width is not None else PANEL_W[panel] - 2 * ip
     box("live.comment", (1000, 40 + len(boxes), 80, 18), text=title, ins=1, outs=0,
-        pres=(PX[panel] + ip + offset - 3, Y0 - 3, w + 6, 14), textcolor=rgba(color), fontname="Ableton Sans Bold",
+        pres=(PX[panel] + ip + offset - 3, Y0 - 3, (textw if textw else w) + 6, 14), textcolor=rgba(color), fontname="Ableton Sans Bold",
         fontsize=9.5, fontface=1)
     box("panel", (1100, 40 + len(boxes), 80, 2), ins=1, outs=0, pres=(PX[panel] + ip + offset, Y0 + 11, w, 2),
         bgcolor=rgba(color, 0.55), border=0, rounded=1, ignoreclick=1)
@@ -339,14 +346,22 @@ def button(name, text_, pres, color, toggle=False, param=True, init=0, longn=Non
     return b
 
 
-# ---- files ----
+# ---- SOURCE: the files (numbered, named cells), Drop, Clear all, and the slicing column (approved concept) ----
+# One panel, two titles like Groove / Shape: FILES over the list, SLICING over Sens / Min len / Hits-Notes (all
+# files). The jsui holds only the cells (its title is a header(), so nothing overlaps).
 fx = PX["files"] + IP
 DROP_Y = STRIP_Y - 3 - DROPH   # Drop sits above Clear all, which is on the strip line like every bottom button
-FILES_H = DROP_Y - 4 - Y0
-files = box("jsui", (40, 500, 44, 120), ins=1, outs=1, pres=(fx, Y0, FC, FILES_H), filename="wanderer.files.js",
+LIST_Y = Y0 + 14
+FILES_H = DROP_Y - 3 - LIST_Y
+DX = fx + FLW + 7              # the slicing column
+header("files", "FILES", C["teal"], 0, FLW)
+header("files", "SLICING", C["detect"], FLW + 7, CELL)
+box("panel", (1100, 915, 2, 40), ins=1, outs=0, pres=(DX - 4, ROWA, 1, PH - 8 - 16), bgcolor=rgba((0.18, 0.184, 0.204)),
+    border=0, rounded=0, ignoreclick=1)
+files = box("jsui", (40, 500, FLW, 120), ins=1, outs=1, pres=(fx, LIST_Y, FLW, FILES_H), filename="wanderer.files.js",
             parameter_enable=0, border=0, **info("files", "Files"))
 # live.drop only takes drops as a parameter (type "file"); invisible = never stored, never re-sent at load
-drop = box("live.drop", (40, 650, 44, 30), ins=1, outs=2, pres=(fx, DROP_Y, FC, DROPH), legend="Drop", varname="drop",
+drop = box("live.drop", (40, 650, 44, 30), ins=1, outs=2, pres=(fx, DROP_Y, FLW, DROPH), legend="Drop files here", varname="drop",
            parameter_enable=1, saved_attribute_attributes={"valueof": {"parameter_invisible": 2, "parameter_longname": "Drop",
                                                                       "parameter_shortname": "Drop", "parameter_type": 4}}, **info("drop", "Drop"), fontsize=8.0, textcolor=rgba(C["teal"]), bordercolor=rgba(C["teal"], 0.8))
 # the name Live hands over -> a full path (Max's File object finds Live's copies), then the engine
@@ -359,11 +374,11 @@ wx = PX["wave"] + IP
 wave = box("jsui", (100, 500, WAVE_W, 134), ins=1, outs=1, pres=(wx, Y0, WAVE_W, 134), filename="wanderer.wave.js",
            parameter_enable=0, border=0, **info("wave", "Waveform"))
 # Free / Lock of the selected file: two buttons that show the file's state ("fstate" from the engine sets them)
-ffree = box("live.text", (1500, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + 0 * (WC + 3)), STRIP_Y, WC, SH),
+ffree = box("live.text", (1500, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + WX[0]), STRIP_Y, WC, SH),
             text="Free", texton="Free", mode=1, parameter_enable=0, **info("flock", "Free / Lock"), fontsize=8.5,
             activebgoncolor=rgba(C["teal"]), activetextoncolor=rgba(INK), bgcolor=rgba(BTN), bgoncolor=rgba(C["teal"]),
             textcolor=rgba((0.85, 0.85, 0.85)), rounded=3)
-flockb = box("live.text", (1570, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + 1 * (WC + 3)), STRIP_Y, WC, SH),
+flockb = box("live.text", (1570, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + WX[1]), STRIP_Y, WC, SH),
              text="Lock", texton="Lock", mode=1, parameter_enable=0, **info("flock", "Free / Lock"), fontsize=8.5,
              activebgoncolor=rgba(C["amber"]), activetextoncolor=rgba(INK), bgcolor=rgba(BTN), bgoncolor=rgba(C["amber"]),
              textcolor=rgba((0.85, 0.85, 0.85)), rounded=3)
@@ -373,11 +388,11 @@ wire(ffree, 0, tfree, 0); wire(tfree, 0, mfree, 0); wire(mfree, 0, eng, 0)
 wire(flockb, 0, tlock, 0); wire(tlock, 0, mlock, 0); wire(mlock, 0, eng, 0)
 # Mute / Solo: a press sends "flip" (the value the switch sends is ignored); the engine's state comes back through
 # "fstate" -> "set". A switch that sent its own on/off could not unmute in Live (16b): its value fell out of step.
-button("fmuteflip", "Mute", ((wx + 2 * (WC + 3)), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), toggle=True, param=False, at=(0, 40))
-button("fsoloflip", "Solo", ((wx + 3 * (WC + 3)), STRIP_Y, WC, SH), C["groove"], toggle=True, param=False, at=(320, 40))
-button("finit", "Init", ((wx + 4 * (WC + 3)), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), param=False, at=(80, 40))
-button("fclear", "Clear", ((wx + 5 * (WC + 3)), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), param=False, at=(160, 40))
-button("frand", "Random", ((wx + 6 * (WC + 3)), STRIP_Y, WC, SH), C["teal"], param=False, longn="Random file", at=(240, 40))
+button("fmuteflip", "Mute", ((wx + WX[2]), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), toggle=True, param=False, at=(0, 40))
+button("fsoloflip", "Solo", ((wx + WX[3]), STRIP_Y, WC, SH), C["groove"], toggle=True, param=False, at=(320, 40))
+button("finit", "Init", ((wx + WX[4]), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), param=False, at=(80, 40))
+button("fclear", "Clear", ((wx + WX[5]), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), param=False, at=(160, 40))
+button("frand", "Random", ((wx + WX[6]), STRIP_Y, WC, SH), C["teal"], param=False, longn="Random file", at=(240, 40))
 
 # ---- the per-file page ----
 pgx = PX["page"] + IP
@@ -414,23 +429,31 @@ box("panel", (1100, 900, 2, 40), ins=1, outs=0, pres=(PX["master"] + IP + MG + 3
     bgcolor=rgba((0.18, 0.184, 0.204)), border=0, rounded=0, ignoreclick=1)
 DH = 50
 mx_ = lambda i, off: cellx("master", i, off, MC)
-# row 1: the six dials
-dial("quant", "Quant", "Quant", 0, 100, 100, 5, C["groove"], (mx_(0, G0), ROWA, MC, DH), at=(0, 0))
+# Groove (approved mockup ui-groove-mockup.html): left the sound of the hits (Length/Attack, Density/Filter), a line,
+# then timing: Steps/Fine on a faint shared tile, Quant next to the side column (Quant to / Mode / Bars as small
+# two-per-row buttons). Shape: Macro, Chaos, Mutate on top.
+box("panel", (1100, 905, 40, 40), ins=1, outs=0, pres=(mx_(2, G0) - 1, ROWA - 2, MC + 2, ROWB + DH - ROWA + 4),
+    bgcolor=rgba((0.138, 0.142, 0.153)), border=0, rounded=4, ignoreclick=1)
+for xx in (mx_(2, G0) - 3, mx_(4, G0) + 1):
+    box("panel", (1100, 910, 2, 40), ins=1, outs=0, pres=(xx, ROWA, 1, 104), bgcolor=rgba((0.18, 0.184, 0.204)), border=0,
+        rounded=0, ignoreclick=1)
+dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (mx_(0, G0), ROWA, MC, DH), at=(120, 0))
+dial("gattack", "Attack", "Attack", -100, 100, 0, 5, C["groove"], (mx_(0, G0), ROWB, MC, DH), at=(480, 60))
 dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (mx_(1, G0), ROWA, MC, DH), at=(60, 0))
-dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (mx_(2, G0), ROWA, MC, DH), at=(120, 0))
-dial("gattack", "Attack", "Attack", -100, 100, 0, 5, C["groove"], (mx_(3, G0), ROWA, MC, DH), at=(480, 60))
-dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, C["groove"], (mx_(4, G0), ROWA, MC, DH), at=(420, 60))
+dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, C["groove"], (mx_(1, G0), ROWB, MC, DH), at=(420, 60))
+dial("gsteps", "Steps", "Steps", -32, 32, 0, 0, C["groove"], (mx_(2, G0), ROWA, MC, DH), at=(540, 60))
+dial("gfine", "Fine", "Fine", -50, 50, 0, 5, C["groove"], (mx_(2, G0), ROWB, MC, DH), at=(600, 60))
+dial("quant", "Quant", "Quant", 0, 100, 100, 5, C["groove"], (mx_(3, G0), ROWA, MC, DH), at=(0, 0))
 dial("macro", "Macro", "Macro", 0, 175, 100, 5, C["shape"], (mx_(0, S0), ROWA, MC, DH), at=(180, 0))
 dial("chaos", "Chaos", "Chaos", 0, 100, 50, 5, C["shape"], (mx_(1, S0), ROWA, MC, DH), at=(240, 0))
 dial("mutate", "Mutate", "Mutate", 0, 100, 0, 5, C["shape"], (mx_(2, S0), ROWA, MC, DH), at=(300, 0))
-# Groove, rows 2-4: three full-width selector rows on the four-column grid (label above, one row of buttons below), 28 px pitch
-for i, (t, nm, ln, sn, items, init, color, at) in enumerate((
-        ("Quant to", "qhit", "Quant To", "Quant to", ["1/4", "1/8", "1/16", "1/32"], 2, C["groove"], (0, 0)),
-        ("Mode", "glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, C["amber"], (80, 0)),
-        ("Bars", "locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, C["amber"], (160, 0)))):
-    y = ROWB + i * 28
-    label(t, mx_(0, G0), y, MG)
-    tab(nm, ln, sn, items, init, color, (mx_(0, G0), y + 10, MG, 13), 1, at=at)
+SX = mx_(4, G0) + 4
+for (t, nm, ln, sn, items, init, color, at, y, hgt, nlines) in (
+        ("Quant to", "qhit", "Quant To", "Quant to", ["1/4", "1/8", "1/16", "1/32"], 2, C["groove"], (0, 0), ROWA - 1, 26, 2),
+        ("Mode", "glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, C["amber"], (80, 0), ROWA + 37, 12, 1),
+        ("Bars", "locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, C["amber"], (160, 0), ROWA + 61, 26, 2)):
+    label(t, SX, y, GSIDE, size=8)
+    tab(nm, ln, sn, items, init, color, (SX, y + 10, GSIDE, hgt), nlines, at=at)
 # Shape, rows 2-4: Pitch under Macro; Scale and Allow share the right block (75 px)
 RX, RW = mx_(1, S0), 2 * MC + CG
 dial("gpitch", "Pitch", "Pitch", -24, 24, 0, 7, C["shape"], (mx_(0, S0), ROWB, MC, 56), at=(360, 0))
@@ -467,7 +490,7 @@ for n in ("gtrip", "gdot", "gptch", "grev", "gbuzz", "grepeat"):
         if b["box"]["id"] == ctl[n]:
             b["box"]["fontsize"] = 7.5
 # strip: Undo (Clear all lives in the Files panel, the Random buttons in their own panel)
-clearall = button("clearall", "Clear all", (PX["files"] + IP, STRIP_Y, FC, SH), (0.75, 0.75, 0.77), at=(80, 300))
+clearall = button("clearall", "Clear all", (PX["files"] + IP, STRIP_Y, FLW, SH), (0.75, 0.75, 0.77), at=(80, 300))
 undob = button("undo", "Undo", (mx_(0, S0), STRIP_Y, MC, SH), (0.75, 0.75, 0.77), at=(160, 300))
 
 # ---- the Random slot panel: which slots Random All / Sound / Rhythm change (folded by default) ----
@@ -492,10 +515,12 @@ for i, (bn, bt, bl, dn, dl) in enumerate((("grand", "All", "Random all", "rdall"
                                           ("grrhythm", "Rhythm", "Random Rhythm", "rdrhythm", "Rhythm Depth"))):
     y = ROWA + i * RROW
     button(bn, bt, (PX["random"] + IP, y + 13, RBW, 18), C["groove"], longn=bl, at=(i * 80, 360), filled=True)
-    dd = box("live.dial", (1700 + i * 60, 600, 44, 44), ins=1, outs=2, outtypes=["", "float"],
-             pres=(PX["random"] + IP + RBW + CG, y, RDW, 44), varname=dl, parameter_enable=1, **info(dn, dl), fontsize=8.5,
-             activedialcolor=rgba(C["groove"]), activeneedlecolor=rgba(C["groove"]), dialcolor=rgba((0.055, 0.055, 0.063)),
-             textcolor=rgba(TXT), showname=0, shownumber=1,
+    if i == 0:
+        label("Depth", PX["random"] + IP + RBW + CG, ROWA, RDW, size=8)
+    # depth: a slider bar beside the button (like Limit); one "Depth" heading over the three
+    dd = box("live.numbox", (1700 + i * 60, 600, 44, 15), ins=1, outs=2, outtypes=["", "float"],
+             pres=(PX["random"] + IP + RBW + CG, y + 15, RDW, 14), varname=dl, parameter_enable=1, **info(dn, dl), fontsize=8.0,
+             activeslidercolor=rgba(C["groove"]), textcolor=rgba(TXT), bordercolor=rgba(BTN), appearance=1,
              saved_attribute_attributes=valueof(dl, "Depth", 0, 0, 100, 100, 5))
     ctl[dn] = dd
     bang_at_init.append(dd)
@@ -507,7 +532,7 @@ MW = 2 * OC + CG
 MEM_H = 106
 # the title is drawn like every other panel's (live.comment + line), not in the jsui: the jsui covered the Slot menu
 # beside the title in Live (11-16a). The jsui starts below the title and holds only the cells.
-header("memory", "MEMORY", C["memory"], 0, MW - 27)
+header("memory", "MEMORY", C["memory"], 0, MW, textw=MW - 27)   # one line under title + Slot
 mem = box("jsui", (700, 500, 75, 112), ins=1, outs=1, pres=(mx, Y0 + 14, MW, MEM_H - 14), filename="wanderer.memory.js",
           parameter_enable=0, border=0, **info("memory", "Memory"))
 label("Slide", mx, Y0 + MEM_H + 2, MW)
@@ -519,8 +544,6 @@ slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", 
 ctl["slide"] = slide
 bang_at_init.append(slide)
 to_engine("slide", slide, 1400, 1030)
-box("panel", (1100, 40 + len(boxes), 80, 2), ins=1, outs=0, pres=(mx + MW - 27, Y0 + 11, 27, 2),
-    bgcolor=rgba(C["memory"], 0.55), border=0, rounded=1, ignoreclick=1)   # the title line's right part, under Slot
 # Slot: the automatable memory slot (- / 1..8), a small menu right of "MEMORY" (approved mockup ui-slot-mockup.html):
 # clicking it shows its automation in Live (the cells are a jsui, which Live can't point to). Live or the menu moves
 # it: "aslot" -> the engine recalls that slot without an Undo step. Cell clicks don't touch it (Live sent its earlier
@@ -534,11 +557,10 @@ to_engine("aslot", slotp, 1500, 1030)
 button("store", "Store", (mx, STRIP_Y, OC, SH), C["memory"], at=(160, 300))
 button("clearslot", "Clear", (mx + OC + CG, STRIP_Y, OC, SH), (0.85, 0.85, 0.85), longn="Clear Slot", at=(240, 300))
 
-# ---- detect (all files) ----
-header("detect", "DETECT", C["detect"])
-dial("msens", "Detect Sens", "Sens", -50, 50, 0, 0, C["detect"], (cellx("detect", 0), ROWA, CELL, DH), at=(420, 0))
-dial("mlen", "Detect Min Len", "Min len", -100, 100, 0, 0, C["detect"], (cellx("detect", 0), ROWB, CELL, DH), at=(480, 0))
-tab("gmethod", "Detect Method", "Method", ["Hits", "Notes"], 0, C["detect"], (cellx("detect", 0), STRIP_Y, CELL, SH), 1, at=(240, 0))
+# ---- slicing (all files): the SOURCE panel's right column ----
+dial("msens", "Detect Sens", "Sens", -50, 50, 0, 0, C["detect"], (DX, ROWA, CELL, DH), at=(420, 0))
+dial("mlen", "Detect Min Len", "Min len", -100, 100, 0, 0, C["detect"], (DX, ROWB, CELL, DH), at=(480, 0))
+tab("gmethod", "Detect Method", "Method", ["Hits", "Notes"], 0, C["detect"], (DX, STRIP_Y, CELL, SH), 1, at=(240, 0))
 for b in boxes:
     if b["box"]["id"] == ctl["gmethod"]:
         b["box"]["fontsize"] = 7.0
@@ -593,7 +615,7 @@ sel = obj("sel 1 0", (300, 440, 60, 22), ins=3, outs=3, outtypes=["bang", "bang"
 m1 = msg("text Sure?", (300, 500, 70, 22)); m0 = msg("text Clear all", (380, 500, 80, 22))
 wire(route, 1, sel, 0); wire(sel, 0, m1, 0); wire(sel, 1, m0, 0); wire(m1, 0, clearall, 0); wire(m0, 0, clearall, 0)
 # Clear All resets the global controls
-GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "gfilter", "gattack", "gkey", "mutate", "gscale", "gtrip", "gdot",
+GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "gfilter", "gattack", "gkey", "gsteps", "gfine", "mutate", "gscale", "gtrip", "gdot",
         "gptch", "grev", "gbuzz", "grepeat", "glock", "locklen", "slide", "msens", "mlen", "rdall", "rdsound", "rdrhythm"]
 rg = obj("route " + " ".join(GSET), (200, 540, 500, 22), ins=2, outs=len(GSET) + 1)
 wire(route, 2, rg, 0)

@@ -3,6 +3,7 @@
 #include <cstring>
 
 #include <set>
+#include <map>
 #include "harness.h"
 
 using namespace test;
@@ -1357,6 +1358,106 @@ static void testSlotGlobals() {
     }
 }
 
+// ---- Steps / Fine: the groove later or earlier than Live's grid ----
+// onsets (in bars, from the play start) of every hit of file 0 during 'sec' seconds
+static std::vector<double> onsets(Rig& a, double sec, double bpm) {
+    std::vector<double> out;
+    const double barS = 4 * 60.0 / bpm * a.sr;
+    std::vector<double> seen(NVOICE, -1);
+    const int blocks = (int)(sec * a.sr / 64);
+    for (int b = 0; b < blocks; b++) {
+        a.run(64 / a.sr);
+        for (int k = 0; k < NVOICE; k++) {
+            const Voice& v = a.pl->fp[0].v[k];
+            if (!v.act || v.age > 64) continue;
+            const double at = (double)a.played - v.age;
+            if (std::fabs(at - seen[(size_t)k]) < 1) continue;
+            seen[(size_t)k] = at;
+            out.push_back(at / barS);
+        }
+    }
+    std::sort(out.begin(), out.end());
+    return out;
+}
+static void testOffset() {
+    std::printf("Steps / Fine\n");
+    auto setup = [](Rig& a) {
+        a.tempo(120);
+        a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+        ParamSet& ps = a.m->files[0].ps;
+        ps.b[RCHANCE] = 0; ps.r[RCHANCE] = 0; ps.b[DENS] = 0.75f; ps.r[DENS] = 0; ps.b[SWING] = 0;
+        a.m->sendParams(0, 3);
+        a.msg("quant", {100}); a.msg("locklen", {0}); a.msg("glock", {1});   // 1-bar locked loops, on the grid
+        a.play(true);
+        a.run(2 * 2.0);   // two bars: the loop is captured
+    };
+    auto frac = [](double x) { return x - std::floor(x); };
+    Rig a; setup(a);
+    std::vector<double> A = onsets(a, 2 * 2.0, 120);                  // bars 3-4 at Steps 0
+    a.msg("gsteps", {4});
+    std::vector<double> mid = onsets(a, 2.0, 120);                    // bar 5: the switch lands on its bar line
+    std::vector<double> B = onsets(a, 2 * 2.0, 120);                  // bars 6-7 at Steps +4
+    // hits in each whole bar (bar lines of Live's grid), across the switch
+    std::vector<double> all = A; all.insert(all.end(), mid.begin(), mid.end()); all.insert(all.end(), B.begin(), B.end());
+    std::map<int, int> per;
+    for (double x : all) per[(int)std::floor(x)]++;
+    const int first = per.begin()->first + 1, last = per.rbegin()->first - 1;   // whole bars only
+    std::printf("    hits per bar:");
+    int lo = 1 << 30, hi = 0, swBar = (int)std::floor(mid.empty() ? 0 : mid.front());
+    for (int b = first; b <= last; b++) { std::printf(" %d", per[b]); if (b != swBar) { lo = std::min(lo, per[b]); hi = std::max(hi, per[b]); } }
+    std::printf("   (Steps +4 from bar %d)\n", swBar + 1);
+    fails += expect(lo > 3 && lo == hi, "the loop keeps its hits (every whole bar the same count)");
+    fails += expect(per[swBar] >= lo - 4 && per[swBar] <= lo + 4, "the bar of the switch: the rotation's seam only (no burst of doubled hits)");
+    int matched = 0;
+    for (double x : B) {
+        const double want = frac(x - 0.25);
+        bool ok = false;
+        for (double y : A) if (std::fabs(frac(y) - want) < 0.004 || std::fabs(std::fabs(frac(y) - want) - 1) < 0.004) ok = true;
+        if (ok) matched++;
+    }
+    std::printf("    Steps +4: %d of %zu hits are a hit of Steps 0, a 16th x 4 later\n", matched, B.size());
+    fails += expect(matched == (int)B.size(), "Steps +4 = the same loop, 4 sixteenths later (rotated)");
+
+    // Fine: +50 % = half a 16th later; -50 % = half a 16th earlier; turning it while playing doubles / drops nothing
+    for (double fine : {50.0, -50.0}) {
+        Rig c; setup(c);
+        std::vector<double> A2 = onsets(c, 2.0, 120);
+        c.msg("gfine", {fine});
+        c.run(2.0);   // the glide
+        std::vector<double> B2 = onsets(c, 2.0, 120);
+        int m2 = 0;
+        for (double x : B2) for (double y : A2) if (std::fabs(frac(x - fine / 100 / 16) - frac(y)) < 0.003) { m2++; break; }
+        std::printf("    Fine %+.0f %%: %d of %zu hits moved by %+.4f bar\n", fine, m2, B2.size(), fine / 100 / 16);
+        fails += expect(m2 == (int)B2.size() && B2.size() == A2.size(), fine > 0 ? "Fine +50 % = half a 16th later" : "Fine -50 % = half a 16th earlier");
+    }
+    {
+        Rig c; setup(c);
+        std::vector<double> A2 = onsets(c, 2.0, 120);
+        std::vector<double> sweep;
+        for (int k = 0; k < 16; k++) { c.msg("gfine", {-50 + 100.0 * k / 15}); auto o = onsets(c, 2.0 / 16, 120); sweep.insert(sweep.end(), o.begin(), o.end()); }
+        std::printf("    hits per bar: %zu before, %zu while Fine is swept from -50 to +50 %%\n", A2.size(), sweep.size());
+        fails += expect(sweep.size() >= A2.size() - 1 && sweep.size() <= A2.size() + 1, "turning Fine while playing doubles or drops nothing");
+        bool rising = true;
+        for (size_t k = 1; k < sweep.size(); k++) if (sweep[k] - sweep[k - 1] < 1.0 / 64) rising = false;
+        fails += expect(rising, "...and no two hits bunch up");
+    }
+    {   // Free mode keeps playing through a Steps change
+        Rig c;
+        c.tempo(120); c.load(0, "/d.wav", drumLoop(120, 2, nullptr)); c.play(true); c.run(2.0);
+        c.msg("gsteps", {-7});
+        std::vector<double> o = onsets(c, 4.0, 120);
+        fails += expect(o.size() > 4, "Free mode keeps playing through a Steps change");
+    }
+    {
+        Rig b;
+        b.msg("gsteps", {5}); b.msg("gfine", {20});
+        b.msg("clearall", {1}); b.msg("clearall", {1});
+        int reset = 0;
+        for (auto& o : b.host.outs) if (o.sel == "gset" && (o.str == "gsteps" || o.str == "gfine") && !o.nums.empty() && o.nums[0] == 0) reset++;
+        fails += expect(reset == 2, "Clear all sets Steps and Fine to 0");
+    }
+}
+
 // ---- the Drumgen bus ----
 static void busSend(Rig& r, const std::vector<std::string>& words) {
     std::vector<Model::Atom> a;
@@ -1497,6 +1598,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "backlog") testBacklog();
     if (only.empty() || only == "key") testKey();
     if (only.empty() || only == "slotglobals") testSlotGlobals();
+    if (only.empty() || only == "offset") testOffset();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

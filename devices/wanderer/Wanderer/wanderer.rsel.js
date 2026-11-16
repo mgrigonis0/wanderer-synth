@@ -27,8 +27,9 @@ function text(s, x, y, size, c, a, w) {
     mgraphics.show_text(s);
 }
 function cell(i) {
+    // files 1-8 down the left column, 9-16 down the right: the same order as the SOURCE list
     var s = mgraphics.size, gx = 3, gy = 3, cw = (s[0] - gx) / 2, ch = (s[1] - HEAD - 2 - 7 * gy) / 8;
-    return { x: (i % 2) * (cw + gx), y: HEAD + 2 + Math.floor(i / 2) * (ch + gy), w: cw, h: ch };
+    return { x: Math.floor(i / 8) * (cw + gx), y: HEAD + 2 + (i % 8) * (ch + gy), w: cw, h: ch };
 }
 
 function paint() {
