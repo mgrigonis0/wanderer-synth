@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-11-12_
+_Last updated: 2026-11-16_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
@@ -12,14 +12,14 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-12a** (Max window: `wanderer~ 2026-11-12a (engine) ready`, `wanderer: patch 2026-11-12a`). Offline
+- Build **2026-11-16a** (Max window: `wanderer~ 2026-11-16a (engine) ready`, `wanderer: patch 2026-11-16a`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall: 1270 px as dragged in (slot
   panel folded), 1331 open, 1024 both folded.
-- 11-12a: **Key mode** (approved mockup `design/ui-key-mockup.html`): a Key menu next to Scale; each slice's note is
-  detected while slicing (`pitch.h`) and hits land in the key; the waveform shows the notes. 11-07b: Attack swells.
-  11-07a: memory Store fix, command backlog, cheaper Comp/Limit.
+- 11-16a: a visible **Slot** menu right of "MEMORY" (approved mockup `design/ui-slot-mockup.html`, option A), and
+  memory slots keep the Groove and Shape controls. 11-12a: Key mode. 11-07b: Attack swells. 11-07a: Store fix,
+  command backlog, cheaper Comp/Limit.
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a. Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-16a. Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -33,10 +33,10 @@ and the Drumgen bus.
   `wanderer.collapse.js` (both folds), `wanderer.drop.js`. `Wanderer.amxd/.maxpat` come from `tools/build_device.py`
   (never hand-edit; reads `version.h`; layout constants at "layout (1x)", panel order `ORDER`, Clear-all list `GSET`).
 - `tools/tests/` (`harness.h`, `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test engine_test.cpp -lpthread`;
-  `./engine_test <group>` (e.g. `clicks`, `key`, `slotauto`, `gattack`, `lenfloor`, `backlog`, `gfilter`, `bus`),
+  `./engine_test <group>` (e.g. `clicks`, `key`, `slotglobals`, `slotauto`, `gattack`, `lenfloor`, `backlog`, `gfilter`, `bus`),
   none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds; `--slice` on real .wav
   files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
-- `design/`: approved mockups, newest `ui-key-mockup.html` (Key mode), `ui-29-mockup.html` (Attack). Fold tabs
+- `design/`: approved mockups, newest `ui-slot-mockup.html` (Slot menu), `ui-key-mockup.html` (Key mode), `ui-29-mockup.html` (Attack). Fold tabs
   are not drawn (14 px strips, `<` / `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
   Outlet 2 → every view, `[route fstate cleararm gset relink undo]` and `[route bus]`.
@@ -47,8 +47,8 @@ and the Drumgen bus.
 Per file: tabs clock, slice, play, pitch, env, filter, repeat, grain, detect (`PDEF`; page layout `PAGES` in
 `wanderer.page.js`), Mix VOL / MSTEREO, switches SWPLAY…SWGRAIN. Global Live parameters: Quant, Density, Length,
 Attack, Filter, Quant To, Lock Mode, Lock Bars, Macro, Chaos, Mutate, Pitch, Key (– / C–B), Scale, Allow ×6,
-Random all / Sound / Rhythm + Depths, Clear all, Undo, Slide, Store, Clear Slot, **Slot** (– / 1–8, not drawn), Detect Sens / Min Len /
-Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
+Random all / Sound / Rhythm + Depths, Clear all, Undo, Slide, Store, Clear Slot, **Slot** (– / 1–8, a small menu
+right of "MEMORY"), Detect Sens / Min Len / Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
 
 ## Decisions (and why)
 - C++ engine, not gen~ (gen~ compiled silently to zero; C++ is tested offline). One object for all 16 files.
@@ -62,11 +62,20 @@ Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Fol
   hash of three scenes (`tools/tests/render_hash.cpp`; 11-07b: `d7dd2447a91877d5` with -O2 on x86-64 Linux).
 - Saving = 9 stores (a full session ~67 000 numbers, one Max message 32 767). Load asks at 0/300/800 ms, "new device"
   at 1.5 s; own echo skipped; nothing saved or loaded (drops, bus loads, Slot) while `settling()`.
-- Slot automation: the `live.menu` "Slot" (not drawn) is moved only by Live (clip envelope, automation, the device's
-  parameter list): "aslot" → `recall(i, fromAuto)`: no Undo step (a clip can't flush the user's Undo), empty slot
-  ignored (selection stays). Cell clicks send "slot" and never touch the parameter: in 11-06a they did, Live sent an
-  older value back, and the selection jumped (Store went into the wrong cell). Not in `bang_at_init`; ignored while
-  `settling()`.
+- Slot automation: the `live.menu` "Slot", a 24 × 11 menu right of "MEMORY" (above the memory jsui). It must be a
+  visible Live control: clicking it is how Live shows its automation (the cells are a jsui, which Live can't point
+  to). Live (clip envelope, automation) or picking in the menu moves it: "aslot" → `recall(i, fromAuto)`: no Undo
+  step (a clip can't flush the user's Undo), empty slot ignored (selection stays). Cell clicks send "slot" and never
+  touch the parameter: in 11-06a they did, Live sent an older value back, and the selection jumped (Store went into
+  the wrong cell). Not in `bang_at_init`; ignored while `settling()`.
+- Slots keep Groove and Shape (`SLOT_GLOBALS` in model.h, append only; saved as "g" in each slot's store): Quant,
+  Density, Length, Attack, Filter, Quant to, Bars, Macro, Chaos, Mutate, Pitch, Key, Scale, Allow ×6. Not Mode: a slot
+  restores each file's own Free/Lock and loop, and the global Mode menu would re-apply one mode to every file. Recall
+  moves only the controls that differ (`gset`, one Live change each). With Slide, the dials (Quant, Density, Length,
+  Attack, Filter, Macro, Chaos) glide in the player with the slide (`C_GLIDEG`, pending until its `C_SLIDE`), menus and
+  switches change at once; the device's echo of a moved dial is skipped by `global()` (`echoVal`/`echoUntil`, 3 s) so
+  it can't stop the glide; turning a dial by hand (`C_GLOBAL`) ends its glide. Undo restores them only for a recall's
+  step (`UndoStep::hasG`): Random never touches them. Slots stored before 11-16a have no "g": recall leaves them.
 - Global Attack (`G_GATT`, "gattack" −100..100), per hit in `startVoice`: right adds `natAdd = 1 s · g²` (+50 % ≈
   250 ms, +100 % ≈ 1 s) to both the fade-in and the hit length, and the hit reads on past its slice (reversed: starts
   further in) up to the file's end, so it swells instead of only losing its transient (squeezing the fade into an
@@ -92,7 +101,7 @@ Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Fol
 - Loops: the end crossfades into what precedes the loop start; a loop at the file's very start (reversed: very end)
   has nothing there, so it wraps first and fades the start in from where the end would have continued (`v.wrapped`).
 - A hit reads at least 10 ms of the file (or the rest of its slice): shorter was a blip between the 2 ms edge fades.
-- Global Filter / Length / Attack are live controls, never saved in slots; per-file Pitch off also blocks global Pitch.
+- Per-file Pitch off also blocks global Pitch.
 - Section switches and MSTEREO are last in `PDEF` so older sets open with everything on / 100 %. Switches take no
   random draw in the player, so random streams stay put. Page view: a filled square = on, outline = off; a selected
   tab whose section is off is muted (colour at 35 %, coloured border) instead of filled, because on the filled tab the
@@ -125,8 +134,8 @@ Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Fol
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-12a: drop a melodic one-note file (bass, lead, mallets): white note labels appear once Key is set;
-Key C# + Minor with no random pitch: off-key notes come out nudged; Random: every note stays in key. A chord / mix
-file: red "?" labels, only octave / fourth / fifth moves. Drums: no labels, unchanged. Key – : everything as before.
-Check the Key and Scale menus read well (30 / 42 px). Also still open from 11-07: Attack swells, Store into several
-cells in a row, Slot automation.
+Live test 11-16a: click the small Slot menu right of "MEMORY": Live shows its automation; draw 1 → 3 → – in a clip
+and play: the slots follow, with Slide; picking a number in the menu recalls too. Store a slot with different
+Groove / Shape settings (Density, Attack, Key, Allow …), change them, recall: the controls move back; with Slide the
+dials glide (the knob jumps, the sound glides); Undo brings them back. Check that a recall doesn't fill Live's own
+undo list (only changed controls are moved). Then 11-12a Key mode, 11-07 Attack swells, Store into several cells.

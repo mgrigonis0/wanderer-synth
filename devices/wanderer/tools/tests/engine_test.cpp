@@ -1299,6 +1299,64 @@ static void testKey() {
     }
 }
 
+// ---- memory slots keep Groove and Shape ----
+static void testSlotGlobals() {
+    std::printf("Slots keep Groove / Shape\n");
+    Rig a;
+    a.tempo(120);
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    auto setAll = [&](double q, double dens, double key, double trip, double mut) {
+        a.msg("quant", {q}); a.msg("gdensity", {dens}); a.msg("gkey", {key}); a.msg("gscale", {2}); a.msg("gtrip", {trip}); a.msg("mutate", {mut});
+    };
+    setAll(30, 40, 2, 1, 40);
+    a.msg("slot", {0}); a.msg("store", {1});
+    setAll(90, -20, 0, 0, 0);
+    a.msg("slide", {0});
+    a.host.outs.clear();
+    a.msg("slot", {0});
+    const double* gv = a.m->gv;
+    fails += expect(gv[G_QUANT] == 30 && gv[G_GDENS] == 40 && gv[G_GKEY] == 2 && gv[G_TRIP] == 1 && a.m->mutate == 40,
+                    "recall sets Quant, Density, Key, Allow and Mutate back");
+    int moved = 0, scaleMoved = 0;
+    for (auto& o : a.host.outs) if (o.sel == "gset") { moved++; if (o.str == "gscale") scaleMoved++; }
+    fails += expect(moved == 5 && scaleMoved == 0, "only the controls that differ are moved on the device");
+    a.run(0.1);
+    fails += expect(a.pl->g[G_QUANT] == 30 && a.pl->g[G_GDENS] == 40, "the player has them at once (Slide off)");
+    a.msg("undo");
+    fails += expect(gv[G_QUANT] == 90 && gv[G_GDENS] == -20 && gv[G_GKEY] == 0 && a.m->mutate == 0, "Undo after a recall brings them back");
+    const size_t u0 = a.m->undos.size(); a.msg("grand", {1}); a.msg("quant", {55});
+    fails += expect(a.m->undos.size() == u0 + 1, "(Random took an Undo step)"); a.msg("undo");
+    fails += expect(gv[G_QUANT] == 55, "Undo after a Random leaves Groove / Shape alone");
+
+    // Slide: dials glide; the device's echo of the moved dial doesn't stop the glide; turning it by hand does
+    a.msg("quant", {90}); a.msg("gdensity", {-20});
+    a.msg("slide", {2});   // 1 bar = 2 s at 120
+    a.play(true); a.run(0.2);
+    a.msg("slot", {0});
+    a.msg("quant", {30}); a.msg("gdensity", {40});   // the dials' echo
+    a.run(1.0);
+    const double mid = a.pl->g[G_GDENS];
+    std::printf("    Density 1 s into a 1-bar slide: %.1f (from -20 to 40)\n", mid);
+    fails += expect(mid > -10 && mid < 30, "Density glides with Slide (the echo didn't stop it)");
+    fails += expect(a.pl->g[G_GKEY] == 2, "Key switches at once");
+    a.run(1.5);
+    fails += expect(std::fabs(a.pl->g[G_GDENS] - 40) < 1e-4 && std::fabs(a.pl->g[G_QUANT] - 30) < 1e-4, "...and lands on the stored value");
+    a.msg("gdensity", {-20}); a.msg("slot", {0}); a.msg("gdensity", {40}); a.run(0.5); a.msg("gdensity", {10}); a.run(0.05);
+    fails += expect(std::fabs(a.pl->g[G_GDENS] - 10) < 1e-4, "turning a dial by hand during the glide takes over");
+
+    // saved with the set; a slot without Groove / Shape (stored before 11-16a) leaves them alone
+    a.m->save();
+    {
+        Rig c(false);
+        c.openSet(a.host);
+        c.run(0.5);
+        fails += expect(c.m->slots[0] && c.m->slots[0]->hasG && c.m->slots[0]->g[0] == 30, "Groove / Shape saved with the slot");
+        c.m->slots[0]->hasG = false;   // as if stored by an older build
+        c.msg("quant", {77}); c.msg("slide", {0}); c.msg("slot", {0});
+        fails += expect(c.m->gv[G_QUANT] == 77, "an older slot leaves Groove / Shape as they are");
+    }
+}
+
 // ---- the Drumgen bus ----
 static void busSend(Rig& r, const std::vector<std::string>& words) {
     std::vector<Model::Atom> a;
@@ -1438,6 +1496,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "lenfloor") testLengthFloor();
     if (only.empty() || only == "backlog") testBacklog();
     if (only.empty() || only == "key") testKey();
+    if (only.empty() || only == "slotglobals") testSlotGlobals();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

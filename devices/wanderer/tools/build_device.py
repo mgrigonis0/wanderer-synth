@@ -133,9 +133,10 @@ INFO = {
     "grrhythm": "New random rhythm for every file: Clock and Repeat (and fresh loops for locked files). The sound stays. Undo steps back.",
     "rdrhythm": "How far Random Rhythm moves the settings: 100 % = a completely new roll, lower = a nudge.",
     "clearall": "Empties every slot and memory and resets the device. Press twice within 2 seconds.",
-    "memory": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it. Automatable: draw the Slot parameter in a clip (- / 1-8) and the device recalls that slot (with the Slide time); empty slots are skipped; these recalls are not added to Undo. Clicking a cell doesn't change Slot.",
-    "slide": "Recall glides from the old settings to the new over this time.",
-    "store": "Saves everything into the selected memory slot.",
+    "memory": "Memory slots: click to recall (each file's settings, Free/Lock and loops, and the Groove and Shape controls, exactly as stored). Store saves into the selected slot, Clear empties it. Slots stored before 11-16a hold no Groove / Shape: recalling them leaves those as they are.",
+    "slotp": "Slot: the memory slot to recall, for automation. Click it to show its automation in Live, draw - / 1-8 in a clip: the device recalls that slot (with the Slide time). Picking a number here recalls it too. Empty slots are skipped; these recalls are not added to Undo. Clicking a cell doesn't change it.",
+    "slide": "Recall glides from the old settings to the new over this time, Groove and Shape dials included (menus and switches change at once).",
+    "store": "Saves everything into the selected memory slot: every file's settings, Free/Lock and loops, and the Groove and Shape controls (Mode aside: each file's own Free/Lock is kept).",
     "clearslot": "Empties the selected memory slot.",
     "msens": "Detection sensitivity for every file, added to each file's own. Higher = more slices.",
     "mlen": "Shortest slice for every file, as a multiple of each file's own.",
@@ -515,11 +516,13 @@ slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", 
 ctl["slide"] = slide
 bang_at_init.append(slide)
 to_engine("slide", slide, 1400, 1030)
-# Slot: the automatable memory slot (- / 1..8), not drawn. Only Live moves it (a clip envelope, automation, the
-# device's parameter list): "aslot" -> the engine recalls that slot without an Undo step. Cell clicks don't touch it
-# (Live sent its earlier value back and the selection jumped). Not in bang_at_init; ignored while the set loads.
+# Slot: the automatable memory slot (- / 1..8), a small menu right of "MEMORY" (approved mockup ui-slot-mockup.html):
+# clicking it shows its automation in Live (the cells are a jsui, which Live can't point to). Live or the menu moves
+# it: "aslot" -> the engine recalls that slot without an Undo step. Cell clicks don't touch it (Live sent its earlier
+# value back and the selection jumped). Not in bang_at_init; ignored while the set loads. Above the jsui (made later).
 slotp = box("live.menu", (1500, 1000, 60, 15), ins=1, outs=3, outtypes=["", "", "float"], varname="Slot",
-            parameter_enable=1, **info("memory", "Slot"),
+            pres=(mx + MW - 24, Y0 - 2, 24, 11), parameter_enable=1, **info("slotp", "Slot"),   # clear of the header line at Y0 + 11
+            fontsize=7.5, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["memory"]),
             saved_attribute_attributes=valueof("Slot", "Slot", 2, 0, 8, 0, 9, enum=["-", "1", "2", "3", "4", "5", "6", "7", "8"]))
 ctl["aslot"] = slotp
 to_engine("aslot", slotp, 1500, 1030)

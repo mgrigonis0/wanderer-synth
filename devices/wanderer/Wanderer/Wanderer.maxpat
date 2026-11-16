@@ -2343,7 +2343,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-11-12a"
+					"text": "patch 2026-11-16a"
 				}
 			},
 			{
@@ -6678,7 +6678,7 @@
 					"filename": "wanderer.memory.js",
 					"parameter_enable": 0,
 					"border": 0,
-					"annotation": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it. Automatable: draw the Slot parameter in a clip (- / 1-8) and the device recalls that slot (with the Slide time); empty slots are skipped; these recalls are not added to Undo. Clicking a cell doesn't change Slot.",
+					"annotation": "Memory slots: click to recall (each file's settings, Free/Lock and loops, and the Groove and Shape controls, exactly as stored). Store saves into the selected slot, Clear empties it. Slots stored before 11-16a hold no Groove / Shape: recalling them leaves those as they are.",
 					"annotation_name": "Memory"
 				}
 			},
@@ -6738,7 +6738,7 @@
 					],
 					"varname": "Slide",
 					"parameter_enable": 1,
-					"annotation": "Recall glides from the old settings to the new over this time.",
+					"annotation": "Recall glides from the old settings to the new over this time, Groove and Shape dials included (menus and switches change at once).",
 					"annotation_name": "Slide",
 					"fontsize": 8.0,
 					"bgcolor": [
@@ -6819,10 +6819,36 @@
 						"",
 						"float"
 					],
+					"presentation": 1,
+					"presentation_rect": [
+						1152.0,
+						6.0,
+						24.0,
+						11.0
+					],
 					"varname": "Slot",
 					"parameter_enable": 1,
-					"annotation": "Memory slots: click to recall (settings, Free/Lock and the loops, exactly as stored). Store saves into the selected slot, Clear empties it. Automatable: draw the Slot parameter in a clip (- / 1-8) and the device recalls that slot (with the Slide time); empty slots are skipped; these recalls are not added to Undo. Clicking a cell doesn't change Slot.",
+					"annotation": "Slot: the memory slot to recall, for automation. Click it to show its automation in Live, draw - / 1-8 in a clip: the device recalls that slot (with the Slide time). Picking a number here recalls it too. Empty slots are skipped; these recalls are not added to Undo. Clicking a cell doesn't change it.",
 					"annotation_name": "Slot",
+					"fontsize": 7.5,
+					"bgcolor": [
+						0.165,
+						0.169,
+						0.184,
+						1.0
+					],
+					"textcolor": [
+						0.925,
+						0.925,
+						0.925,
+						1.0
+					],
+					"arrowcolor": [
+						0.663,
+						0.545,
+						0.91,
+						1.0
+					],
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Slot",
@@ -6895,7 +6921,7 @@
 					"texton": "Store",
 					"mode": 0,
 					"varname": "Store",
-					"annotation": "Saves everything into the selected memory slot.",
+					"annotation": "Saves everything into the selected memory slot: every file's settings, Free/Lock and loops, and the Groove and Shape controls (Mode aside: each file's own Free/Lock is kept).",
 					"annotation_name": "Store",
 					"fontsize": 8.5,
 					"activebgoncolor": [

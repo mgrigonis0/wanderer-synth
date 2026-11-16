@@ -151,6 +151,7 @@ public:
             if (sliding) {
                 double adv = playing ? d : (wnps > 0 ? wnps : 0.5 / sr);
                 sl = std::min(1.0, sl + adv / std::max(1e-4, sldur));
+                for (int k = 0; k < gGlN; k++) g[gGlI[k]] = gFrom[k] + (gTo[k] - gFrom[k]) * sl;
                 if (sl >= 1) commitSlide();
             }
             const double pos = P + sh;
@@ -189,6 +190,10 @@ public:
     double P = 0, prevph = 0, wnps = 0;
     bool wasplayT = false, wasplayF = false;
     double sl = 0, sldur = 0;
+    // memory recall: Groove / Shape dials gliding with the slide (C_GLIDEG waits in "pending" for its C_SLIDE)
+    static constexpr int MAXGL = 16;
+    int gGlN = 0, gGlI[MAXGL] = {}, gPendN = 0, gPendI[MAXGL] = {};
+    double gFrom[MAXGL] = {}, gTo[MAXGL] = {}, gPendTo[MAXGL] = {};
     double minRepGapMs = 1e9, minLoopMs = 1e9;   // measured by the tests
     bool sliding = false;
 
@@ -290,11 +295,24 @@ private:
                     F.rn = F.ri = 0;
                     break;
                 case C_GLOBAL:
-                    if (c.i >= 0 && c.i < NGLOBAL) g[c.i] = c.a;
+                    if (c.i >= 0 && c.i < NGLOBAL) {
+                        g[c.i] = c.a;
+                        for (int k = 0; k < gGlN; k++) if (gGlI[k] == c.i) { gGlI[k] = gGlI[--gGlN]; gFrom[k] = gFrom[gGlN]; gTo[k] = gTo[gGlN]; break; }   // turned by hand: its glide stops
+                    }
+                    break;
+                case C_GLIDEG:
+                    if (c.i >= 0 && c.i < NGLOBAL && gPendN < MAXGL) { gPendI[gPendN] = c.i; gPendTo[gPendN++] = c.a; }
                     break;
                 case C_SLIDE:
                     if (sliding) commitSlide();
                     sldur = c.a;
+                    // Groove / Shape dials from a memory recall glide with this slide, from where they are now
+                    for (int k = 0; k < gPendN; k++) {
+                        const int i = gPendI[k];
+                        if (c.a > 0 && gGlN < MAXGL) { gGlI[gGlN] = i; gFrom[gGlN] = g[i]; gTo[gGlN++] = gPendTo[k]; }
+                        else g[i] = gPendTo[k];
+                    }
+                    gPendN = 0;
                     if (c.a > 0) { sliding = true; sl = 1e-6; }
                     else { sl = 0; sliding = false; for (int f = 0; f < NF; f++) fp[f].A = fp[f].B; }
                     break;
@@ -310,6 +328,8 @@ private:
 
     void commitSlide() {
         for (int f = 0; f < NF; f++) fp[f].A = fp[f].B;
+        for (int k = 0; k < gGlN; k++) g[gGlI[k]] = gTo[k];
+        gGlN = 0;
         sl = 0; sliding = false;
     }
 

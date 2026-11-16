@@ -147,7 +147,19 @@ struct UndoFile {
     std::unique_ptr<Pattern> pat;   // only for a locked file with a loop
     std::vector<float> w;           // slice weights (Random can roll them)
 };
-struct UndoStep { UndoFile f[NF]; };
+// Groove and Shape controls a memory slot keeps (append only: saved slots store them in this order). glide: a dial
+// that glides with Slide; the others switch at once. Mode (Free/Lock) is left out on purpose: a slot restores each
+// file's own Free/Lock and loop, and the global Mode menu would re-apply one mode to every file.
+struct SlotGlobal { const char* msg; int id; bool glide; };
+static const SlotGlobal SLOT_GLOBALS[] = {
+    {"quant", G_QUANT, true}, {"gdensity", G_GDENS, true}, {"glen", G_GLEN, true}, {"gattack", G_GATT, true},
+    {"gfilter", G_GFILT, true}, {"qhit", G_QHIT, false}, {"locklen", G_LOCKLEN, false}, {"macro", G_MACRO, true},
+    {"chaos", G_CHAOS, true}, {"mutate", -1, false}, {"gpitch", G_GPITCH, false}, {"gkey", G_GKEY, false},
+    {"gscale", G_GSCALE, false}, {"gtrip", G_TRIP, false}, {"gdot", G_DOT, false}, {"gptch", G_PTCH, false},
+    {"grev", G_REV, false}, {"gbuzz", G_BUZZ, false}, {"grepeat", G_REP, false}};
+constexpr int NSG = (int)(sizeof(SLOT_GLOBALS) / sizeof(SLOT_GLOBALS[0]));
+
+struct UndoStep { UndoFile f[NF]; bool hasG = false; double g[NSG] = {}; };   // hasG: a recall's step (Random leaves Groove / Shape alone)
 constexpr int NUNDO = 8;
 
 struct Slot {
@@ -156,6 +168,8 @@ struct Slot {
     int lk[NF];
     bool hasPat[NF];
     std::vector<Pattern> pats;          // NF entries
+    bool hasG = false;                  // Groove / Shape stored (slots stored before 11-16a have none)
+    double g[NSG] = {};
     Slot() : pats(NF) { for (int f = 0; f < NF; f++) { lk[f] = -1; hasPat[f] = false; } }
 };
 
@@ -568,6 +582,7 @@ public:
             if (loops && S.hasPat[f]) putPattern(d, k + "pat", S.pats[(size_t)f]);
         }
         d.num["lk"] = lk;
+        if (S.hasG) d.num["g"] = std::vector<double>(S.g, S.g + NSG);
     }
 
     void readState(const StateDoc& d) {
@@ -629,6 +644,10 @@ public:
             getParams(d, k, S.ps[f]);
             S.lk[f] = lk && (size_t)f < lk->size() ? (int)(*lk)[(size_t)f] : -1;
             S.hasPat[f] = getPattern(d, k + "pat", S.pats[(size_t)f]);
+        }
+        if (const std::vector<double>* gg = d.get("g")) {
+            S.hasG = true;
+            for (int k = 0; k < NSG; k++) S.g[k] = (size_t)k < gg->size() ? (*gg)[(size_t)k] : slotGlobal(k);
         }
         host->log("state: memory slot " + std::to_string(s + 1) + " restored");
         sendSlots();
@@ -759,7 +778,7 @@ public:
     }
 
     // ================================================================ Undo (Random all / file / tab, Init, recall)
-    void pushUndo() {
+    void pushUndo(bool withGlobals = false) {
         std::unique_ptr<UndoStep> u(new UndoStep());
         for (int f = 0; f < NF; f++) {
             const FileModel& F = files[f];
@@ -768,6 +787,8 @@ public:
             if (F.lock && F.pat.cnt > 0) x.pat.reset(new Pattern(F.pat));
             if (F.state == F_READY) x.w.assign(F.tab.w, F.tab.w + F.tab.ns);
         }
+        u->hasG = withGlobals;
+        for (int k = 0; k < NSG; k++) u->g[k] = slotGlobal(k);
         undos.push_back(std::move(u));
         while ((int)undos.size() > NUNDO) undos.pop_front();
         sendUndo();
@@ -791,6 +812,7 @@ public:
             else if (x.lock) lockFile(f, true);
             else if (F.lock) { F.lock = false; cmd(C_LOCK, f, 0); }
         }
+        if (u->hasG) applySlotGlobals(u->g, false);
         sendFiles(); sendWave(); sendPage(); sendMix(); sendUndo();
         dirty();
     }
@@ -814,7 +836,30 @@ public:
         dirty();
     }
 
+    // ---- Groove / Shape in memory slots ----
+    double slotGlobal(int k) const { return SLOT_GLOBALS[k].id < 0 ? mutate : gv[SLOT_GLOBALS[k].id]; }
+    // set each control that differs; glide = the dials glide with the coming slide. The controls on the device are
+    // moved once (gset) and their echo must not stop the glide: global() skips a value it is expecting.
+    double echoVal[NGLOBAL] = {}, echoUntil[NGLOBAL] = {};
+    void applySlotGlobals(const double* vals, bool glide) {
+        for (int k = 0; k < NSG; k++) {
+            const SlotGlobal& q = SLOT_GLOBALS[k];
+            const double v = vals[k];
+            if (std::fabs(v - slotGlobal(k)) < 1e-9) continue;   // unchanged: no message, no Live undo step
+            if (glide && q.glide) {
+                Cmd c; c.type = C_GLIDEG; c.i = q.id; c.a = (float)v; push(c);
+                gv[q.id] = v; echoVal[q.id] = v; echoUntil[q.id] = nowMs + 3000;
+            } else {
+                Model::Atom a; a.d = v;
+                message(q.msg, {a});
+            }
+            Out o; o.sel = "gset"; o.str = q.msg; o.nums = {v}; host->ui(o);
+        }
+    }
     void global(int i, double v) {
+        if (nowMs < echoUntil[i] && std::fabs(v - echoVal[i]) < 1e-3 * (1 + std::fabs(v))) {   // a recalled dial's echo
+            echoUntil[i] = 0; gv[i] = v; return;
+        }
         gv[i] = v;
         cmd(C_GLOBAL, 0, i, nullptr, (float)v);
         if (i == G_TEMPO) {}
@@ -1185,6 +1230,8 @@ public:
             S.hasPat[f] = files[f].lock && files[f].pat.cnt > 0;
             if (S.hasPat[f]) S.pats[(size_t)f] = files[f].pat;   // exactly what plays, Mutate included
         }
+        S.hasG = true;
+        for (int k = 0; k < NSG; k++) S.g[k] = slotGlobal(k);
         sendSlots();
         dirty();
     }
@@ -1200,7 +1247,7 @@ public:
         curSlot = i;
         sendSlots();
         if (!used) { dirty(); return; }
-        if (!fromAuto) pushUndo();
+        if (!fromAuto) pushUndo(slots[i]->hasG);
         Slot& S = *slots[curSlot];
         const double dur = SLIDES[slideIdx];
         for (int f = 0; f < NF; f++) {
@@ -1218,6 +1265,7 @@ public:
                 else if (F.lock) { F.lock = false; cmd(C_LOCK, f, 0); }
             }
         }
+        if (S.hasG) applySlotGlobals(S.g, dur > 0);
         Cmd c; c.type = C_SLIDE; c.a = (float)dur; push(c);
         sendFiles();
         sendWave();   // the slot's slice order may differ (weight bars on / off)
