@@ -33,10 +33,12 @@ and the Drumgen bus.
   `wanderer.collapse.js` (both folds), `wanderer.drop.js`. `Wanderer.amxd/.maxpat` come from `tools/build_device.py`
   (never hand-edit; reads `version.h`; layout constants at "layout (1x)", panel order `ORDER`, Clear-all list `GSET`).
 - `tools/tests/` (`harness.h`, `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test engine_test.cpp -lpthread`;
-  `./engine_test <group>` (e.g. `clicks`, `key`, `slotglobals`, `slotauto`, `gattack`, `lenfloor`, `backlog`, `gfilter`, `bus`),
+  `./engine_test <group>` (e.g. `clicks`, `key`, `slotglobals`, `slotauto`, `gattack`, `lenfloor`, `backlog`,
+  `gfilter`, `bus`),
   none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds; `--slice` on real .wav
   files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
-- `design/`: approved mockups, newest `ui-slot-mockup.html` (Slot menu), `ui-key-mockup.html` (Key mode), `ui-29-mockup.html` (Attack). Fold tabs
+- `design/`: approved mockups, newest `ui-slot-mockup.html` (Slot menu), `ui-key-mockup.html` (Key mode),
+  `ui-29-mockup.html` (Attack). Fold tabs
   are not drawn (14 px strips, `<` / `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
   Outlet 2 → every view, `[route fstate cleararm gset relink undo]` and `[route bus]`.
@@ -48,7 +50,8 @@ Per file: tabs clock, slice, play, pitch, env, filter, repeat, grain, detect (`P
 `wanderer.page.js`), Mix VOL / MSTEREO, switches SWPLAY…SWGRAIN. Global Live parameters: Quant, Density, Length,
 Attack, Filter, Quant To, Lock Mode, Lock Bars, Macro, Chaos, Mutate, Pitch, Key (– / C–B), Scale, Allow ×6,
 Random all / Sound / Rhythm + Depths, Clear all, Undo, Slide, Store, Clear Slot, **Slot** (– / 1–8, a small menu
-right of "MEMORY"), Detect Sens / Min Len / Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
+right of "MEMORY"), Detect Sens / Min Len / Method, Even, Comp, Stereo, Volume, Limiter, Drop, Page Folded, Random
+Slots Folded, State and Mem 1–8 (hidden blobs).
 
 ## Decisions (and why)
 - C++ engine, not gen~ (gen~ compiled silently to zero; C++ is tested offline). One object for all 16 files.
@@ -72,7 +75,8 @@ right of "MEMORY"), Detect Sens / Min Len / Method, Even, Comp, Stereo, Volume, 
   Density, Length, Attack, Filter, Quant to, Bars, Macro, Chaos, Mutate, Pitch, Key, Scale, Allow ×6. Not Mode: a slot
   restores each file's own Free/Lock and loop, and the global Mode menu would re-apply one mode to every file. Recall
   moves only the controls that differ (`gset`, one Live change each). With Slide, the dials (Quant, Density, Length,
-  Attack, Filter, Macro, Chaos) glide in the player with the slide (`C_GLIDEG`, pending until its `C_SLIDE`), menus and
+  Attack, Filter, Macro, Chaos) glide in the player with the slide (`C_GLIDEG`, pending until its `C_SLIDE`), menus
+  and
   switches change at once; the device's echo of a moved dial is skipped by `global()` (`echoVal`/`echoUntil`, 3 s) so
   it can't stop the glide; turning a dial by hand (`C_GLOBAL`) ends its glide. Undo restores them only for a recall's
   step (`UndoStep::hasG`): Random never touches them. Slots stored before 11-16a have no "g": recall leaves them.
@@ -110,7 +114,8 @@ right of "MEMORY"), Detect Sens / Min Len / Method, Even, Comp, Stereo, Volume, 
 - Mute / Solo send "fmuteflip" / "fsoloflip"; the engine answers "fstate" (a switch sending its own on/off fell out
   of step in Live). Solo saved with the set, not in slots.
 - Drumgen bus `drumgen_wanderer_bus` (the one CONVENTIONS exception): `[r] → [prepend bus] → wanderer~`, outlet 2
-  `[route bus] → [s]`; `who` → `here <id> <track name>`; `load` fills empty slots only, answers `loaded`; `bye` on free.
+  `[route bus] → [s]`; `who` → `here <id> <track name>`; `load` fills empty slots only, answers `loaded`; `bye` on
+  free.
 - Dropped names: `live.drop` hands a TEMP name; `wanderer.drop.js` resolves it; copied to `~/Music/Wanderer Samples/`.
 - Limit: 0 off; ≤ 10 a −0.3 dB catch; up to +18 dB drive, tanh from 75; 2 ms lookahead. Named "Limiter".
 - Fades S-shaped (≥ 3 ms attack, 4 ms release, 5 ms cut). Hits = plain + brightened energy; Notes = spectral flux.
