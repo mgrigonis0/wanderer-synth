@@ -12,14 +12,15 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-16a** (Max window: `wanderer~ 2026-11-16a (engine) ready`, `wanderer: patch 2026-11-16a`). Offline
+- Build **2026-11-16b** (Max window: `wanderer~ 2026-11-16b (engine) ready`, `wanderer: patch 2026-11-16b`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall: 1270 px as dragged in (slot
   panel folded), 1331 open, 1024 both folded.
-- 11-16a: a visible **Slot** menu right of "MEMORY" (approved mockup `design/ui-slot-mockup.html`, option A), and
-  memory slots keep the Groove and Shape controls. 11-12a: Key mode. 11-07b: Attack swells. 11-07a: Store fix,
+- 11-16a/b: a visible **Slot** menu right of "MEMORY" (approved mockup `design/ui-slot-mockup.html`, option A), and
+  memory slots keep the Groove and Shape controls. 16b: the menu was hidden in Live under the memory jsui; the title
+  is now drawn by the patch and the jsui starts below it. 11-12a: Key mode. 11-07b: Attack swells. 11-07a: Store fix,
   command backlog, cheaper Comp/Limit.
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-16a. Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-16b. Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -63,7 +64,9 @@ Slots Folded, State and Mem 1–8 (hidden blobs).
   hash of three scenes (`tools/tests/render_hash.cpp`; 11-07b: `d7dd2447a91877d5` with -O2 on x86-64 Linux).
 - Saving = 9 stores (a full session ~67 000 numbers, one Max message 32 767). Load asks at 0/300/800 ms, "new device"
   at 1.5 s; own echo skipped; nothing saved or loaded (drops, bus loads, Slot) while `settling()`.
-- Slot automation: the `live.menu` "Slot", a 24 × 11 menu right of "MEMORY" (above the memory jsui). It must be a
+- Slot automation: the `live.menu` "Slot", a 24 × 11 menu right of "MEMORY". Nothing may overlap it: Live drew the
+  memory jsui over it (11-16a), so the title is a `header()` like the other panels and the jsui holds only the cells
+  (`HEAD = 0`, from Y0 + 14). It must be a
   visible Live control: clicking it is how Live shows its automation (the cells are a jsui, which Live can't point
   to). Live (clip envelope, automation) or picking in the menu moves it: "aslot" → `recall(i, fromAuto)`: no Undo
   step (a clip can't flush the user's Undo), empty slot ignored (selection stays). Cell clicks send "slot" and never
@@ -136,7 +139,7 @@ Slots Folded, State and Mem 1–8 (hidden blobs).
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-16a: click the small Slot menu right of "MEMORY": Live shows its automation; draw 1 → 3 → – in a clip
+Live test 11-16b: click the small Slot menu right of "MEMORY": Live shows its automation; draw 1 → 3 → – in a clip
 and play: the slots follow, with Slide; picking a number in the menu recalls too. Store a slot with different
 Groove / Shape settings (Density, Attack, Key, Allow …), change them, recall: the controls move back; with Slide the
 dials glide (the knob jumps, the sound glides); Undo brings them back. Check that a recall doesn't fill Live's own

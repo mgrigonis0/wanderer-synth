@@ -505,7 +505,10 @@ for i, (bn, bt, bl, dn, dl) in enumerate((("grand", "All", "Random all", "rdall"
 mx = PX["memory"] + OIP
 MW = 2 * OC + CG
 MEM_H = 106
-mem = box("jsui", (700, 500, 75, 112), ins=1, outs=1, pres=(mx, Y0, MW, MEM_H), filename="wanderer.memory.js",
+# the title is drawn like every other panel's (live.comment + line), not in the jsui: the jsui covered the Slot menu
+# beside the title in Live (11-16a). The jsui starts below the title and holds only the cells.
+header("memory", "MEMORY", C["memory"], 0, MW - 27)
+mem = box("jsui", (700, 500, 75, 112), ins=1, outs=1, pres=(mx, Y0 + 14, MW, MEM_H - 14), filename="wanderer.memory.js",
           parameter_enable=0, border=0, **info("memory", "Memory"))
 label("Slide", mx, Y0 + MEM_H + 2, MW)
 slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
@@ -516,12 +519,14 @@ slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", 
 ctl["slide"] = slide
 bang_at_init.append(slide)
 to_engine("slide", slide, 1400, 1030)
+box("panel", (1100, 40 + len(boxes), 80, 2), ins=1, outs=0, pres=(mx + MW - 27, Y0 + 11, 27, 2),
+    bgcolor=rgba(C["memory"], 0.55), border=0, rounded=1, ignoreclick=1)   # the title line's right part, under Slot
 # Slot: the automatable memory slot (- / 1..8), a small menu right of "MEMORY" (approved mockup ui-slot-mockup.html):
 # clicking it shows its automation in Live (the cells are a jsui, which Live can't point to). Live or the menu moves
 # it: "aslot" -> the engine recalls that slot without an Undo step. Cell clicks don't touch it (Live sent its earlier
 # value back and the selection jumped). Not in bang_at_init; ignored while the set loads. Above the jsui (made later).
 slotp = box("live.menu", (1500, 1000, 60, 15), ins=1, outs=3, outtypes=["", "", "float"], varname="Slot",
-            pres=(mx + MW - 24, Y0 - 2, 24, 11), parameter_enable=1, **info("slotp", "Slot"),   # clear of the header line at Y0 + 11
+            pres=(mx + MW - 24, Y0 - 2, 24, 11), parameter_enable=1, **info("slotp", "Slot"),   # above the title line (Y0 + 11)
             fontsize=7.5, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["memory"]),
             saved_attribute_attributes=valueof("Slot", "Slot", 2, 0, 8, 0, 9, enum=["-", "1", "2", "3", "4", "5", "6", "7", "8"]))
 ctl["aslot"] = slotp

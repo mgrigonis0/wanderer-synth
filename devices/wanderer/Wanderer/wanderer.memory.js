@@ -13,7 +13,7 @@ mgraphics.autofill = 0;
 var FONT = "Ableton Sans Medium";
 var BG = [0.11, 0.114, 0.125];
 var VIOLET = [0.663, 0.545, 0.91], PALE = [0.79, 0.71, 1.0];
-var HEAD = 14;
+var HEAD = 0;   // the title "MEMORY" is drawn by the patch now (it covered the Slot menu when drawn here)
 var used = [0, 0, 0, 0, 0, 0, 0, 0], cur = 0;
 
 function col(c, a) { mgraphics.set_source_rgba(c[0], c[1], c[2], a === undefined ? 1 : a); }
@@ -26,9 +26,6 @@ function paint() {
     var s = mgraphics.size;
     col(BG); mgraphics.rectangle(0, 0, s[0], s[1]); mgraphics.fill();
     mgraphics.select_font_face(FONT);
-    mgraphics.set_font_size(9.5);
-    col(VIOLET); mgraphics.move_to(0, 10); mgraphics.show_text("MEMORY");
-    col(VIOLET, 0.55); mgraphics.rectangle_rounded(0, HEAD - 3, s[0], 2, 1, 1); mgraphics.fill();
     for (var i = 0; i < 8; i++) {
         var c = cell(i);
         mgraphics.set_line_width(1);
