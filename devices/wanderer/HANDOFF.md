@@ -12,9 +12,19 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-17d** (Max window: `wanderer~ 2026-11-17d (engine) ready`, `wanderer: patch 2026-11-17d`). Offline
+- Build **2026-11-17e** (Max window: `wanderer~ 2026-11-17e (engine) ready`, `wanderer: patch 2026-11-17e`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 39 px narrower than 11-17a
   (Groove 204 -> 165).
+- 11-17e: note detection checked on outside material (not in the repo): 393 recorded notes from the GeneralUser GS
+  SoundFont (GitHub; labels = sample name agreed by librosa YIN), 304 chords made from them, 181 drum / effect
+  samples, and librosa's example recordings (trumpet, vocal + guitar, ragtime piano, strings, jazz, drum & bass,
+  speech, birdsong, snare roll). Fixes: pitch ceiling 1500 Hz -> 4.2 kHz (high flute, piccolo, piano read octaves
+  low); fundamental bar -20 -> -25 dB (bassoon, trombone, low piano); half-pitched drums no longer "unsure" (snare
+  roll: 40 red -> 45 of 52 none). Result: single notes 369/393 right, 5 an octave from the label (4 match the
+  sample's name, i.e. the labeller was off), 19 red (choirs, distorted guitar, 50/50 cases); chords 4/304 white (all
+  bare fifths, read as their root); real recordings: white notes are the slice's strongest pitch class in 98 %.
+  Known: a slice split ~50/50 between two notes names the louder one (raising the bar to 60 % turned 12 correct
+  bass slices red).
 - 11-17d: note detection rewritten (pitch.h) after the user's upright bass loop showed mostly red: frames across the
   whole slice, the note held longest decides (slides, droops, a short second note don't), octave-high reads fixed
   (energy at half the frequency), the other-notes check now includes notes under 60 Hz (it left out F#1's own
@@ -34,7 +44,7 @@ and the Drumgen bus.
   file list + Drop + Clear all, SLICING column), **Groove** with global **Steps / Fine**, grouped waveform strip,
   Random depth bars (`design/ui-groove-mockup.html`; design canvas "Wanderer UI redesign concept" on claude.ai).
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d (11-17c seen) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e (11-17c seen) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -116,12 +126,12 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   move (global Pitch + file Pitch + per-hit offset) snapped to the key, so out-of-key notes are nudged and tuned
   even with no random pitch; repeats step through the key's degrees. Unsure (chords, mixes, glides, notes that change
   inside the slice): the asked move snapped to 0 / ±5 / ±7 / octaves. No pitch (noise, hats): as with Key –. Pitch
-  section off: untouched. Detector (11-17d): YIN on ~90 ms frames (up to 12, over up to 2 s); the note held longest
+  section off: untouched. Detector (11-17d/e): YIN (38 Hz..4.2 kHz) on ~90 ms frames (up to 12, over up to 2 s); the note held longest
   (frames within half a semitone, weighted loudness x clarity) decides; per frame an octave-high check (energy at f/2
-  > -20 dB → f/2). Sure = that note holds >= half the slice's sound, periodic (dip < 0.2), fundamental >= -20 dB of
+  > -20 dB → f/2). Sure = that note holds >= half the slice's sound, periodic (dip < 0.2), fundamental >= -25 dB of
   its strongest harmonic (a chord's common fundamental has none), < 15 % energy off its harmonics, not noise
-  (flatness < 0.05), not still sliding (< 12 st/s; short slices: the last window agrees); unsure = tonal or half
-  pitched; else none. Checked on an upright bass loop against pYIN (`pitch_eval file.wav labels.txt`). Waveform ("wnotes": note·4 + state; "key"): a bar on top of every slice plus a label where it fits; white sure,
+  (flatness < 0.05), not still sliding (< 12 st/s; short slices: the last window agrees); unsure = tonal
+  (flatness < 0.1); else none (a tuned snare: none). Checked on an upright bass loop against pYIN (`pitch_eval file.wav labels.txt`). Waveform ("wnotes": note·4 + state; "key"): a bar on top of every slice plus a label where it fits; white sure,
   red "?" unsure, grey on an off slice (grey = off everywhere), none for no pitch; the header names the hovered
   slice's note; only while a key is set.
 - Quant only decides where hits start (grid, swing out, start snapped to the transient); it does not touch fade-ins
@@ -173,7 +183,7 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-17d (drag in a fresh copy): the upright bass loop with a key set should be mostly white now; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
+Live test 11-17e (drag in a fresh copy): the upright bass loop with a key set should be mostly white now; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
 bottom row, all clickable); automate a Groove / Shape dial
 and a Slot envelope together: recalls change the files only, the dial's automation stays active. Then the 11-16c
 checks: SOURCE names, Drop / Clear all, Steps +4 on a locked 1-bar loop (rotated from the next bar, no doubled hits),

@@ -7,7 +7,8 @@
 // looks periodic at half the period; then there is real energy at half the frequency).
 // Three states:
 //   NOTE_SURE    one clear note: it holds at least half the slice's sound, is periodic, has a fundamental (a chord
-//                read as its common fundamental has almost nothing there), little off its harmonics (a quiet tail of
+//                read as its common fundamental has almost nothing there; bassoon, trombone and low piano have
+//                little, so the bar is -25 dB), little off its harmonics (a quiet tail of
 //                the previous note or a quiet pad is allowed), is not still sliding, and is not noise
 //   NOTE_UNSURE  tonal but not one note: chords, mixes, two notes of similar length, slides that never settle
 //   NOTE_NONE    noise-like (hats, noise) or silent
@@ -75,7 +76,8 @@ inline std::vector<std::complex<double>> spectrum(const float* x, int n) {
 // one window: cumulative-mean-normalised difference, first dip under 0.2 (else the deepest), parabolic refinement.
 // Returns f0 and the dip depth (0 periodic .. 1 noise).
 inline double yin(const float* x, int n, double sr, double& dip) {
-    const int tmin = std::max(2, (int)(sr / 1500)), tmax = std::min(n / 2, (int)(sr / 38));
+    // 38 Hz .. 4.2 kHz (C8); up to 11-17d the top was 1500 Hz and flute, piccolo and high piano notes read octaves low
+    const int tmin = std::max(2, (int)(sr / 4200)), tmax = std::min(n / 2, (int)(sr / 38));
     std::vector<double> d((size_t)tmax + 2, 0.0), c((size_t)tmax + 2, 1.0);
     const int m = n - tmax - 1;
     // d(t) = sum (x[i] - x[i+t])^2 over i < m = e(0) + e(t) - 2 r(t): the cross-correlation r by FFT, the energies
@@ -240,10 +242,10 @@ inline SliceNote detectNote(const float* x, long n, double sr) {
             if (d > 0.5 && std::fabs(d - 12) > 0.5) settled = false;
         }
     }
-    const bool sure = settled && cl.size() >= std::min<size_t>(2, fr.size()) && share >= 0.5 && md < 0.2 && h1 >= 0.01
+    const bool sure = settled && cl.size() >= std::min<size_t>(2, fr.size()) && share >= 0.5 && md < 0.2 && h1 >= 0.003
                       && other < 0.15 && flh < 0.05 && std::fabs(slope) < 12;
     out.midi = (float)centre;
-    out.cls = sure ? NOTE_SURE : (meanFlat < 0.1 || share >= 0.3) ? NOTE_UNSURE : NOTE_NONE;
+    out.cls = sure ? NOTE_SURE : meanFlat < 0.1 ? NOTE_UNSURE : NOTE_NONE;   // (half-pitched drums, a tuned snare: no pitch)
     return out;
 }
 
