@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Wanderer: Groove, tidied</title>
+<style>
+body{background:#111214;color:#d8d8dc;font-family:-apple-system,Helvetica,Arial,sans-serif;margin:24px}
+h1{font-size:18px} h2{font-size:15px;font-weight:600;margin:6px 0 10px;color:#fff}
+p,li{font-size:13px;line-height:1.5;max-width:860px}
+.row{display:flex;gap:56px;align-items:flex-start;flex-wrap:wrap}
+.pan{position:relative;background:#1c1d20;border-radius:15px}
+.pan>*{position:absolute;box-sizing:border-box}
+.lbl{color:#ececec;text-align:center;white-space:nowrap}
+.btn{background:#2a2b2f;color:#d8d8d8;border-radius:7px;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<h1>Groove, tidied (proposal, nothing built)</h1>
+<p>Drawn at 2.6× Live size, Groove panel only. Shape is unchanged.</p>
+<div class="row">
+  <div><h2>Now (204 px wide)</h2><div id="now"></div></div>
+  <div><h2>Proposed (165 px wide)</h2><div id="new"></div></div>
+</div>
+<ul>
+<li><b>No side column.</b> "Quant to" sits under Quant, in the slot that was empty.</li>
+<li><b>Free / Lock and Bars move to the bottom strip</b>, the row that was empty in Groove (Shape already has Undo there). The "Mode" label goes: Free / Lock explains itself.</li>
+<li><b>Steps and Fine are marked</b> with a thin blue bar on their left and a slightly lighter blue ring. The faint tile from the last build never showed in Live, so this uses a plain line that Live draws, like the Groove/Shape divider.</li>
+<li>Groove gets 39 px narrower, so the whole device does too. Every control and its automation stay the same.</li>
+</ul>
+<script>
+const S=2.6, BLUE='#6aa8f0', LIGHT='#a9cdf7', AMBER='#e8a33c';
+function el(p,css,html,cls){const d=document.createElement('div');if(cls)d.className=cls;Object.assign(d.style,css);if(html!=null)d.innerHTML=html;p.appendChild(d);return d}
+const px=v=>(v*S)+'px';
+function dial(p,x,y,name,val,col){
+  el(p,{left:px(x-2),top:px(y),width:px(40),fontSize:px(8.5)},name,'lbl');
+  const r=11.3, svg=`<svg width="${px(27)}" height="${px(27)}" viewBox="0 0 27 27"><g transform="translate(13.5,13.5) rotate(135)"><circle r="${r}" fill="none" stroke="#0e0e10" stroke-width="3" stroke-dasharray="53.2 999"/><circle r="${r}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="${val} 999"/></g></svg>`;
+  el(p,{left:px(x+4.5),top:px(y+11)},svg);
+  el(p,{left:px(x-2),top:px(y+39),width:px(40),fontSize:px(8.5)},name=='Steps'?'0':'0.00 %','lbl');
+}
+function tab(p,x,y,w,h,items,cols,on,col){
+  const rows=Math.ceil(items.length/cols), bw=(w-(cols-1)*2)/cols, bh=(h-(rows-1)*2)/rows;
+  items.forEach((t,i)=>{const b=el(p,{left:px(x+(i%cols)*(bw+2)),top:px(y+Math.floor(i/cols)*(bh+2)),width:px(bw),height:px(bh),fontSize:px(7.5)},t,'btn');
+    if(i==on){b.style.background=col;b.style.color='#111'}});
+}
+function label(p,x,y,w,t){el(p,{left:px(x),top:px(y),width:px(w),fontSize:px(8)},t,'lbl')}
+function panel(id,W){
+  const p=el(document.getElementById(id),{position:'relative',width:px(W+12),height:px(161)},null,'pan');
+  el(p,{left:px(4),top:px(5),fontSize:px(10),color:BLUE,fontWeight:700},'GROOVE');
+  el(p,{left:px(6),top:px(16),width:px(W),height:px(2),background:BLUE,opacity:.55});
+  return p;
+}
+const Y0=8, RA=Y0+16-4, RB=Y0+74-4, ST=Y0+138-4, M=36, G=3;
+// now
+{const W=204,p=panel('now',W),x=i=>6+i*(M+G);
+ dial(p,x(0),RA,'Length',0,BLUE);dial(p,x(0),RB,'Attack',0,BLUE);
+ dial(p,x(1),RA,'Density',0,BLUE);dial(p,x(1),RB,'Filter',0,BLUE);
+ dial(p,x(2),RA,'Steps',0,BLUE);dial(p,x(2),RB,'Fine',0,BLUE);
+ dial(p,x(3),RA,'Quant',53.2,BLUE);
+ const SX=x(4)+4;
+ label(p,SX,RA-1,44,'Quant to');tab(p,SX,RA+9,44,26,['1/4','1/8','1/16','1/32'],2,0,BLUE);
+ label(p,SX,RA+37,44,'Mode');tab(p,SX,RA+47,44,12,['Free','Lock'],2,0,AMBER);
+ label(p,SX,RA+61,44,'Bars');tab(p,SX,RA+71,44,26,['1','2','4','8'],2,0,AMBER);
+}
+// proposed
+{const W=165,p=panel('new',W);
+ const xs=[6,6+M+G,6+2*(M+G)+4,6+3*(M+G)+4];
+ dial(p,xs[0],RA,'Length',0,BLUE);dial(p,xs[0],RB,'Attack',0,BLUE);
+ dial(p,xs[1],RA,'Density',0,BLUE);dial(p,xs[1],RB,'Filter',0,BLUE);
+ el(p,{left:px(xs[2]-4),top:px(RA+2),width:px(2),height:px(RB+50-RA-4),background:BLUE,opacity:.55,borderRadius:'2px'});
+ dial(p,xs[2],RA,'Steps',0,LIGHT);dial(p,xs[2],RB,'Fine',0,LIGHT);
+ dial(p,xs[3]+4,RA,'Quant',53.2,BLUE);
+ label(p,xs[3],RB,44,'Quant to');tab(p,xs[3],RB+11,44,30,['1/4','1/8','1/16','1/32'],2,0,BLUE);
+ tab(p,6,ST,58,15,['Free','Lock'],2,0,AMBER);
+ label(p,6+58+8,ST+2,20,'Bars');
+ tab(p,6+58+8+22,ST,W-(58+8+22),15,['1','2','4','8'],4,0,AMBER);
+}
+</script></body></html>

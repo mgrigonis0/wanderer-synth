@@ -12,16 +12,19 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-17a** (Max window: `wanderer~ 2026-11-17a (engine) ready`, `wanderer: patch 2026-11-17a`). Offline
-  tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall: 1332 px as dragged in (slot
-  panel folded), 1393 open, 1086 both folded.
+- Build **2026-11-17b** (Max window: `wanderer~ 2026-11-17b (engine) ready`, `wanderer: patch 2026-11-17b`). Offline
+  tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 39 px narrower than 11-17a
+  (Groove 204 -> 165).
+- 11-17b: Groove tidied (`design/ui-groove-tidy-mockup.html`, approved): no side column; Quant to (2x2) under Quant;
+  Free / Lock and Bars on the strip row; Steps / Fine marked by a thin blue bar (foreground, in the gap) and a lighter
+  ring. The 11-17a tile and dividers (background layer) never showed in Live and are gone. UI only, sound unchanged.
 - 11-17a: memory slots no longer store or recall Groove / Shape (the user's choice: a recall moving an automated
   dial made Live switch its automation off); the Steps / Fine tile and the Groove / SOURCE divider lines drawn
   behind the controls (in 11-16c the tile covered the Steps and Fine dials in Live). 11-16c: **SOURCE** panel (named
   file list + Drop + Clear all, SLICING column), **Groove** with global **Steps / Fine**, grouped waveform strip,
   Random depth bars (`design/ui-groove-mockup.html`; design canvas "Wanderer UI redesign concept" on claude.ai).
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -130,12 +133,13 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
 - Dropped names: `live.drop` hands a TEMP name; `wanderer.drop.js` resolves it; copied to `~/Music/Wanderer Samples/`.
 - Limit: 0 off; ≤ 10 a −0.3 dB catch; up to +18 dB drive, tanh from 75; 2 ms lookahead. Named "Limiter".
 - Fades S-shaped (≥ 3 ms attack, 4 ms release, 5 ms cut). Hits = plain + brightened energy; Notes = spectral flux.
-- UI: section panels only (`background 1`). Cells: Slicing 44, Groove/Shape 36 (`MC`), Out/Memory 34. Groove (204):
-  Length/Attack, Density/Filter | a line | Steps/Fine on a faint tile (rgb .138), Quant | Quant to (2×2), Mode,
-  Bars (2×2) in a 44 px side column. Waveform strip: 7 buttons in groups (`WX`): Free|Lock · Mute|Solo · Init|Clear ·
+- UI: section panels only (`background 1`). Cells: Slicing 44, Groove/Shape 36 (`MC`), Out/Memory 34. Groove (165):
+  Length/Attack, Density/Filter | thin blue bar | Steps/Fine (lighter ring) | Quant over Quant to (2×2, 44 px column);
+  strip row: Free|Lock, "Bars" 1|2|4|8. Waveform strip: 7 buttons in groups (`WX`): Free|Lock · Mute|Solo · Init|Clear ·
   Random. Random: one "Depth" label, depths as `live.numbox` slider bars (same parameter names as the old dials).
-  Every panel title is a `header()` (the Memory title's text is narrower than its line, for the Slot menu). Any
-  extra panel (tile, divider line) needs `background=1`: a foreground panel covers the controls in Live (11-16c).
+  Every panel title is a `header()` (the Memory title's text is narrower than its line, for the Slot menu). Extra
+  panels: a foreground panel covers controls it overlaps (11-16c), and background-layer extras did not show at all
+  (11-17a), so marks are foreground panels placed in gaps, touching no control.
 - Folds: `wanderer.collapse.js` finds boxes by position (no renaming), moves them and sends `setwidth` to
   `live.thisdevice` (the only thing that resizes a device in Live). The patch file is always the expanded layout.
 
@@ -156,7 +160,8 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-17a (drag in a fresh copy): Steps and Fine dials visible on their tile; automate a Groove / Shape dial
+Live test 11-17b (drag in a fresh copy): tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
+bottom row, all clickable); automate a Groove / Shape dial
 and a Slot envelope together: recalls change the files only, the dial's automation stays active. Then the 11-16c
 checks: SOURCE names, Drop / Clear all, Steps +4 on a locked 1-bar loop (rotated from the next bar, no doubled hits),
 riding Fine while playing, Random depth bars keeping their values; then 11-12a Key mode, 11-07 Attack swells.

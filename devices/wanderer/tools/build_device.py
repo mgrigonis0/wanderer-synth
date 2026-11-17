@@ -253,8 +253,9 @@ IP = 6                        # panel inner padding
 RBW, RDW = 38, 34             # Random panel: button and depth dial widths (just wide enough for "Rhythm" and "100 %")
 MC = 36                       # Groove / Shape dial cell (labels such as Density, Mutate need about 31 px)
 MH = 3 * MC + 2 * CG          # Shape: 114
-GSIDE = 44
-MG = 4 * MC + 3 * CG + 7 + GSIDE   # Groove: 4 dial columns + the side column (Quant to / Mode / Bars): 204
+QW = 44                       # Groove's last column: Quant over Quant to (2 x 2 buttons need 44 px for "1/32")
+BARG = 4                      # room for the thin bar that marks Steps / Fine
+MG = 3 * (MC + CG) + BARG + QW   # Groove: 3 dial columns + the Quant column: 165 (Free / Lock + Bars on the strip)
 OC = 34                       # Out and Memory cell (the Random dials are 34 and show their names fine)
 OIP = 4                       # their panel padding
 PT = 14                       # the Page fold tab (stays visible when the Page panel is folded away)
@@ -429,31 +430,33 @@ box("panel", (1100, 900, 2, 40), ins=1, outs=0, pres=(PX["master"] + IP + MG + 3
     bgcolor=rgba((0.18, 0.184, 0.204)), border=0, rounded=0, ignoreclick=1)
 DH = 50
 mx_ = lambda i, off: cellx("master", i, off, MC)
-# Groove (approved mockup ui-groove-mockup.html): left the sound of the hits (Length/Attack, Density/Filter), a line,
-# then timing: Steps/Fine on a faint shared tile, Quant next to the side column (Quant to / Mode / Bars as small
-# two-per-row buttons). Shape: Macro, Chaos, Mutate on top.
-box("panel", (1100, 905, 40, 40), ins=1, outs=0, pres=(mx_(2, G0) - 1, ROWA - 2, MC + 2, ROWB + DH - ROWA + 4),
-    bgcolor=rgba((0.138, 0.142, 0.153)), border=0, rounded=4, ignoreclick=1, background=1, mode=0)  # behind the controls (a foreground panel covered Steps / Fine)
-for xx in (mx_(2, G0) - 3, mx_(4, G0) + 1):
-    box("panel", (1100, 910, 2, 40), ins=1, outs=0, pres=(xx, ROWA, 1, 104), bgcolor=rgba((0.18, 0.184, 0.204)), border=0,
-        rounded=0, ignoreclick=1, background=1, mode=0)  # behind the controls (a foreground panel covered Steps / Fine)
+# Groove (approved mockup ui-groove-tidy-mockup.html): Length/Attack, Density/Filter, then Steps/Fine marked by a
+# thin blue bar and a lighter ring, then Quant over Quant to; Free / Lock and Bars on the strip row.
+# (Background-layer panels did not show in Live, so the mark is a foreground line in the gap, like the divider.)
+# Shape: Macro, Chaos, Mutate on top.
+GX = mx_(2, G0)                          # the bar; Steps / Fine start BARG to its right
+QX = mx_(3, G0) + BARG                   # the Quant column (QW wide)
+box("panel", (1100, 910, 2, 40), ins=1, outs=0, pres=(GX, ROWA + 2, 2, ROWB + DH - ROWA - 4),
+    bgcolor=rgba(C["groove"], 0.55), border=0, rounded=1, ignoreclick=1)
+LIGHT = (0.663, 0.804, 0.969)
 dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (mx_(0, G0), ROWA, MC, DH), at=(120, 0))
 dial("gattack", "Attack", "Attack", -100, 100, 0, 5, C["groove"], (mx_(0, G0), ROWB, MC, DH), at=(480, 60))
 dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (mx_(1, G0), ROWA, MC, DH), at=(60, 0))
 dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, C["groove"], (mx_(1, G0), ROWB, MC, DH), at=(420, 60))
-dial("gsteps", "Steps", "Steps", -32, 32, 0, 0, C["groove"], (mx_(2, G0), ROWA, MC, DH), at=(540, 60))
-dial("gfine", "Fine", "Fine", -50, 50, 0, 5, C["groove"], (mx_(2, G0), ROWB, MC, DH), at=(600, 60))
-dial("quant", "Quant", "Quant", 0, 100, 100, 5, C["groove"], (mx_(3, G0), ROWA, MC, DH), at=(0, 0))
+dial("gsteps", "Steps", "Steps", -32, 32, 0, 0, LIGHT, (GX + BARG, ROWA, MC, DH), at=(540, 60))
+dial("gfine", "Fine", "Fine", -50, 50, 0, 5, LIGHT, (GX + BARG, ROWB, MC, DH), at=(600, 60))
+dial("quant", "Quant", "Quant", 0, 100, 100, 5, C["groove"], (QX + (QW - MC) / 2, ROWA, MC, DH), at=(0, 0))
 dial("macro", "Macro", "Macro", 0, 175, 100, 5, C["shape"], (mx_(0, S0), ROWA, MC, DH), at=(180, 0))
 dial("chaos", "Chaos", "Chaos", 0, 100, 50, 5, C["shape"], (mx_(1, S0), ROWA, MC, DH), at=(240, 0))
 dial("mutate", "Mutate", "Mutate", 0, 100, 0, 5, C["shape"], (mx_(2, S0), ROWA, MC, DH), at=(300, 0))
-SX = mx_(4, G0) + 4
-for (t, nm, ln, sn, items, init, color, at, y, hgt, nlines) in (
-        ("Quant to", "qhit", "Quant To", "Quant to", ["1/4", "1/8", "1/16", "1/32"], 2, C["groove"], (0, 0), ROWA - 1, 26, 2),
-        ("Mode", "glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, C["amber"], (80, 0), ROWA + 37, 12, 1),
-        ("Bars", "locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, C["amber"], (160, 0), ROWA + 61, 26, 2)):
-    label(t, SX, y, GSIDE, size=8)
-    tab(nm, ln, sn, items, init, color, (SX, y + 10, GSIDE, hgt), nlines, at=at)
+label("Quant to", QX, ROWB, QW, size=8)
+tab("qhit", "Quant To", "Quant to", ["1/4", "1/8", "1/16", "1/32"], 2, C["groove"], (QX, ROWB + 11, QW, 30), 2, at=(0, 0))
+# the strip row: Free / Lock, then Bars (label + 4 buttons) to Groove's right edge
+G_X0 = mx_(0, G0)
+FLW_ = 58
+tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, C["amber"], (G_X0, STRIP_Y, FLW_, SH), 1, at=(80, 0))
+label("Bars", G_X0 + FLW_ + 5, STRIP_Y + 2, 20, size=8)
+tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, C["amber"], (G_X0 + FLW_ + 30, STRIP_Y, MG - FLW_ - 30, SH), 1, at=(160, 0))
 # Shape, rows 2-4: Pitch under Macro; Scale and Allow share the right block (75 px)
 RX, RW = mx_(1, S0), 2 * MC + CG
 dial("gpitch", "Pitch", "Pitch", -24, 24, 0, 7, C["shape"], (mx_(0, S0), ROWB, MC, 56), at=(360, 0))
