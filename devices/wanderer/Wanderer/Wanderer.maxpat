@@ -2343,7 +2343,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-11-17c"
+					"text": "patch 2026-11-17d"
 				}
 			},
 			{

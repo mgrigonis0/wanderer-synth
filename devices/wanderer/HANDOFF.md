@@ -12,9 +12,16 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-17c** (Max window: `wanderer~ 2026-11-17c (engine) ready`, `wanderer: patch 2026-11-17c`). Offline
+- Build **2026-11-17d** (Max window: `wanderer~ 2026-11-17d (engine) ready`, `wanderer: patch 2026-11-17d`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 39 px narrower than 11-17a
   (Groove 204 -> 165).
+- 11-17d: note detection rewritten (pitch.h) after the user's upright bass loop showed mostly red: frames across the
+  whole slice, the note held longest decides (slides, droops, a short second note don't), octave-high reads fixed
+  (energy at half the frequency), the other-notes check now includes notes under 60 Hz (it left out F#1's own
+  fundamental), and a fundamental check replaces the harmonics-1-2 chord check. That loop: 12 -> 37 of 59 slices
+  sure, 36 right against pYIN (the 1 "wrong" holds two notes). Generated suite `tools/tests/pitch_eval.cpp` (in CI):
+  282/295. Trade-off: a melody over a quiet pad (and a previous note's tail) now counts as one note. ~5 ms a slice
+  (was ~1.3).
 - 11-17c: Key mode note bars (`design/ui-notebar-mockup.html`, approved): a 2 px bar on top of every slice (white sure,
   red unsure, grey off, none = no pitch), drawn however narrow the slice; the header names the pointed slice's note
   ("slice 18: D3"). Labels still where they fit (moved 2 px down under the bar). View only.
@@ -27,7 +34,7 @@ and the Drumgen bus.
   file list + Drop + Clear all, SLICING column), **Groove** with global **Steps / Fine**, grouped waveform strip,
   Random depth bars (`design/ui-groove-mockup.html`; design canvas "Wanderer UI redesign concept" on claude.ai).
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/c (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d (11-17c seen) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -42,7 +49,7 @@ and the Drumgen bus.
   `tools/build_device.py` (never hand-edit; reads `version.h`; layout constants at "layout (1x)", panel order `ORDER`,
   Clear-all list `GSET`).
 - `tools/tests/` (`harness.h`, `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test engine_test.cpp -lpthread`;
-  `./engine_test <group>` (e.g. `clicks`, `offset`, `key`, `slotglobals`, `slotauto`, `gattack`, `lenfloor`,
+  `pitch_eval.cpp`: the note detector on generated material (CI) and optionally a file + labels. `./engine_test <group>` (e.g. `clicks`, `offset`, `key`, `slotglobals`, `slotauto`, `gattack`, `lenfloor`,
   `backlog`, `gfilter`, `bus`), none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds;
   `--slice` on real .wav files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
 - `design/`: approved mockups, newest `ui-notebar-mockup.html` (Key note bars), `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
@@ -104,15 +111,17 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   looping hit already has its audio). At most 5 voices per file sound, so dense patterns cut the oldest swell short.
   Left: the file's own fade-in scaled toward 3 ms. Env switched off = untouched (like Filter). Clear all → 0.
 - Key mode (`G_GKEY`, "gkey", 0 = –, 1–12 = C–B; Key – = Scale as before, relative to each slice's own pitch).
-  `detectNote` (pitch.h) runs per slice in `runSliceJob` (also when a set opens: notes aren't saved, ~2 ms a slice)
+  `detectNote` (pitch.h) runs per slice in `runSliceJob` (also when a set opens: notes aren't saved, ~5 ms a slice)
   and fills `SliceTable::note` / `ncls`. In `trigger`, before `startVoice`: a sure slice plays its note + the asked
   move (global Pitch + file Pitch + per-hit offset) snapped to the key, so out-of-key notes are nudged and tuned
   even with no random pitch; repeats step through the key's degrees. Unsure (chords, mixes, glides, notes that change
   inside the slice): the asked move snapped to 0 / ±5 / ±7 / octaves. No pitch (noise, hats): as with Key –. Pitch
-  section off: untouched. Detector states: sure = periodic, windows agree, harmonics 1–2 carry energy (not a chord's
-  common fundamental), < 5 % energy off its harmonics (not a voice over a chord; one window up to 186 ms so low notes
-  resolve); unsure = tonal (flatness < 0.1); else none. Checked on real recordings against pYIN: every sure note
-  right, no chord sure. Waveform ("wnotes": note·4 + state; "key"): a bar on top of every slice plus a label where it fits; white sure,
+  section off: untouched. Detector (11-17d): YIN on ~90 ms frames (up to 12, over up to 2 s); the note held longest
+  (frames within half a semitone, weighted loudness x clarity) decides; per frame an octave-high check (energy at f/2
+  > -20 dB → f/2). Sure = that note holds >= half the slice's sound, periodic (dip < 0.2), fundamental >= -20 dB of
+  its strongest harmonic (a chord's common fundamental has none), < 15 % energy off its harmonics, not noise
+  (flatness < 0.05), not still sliding (< 12 st/s; short slices: the last window agrees); unsure = tonal or half
+  pitched; else none. Checked on an upright bass loop against pYIN (`pitch_eval file.wav labels.txt`). Waveform ("wnotes": note·4 + state; "key"): a bar on top of every slice plus a label where it fits; white sure,
   red "?" unsure, grey on an off slice (grey = off everywhere), none for no pitch; the header names the hovered
   slice's note; only while a key is set.
 - Quant only decides where hits start (grid, swing out, start snapped to the transient); it does not touch fade-ins
@@ -164,8 +173,7 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-17c (drag in a fresh copy): Key set on a long file shows a note bar on every slice and the hovered
-slice's note in the header; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
+Live test 11-17d (drag in a fresh copy): the upright bass loop with a key set should be mostly white now; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
 bottom row, all clickable); automate a Groove / Shape dial
 and a Slot envelope together: recalls change the files only, the dial's automation stays active. Then the 11-16c
 checks: SOURCE names, Drop / Clear all, Steps +4 on a locked 1-bar loop (rotated from the next bar, no doubled hits),

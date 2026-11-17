@@ -18,6 +18,8 @@ jobs:
         run: |
           g++ -std=c++17 -O2 -Wall -o engine_test devices/wanderer/tools/tests/engine_test.cpp -lpthread
           ./engine_test
+          g++ -std=c++17 -O2 -Wall -o pitch_eval devices/wanderer/tools/tests/pitch_eval.cpp
+          ./pitch_eval
 
   mac:
     runs-on: macos-15   # macos-14 is no longer offered by GitHub (Nov 2026)
