@@ -367,6 +367,134 @@
 			},
 			{
 				"box": {
+					"id": "obj-112",
+					"maxclass": "panel",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1100.0,
+						915.0,
+						2.0,
+						40.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						119.0,
+						24.0,
+						1.0,
+						137.0
+					],
+					"bgcolor": [
+						0.18,
+						0.184,
+						0.204,
+						1.0
+					],
+					"border": 0,
+					"rounded": 0,
+					"ignoreclick": 1,
+					"background": 1,
+					"mode": 0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-144",
+					"maxclass": "panel",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1100.0,
+						905.0,
+						40.0,
+						40.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						793.0,
+						22.0,
+						38.0,
+						112.0
+					],
+					"bgcolor": [
+						0.138,
+						0.142,
+						0.153,
+						1.0
+					],
+					"border": 0,
+					"rounded": 4,
+					"ignoreclick": 1,
+					"background": 1,
+					"mode": 0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-145",
+					"maxclass": "panel",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1100.0,
+						910.0,
+						2.0,
+						40.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						791.0,
+						24.0,
+						1.0,
+						104.0
+					],
+					"bgcolor": [
+						0.18,
+						0.184,
+						0.204,
+						1.0
+					],
+					"border": 0,
+					"rounded": 0,
+					"ignoreclick": 1,
+					"background": 1,
+					"mode": 0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-146",
+					"maxclass": "panel",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1100.0,
+						910.0,
+						2.0,
+						40.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						873.0,
+						24.0,
+						1.0,
+						104.0
+					],
+					"bgcolor": [
+						0.18,
+						0.184,
+						0.204,
+						1.0
+					],
+					"border": 0,
+					"rounded": 0,
+					"ignoreclick": 1,
+					"background": 1,
+					"mode": 0
+				}
+			},
+			{
+				"box": {
 					"id": "obj-1",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -2311,7 +2439,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-11-16c"
+					"text": "patch 2026-11-17a"
 				}
 			},
 			{
@@ -2448,36 +2576,6 @@
 					],
 					"border": 0,
 					"rounded": 1,
-					"ignoreclick": 1
-				}
-			},
-			{
-				"box": {
-					"id": "obj-112",
-					"maxclass": "panel",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						1100.0,
-						915.0,
-						2.0,
-						40.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						119.0,
-						24.0,
-						1.0,
-						137.0
-					],
-					"bgcolor": [
-						0.18,
-						0.184,
-						0.204,
-						1.0
-					],
-					"border": 0,
-					"rounded": 0,
 					"ignoreclick": 1
 				}
 			},
@@ -3600,96 +3698,6 @@
 						24.0,
 						1.0,
 						137.0
-					],
-					"bgcolor": [
-						0.18,
-						0.184,
-						0.204,
-						1.0
-					],
-					"border": 0,
-					"rounded": 0,
-					"ignoreclick": 1
-				}
-			},
-			{
-				"box": {
-					"id": "obj-144",
-					"maxclass": "panel",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						1100.0,
-						905.0,
-						40.0,
-						40.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						793.0,
-						22.0,
-						38.0,
-						112.0
-					],
-					"bgcolor": [
-						0.138,
-						0.142,
-						0.153,
-						1.0
-					],
-					"border": 0,
-					"rounded": 4,
-					"ignoreclick": 1
-				}
-			},
-			{
-				"box": {
-					"id": "obj-145",
-					"maxclass": "panel",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						1100.0,
-						910.0,
-						2.0,
-						40.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						791.0,
-						24.0,
-						1.0,
-						104.0
-					],
-					"bgcolor": [
-						0.18,
-						0.184,
-						0.204,
-						1.0
-					],
-					"border": 0,
-					"rounded": 0,
-					"ignoreclick": 1
-				}
-			},
-			{
-				"box": {
-					"id": "obj-146",
-					"maxclass": "panel",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						1100.0,
-						910.0,
-						2.0,
-						40.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						873.0,
-						24.0,
-						1.0,
-						104.0
 					],
 					"bgcolor": [
 						0.18,
@@ -7134,7 +7142,7 @@
 					"filename": "wanderer.memory.js",
 					"parameter_enable": 0,
 					"border": 0,
-					"annotation": "Memory slots: click to recall (each file's settings, Free/Lock and loops, and the Groove and Shape controls, exactly as stored). Store saves into the selected slot, Clear empties it. Slots stored before 11-16a hold no Groove / Shape: recalling them leaves those as they are.",
+					"annotation": "Memory slots: click to recall (each file's settings, Free/Lock and loops, exactly as stored). Store saves into the selected slot, Clear empties it. Groove and Shape are never part of a slot, so they stay free for automation.",
 					"annotation_name": "Memory"
 				}
 			},
@@ -7194,7 +7202,7 @@
 					],
 					"varname": "Slide",
 					"parameter_enable": 1,
-					"annotation": "Recall glides from the old settings to the new over this time, Groove and Shape dials included (menus and switches change at once).",
+					"annotation": "Recall glides from the old settings to the new over this time.",
 					"annotation_name": "Slide",
 					"fontsize": 8.0,
 					"bgcolor": [
@@ -7377,7 +7385,7 @@
 					"texton": "Store",
 					"mode": 0,
 					"varname": "Store",
-					"annotation": "Saves everything into the selected memory slot: every file's settings, Free/Lock and loops, and the Groove and Shape controls (Mode aside: each file's own Free/Lock is kept).",
+					"annotation": "Saves every file's settings, Free/Lock and loops into the selected memory slot (not Groove and Shape).",
 					"annotation_name": "Store",
 					"fontsize": 8.5,
 					"activebgoncolor": [

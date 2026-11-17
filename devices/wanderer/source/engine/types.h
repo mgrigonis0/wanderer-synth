@@ -64,7 +64,6 @@ enum CmdType {
     C_SILENCE,     // f: fade out the file's voices (before a load or clear)
     C_GLOBAL,      // i = global id, a = value
     C_SLIDE,       // a = duration (whole notes; 0 = instant)
-    C_GLIDEG,      // i = global id, a = target: glides with the next C_SLIDE (memory recall of Groove / Shape dials)
     C_SLICEON,     // f, i = slice, a = on   (cheap edits without a new table)
     C_SLICEW,      // f, i = slice, a = weight
 };

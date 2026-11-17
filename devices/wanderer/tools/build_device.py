@@ -135,10 +135,10 @@ INFO = {
     "grrhythm": "New random rhythm for every file: Clock and Repeat (and fresh loops for locked files). The sound stays. Undo steps back.",
     "rdrhythm": "How far Random Rhythm moves the settings: 100 % = a completely new roll, lower = a nudge.",
     "clearall": "Empties every slot and memory and resets the device. Press twice within 2 seconds.",
-    "memory": "Memory slots: click to recall (each file's settings, Free/Lock and loops, and the Groove and Shape controls, exactly as stored). Store saves into the selected slot, Clear empties it. Slots stored before 11-16a hold no Groove / Shape: recalling them leaves those as they are.",
+    "memory": "Memory slots: click to recall (each file's settings, Free/Lock and loops, exactly as stored). Store saves into the selected slot, Clear empties it. Groove and Shape are never part of a slot, so they stay free for automation.",
     "slotp": "Slot: the memory slot to recall, for automation. Click it to show its automation in Live, draw - / 1-8 in a clip: the device recalls that slot (with the Slide time). Picking a number here recalls it too. Empty slots are skipped; these recalls are not added to Undo. Clicking a cell doesn't change it.",
-    "slide": "Recall glides from the old settings to the new over this time, Groove and Shape dials included (menus and switches change at once).",
-    "store": "Saves everything into the selected memory slot: every file's settings, Free/Lock and loops, and the Groove and Shape controls (Mode aside: each file's own Free/Lock is kept).",
+    "slide": "Recall glides from the old settings to the new over this time.",
+    "store": "Saves every file's settings, Free/Lock and loops into the selected memory slot (not Groove and Shape).",
     "clearslot": "Empties the selected memory slot.",
     "msens": "Detection sensitivity for every file, added to each file's own. Higher = more slices.",
     "mlen": "Shortest slice for every file, as a multiple of each file's own.",
@@ -357,7 +357,7 @@ DX = fx + FLW + 7              # the slicing column
 header("files", "FILES", C["teal"], 0, FLW)
 header("files", "SLICING", C["detect"], FLW + 7, CELL)
 box("panel", (1100, 915, 2, 40), ins=1, outs=0, pres=(DX - 4, ROWA, 1, PH - 8 - 16), bgcolor=rgba((0.18, 0.184, 0.204)),
-    border=0, rounded=0, ignoreclick=1)
+    border=0, rounded=0, ignoreclick=1, background=1, mode=0)  # behind the controls (a foreground panel covered Steps / Fine)
 files = box("jsui", (40, 500, FLW, 120), ins=1, outs=1, pres=(fx, LIST_Y, FLW, FILES_H), filename="wanderer.files.js",
             parameter_enable=0, border=0, **info("files", "Files"))
 # live.drop only takes drops as a parameter (type "file"); invisible = never stored, never re-sent at load
@@ -433,10 +433,10 @@ mx_ = lambda i, off: cellx("master", i, off, MC)
 # then timing: Steps/Fine on a faint shared tile, Quant next to the side column (Quant to / Mode / Bars as small
 # two-per-row buttons). Shape: Macro, Chaos, Mutate on top.
 box("panel", (1100, 905, 40, 40), ins=1, outs=0, pres=(mx_(2, G0) - 1, ROWA - 2, MC + 2, ROWB + DH - ROWA + 4),
-    bgcolor=rgba((0.138, 0.142, 0.153)), border=0, rounded=4, ignoreclick=1)
+    bgcolor=rgba((0.138, 0.142, 0.153)), border=0, rounded=4, ignoreclick=1, background=1, mode=0)  # behind the controls (a foreground panel covered Steps / Fine)
 for xx in (mx_(2, G0) - 3, mx_(4, G0) + 1):
     box("panel", (1100, 910, 2, 40), ins=1, outs=0, pres=(xx, ROWA, 1, 104), bgcolor=rgba((0.18, 0.184, 0.204)), border=0,
-        rounded=0, ignoreclick=1)
+        rounded=0, ignoreclick=1, background=1, mode=0)  # behind the controls (a foreground panel covered Steps / Fine)
 dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (mx_(0, G0), ROWA, MC, DH), at=(120, 0))
 dial("gattack", "Attack", "Attack", -100, 100, 0, 5, C["groove"], (mx_(0, G0), ROWB, MC, DH), at=(480, 60))
 dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (mx_(1, G0), ROWA, MC, DH), at=(60, 0))

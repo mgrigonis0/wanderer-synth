@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-11-16_
+_Last updated: 2026-11-17_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
@@ -12,15 +12,16 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-16c** (Max window: `wanderer~ 2026-11-16c (engine) ready`, `wanderer: patch 2026-11-16c`). Offline
+- Build **2026-11-17a** (Max window: `wanderer~ 2026-11-17a (engine) ready`, `wanderer: patch 2026-11-17a`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall: 1332 px as dragged in (slot
   panel folded), 1393 open, 1086 both folded.
-- 11-16c: **SOURCE** panel (file list with names + Drop + Clear all, and a SLICING column; replaces Files and Detect),
-  **Groove** restructured with global **Steps / Fine** (`design/ui-groove-mockup.html`), the waveform strip in
-  groups, Random depths as slider bars, one line under MEMORY. Concept and drawings of each step: the design canvas
-  "Wanderer UI redesign concept" (claude.ai). 11-16a/b: Slot menu, slots keep Groove / Shape. 11-12a: Key mode.
+- 11-17a: memory slots no longer store or recall Groove / Shape (the user's choice: a recall moving an automated
+  dial made Live switch its automation off); the Steps / Fine tile and the Groove / SOURCE divider lines drawn
+  behind the controls (in 11-16c the tile covered the Steps and Fine dials in Live). 11-16c: **SOURCE** panel (named
+  file list + Drop + Clear all, SLICING column), **Groove** with global **Steps / Fine**, grouped waveform strip,
+  Random depth bars (`design/ui-groove-mockup.html`; design canvas "Wanderer UI redesign concept" on claude.ai).
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-16c (11-16b's Slot menu works). Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -74,23 +75,17 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   step (a clip can't flush the user's Undo), empty slot ignored (selection stays). Cell clicks send "slot" and never
   touch the parameter: in 11-06a they did, Live sent an older value back, and the selection jumped (Store went into
   the wrong cell). Not in `bang_at_init`; ignored while `settling()`.
-- Slots keep Groove and Shape (`SLOT_GLOBALS` in model.h, append only; saved as "g" in each slot's store): Quant,
-  Density, Length, Attack, Filter, Quant to, Bars, Macro, Chaos, Mutate, Pitch, Key, Scale, Allow ×6. Not Mode: a slot
-  restores each file's own Free/Lock and loop, and the global Mode menu would re-apply one mode to every file. Recall
-  moves only the controls that differ (`gset`, one Live change each). With Slide, the dials (Quant, Density, Length,
-  Attack, Filter, Macro, Chaos) glide in the player with the slide (`C_GLIDEG`, pending until its `C_SLIDE`), menus
-  and switches change at once; the device's echo of a moved dial is skipped by `global()` (`echoVal`/`echoUntil`,
-  3 s) so it can't stop the glide; turning a dial by hand (`C_GLOBAL`) ends its glide. Undo restores them only for a
-  recall's step (`UndoStep::hasG`): Random never touches them. Slots stored before 11-16a have no "g": recall leaves
-  them.
+- Memory slots hold the files only (settings, Free/Lock, loops), never Groove / Shape: a recall that moves an
+  automated Live control makes Live switch that control's automation off (greyed), so the global controls stay
+  independent and automatable. (11-16a/b stored them; removed in 11-17a. Slots saved then carry an unused "g" key.)
 - Steps / Fine (`G_GSTEPS` "gsteps" −32…32 16ths, `G_GFINE` "gfine" −50…50 % of a 16th): one offset on the song
   position in `process` (`pos = rawPos − offSteps − offFine`, whole notes); everything that decides hits reads `pos`,
   so locked loops rotate (wrap at their length) and Free mode's grid moves. Steps switches only on a bar line of
   Live's grid (or while stopped / at the play start) and raises `offJump`: each file's clock re-aligns there like
   after a jump (Free: next 16th; Lock: seek), so nothing is doubled or skipped. Fine follows its dial at most half the
   song's speed, so the shifted position never runs backwards (sweeping it doubles / drops nothing); earlier needs no
-  latency (the clock just reads ahead); a hit pushed before Play comes at the start. Both in `SLOT_GLOBALS` (Steps
-  switches, Fine glides), `GSET` (Clear all → 0). Steps and Fine at 0 = bit-identical sound (render hash).
+  latency (the clock just reads ahead); a hit pushed before Play comes at the start. In `GSET` (Clear all → 0), not in
+  memory slots. Steps and Fine at 0 = bit-identical sound (render hash).
 - SOURCE panel (`PX["files"]`, width 2·IP + FLW 104 + 7 + CELL): FILES title (header()) over the list jsui
   (`wanderer.files.js`, `HEAD = 0`: cells 1–8 left, 9–16 right, number + name cut with "…"; names from the engine's
   "fnames", one symbol each, "-" = empty; the view drops the folder and extension), Drop (20 px) and Clear all under
@@ -139,7 +134,8 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   Length/Attack, Density/Filter | a line | Steps/Fine on a faint tile (rgb .138), Quant | Quant to (2×2), Mode,
   Bars (2×2) in a 44 px side column. Waveform strip: 7 buttons in groups (`WX`): Free|Lock · Mute|Solo · Init|Clear ·
   Random. Random: one "Depth" label, depths as `live.numbox` slider bars (same parameter names as the old dials).
-  Every panel title is a `header()` (the Memory title's text is narrower than its line, for the Slot menu).
+  Every panel title is a `header()` (the Memory title's text is narrower than its line, for the Slot menu). Any
+  extra panel (tile, divider line) needs `background=1`: a foreground panel covers the controls in Live (11-16c).
 - Folds: `wanderer.collapse.js` finds boxes by position (no renaming), moves them and sends `setwidth` to
   `live.thisdevice` (the only thing that resizes a device in Live). The patch file is always the expanded layout.
 
@@ -160,8 +156,7 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-16c (drag in a fresh copy): SOURCE shows names (drop a few files, a long name ends in "…"), Drop and
-Clear all work, Sens / Min len / Hits-Notes re-slice. Groove: Steps +4 on a locked 1-bar loop → from the next bar the
-loop is rotated by a quarter, no doubled hits at the bar line; Fine ± while playing pushes / drags smoothly, no
-glitches; Free mode keeps playing; automate both. Random depth bars drag and keep their values in an older set.
-Then the open checks from 11-16b (Slot automation, Groove / Shape in slots), 11-12a Key mode, 11-07 Attack swells.
+Live test 11-17a (drag in a fresh copy): Steps and Fine dials visible on their tile; automate a Groove / Shape dial
+and a Slot envelope together: recalls change the files only, the dial's automation stays active. Then the 11-16c
+checks: SOURCE names, Drop / Clear all, Steps +4 on a locked 1-bar loop (rotated from the next bar, no doubled hits),
+riding Fine while playing, Random depth bars keeping their values; then 11-12a Key mode, 11-07 Attack swells.
