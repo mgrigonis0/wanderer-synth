@@ -42,7 +42,7 @@ and the Drumgen bus.
   `./engine_test <group>` (e.g. `clicks`, `offset`, `key`, `slotglobals`, `slotauto`, `gattack`, `lenfloor`,
   `backlog`, `gfilter`, `bus`), none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds;
   `--slice` on real .wav files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
-- `design/`: approved mockups, newest `ui-groove-mockup.html` (Groove, Steps / Fine), `ui-slot-mockup.html` (Slot
+- `design/`: approved mockups, newest `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
   menu), `ui-key-mockup.html` (Key mode), `ui-29-mockup.html` (Attack). Fold tabs are not drawn (14 px strips, `<` /
   `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
