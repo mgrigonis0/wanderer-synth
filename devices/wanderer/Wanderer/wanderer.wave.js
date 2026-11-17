@@ -88,6 +88,10 @@ function paint() {
     // header: number + name, then what the slot is doing
     var info = state === 1 ? ns + " slices" + (statusText && statusText.indexOf("slices") < 0 ? "  ·  " + statusText : "") : (STATES[state] || statusText);
     if (state === 0) info = "drop a file on the strip at the left";
+    if (state === 1 && keyOn && hover >= 0 && hover < notes.length) {    // Key mode: the pointed slice's note
+        var hn = noteName(notes[hover]);
+        info += "  \u00b7  slice " + (hover + 1) + ": " + (hn || "no pitch");
+    }
     var room = t.x - 6, iw = Math.min(measure(info, 8), room * 0.6);   // the name keeps at least 40 %
     text(fit(info, 8, iw + 0.5), 0, 10, 8, DIM, 1, "r", room);
     text(fit((file + 1) + "  " + (name || "empty slot"), 9.5, room - iw - 8), 0, 10, 9.5, TEAL);
@@ -115,15 +119,23 @@ function paint() {
         if (keyOn && i < notes.length) noteLabel(notes[i], en[i], x0, x1, a);
     }
 }
-// Key mode: the slice's note at its top left. White = one clear note, red with "?" = unsure (chord, mix; the
-// strongest note heard), nothing = no pitch. Grey on a switched-off slice (grey means off everywhere). Left out
-// when the slice is too narrow for it.
+// Key mode: a 2 px bar along the top of every slice (drawn however narrow it is) and the note at its top left where it
+// fits. White = one clear note, red (label with "?") = unsure (chord, mix; the strongest note heard), nothing = no
+// pitch. Grey on a switched-off slice (grey means off everywhere). The header names the pointed slice's note.
+function noteName(v) {
+    var st = ((v % 4) + 4) % 4;
+    if (st === 0) return "";
+    var m = (v - st) / 4;
+    return NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1) + (st === 1 ? "?" : "");
+}
 function noteLabel(v, on, x0, x1, a) {
     var st = ((v % 4) + 4) % 4;
     if (st === 0) return;
-    var m = (v - st) / 4, nm = NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1) + (st === 1 ? "?" : "");
+    var c = on ? (st === 2 ? [0.92, 0.92, 0.93] : RED) : DIM, al = on ? 1 : 0.6;
+    col(c, al); mgraphics.rectangle(x0 + 0.8, a.y + 0.5, Math.max(1, x1 - x0 - 1.6), 2); mgraphics.fill();
+    var nm = noteName(v);
     if (measure(nm, 7.5) > x1 - x0 - 3) return;
-    text(nm, x0 + 2, a.y + 8, 7.5, on ? (st === 2 ? [0.92, 0.92, 0.93] : RED) : DIM, on ? 1 : 0.6);
+    text(nm, x0 + 2, a.y + 10, 7.5, c, al);
 }
 
 // ---------------------------------------------------------------------------------------------------- Mix

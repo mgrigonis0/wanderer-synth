@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Wanderer: note bars on narrow slices</title>
+<style>body{background:#111214;color:#d8d8dc;font-family:-apple-system,Helvetica,Arial,sans-serif;margin:24px}
+h1{font-size:18px} h2{font-size:15px;color:#fff;margin:18px 0 8px} p,li{font-size:13px;line-height:1.5;max-width:820px}</style></head><body>
+<h1>Note bars for slices too narrow for a label (proposal, nothing built)</h1>
+<p>The waveform view at 2.6x Live size, a long file with 40 slices, Key set to C#.</p>
+<h2>Now: narrow slices show nothing</h2><canvas id="a"></canvas>
+<h2>Proposed: a thin bar on top of every slice, plus the hovered slice's note in the header</h2><canvas id="b"></canvas>
+<ul>
+<li><b>White bar</b> = one clear note. <b>Red bar</b> = unsure (chord, mix). <b>No bar</b> = no pitch (noise, hats).</li>
+<li>On a switched-off slice the bar is grey, as everywhere else.</li>
+<li>Labels still appear where they fit. Point at any slice and its note shows in the header, after the slice count (here, slice 18).</li>
+<li>Only while a key is set, like the labels now.</li>
+</ul>
+<script>
+const S=2.6,W=250,H=120,HEAD=14;
+const NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+function rnd(s){let x=Math.sin(s*999.1)*43758.5;return x-Math.floor(x)}
+const N=40,starts=[0];for(let i=1;i<N;i++)starts.push(starts[i-1]+0.5+rnd(i)*1.2);
+const tot=starts[N-1]+1.2,xs=starts.map(v=>v/tot*W);
+const st=[],nt=[],en=[];for(let i=0;i<N;i++){const r=rnd(i+7);st.push(r<0.5?2:r<0.75?1:0);nt.push(48+Math.floor(rnd(i+3)*24));en.push(rnd(i+11)>0.15)}
+st[0]=2;st[1]=2;nt[0]=49;nt[1]=56;xs[1]=W*0.11;xs[2]=W*0.2; // two wide slices at the start, so labels show
+function draw(id,prop){
+ const c=document.getElementById(id);c.width=W*S;c.height=H*S;const g=c.getContext('2d');g.scale(S,S);
+ g.fillStyle='#1c1d20';g.fillRect(0,0,W,H);
+ g.font='9.5px Helvetica';g.fillStyle='#4fc3c0';g.fillText('3  long-field-recording',0,10);
+ g.font='8px Helvetica';g.fillStyle='#a8a8ad';g.textAlign='right';
+ const hv=18;
+ g.fillText(prop?'40 slices  ·  slice 18: '+NN[nt[hv]%12]+(Math.floor(nt[hv]/12)-1)+(st[hv]==1?'?':''):'40 slices',W-56,10);g.textAlign='left';
+ g.fillStyle='rgba(79,195,192,.55)';g.fillRect(0,HEAD-3,W,2);
+ const y=HEAD+2,h=H-y;g.fillStyle='#141518';g.fillRect(0,y,W,h);
+ const mid=y+h/2;g.beginPath();g.moveTo(0,mid);
+ for(let i=0;i<=W;i++){const env=Math.abs(Math.sin(i*0.21))*0.6+rnd(i)*0.35;g.lineTo(i,mid-env*(h/2-4))}
+ for(let i=W;i>=0;i--){const env=Math.abs(Math.sin(i*0.21))*0.6+rnd(i+1)*0.35;g.lineTo(i,mid+env*(h/2-4))}
+ g.closePath();g.fillStyle='rgba(79,195,192,.38)';g.fill();g.strokeStyle='rgba(128,224,221,.9)';g.lineWidth=.6;g.stroke();
+ for(let i=0;i<N;i++){const x0=xs[i],x1=i+1<N?xs[i+1]:W;
+  if(!en[i]){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(x0,y,x1-x0,h)}
+  if(prop&&i==hv){g.fillStyle='rgba(128,224,221,.1)';g.fillRect(x0,y,x1-x0,h)}
+  if(i>0){g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x0,y,.6,h)}
+  if(st[i]){const colr=!en[i]?'rgba(168,168,173,.6)':st[i]==2?'#ebebed':'#e87068';
+   const nm=NN[nt[i]%12]+(Math.floor(nt[i]/12)-1)+(st[i]==1?'?':'');g.font='7.5px Helvetica';
+   const fits=g.measureText(nm).width<=x1-x0-3;
+   if(prop){g.fillStyle=colr;g.fillRect(x0+0.8,y+0.5,Math.max(1,x1-x0-1.6),2)}
+   if(fits){g.fillStyle=colr;g.fillText(nm,x0+2,y+(prop?10:8))}}
+ }
+}
+draw('a',false);draw('b',true);
+</script></body></html>

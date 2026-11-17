@@ -12,9 +12,12 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-17b** (Max window: `wanderer~ 2026-11-17b (engine) ready`, `wanderer: patch 2026-11-17b`). Offline
+- Build **2026-11-17c** (Max window: `wanderer~ 2026-11-17c (engine) ready`, `wanderer: patch 2026-11-17c`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 39 px narrower than 11-17a
   (Groove 204 -> 165).
+- 11-17c: Key mode note bars (`design/ui-notebar-mockup.html`, approved): a 2 px bar on top of every slice (white sure,
+  red unsure, grey off, none = no pitch), drawn however narrow the slice; the header names the pointed slice's note
+  ("slice 18: D3"). Labels still where they fit (moved 2 px down under the bar). View only.
 - 11-17b: Groove tidied (`design/ui-groove-tidy-mockup.html`, approved): no side column; Quant to (2x2) under Quant;
   Free / Lock and Bars on the strip row; Steps / Fine marked by a thin blue bar (foreground, in the gap) and a lighter
   ring. The 11-17a tile and dividers (background layer) never showed in Live and are gone. UI only, sound unchanged.
@@ -24,7 +27,7 @@ and the Drumgen bus.
   file list + Drop + Clear all, SLICING column), **Groove** with global **Steps / Fine**, grouped waveform strip,
   Random depth bars (`design/ui-groove-mockup.html`; design canvas "Wanderer UI redesign concept" on claude.ai).
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/c (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -42,7 +45,7 @@ and the Drumgen bus.
   `./engine_test <group>` (e.g. `clicks`, `offset`, `key`, `slotglobals`, `slotauto`, `gattack`, `lenfloor`,
   `backlog`, `gfilter`, `bus`), none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds;
   `--slice` on real .wav files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
-- `design/`: approved mockups, newest `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
+- `design/`: approved mockups, newest `ui-notebar-mockup.html` (Key note bars), `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
   menu), `ui-key-mockup.html` (Key mode), `ui-29-mockup.html` (Attack). Fold tabs are not drawn (14 px strips, `<` /
   `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
@@ -109,8 +112,9 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   section off: untouched. Detector states: sure = periodic, windows agree, harmonics 1–2 carry energy (not a chord's
   common fundamental), < 5 % energy off its harmonics (not a voice over a chord; one window up to 186 ms so low notes
   resolve); unsure = tonal (flatness < 0.1); else none. Checked on real recordings against pYIN: every sure note
-  right, no chord sure. Waveform labels ("wnotes": note·4 + state; "key"): white sure, red "?" unsure, grey on an
-  off slice (grey = off everywhere), none for no pitch; only while a key is set.
+  right, no chord sure. Waveform ("wnotes": note·4 + state; "key"): a bar on top of every slice plus a label where it fits; white sure,
+  red "?" unsure, grey on an off slice (grey = off everywhere), none for no pitch; the header names the hovered
+  slice's note; only while a key is set.
 - Quant only decides where hits start (grid, swing out, start snapped to the transient); it does not touch fade-ins
   (the user's rule; it used to cap attacks at 15 ms).
 - Random: Start and Gate share one "how much is heard" budget (rarely both short); Length is rolled on its own,
@@ -160,7 +164,8 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-17b (drag in a fresh copy): tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
+Live test 11-17c (drag in a fresh copy): Key set on a long file shows a note bar on every slice and the hovered
+slice's note in the header; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
 bottom row, all clickable); automate a Groove / Shape dial
 and a Slot envelope together: recalls change the files only, the dial's automation stays active. Then the 11-16c
 checks: SOURCE names, Drop / Clear all, Steps +4 on a locked 1-bar loop (rotated from the next bar, no doubled hits),
