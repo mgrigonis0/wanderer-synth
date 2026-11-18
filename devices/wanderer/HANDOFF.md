@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-11-17_
+_Last updated: 2026-11-18_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
