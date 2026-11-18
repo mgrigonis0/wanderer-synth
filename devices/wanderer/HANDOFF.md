@@ -12,9 +12,23 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-17e** (Max window: `wanderer~ 2026-11-17e (engine) ready`, `wanderer: patch 2026-11-17e`). Offline
-  tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 39 px narrower than 11-17a
-  (Groove 204 -> 165).
+- Build **2026-11-18a** (Max window: `wanderer~ 2026-11-18a (engine) ready`, `wanderer: patch 2026-11-18a`). Offline
+  tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1377 px wide (Groove 188).
+  103 Live parameters.
+- 11-18a: global **Release** (Groove, under Attack; `G_GREL` "grelease" 0..100): every hit's fade-out is at least
+  that share of what follows its fade-in (100 % = fades from right after the attack to silence at the hit's end; 0 =
+  each file's own Dec, default 10 ms, which is why hits ended fast). Env off untouched; Clear all -> 0; not in slots.
+  Groove re-laid out (`design/ui-release-mockup.html`, approved): Length/Density, Attack/Release, Filter/Quant | bar |
+  Steps/Fine; strip: Free|Lock, Bars, Quant to. **Mix automatable**: 48 Live parameters "<n> Vol" (-36..6 dB),
+  "<n> Stereo" (0..200 %), "<n> Mute" as invisible live.slider / live.numbox / live.text laid exactly over the Mix
+  view's faders, Stereo cells and M buttons (varnames `mxv<f>`, `mxw<f>`, `mxm<f>`, after the wave jsui so they are on
+  top and take the click; all colours alpha 0). `wanderer.wave.js` shows them only in Mix (`hidden`, as the folds use)
+  and sets them ("set", no output) from "mixvol" / "mixwid" / "fmutes". They send "pvol / pstereo / pmute <f> <v>";
+  the engine ignores those while `settling()` (Live re-sends saved values at load; the engine's state wins and is
+  sent back) and for empty slots. Volume and Stereo are no longer part of memory slots or Undo (a recall would turn
+  their automation off). Solo and the numbers stay jsui. Double-click reset is gone in Mix (Live: select + Delete).
+  Untested in Live: whether a click on an invisible control shows its automation lane (it should: ordinary
+  live.* parameters).
 - 11-17e: note detection checked on outside material (not in the repo): 393 recorded notes from the GeneralUser GS
   SoundFont (GitHub; labels = sample name agreed by librosa YIN), 304 chords made from them, 181 drum / effect
   samples, and librosa's example recordings (trumpet, vocal + guitar, ragtime piano, strings, jazz, drum & bass,
@@ -44,7 +58,7 @@ and the Drumgen bus.
   file list + Drop + Clear all, SLICING column), **Groove** with global **Steps / Fine**, grouped waveform strip,
   Random depth bars (`design/ui-groove-mockup.html`; design canvas "Wanderer UI redesign concept" on claude.ai).
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e (11-17c seen) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e, 11-18a (11-17c seen) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -59,10 +73,10 @@ and the Drumgen bus.
   `tools/build_device.py` (never hand-edit; reads `version.h`; layout constants at "layout (1x)", panel order `ORDER`,
   Clear-all list `GSET`).
 - `tools/tests/` (`harness.h`, `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test engine_test.cpp -lpthread`;
-  `pitch_eval.cpp`: the note detector on generated material (CI) and optionally a file + labels. `./engine_test <group>` (e.g. `clicks`, `offset`, `key`, `slotglobals`, `slotauto`, `gattack`, `lenfloor`,
+  `pitch_eval.cpp`: the note detector on generated material (CI) and optionally a file + labels. `./engine_test <group>` (e.g. `clicks`, `offset`, `key`, `slotglobals`, `grelease`, `mixparams`, `slotauto`, `gattack`, `lenfloor`,
   `backlog`, `gfilter`, `bus`), none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds;
   `--slice` on real .wav files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
-- `design/`: approved mockups, newest `ui-notebar-mockup.html` (Key note bars), `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
+- `design/`: approved mockups, newest `ui-release-mockup.html` (Groove with Release), `ui-notebar-mockup.html` (Key note bars), `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
   menu), `ui-key-mockup.html` (Key mode), `ui-29-mockup.html` (Attack). Fold tabs are not drawn (14 px strips, `<` /
   `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
@@ -73,10 +87,11 @@ and the Drumgen bus.
 ## Parameters
 Per file: tabs clock, slice, play, pitch, env, filter, repeat, grain, detect (`PDEF`; page layout `PAGES` in
 `wanderer.page.js`), Mix VOL / MSTEREO, switches SWPLAY…SWGRAIN. Global Live parameters: Quant, Density, Length,
-Attack, Filter, Steps (−32…32), Fine (−50…50), Quant To, Lock Mode, Lock Bars, Macro, Chaos, Mutate, Pitch, Key (– /
+Attack, Release, Filter, Steps (−32…32), Fine (−50…50), Quant To, Lock Mode, Lock Bars, Macro, Chaos, Mutate, Pitch, Key (– /
 C–B), Scale, Allow ×6, Random all / Sound / Rhythm + Depths, Clear all, Undo, Slide, Store, Clear Slot, **Slot** (–
 / 1–8, a small menu right of "MEMORY"), Detect Sens / Min Len / Method, Even, Comp, Stereo, Volume, Limiter, Drop,
-Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
+Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "<n> Vol", "<n> Stereo", "<n> Mute"
+(the Mix view, invisible controls).
 
 ## Decisions (and why)
 - C++ engine, not gen~ (gen~ compiled silently to zero; C++ is tested offline). One object for all 16 files.
@@ -98,7 +113,7 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   step (a clip can't flush the user's Undo), empty slot ignored (selection stays). Cell clicks send "slot" and never
   touch the parameter: in 11-06a they did, Live sent an older value back, and the selection jumped (Store went into
   the wrong cell). Not in `bang_at_init`; ignored while `settling()`.
-- Memory slots hold the files only (settings, Free/Lock, loops), never Groove / Shape: a recall that moves an
+- Memory slots hold the files only (settings, Free/Lock, loops), never Groove / Shape or the mix (Vol / Stereo): a recall that moves an
   automated Live control makes Live switch that control's automation off (greyed), so the global controls stay
   independent and automatable. (11-16a/b stored them; removed in 11-17a. Slots saved then carry an unused "g" key.)
 - Steps / Fine (`G_GSTEPS` "gsteps" −32…32 16ths, `G_GFINE` "gfine" −50…50 % of a 16th): one offset on the song
@@ -156,9 +171,9 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
 - Dropped names: `live.drop` hands a TEMP name; `wanderer.drop.js` resolves it; copied to `~/Music/Wanderer Samples/`.
 - Limit: 0 off; ≤ 10 a −0.3 dB catch; up to +18 dB drive, tanh from 75; 2 ms lookahead. Named "Limiter".
 - Fades S-shaped (≥ 3 ms attack, 4 ms release, 5 ms cut). Hits = plain + brightened energy; Notes = spectral flux.
-- UI: section panels only (`background 1`). Cells: Slicing 44, Groove/Shape 36 (`MC`), Out/Memory 34. Groove (165):
-  Length/Attack, Density/Filter | thin blue bar | Steps/Fine (lighter ring) | Quant over Quant to (2×2, 44 px column);
-  strip row: Free|Lock, "Bars" 1|2|4|8. Waveform strip: 7 buttons in groups (`WX`): Free|Lock · Mute|Solo · Init|Clear ·
+- UI: section panels only (`background 1`). Cells: Slicing 44, Groove/Shape 36 (`MC`), Out/Memory 34. Groove (188):
+  Length/Density, Attack/Release, Filter/Quant | thin blue bar | Steps/Fine (lighter ring); strip row: Free|Lock,
+  "Bars" 1|2|4|8, Quant to 1/4..1/32. Waveform strip: 7 buttons in groups (`WX`): Free|Lock · Mute|Solo · Init|Clear ·
   Random. Random: one "Depth" label, depths as `live.numbox` slider bars (same parameter names as the old dials).
   Every panel title is a `header()` (the Memory title's text is narrower than its line, for the Slot menu). Extra
   panels: a foreground panel covers controls it overlaps (11-16c), and background-layer extras did not show at all
@@ -183,7 +198,9 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs).
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-17e (drag in a fresh copy): the upright bass loop with a key set should be mostly white now; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
+Live test 11-18a (drag in a fresh copy): Release (0 = as before; 100 % = every hit decays to its end); Groove
+layout; Mix: drag faders / Stereo / M (they move the drawn ones), click a fader -> its automation lane, automate
+"3 Vol" and recall a Slot (the automation keeps running), Wave view clicks on slices still work. Then from 11-17e: the upright bass loop with a key set should be mostly white now; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
 bottom row, all clickable); automate a Groove / Shape dial
 and a Slot envelope together: recalls change the files only, the dial's automation stays active. Then the 11-16c
 checks: SOURCE names, Drop / Clear all, Steps +4 on a locked 1-bar loop (rotated from the next bar, no doubled hits),

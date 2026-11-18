@@ -99,6 +99,10 @@ INFO = {
     "rsel": "Which file slots Random All, Sound and Rhythm change. Click a slot: filled = Random changes it, outlined = Random leaves it alone. Random file and the tab Randoms still work on any slot. Saved with the set.",
     "gsteps": "Steps: the whole groove later (+) or earlier (-), in 16ths (up to 2 bars). Locked loops rotate (they wrap at their length); Free mode's grid moves. A change lands on the next bar line, so nothing is doubled or skipped.",
     "gfine": "Fine: the whole groove a little later (+) or earlier (-), up to half a 16th, to push or drag the feel. Applies smoothly while you turn it. Earlier works too: only a hit pushed before the moment you press Play comes right at the start.",
+    "mixvol": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+    "mixstereo": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+    "mixmute": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+    "grelease": "Every hit's fade-out, as a share of the hit: at 0 each file keeps its own Dec (a short fade at the end); turning it up makes hits fade over more of their length; at 100 % a hit starts fading right after its attack and reaches silence exactly where it ends (Length decides where that is). For the next hits. A file with Env switched off stays as it is. Not part of memory slots.",
     "gattack": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits get longer and swell up (+50: about 250 ms, +100: about 1 s), playing on past their slice into the audio that follows; bursts stay short. Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
     "gfilter": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
     "ptab": "Folds the file settings (Clock, Slice, Play ...) away: everything to the right slides left and the device gets shorter. Click again to open.",
@@ -253,9 +257,10 @@ IP = 6                        # panel inner padding
 RBW, RDW = 38, 34             # Random panel: button and depth dial widths (just wide enough for "Rhythm" and "100 %")
 MC = 36                       # Groove / Shape dial cell (labels such as Density, Mutate need about 31 px)
 MH = 3 * MC + 2 * CG          # Shape: 114
-QW = 44                       # Groove's last column: Quant over Quant to (2 x 2 buttons need 44 px for "1/32")
 BARG = 4                      # room for the thin bar that marks Steps / Fine
-MG = 3 * (MC + CG) + BARG + QW   # Groove: 3 dial columns + the Quant column: 165 (Free / Lock + Bars on the strip)
+MG = 188                      # Groove: 4 dial columns (the last, Steps / Fine, after the bar); the strip row holds
+                              # Free / Lock, Bars and Quant to, which need this width for "1/16" and "1/32"
+GP = (MG - BARG - MC) / 3     # Groove's dial column pitch (49.3)
 OC = 34                       # Out and Memory cell (the Random dials are 34 and show their names fine)
 OIP = 4                       # their panel padding
 PT = 14                       # the Page fold tab (stays visible when the Page panel is folded away)
@@ -374,6 +379,33 @@ wire(drop, 0, pdrop, 0); wire(pdrop, 0, jdrop, 0); wire(jdrop, 0, eng, 0)
 wx = PX["wave"] + IP
 wave = box("jsui", (100, 500, WAVE_W, 134), ins=1, outs=1, pres=(wx, Y0, WAVE_W, 134), filename="wanderer.wave.js",
            parameter_enable=0, border=0, **info("wave", "Waveform"))
+# Mix: invisible Live controls laid exactly over the drawn faders, Stereo cells and Mute buttons (Vol / Stereo /
+# Mute of each file as Live parameters, so they can be automated, and clicking one shows its automation). The jsui
+# still draws everything; it shows these only in the Mix view (hidden in Wave) and sets them ("set") when the
+# engine's values change. Geometry = mixGeom() in wanderer.wave.js (area from y 16, 118 high; 16 columns, gap 2).
+CLEAR = rgba((0, 0, 0), 0.0)
+MSW = (WAVE_W - 15 * 2) / 16
+for f in range(16):
+    xf = wx + f * (MSW + 2)
+    v = box("live.slider", (1900 + f * 30, 400, 20, 60), ins=1, outs=2, outtypes=["", "float"],
+            pres=(xf, Y0 + 29, MSW, 65), varname=f"mxv{f}", parameter_enable=1, hidden=1, relative=0,
+            orientation=0, showname=0, shownumber=0, slidercolor=CLEAR, trioncolor=CLEAR, tribordercolor=CLEAR,
+            textcolor=CLEAR, **info("mixvol", f"{f + 1} Vol"),
+            saved_attribute_attributes=valueof(f"{f + 1} Vol", f"{f + 1} Vol", 0, -36, 6, 0, 4))
+    w = box("live.numbox", (1900 + f * 30, 470, 20, 15), ins=1, outs=2, outtypes=["", "float"],
+            pres=(xf, Y0 + 96, MSW, 11), varname=f"mxw{f}", parameter_enable=1, hidden=1, appearance=0,
+            activebgcolor=CLEAR, activeslidercolor=CLEAR, textcolor=CLEAR, tricolor=CLEAR, bordercolor=CLEAR,
+            focusbordercolor=CLEAR, **info("mixstereo", f"{f + 1} Stereo"),
+            saved_attribute_attributes=valueof(f"{f + 1} Stereo", f"{f + 1} Stereo", 0, 0, 200, 100, 5))
+    m = box("live.text", (1900 + f * 30, 490, 20, 15), ins=1, outs=2, outtypes=["", ""], pres=(xf, Y0 + 109, MSW, 11),
+            text="", texton="", mode=1, varname=f"mxm{f}", parameter_enable=1, hidden=1,
+            bgcolor=CLEAR, bgoncolor=CLEAR, activebgcolor=CLEAR, activebgoncolor=CLEAR, textcolor=CLEAR,
+            textoncolor=CLEAR, activetextcolor=CLEAR, activetextoncolor=CLEAR, bordercolor=CLEAR, focusbordercolor=CLEAR,
+            **info("mixmute", f"{f + 1} Mute"),
+            saved_attribute_attributes=valueof(f"{f + 1} Mute", f"{f + 1} Mute", 2, 0, 1, 0, 9, enum=["off", "on"]))
+    for src, kind, yy in ((v, "pvol", 520), (w, "pstereo", 545), (m, "pmute", 570)):
+        pre = obj(f"prepend {kind} {f}", (1900 + f * 30, yy, 100, 22))
+        wire(src, 0, pre, 0); wire(pre, 0, eng, 0)
 # Free / Lock of the selected file: two buttons that show the file's state ("fstate" from the engine sets them)
 ffree = box("live.text", (1500, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + WX[0]), STRIP_Y, WC, SH),
             text="Free", texton="Free", mode=1, parameter_enable=0, **info("flock", "Free / Lock"), fontsize=8.5,
@@ -430,33 +462,33 @@ box("panel", (1100, 900, 2, 40), ins=1, outs=0, pres=(PX["master"] + IP + MG + 3
     bgcolor=rgba((0.18, 0.184, 0.204)), border=0, rounded=0, ignoreclick=1)
 DH = 50
 mx_ = lambda i, off: cellx("master", i, off, MC)
-# Groove (approved mockup ui-groove-tidy-mockup.html): Length/Attack, Density/Filter, then Steps/Fine marked by a
-# thin blue bar and a lighter ring, then Quant over Quant to; Free / Lock and Bars on the strip row.
+# Groove (approved mockup ui-release-mockup.html): Length/Density, Attack/Release, Filter/Quant, then Steps/Fine
+# marked by a thin blue bar and a lighter ring; the strip row: Free / Lock, Bars, Quant to (under Quant).
 # (Background-layer panels did not show in Live, so the mark is a foreground line in the gap, like the divider.)
 # Shape: Macro, Chaos, Mutate on top.
-GX = mx_(2, G0)                          # the bar; Steps / Fine start BARG to its right
-QX = mx_(3, G0) + BARG                   # the Quant column (QW wide)
+def gx(i):
+    return round(PX["master"] + IP + G0 + i * GP + (BARG if i == 3 else 0))
+GX = gx(3) - 5                           # the bar, in the gap before Steps / Fine
 box("panel", (1100, 910, 2, 40), ins=1, outs=0, pres=(GX, ROWA + 2, 2, ROWB + DH - ROWA - 4),
     bgcolor=rgba(C["groove"], 0.55), border=0, rounded=1, ignoreclick=1)
 LIGHT = (0.663, 0.804, 0.969)
-dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (mx_(0, G0), ROWA, MC, DH), at=(120, 0))
-dial("gattack", "Attack", "Attack", -100, 100, 0, 5, C["groove"], (mx_(0, G0), ROWB, MC, DH), at=(480, 60))
-dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (mx_(1, G0), ROWA, MC, DH), at=(60, 0))
-dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, C["groove"], (mx_(1, G0), ROWB, MC, DH), at=(420, 60))
-dial("gsteps", "Steps", "Steps", -32, 32, 0, 0, LIGHT, (GX + BARG, ROWA, MC, DH), at=(540, 60))
-dial("gfine", "Fine", "Fine", -50, 50, 0, 5, LIGHT, (GX + BARG, ROWB, MC, DH), at=(600, 60))
-dial("quant", "Quant", "Quant", 0, 100, 100, 5, C["groove"], (QX + (QW - MC) / 2, ROWA, MC, DH), at=(0, 0))
+dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (gx(0), ROWA, MC, DH), at=(120, 0))
+dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (gx(0), ROWB, MC, DH), at=(60, 0))
+dial("gattack", "Attack", "Attack", -100, 100, 0, 5, C["groove"], (gx(1), ROWA, MC, DH), at=(480, 60))
+dial("grelease", "Release", "Release", 0, 100, 0, 5, C["groove"], (gx(1), ROWB, MC, DH), at=(660, 60))
+dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, C["groove"], (gx(2), ROWA, MC, DH), at=(420, 60))
+dial("quant", "Quant", "Quant", 0, 100, 100, 5, C["groove"], (gx(2), ROWB, MC, DH), at=(0, 0))
+dial("gsteps", "Steps", "Steps", -32, 32, 0, 0, LIGHT, (gx(3), ROWA, MC, DH), at=(540, 60))
+dial("gfine", "Fine", "Fine", -50, 50, 0, 5, LIGHT, (gx(3), ROWB, MC, DH), at=(600, 60))
 dial("macro", "Macro", "Macro", 0, 175, 100, 5, C["shape"], (mx_(0, S0), ROWA, MC, DH), at=(180, 0))
 dial("chaos", "Chaos", "Chaos", 0, 100, 50, 5, C["shape"], (mx_(1, S0), ROWA, MC, DH), at=(240, 0))
 dial("mutate", "Mutate", "Mutate", 0, 100, 0, 5, C["shape"], (mx_(2, S0), ROWA, MC, DH), at=(300, 0))
-label("Quant to", QX, ROWB, QW, size=8)
-tab("qhit", "Quant To", "Quant to", ["1/4", "1/8", "1/16", "1/32"], 2, C["groove"], (QX, ROWB + 11, QW, 30), 2, at=(0, 0))
-# the strip row: Free / Lock, then Bars (label + 4 buttons) to Groove's right edge
-G_X0 = mx_(0, G0)
-FLW_ = 58
-tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, C["amber"], (G_X0, STRIP_Y, FLW_, SH), 1, at=(80, 0))
-label("Bars", G_X0 + FLW_ + 5, STRIP_Y + 2, 20, size=8)
-tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, C["amber"], (G_X0 + FLW_ + 30, STRIP_Y, MG - FLW_ - 30, SH), 1, at=(160, 0))
+# the strip row: Free / Lock, Bars (label + 4 buttons), then Quant to under Quant, to Groove's right edge
+G_X0 = PX["master"] + IP + G0
+tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, C["amber"], (G_X0, STRIP_Y, 48, SH), 1, at=(80, 0))
+label("Bars", G_X0 + 50, STRIP_Y + 2, 20, size=8)
+tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, C["amber"], (G_X0 + 72, STRIP_Y, 48, SH), 1, at=(160, 0))
+tab("qhit", "Quant To", "Quant to", ["1/4", "1/8", "1/16", "1/32"], 2, C["groove"], (G_X0 + 128, STRIP_Y, MG - 128, SH), 1, at=(0, 0))
 # Shape, rows 2-4: Pitch under Macro; Scale and Allow share the right block (75 px)
 RX, RW = mx_(1, S0), 2 * MC + CG
 dial("gpitch", "Pitch", "Pitch", -24, 24, 0, 7, C["shape"], (mx_(0, S0), ROWB, MC, 56), at=(360, 0))
@@ -618,7 +650,7 @@ sel = obj("sel 1 0", (300, 440, 60, 22), ins=3, outs=3, outtypes=["bang", "bang"
 m1 = msg("text Sure?", (300, 500, 70, 22)); m0 = msg("text Clear all", (380, 500, 80, 22))
 wire(route, 1, sel, 0); wire(sel, 0, m1, 0); wire(sel, 1, m0, 0); wire(m1, 0, clearall, 0); wire(m0, 0, clearall, 0)
 # Clear All resets the global controls
-GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "gfilter", "gattack", "gkey", "gsteps", "gfine", "mutate", "gscale", "gtrip", "gdot",
+GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "gfilter", "gattack", "grelease", "gkey", "gsteps", "gfine", "mutate", "gscale", "gtrip", "gdot",
         "gptch", "grev", "gbuzz", "grepeat", "glock", "locklen", "slide", "msens", "mlen", "rdall", "rdsound", "rdrhythm"]
 rg = obj("route " + " ".join(GSET), (200, 540, 500, 22), ins=2, outs=len(GSET) + 1)
 wire(route, 2, rg, 0)

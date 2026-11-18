@@ -1,7 +1,10 @@
 // wanderer.wave.js — the selected file: name, waveform, slices; or (Mix) all 16 files as faders (jsui, Max 8 / ES5).
 // Wave: click a slice: on / off. In Weighted order, drag up / down inside a slice: its weight.
-// Mix: drag a fader: that file's Volume (double-click: 0 dB); drag a stereo cell up / down: its Stereo (double-click:
-// 100 %); M / S: its Mute / Solo; click a number: select it. Long names are cut with "…" before the values on the right.
+// Mix: drag a fader: that file's Volume; drag a stereo cell up / down: its Stereo; M / S: its Mute / Solo; click a
+// number: select it. The fader, Stereo cell and M are invisible Live controls laid over this drawing (11-18a:
+// "mxv<f>", "mxw<f>", "mxm<f>", Live parameters "<n> Vol / Stereo / Mute": automatable, and a click shows their
+// automation). This view only shows them in Mix and keeps them in step with the engine ("set": no output). Solo and
+// the numbers stay here. Long names are cut with "…" before the values on the right.
 // in:  "wave <f> <state> <frames> <gen> <ns> <weighted> <name>", "wstarts ...", "wen ...", "ww ...",
 //      "wpeaks <max min ...>", "hit <f> <slice>", "status <f> <text>",
 //      "files <16 states>", "fmutes <16>", "fsolos <16>", "mixvol <16 dB>", "mixwid <16 %>"
@@ -36,6 +39,17 @@ for (var q = 0; q < 16; q++) { fst[q] = 0; fmu[q] = 0; fso[q] = 0; vol[q] = 0; w
 var mdrag = null, wdrag = null;
 var fadeTask = new Task(fadeTick, this);
 fadeTask.interval = 40;
+
+// the invisible Live controls over the Mix view
+var OVK = ["v", "w", "m"];
+function ovl(k, f) { return this.patcher ? this.patcher.getnamed("mx" + k + f) : null; }
+function showOverlays(on) {
+    for (var f = 0; f < 16; f++) for (var k = 0; k < 3; k++) { var o = ovl(OVK[k], f); if (o) o.hidden = on ? 0 : 1; }
+}
+function syncOverlays(k, arr) {
+    for (var f = 0; f < 16; f++) { var o = ovl(k, f); if (o) o.message("set", arr[f]); }
+}
+function loadbang() { showOverlays(view === 1); }
 
 function col(c, a) { mgraphics.set_source_rgba(c[0], c[1], c[2], a === undefined ? 1 : a); }
 function text(s, x, y, size, c, a, align, w) {
@@ -221,7 +235,11 @@ function sliceAt(x) {
 
 function onclick(x, y) {
     var a = area(), t = tabs();
-    if (y <= t.y + t.h + 1 && x >= t.x) { view = x < t.x + t.w + 1 ? 0 : 1; mdrag = null; wdrag = null; drag = null; mgraphics.redraw(); return; }
+    if (y <= t.y + t.h + 1 && x >= t.x) {
+        var nv = x < t.x + t.w + 1 ? 0 : 1;
+        if (nv !== view) { view = nv; showOverlays(view === 1); }
+        mdrag = null; wdrag = null; drag = null; mgraphics.redraw(); return;
+    }
     if (view === 1) {
         var h = mixAt(x, y);
         if (!h) return;
@@ -302,10 +320,10 @@ function hit(f, k) {
 }
 function setArr(dst, a, isNum) { for (var i = 0; i < 16 && i < a.length; i++) dst[i] = isNum ? a[i] : (a[i] ? 1 : 0); if (view === 1) mgraphics.redraw(); }
 function files() { var a = arrayfromargs(arguments); for (var i = 0; i < 16 && i < a.length; i++) fst[i] = Math.round(a[i]); if (view === 1) mgraphics.redraw(); }
-function fmutes() { setArr(fmu, arrayfromargs(arguments), false); }
+function fmutes() { setArr(fmu, arrayfromargs(arguments), false); syncOverlays("m", fmu); }
 function fsolos() { setArr(fso, arrayfromargs(arguments), false); }
-function mixvol() { setArr(vol, arrayfromargs(arguments), true); }
-function mixwid() { setArr(wid, arrayfromargs(arguments), true); }
+function mixvol() { setArr(vol, arrayfromargs(arguments), true); syncOverlays("v", vol); }
+function mixwid() { setArr(wid, arrayfromargs(arguments), true); syncOverlays("w", wid); }
 function status(f) { var a = arrayfromargs(arguments); if (Math.round(f) === file) { statusText = a.slice(1).join(" "); mgraphics.redraw(); } }
 function anything() { }
 function bang() { mgraphics.redraw(); }

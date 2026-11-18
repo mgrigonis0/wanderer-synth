@@ -18,7 +18,7 @@
 		"openrect": [
 			0.0,
 			0.0,
-			1354.0,
+			1377.0,
 			169.0
 		],
 		"bglocked": 0,
@@ -38,7 +38,7 @@
 		"boxanimatetime": 200,
 		"enablehscroll": 1,
 		"enablevscroll": 1,
-		"devicewidth": 1354.0,
+		"devicewidth": 1377.0,
 		"description": "Wanderer",
 		"digest": "",
 		"tags": "",
@@ -189,7 +189,7 @@
 					"presentation_rect": [
 						710.0,
 						4.0,
-						298.0,
+						321.0,
 						161.0
 					],
 					"bgcolor": [
@@ -219,7 +219,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1013.0,
+						1036.0,
 						4.0,
 						14.0,
 						161.0
@@ -251,7 +251,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1032.0,
+						1055.0,
 						4.0,
 						56.0,
 						161.0
@@ -283,7 +283,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1093.0,
+						1116.0,
 						4.0,
 						87.0,
 						161.0
@@ -315,7 +315,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1185.0,
+						1208.0,
 						4.0,
 						79.0,
 						161.0
@@ -347,7 +347,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1269.0,
+						1292.0,
 						4.0,
 						79.0,
 						161.0
@@ -2343,7 +2343,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-11-17e"
+					"text": "patch 2026-11-18a"
 				}
 			},
 			{
@@ -2631,6 +2631,5094 @@
 			{
 				"box": {
 					"id": "obj-118",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1900.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						184.0,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv0",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "1 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "1 Vol",
+							"parameter_shortname": "1 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-119",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1900.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						184.0,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw0",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "1 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "1 Stereo",
+							"parameter_shortname": "1 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-120",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1900.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						184.0,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm0",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "1 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "1 Mute",
+							"parameter_shortname": "1 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-121",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1900.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-122",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1900.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-123",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1900.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-124",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1930.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						199.75,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv1",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "2 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "2 Vol",
+							"parameter_shortname": "2 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-125",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1930.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						199.75,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw1",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "2 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "2 Stereo",
+							"parameter_shortname": "2 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-126",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1930.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						199.75,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm1",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "2 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "2 Mute",
+							"parameter_shortname": "2 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-127",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1930.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 1"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-128",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1930.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 1"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-129",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1930.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 1"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-130",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1960.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						215.5,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv2",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "3 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "3 Vol",
+							"parameter_shortname": "3 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-131",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1960.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						215.5,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw2",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "3 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "3 Stereo",
+							"parameter_shortname": "3 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-132",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1960.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						215.5,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm2",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "3 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "3 Mute",
+							"parameter_shortname": "3 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-133",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1960.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 2"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-134",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1960.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 2"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-135",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1960.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 2"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-136",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1990.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						231.25,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv3",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "4 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "4 Vol",
+							"parameter_shortname": "4 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-137",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1990.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						231.25,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw3",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "4 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "4 Stereo",
+							"parameter_shortname": "4 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-138",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1990.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						231.25,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm3",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "4 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "4 Mute",
+							"parameter_shortname": "4 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-139",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1990.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 3"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-140",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1990.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 3"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-141",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1990.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 3"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-142",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2020.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						247.0,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv4",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "5 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "5 Vol",
+							"parameter_shortname": "5 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-143",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2020.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						247.0,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw4",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "5 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "5 Stereo",
+							"parameter_shortname": "5 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-144",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2020.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						247.0,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm4",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "5 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "5 Mute",
+							"parameter_shortname": "5 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-145",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2020.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 4"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-146",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2020.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 4"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-147",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2020.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 4"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-148",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2050.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						262.75,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv5",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "6 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "6 Vol",
+							"parameter_shortname": "6 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-149",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2050.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						262.75,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw5",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "6 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "6 Stereo",
+							"parameter_shortname": "6 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-150",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2050.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						262.75,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm5",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "6 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "6 Mute",
+							"parameter_shortname": "6 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-151",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2050.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 5"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-152",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2050.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 5"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-153",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2050.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 5"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-154",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2080.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						278.5,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv6",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "7 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "7 Vol",
+							"parameter_shortname": "7 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-155",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2080.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						278.5,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw6",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "7 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "7 Stereo",
+							"parameter_shortname": "7 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-156",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2080.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						278.5,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm6",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "7 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "7 Mute",
+							"parameter_shortname": "7 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-157",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2080.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 6"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-158",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2080.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 6"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-159",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2080.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 6"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-160",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2110.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						294.25,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv7",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "8 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "8 Vol",
+							"parameter_shortname": "8 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-161",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2110.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						294.25,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw7",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "8 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "8 Stereo",
+							"parameter_shortname": "8 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-162",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2110.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						294.25,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm7",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "8 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "8 Mute",
+							"parameter_shortname": "8 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-163",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2110.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 7"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-164",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2110.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 7"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-165",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2110.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 7"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-166",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2140.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						310.0,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv8",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "9 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "9 Vol",
+							"parameter_shortname": "9 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-167",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2140.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						310.0,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw8",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "9 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "9 Stereo",
+							"parameter_shortname": "9 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-168",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2140.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						310.0,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm8",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "9 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "9 Mute",
+							"parameter_shortname": "9 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-169",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2140.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 8"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-170",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2140.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 8"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-171",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2140.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 8"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-172",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2170.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						325.75,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv9",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "10 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "10 Vol",
+							"parameter_shortname": "10 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-173",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2170.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						325.75,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw9",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "10 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "10 Stereo",
+							"parameter_shortname": "10 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-174",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2170.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						325.75,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm9",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "10 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "10 Mute",
+							"parameter_shortname": "10 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-175",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2170.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 9"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-176",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2170.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 9"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-177",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2170.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 9"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-178",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2200.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						341.5,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv10",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "11 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "11 Vol",
+							"parameter_shortname": "11 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-179",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2200.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						341.5,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw10",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "11 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "11 Stereo",
+							"parameter_shortname": "11 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-180",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2200.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						341.5,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm10",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "11 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "11 Mute",
+							"parameter_shortname": "11 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-181",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2200.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 10"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-182",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2200.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 10"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-183",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2200.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 10"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-184",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2230.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						357.25,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv11",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "12 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "12 Vol",
+							"parameter_shortname": "12 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-185",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2230.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						357.25,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw11",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "12 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "12 Stereo",
+							"parameter_shortname": "12 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-186",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2230.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						357.25,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm11",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "12 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "12 Mute",
+							"parameter_shortname": "12 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-187",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2230.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 11"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-188",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2230.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 11"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-189",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2230.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 11"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-190",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2260.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						373.0,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv12",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "13 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "13 Vol",
+							"parameter_shortname": "13 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-191",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2260.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						373.0,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw12",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "13 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "13 Stereo",
+							"parameter_shortname": "13 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-192",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2260.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						373.0,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm12",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "13 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "13 Mute",
+							"parameter_shortname": "13 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-193",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2260.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 12"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-194",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2260.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 12"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-195",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2260.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 12"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-196",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2290.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						388.75,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv13",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "14 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "14 Vol",
+							"parameter_shortname": "14 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-197",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2290.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						388.75,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw13",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "14 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "14 Stereo",
+							"parameter_shortname": "14 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-198",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2290.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						388.75,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm13",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "14 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "14 Mute",
+							"parameter_shortname": "14 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-199",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2290.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 13"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-200",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2290.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 13"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-201",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2290.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 13"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-202",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2320.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						404.5,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv14",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "15 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "15 Vol",
+							"parameter_shortname": "15 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-203",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2320.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						404.5,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw14",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "15 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "15 Stereo",
+							"parameter_shortname": "15 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-204",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2320.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						404.5,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm14",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "15 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "15 Mute",
+							"parameter_shortname": "15 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-205",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2320.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 14"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-206",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2320.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 14"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-207",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2320.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 14"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-208",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2350.0,
+						400.0,
+						20.0,
+						60.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						420.25,
+						37.0,
+						13.75,
+						65.0
+					],
+					"varname": "mxv15",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"relative": 0,
+					"orientation": 0,
+					"showname": 0,
+					"shownumber": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
+					"annotation_name": "16 Vol",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "16 Vol",
+							"parameter_shortname": "16 Vol",
+							"parameter_type": 0,
+							"parameter_mmin": -36,
+							"parameter_mmax": 6,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 4,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-209",
+					"maxclass": "live.numbox",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2350.0,
+						470.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						420.25,
+						104.0,
+						13.75,
+						11.0
+					],
+					"varname": "mxw15",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
+					"annotation_name": "16 Stereo",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "16 Stereo",
+							"parameter_shortname": "16 Stereo",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-210",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2350.0,
+						490.0,
+						20.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "",
+					"presentation": 1,
+					"presentation_rect": [
+						420.25,
+						117.0,
+						13.75,
+						11.0
+					],
+					"texton": "",
+					"mode": 1,
+					"varname": "mxm15",
+					"parameter_enable": 1,
+					"hidden": 1,
+					"bgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activebgoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetextoncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"annotation": "Mute this file (the Mix view's M). A Live parameter: automatable.",
+					"annotation_name": "16 Mute",
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "16 Mute",
+							"parameter_shortname": "16 Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-211",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2350.0,
+						520.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pvol 15"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-212",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2350.0,
+						545.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pstereo 15"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-213",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2350.0,
+						570.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend pmute 15"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-214",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -2693,7 +7781,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-119",
+					"id": "obj-215",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -2756,7 +7844,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-120",
+					"id": "obj-216",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -2774,7 +7862,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-121",
+					"id": "obj-217",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -2792,7 +7880,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-122",
+					"id": "obj-218",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -2810,7 +7898,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-123",
+					"id": "obj-219",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -2828,7 +7916,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-124",
+					"id": "obj-220",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -2904,7 +7992,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-125",
+					"id": "obj-221",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -2922,7 +8010,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-126",
+					"id": "obj-222",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -2998,7 +8086,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-127",
+					"id": "obj-223",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3016,7 +8104,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-128",
+					"id": "obj-224",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -3092,7 +8180,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-129",
+					"id": "obj-225",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3110,7 +8198,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-130",
+					"id": "obj-226",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -3186,7 +8274,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-131",
+					"id": "obj-227",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3204,7 +8292,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-132",
+					"id": "obj-228",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -3280,7 +8368,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-133",
+					"id": "obj-229",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3298,7 +8386,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-134",
+					"id": "obj-230",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3327,7 +8415,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-135",
+					"id": "obj-231",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -3410,7 +8498,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-136",
+					"id": "obj-232",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3428,7 +8516,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-137",
+					"id": "obj-233",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -3441,12 +8529,12 @@
 					"outlettype": [
 						""
 					],
-					"text": "config 1354 464 241 710 246 1032 56 1093 61"
+					"text": "config 1377 464 241 710 246 1055 56 1116 61"
 				}
 			},
 			{
 				"box": {
-					"id": "obj-138",
+					"id": "obj-234",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3464,13 +8552,13 @@
 			},
 			{
 				"box": {
-					"id": "obj-139",
+					"id": "obj-235",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1000.0,
-						178.0,
+						274.0,
 						80.0,
 						18.0
 					],
@@ -3479,7 +8567,7 @@
 					"presentation_rect": [
 						713.0,
 						5.0,
-						171.0,
+						194.0,
 						14.0
 					],
 					"textcolor": [
@@ -3495,13 +8583,13 @@
 			},
 			{
 				"box": {
-					"id": "obj-140",
+					"id": "obj-236",
 					"maxclass": "panel",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1100.0,
-						179.0,
+						275.0,
 						80.0,
 						2.0
 					],
@@ -3509,7 +8597,7 @@
 					"presentation_rect": [
 						716.0,
 						19.0,
-						165.0,
+						188.0,
 						2.0
 					],
 					"bgcolor": [
@@ -3525,20 +8613,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-141",
+					"id": "obj-237",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1000.0,
-						180.0,
+						276.0,
 						80.0,
 						18.0
 					],
 					"text": "SHAPE",
 					"presentation": 1,
 					"presentation_rect": [
-						885.0,
+						908.0,
 						5.0,
 						120.0,
 						14.0
@@ -3556,19 +8644,19 @@
 			},
 			{
 				"box": {
-					"id": "obj-142",
+					"id": "obj-238",
 					"maxclass": "panel",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1100.0,
-						181.0,
+						277.0,
 						80.0,
 						2.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						888.0,
+						911.0,
 						19.0,
 						114.0,
 						2.0
@@ -3586,7 +8674,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-143",
+					"id": "obj-239",
 					"maxclass": "panel",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -3598,7 +8686,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						884.0,
+						907.0,
 						24.0,
 						1.0,
 						137.0
@@ -3616,7 +8704,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-144",
+					"id": "obj-240",
 					"maxclass": "panel",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -3628,7 +8716,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						794.0,
+						863.0,
 						26.0,
 						2.0,
 						104.0
@@ -3646,7 +8734,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-145",
+					"id": "obj-241",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -3716,7 +8804,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-146",
+					"id": "obj-242",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3734,95 +8822,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-147",
-					"maxclass": "live.dial",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1180.0,
-						660.0,
-						44.0,
-						48.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						716.0,
-						82.0,
-						36.0,
-						50.0
-					],
-					"varname": "Attack",
-					"parameter_enable": 1,
-					"annotation": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits get longer and swell up (+50: about 250 ms, +100: about 1 s), playing on past their slice into the audio that follows; bursts stay short. Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
-					"annotation_name": "Attack",
-					"fontsize": 8.5,
-					"activedialcolor": [
-						0.416,
-						0.659,
-						0.941,
-						1.0
-					],
-					"activeneedlecolor": [
-						0.416,
-						0.659,
-						0.941,
-						1.0
-					],
-					"dialcolor": [
-						0.055,
-						0.055,
-						0.063,
-						1.0
-					],
-					"textcolor": [
-						0.925,
-						0.925,
-						0.925,
-						1.0
-					],
-					"showname": 1,
-					"shownumber": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Attack",
-							"parameter_shortname": "Attack",
-							"parameter_type": 0,
-							"parameter_mmin": -100,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								0
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-148",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1180.0,
-						715.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend gattack"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-149",
+					"id": "obj-243",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -3838,8 +8838,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						755.0,
-						24.0,
+						716.0,
+						82.0,
 						36.0,
 						50.0
 					],
@@ -3892,7 +8892,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-150",
+					"id": "obj-244",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3910,7 +8910,183 @@
 			},
 			{
 				"box": {
-					"id": "obj-151",
+					"id": "obj-245",
+					"maxclass": "live.dial",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1180.0,
+						660.0,
+						44.0,
+						48.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						765.0,
+						24.0,
+						36.0,
+						50.0
+					],
+					"varname": "Attack",
+					"parameter_enable": 1,
+					"annotation": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits get longer and swell up (+50: about 250 ms, +100: about 1 s), playing on past their slice into the audio that follows; bursts stay short. Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
+					"annotation_name": "Attack",
+					"fontsize": 8.5,
+					"activedialcolor": [
+						0.416,
+						0.659,
+						0.941,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.416,
+						0.659,
+						0.941,
+						1.0
+					],
+					"dialcolor": [
+						0.055,
+						0.055,
+						0.063,
+						1.0
+					],
+					"textcolor": [
+						0.925,
+						0.925,
+						0.925,
+						1.0
+					],
+					"showname": 1,
+					"shownumber": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Attack",
+							"parameter_shortname": "Attack",
+							"parameter_type": 0,
+							"parameter_mmin": -100,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-246",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1180.0,
+						715.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend gattack"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-247",
+					"maxclass": "live.dial",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1360.0,
+						660.0,
+						44.0,
+						48.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						765.0,
+						82.0,
+						36.0,
+						50.0
+					],
+					"varname": "Release",
+					"parameter_enable": 1,
+					"annotation": "Every hit's fade-out, as a share of the hit: at 0 each file keeps its own Dec (a short fade at the end); turning it up makes hits fade over more of their length; at 100 % a hit starts fading right after its attack and reaches silence exactly where it ends (Length decides where that is). For the next hits. A file with Env switched off stays as it is. Not part of memory slots.",
+					"annotation_name": "Release",
+					"fontsize": 8.5,
+					"activedialcolor": [
+						0.416,
+						0.659,
+						0.941,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.416,
+						0.659,
+						0.941,
+						1.0
+					],
+					"dialcolor": [
+						0.055,
+						0.055,
+						0.063,
+						1.0
+					],
+					"textcolor": [
+						0.925,
+						0.925,
+						0.925,
+						1.0
+					],
+					"showname": 1,
+					"shownumber": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Release",
+							"parameter_shortname": "Release",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-248",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1360.0,
+						715.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend grelease"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-249",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -3926,8 +9102,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						755.0,
-						82.0,
+						815.0,
+						24.0,
 						36.0,
 						50.0
 					],
@@ -3980,7 +9156,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-152",
+					"id": "obj-250",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -3998,7 +9174,95 @@
 			},
 			{
 				"box": {
-					"id": "obj-153",
+					"id": "obj-251",
+					"maxclass": "live.dial",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						700.0,
+						600.0,
+						44.0,
+						48.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						815.0,
+						82.0,
+						36.0,
+						50.0
+					],
+					"varname": "Quant",
+					"parameter_enable": 1,
+					"annotation": "How tightly hits are pulled onto the grid set by Quant to. 0 = loose (swing and feel as set), 100 = on the grid, straight.",
+					"annotation_name": "Quant",
+					"fontsize": 8.5,
+					"activedialcolor": [
+						0.416,
+						0.659,
+						0.941,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.416,
+						0.659,
+						0.941,
+						1.0
+					],
+					"dialcolor": [
+						0.055,
+						0.055,
+						0.063,
+						1.0
+					],
+					"textcolor": [
+						0.925,
+						0.925,
+						0.925,
+						1.0
+					],
+					"showname": 1,
+					"shownumber": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Quant",
+							"parameter_shortname": "Quant",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-252",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						700.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend quant"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-253",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -4014,7 +9278,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						798.0,
+						868.0,
 						24.0,
 						36.0,
 						50.0
@@ -4068,7 +9332,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-154",
+					"id": "obj-254",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -4086,7 +9350,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-155",
+					"id": "obj-255",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -4102,7 +9366,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						798.0,
+						868.0,
 						82.0,
 						36.0,
 						50.0
@@ -4156,7 +9420,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-156",
+					"id": "obj-256",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -4174,95 +9438,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-157",
-					"maxclass": "live.dial",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						700.0,
-						600.0,
-						44.0,
-						48.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						841.0,
-						24.0,
-						36.0,
-						50.0
-					],
-					"varname": "Quant",
-					"parameter_enable": 1,
-					"annotation": "How tightly hits are pulled onto the grid set by Quant to. 0 = loose (swing and feel as set), 100 = on the grid, straight.",
-					"annotation_name": "Quant",
-					"fontsize": 8.5,
-					"activedialcolor": [
-						0.416,
-						0.659,
-						0.941,
-						1.0
-					],
-					"activeneedlecolor": [
-						0.416,
-						0.659,
-						0.941,
-						1.0
-					],
-					"dialcolor": [
-						0.055,
-						0.055,
-						0.063,
-						1.0
-					],
-					"textcolor": [
-						0.925,
-						0.925,
-						0.925,
-						1.0
-					],
-					"showname": 1,
-					"shownumber": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Quant",
-							"parameter_shortname": "Quant",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								100
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-158",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						700.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend quant"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-159",
+					"id": "obj-257",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -4278,7 +9454,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						888.0,
+						911.0,
 						24.0,
 						36.0,
 						50.0
@@ -4332,7 +9508,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-160",
+					"id": "obj-258",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -4350,7 +9526,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-161",
+					"id": "obj-259",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -4366,7 +9542,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						927.0,
+						950.0,
 						24.0,
 						36.0,
 						50.0
@@ -4420,7 +9596,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-162",
+					"id": "obj-260",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -4438,7 +9614,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-163",
+					"id": "obj-261",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -4454,7 +9630,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						966.0,
+						989.0,
 						24.0,
 						36.0,
 						50.0
@@ -4508,7 +9684,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-164",
+					"id": "obj-262",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -4526,141 +9702,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-165",
-					"maxclass": "live.comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						1200.0,
-						204.0,
-						60.0,
-						18.0
-					],
-					"text": "Quant to",
-					"presentation": 1,
-					"presentation_rect": [
-						835.0,
-						80.0,
-						48.0,
-						13.0
-					],
-					"textcolor": [
-						0.925,
-						0.925,
-						0.925,
-						1.0
-					],
-					"fontsize": 8,
-					"textjustification": 1
-				}
-			},
-			{
-				"box": {
-					"id": "obj-166",
-					"maxclass": "live.tab",
-					"numinlets": 1,
-					"numoutlets": 3,
-					"patching_rect": [
-						1300.0,
-						600.0,
-						60.0,
-						30.0
-					],
-					"outlettype": [
-						"",
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						837.0,
-						93.0,
-						44.0,
-						30.0
-					],
-					"num_lines_patching": 2,
-					"num_lines_presentation": 2,
-					"varname": "Quant To",
-					"annotation": "The grid Quant pulls hits onto. Triplet waits use triplet lines when Trip is allowed.",
-					"annotation_name": "Quant To",
-					"activebgoncolor": [
-						0.416,
-						0.659,
-						0.941,
-						1.0
-					],
-					"activetextoncolor": [
-						0.08,
-						0.08,
-						0.08,
-						1.0
-					],
-					"bgcolor": [
-						0.165,
-						0.169,
-						0.184,
-						1.0
-					],
-					"bgoncolor": [
-						0.416,
-						0.659,
-						0.941,
-						1.0
-					],
-					"textcolor": [
-						0.85,
-						0.85,
-						0.85,
-						1.0
-					],
-					"fontsize": 7.5,
-					"rounded": 3,
-					"spacing_x": 2,
-					"spacing_y": 2,
-					"parameter_enable": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Quant To",
-							"parameter_shortname": "Quant to",
-							"parameter_type": 2,
-							"parameter_mmin": 0,
-							"parameter_mmax": 3,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 9,
-							"parameter_initial": [
-								2
-							],
-							"parameter_enum": [
-								"1/4",
-								"1/8",
-								"1/16",
-								"1/32"
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-167",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1300.0,
-						640.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend qhit"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-168",
+					"id": "obj-263",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -4679,7 +9721,7 @@
 					"presentation_rect": [
 						716.0,
 						146.0,
-						58.0,
+						48.0,
 						15.0
 					],
 					"num_lines_patching": 1,
@@ -4744,7 +9786,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-169",
+					"id": "obj-264",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -4762,20 +9804,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-170",
+					"id": "obj-265",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1200.0,
-						209.0,
+						304.0,
 						60.0,
 						18.0
 					],
 					"text": "Bars",
 					"presentation": 1,
 					"presentation_rect": [
-						777.0,
+						764.0,
 						146.0,
 						24.0,
 						13.0
@@ -4792,7 +9834,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-171",
+					"id": "obj-266",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -4809,9 +9851,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						804.0,
+						788.0,
 						146.0,
-						77.0,
+						48.0,
 						15.0
 					],
 					"num_lines_patching": 1,
@@ -4878,7 +9920,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-172",
+					"id": "obj-267",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -4896,7 +9938,111 @@
 			},
 			{
 				"box": {
-					"id": "obj-173",
+					"id": "obj-268",
+					"maxclass": "live.tab",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"patching_rect": [
+						1300.0,
+						600.0,
+						60.0,
+						30.0
+					],
+					"outlettype": [
+						"",
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						844.0,
+						146.0,
+						60.0,
+						15.0
+					],
+					"num_lines_patching": 1,
+					"num_lines_presentation": 1,
+					"varname": "Quant To",
+					"annotation": "The grid Quant pulls hits onto. Triplet waits use triplet lines when Trip is allowed.",
+					"annotation_name": "Quant To",
+					"activebgoncolor": [
+						0.416,
+						0.659,
+						0.941,
+						1.0
+					],
+					"activetextoncolor": [
+						0.08,
+						0.08,
+						0.08,
+						1.0
+					],
+					"bgcolor": [
+						0.165,
+						0.169,
+						0.184,
+						1.0
+					],
+					"bgoncolor": [
+						0.416,
+						0.659,
+						0.941,
+						1.0
+					],
+					"textcolor": [
+						0.85,
+						0.85,
+						0.85,
+						1.0
+					],
+					"fontsize": 7.5,
+					"rounded": 3,
+					"spacing_x": 2,
+					"spacing_y": 2,
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Quant To",
+							"parameter_shortname": "Quant to",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 3,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								2
+							],
+							"parameter_enum": [
+								"1/4",
+								"1/8",
+								"1/16",
+								"1/32"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-269",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1300.0,
+						640.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend qhit"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-270",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -4912,7 +10058,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						888.0,
+						911.0,
 						82.0,
 						36.0,
 						56.0
@@ -4966,7 +10112,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-174",
+					"id": "obj-271",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -4984,20 +10130,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-175",
+					"id": "obj-272",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1200.0,
-						214.0,
+						311.0,
 						60.0,
 						18.0
 					],
 					"text": "Key",
 					"presentation": 1,
 					"presentation_rect": [
-						925.0,
+						948.0,
 						80.0,
 						34.0,
 						13.0
@@ -5014,7 +10160,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-176",
+					"id": "obj-273",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -5031,7 +10177,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						927.0,
+						950.0,
 						93.0,
 						30.0,
 						15.0
@@ -5092,7 +10238,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-177",
+					"id": "obj-274",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -5110,20 +10256,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-178",
+					"id": "obj-275",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1200.0,
-						217.0,
+						314.0,
 						60.0,
 						18.0
 					],
 					"text": "Scale",
 					"presentation": 1,
 					"presentation_rect": [
-						958.0,
+						981.0,
 						80.0,
 						46.0,
 						13.0
@@ -5140,7 +10286,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-179",
+					"id": "obj-276",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -5157,7 +10303,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						960.0,
+						983.0,
 						93.0,
 						42.0,
 						15.0
@@ -5217,7 +10363,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-180",
+					"id": "obj-277",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -5235,20 +10381,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-181",
+					"id": "obj-278",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1200.0,
-						220.0,
+						317.0,
 						60.0,
 						18.0
 					],
 					"text": "Allow",
 					"presentation": 1,
 					"presentation_rect": [
-						925.0,
+						948.0,
 						109.0,
 						79.0,
 						13.0
@@ -5265,7 +10411,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-182",
+					"id": "obj-279",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -5282,7 +10428,7 @@
 					"text": "Trip",
 					"presentation": 1,
 					"presentation_rect": [
-						927.0,
+						950.0,
 						124.0,
 						23.0,
 						16.5
@@ -5359,7 +10505,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-183",
+					"id": "obj-280",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -5377,7 +10523,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-184",
+					"id": "obj-281",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -5394,7 +10540,7 @@
 					"text": "Dot",
 					"presentation": 1,
 					"presentation_rect": [
-						953.0,
+						976.0,
 						124.0,
 						23.0,
 						16.5
@@ -5471,7 +10617,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-185",
+					"id": "obj-282",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -5489,7 +10635,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-186",
+					"id": "obj-283",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -5506,7 +10652,7 @@
 					"text": "Pitch",
 					"presentation": 1,
 					"presentation_rect": [
-						979.0,
+						1002.0,
 						124.0,
 						23.0,
 						16.5
@@ -5583,7 +10729,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-187",
+					"id": "obj-284",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -5601,7 +10747,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-188",
+					"id": "obj-285",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -5618,7 +10764,7 @@
 					"text": "Rev",
 					"presentation": 1,
 					"presentation_rect": [
-						927.0,
+						950.0,
 						143.5,
 						23.0,
 						16.5
@@ -5695,7 +10841,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-189",
+					"id": "obj-286",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -5713,7 +10859,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-190",
+					"id": "obj-287",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -5730,7 +10876,7 @@
 					"text": "Buzz",
 					"presentation": 1,
 					"presentation_rect": [
-						953.0,
+						976.0,
 						143.5,
 						23.0,
 						16.5
@@ -5807,7 +10953,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-191",
+					"id": "obj-288",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -5825,7 +10971,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-192",
+					"id": "obj-289",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -5842,7 +10988,7 @@
 					"text": "Rep",
 					"presentation": 1,
 					"presentation_rect": [
-						979.0,
+						1002.0,
 						143.5,
 						23.0,
 						16.5
@@ -5919,7 +11065,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-193",
+					"id": "obj-290",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -5937,7 +11083,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-194",
+					"id": "obj-291",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -6031,7 +11177,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-195",
+					"id": "obj-292",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -6049,7 +11195,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-196",
+					"id": "obj-293",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -6066,7 +11212,7 @@
 					"text": "Undo",
 					"presentation": 1,
 					"presentation_rect": [
-						888.0,
+						911.0,
 						146.0,
 						36.0,
 						15.0
@@ -6143,7 +11289,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-197",
+					"id": "obj-294",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -6161,7 +11307,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-198",
+					"id": "obj-295",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -6178,7 +11324,7 @@
 					"text": "<",
 					"presentation": 1,
 					"presentation_rect": [
-						1014.0,
+						1037.0,
 						6.0,
 						12.0,
 						157.0
@@ -6244,7 +11390,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-199",
+					"id": "obj-296",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -6262,7 +11408,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-200",
+					"id": "obj-297",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -6278,7 +11424,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1038.0,
+						1061.0,
 						8.0,
 						44.0,
 						153.0
@@ -6292,20 +11438,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-201",
+					"id": "obj-298",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1000.0,
-						240.0,
+						337.0,
 						80.0,
 						18.0
 					],
 					"text": "RANDOM",
 					"presentation": 1,
 					"presentation_rect": [
-						1096.0,
+						1119.0,
 						5.0,
 						81.0,
 						14.0
@@ -6323,19 +11469,19 @@
 			},
 			{
 				"box": {
-					"id": "obj-202",
+					"id": "obj-299",
 					"maxclass": "panel",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1100.0,
-						241.0,
+						338.0,
 						80.0,
 						2.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1099.0,
+						1122.0,
 						19.0,
 						75.0,
 						2.0
@@ -6353,7 +11499,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-203",
+					"id": "obj-300",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -6370,7 +11516,7 @@
 					"text": "All",
 					"presentation": 1,
 					"presentation_rect": [
-						1099.0,
+						1122.0,
 						37.0,
 						38.0,
 						18.0
@@ -6447,7 +11593,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-204",
+					"id": "obj-301",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -6465,20 +11611,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-205",
+					"id": "obj-302",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1200.0,
-						244.0,
+						341.0,
 						60.0,
 						18.0
 					],
 					"text": "Depth",
 					"presentation": 1,
 					"presentation_rect": [
-						1138.0,
+						1161.0,
 						22.0,
 						38.0,
 						13.0
@@ -6495,7 +11641,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-206",
+					"id": "obj-303",
 					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -6511,7 +11657,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1140.0,
+						1163.0,
 						39.0,
 						34.0,
 						14.0
@@ -6558,7 +11704,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-207",
+					"id": "obj-304",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -6576,7 +11722,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-208",
+					"id": "obj-305",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -6593,7 +11739,7 @@
 					"text": "Sound",
 					"presentation": 1,
 					"presentation_rect": [
-						1099.0,
+						1122.0,
 						83.0,
 						38.0,
 						18.0
@@ -6670,7 +11816,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-209",
+					"id": "obj-306",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -6688,7 +11834,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-210",
+					"id": "obj-307",
 					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -6704,7 +11850,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1140.0,
+						1163.0,
 						85.0,
 						34.0,
 						14.0
@@ -6751,7 +11897,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-211",
+					"id": "obj-308",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -6769,7 +11915,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-212",
+					"id": "obj-309",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -6786,7 +11932,7 @@
 					"text": "Rhythm",
 					"presentation": 1,
 					"presentation_rect": [
-						1099.0,
+						1122.0,
 						129.0,
 						38.0,
 						18.0
@@ -6863,7 +12009,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-213",
+					"id": "obj-310",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -6881,7 +12027,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-214",
+					"id": "obj-311",
 					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -6897,7 +12043,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1140.0,
+						1163.0,
 						131.0,
 						34.0,
 						14.0
@@ -6944,7 +12090,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-215",
+					"id": "obj-312",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -6962,20 +12108,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-216",
+					"id": "obj-313",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1000.0,
-						255.0,
+						352.0,
 						80.0,
 						18.0
 					],
 					"text": "MEMORY",
 					"presentation": 1,
 					"presentation_rect": [
-						1186.0,
+						1209.0,
 						5.0,
 						50.0,
 						14.0
@@ -6993,19 +12139,19 @@
 			},
 			{
 				"box": {
-					"id": "obj-217",
+					"id": "obj-314",
 					"maxclass": "panel",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1100.0,
-						256.0,
+						353.0,
 						80.0,
 						2.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1189.0,
+						1212.0,
 						19.0,
 						71.0,
 						2.0
@@ -7023,7 +12169,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-218",
+					"id": "obj-315",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -7038,7 +12184,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1189.0,
+						1212.0,
 						22.0,
 						71.0,
 						92.0
@@ -7052,20 +12198,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-219",
+					"id": "obj-316",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1200.0,
-						258.0,
+						355.0,
 						60.0,
 						18.0
 					],
 					"text": "Slide",
 					"presentation": 1,
 					"presentation_rect": [
-						1187.0,
+						1210.0,
 						114.0,
 						75.0,
 						13.0
@@ -7082,7 +12228,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-220",
+					"id": "obj-317",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -7099,7 +12245,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1189.0,
+						1212.0,
 						129.0,
 						71.0,
 						14.0
@@ -7154,7 +12300,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-221",
+					"id": "obj-318",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -7172,7 +12318,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-222",
+					"id": "obj-319",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -7189,7 +12335,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1236.0,
+						1259.0,
 						6.0,
 						24.0,
 						11.0
@@ -7246,7 +12392,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-223",
+					"id": "obj-320",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -7264,7 +12410,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-224",
+					"id": "obj-321",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -7281,7 +12427,7 @@
 					"text": "Store",
 					"presentation": 1,
 					"presentation_rect": [
-						1189.0,
+						1212.0,
 						146.0,
 						34.0,
 						15.0
@@ -7358,7 +12504,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-225",
+					"id": "obj-322",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -7376,7 +12522,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-226",
+					"id": "obj-323",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -7393,7 +12539,7 @@
 					"text": "Clear",
 					"presentation": 1,
 					"presentation_rect": [
-						1226.0,
+						1249.0,
 						146.0,
 						34.0,
 						15.0
@@ -7470,7 +12616,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-227",
+					"id": "obj-324",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -7488,7 +12634,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-228",
+					"id": "obj-325",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -7558,7 +12704,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-229",
+					"id": "obj-326",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -7576,7 +12722,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-230",
+					"id": "obj-327",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -7646,7 +12792,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-231",
+					"id": "obj-328",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -7664,7 +12810,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-232",
+					"id": "obj-329",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -7748,7 +12894,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-233",
+					"id": "obj-330",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -7766,20 +12912,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-234",
+					"id": "obj-331",
 					"maxclass": "live.comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1000.0,
-						273.0,
+						370.0,
 						80.0,
 						18.0
 					],
 					"text": "OUT",
 					"presentation": 1,
 					"presentation_rect": [
-						1270.0,
+						1293.0,
 						5.0,
 						77.0,
 						14.0
@@ -7797,19 +12943,19 @@
 			},
 			{
 				"box": {
-					"id": "obj-235",
+					"id": "obj-332",
 					"maxclass": "panel",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						1100.0,
-						274.0,
+						371.0,
 						80.0,
 						2.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1273.0,
+						1296.0,
 						19.0,
 						71.0,
 						2.0
@@ -7827,7 +12973,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-236",
+					"id": "obj-333",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -7843,7 +12989,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1273.0,
+						1296.0,
 						24.0,
 						34.0,
 						50.0
@@ -7897,7 +13043,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-237",
+					"id": "obj-334",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -7915,7 +13061,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-238",
+					"id": "obj-335",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -7931,7 +13077,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1310.0,
+						1333.0,
 						24.0,
 						34.0,
 						50.0
@@ -7985,7 +13131,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-239",
+					"id": "obj-336",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -8003,7 +13149,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-240",
+					"id": "obj-337",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -8015,7 +13161,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1316.0,
+						1339.0,
 						71.0,
 						22.0,
 						3.0
@@ -8027,7 +13173,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-241",
+					"id": "obj-338",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -8043,7 +13189,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1273.0,
+						1296.0,
 						82.0,
 						34.0,
 						50.0
@@ -8097,7 +13243,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-242",
+					"id": "obj-339",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -8115,7 +13261,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-243",
+					"id": "obj-340",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -8131,7 +13277,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1310.0,
+						1333.0,
 						82.0,
 						34.0,
 						50.0
@@ -8185,7 +13331,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-244",
+					"id": "obj-341",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -8203,7 +13349,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-245",
+					"id": "obj-342",
 					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -8219,7 +13365,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1273.0,
+						1296.0,
 						134.0,
 						71.0,
 						13.0
@@ -8267,7 +13413,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-246",
+					"id": "obj-343",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -8285,7 +13431,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-247",
+					"id": "obj-344",
 					"maxclass": "live.meter~",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -8300,7 +13446,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1273.0,
+						1296.0,
 						149.0,
 						71.0,
 						5.0
@@ -8335,7 +13481,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-248",
+					"id": "obj-345",
 					"maxclass": "live.meter~",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -8350,7 +13496,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1273.0,
+						1296.0,
 						156.0,
 						71.0,
 						5.0
@@ -8385,7 +13531,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-249",
+					"id": "obj-346",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -8405,7 +13551,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-250",
+					"id": "obj-347",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -8423,7 +13569,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-251",
+					"id": "obj-348",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -8441,7 +13587,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-252",
+					"id": "obj-349",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -8459,7 +13605,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-253",
+					"id": "obj-350",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -8477,7 +13623,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-254",
+					"id": "obj-351",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -8495,7 +13641,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-255",
+					"id": "obj-352",
 					"maxclass": "newobj",
 					"numinlets": 2,
 					"numoutlets": 2,
@@ -8514,7 +13660,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-256",
+					"id": "obj-353",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -8532,7 +13678,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-257",
+					"id": "obj-354",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -8550,7 +13696,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-258",
+					"id": "obj-355",
 					"maxclass": "newobj",
 					"numinlets": 3,
 					"numoutlets": 3,
@@ -8570,7 +13716,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-259",
+					"id": "obj-356",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -8588,7 +13734,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-260",
+					"id": "obj-357",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -8606,10 +13752,10 @@
 			},
 			{
 				"box": {
-					"id": "obj-261",
+					"id": "obj-358",
 					"maxclass": "newobj",
 					"numinlets": 2,
-					"numoutlets": 30,
+					"numoutlets": 31,
 					"patching_rect": [
 						200.0,
 						540.0,
@@ -8646,9 +13792,10 @@
 						"",
 						"",
 						"",
+						"",
 						""
 					],
-					"text": "route macro quant glen qhit gmethod chaos gdensity gpitch gfilter gattack gkey gsteps gfine mutate gscale gtrip gdot gptch grev gbuzz grepeat glock locklen slide msens mlen rdall rdsound rdrhythm"
+					"text": "route macro quant glen qhit gmethod chaos gdensity gpitch gfilter gattack grelease gkey gsteps gfine mutate gscale gtrip gdot gptch grev gbuzz grepeat glock locklen slide msens mlen rdall rdsound rdrhythm"
 				}
 			}
 		],
@@ -10160,7 +15307,7 @@
 						0
 					],
 					"destination": [
-						"obj-122",
+						"obj-121",
 						0
 					]
 				}
@@ -10168,19 +15315,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-122",
-						0
-					],
-					"destination": [
-						"obj-120",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-120",
+						"obj-121",
 						0
 					],
 					"destination": [
@@ -10196,7 +15331,7 @@
 						0
 					],
 					"destination": [
-						"obj-123",
+						"obj-122",
 						0
 					]
 				}
@@ -10204,11 +15339,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-123",
+						"obj-122",
 						0
 					],
 					"destination": [
-						"obj-121",
+						"obj-1",
 						0
 					]
 				}
@@ -10216,7 +15351,19 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-121",
+						"obj-120",
+						0
+					],
+					"destination": [
+						"obj-123",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-123",
 						0
 					],
 					"destination": [
@@ -10232,7 +15379,19 @@
 						0
 					],
 					"destination": [
-						"obj-125",
+						"obj-127",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-127",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -10241,6 +15400,18 @@
 				"patchline": {
 					"source": [
 						"obj-125",
+						0
+					],
+					"destination": [
+						"obj-128",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-128",
 						0
 					],
 					"destination": [
@@ -10253,30 +15424,6 @@
 				"patchline": {
 					"source": [
 						"obj-126",
-						0
-					],
-					"destination": [
-						"obj-127",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-127",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-128",
 						0
 					],
 					"destination": [
@@ -10304,7 +15451,19 @@
 						0
 					],
 					"destination": [
-						"obj-131",
+						"obj-133",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-133",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -10313,6 +15472,18 @@
 				"patchline": {
 					"source": [
 						"obj-131",
+						0
+					],
+					"destination": [
+						"obj-134",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-134",
 						0
 					],
 					"destination": [
@@ -10328,19 +15499,7 @@
 						0
 					],
 					"destination": [
-						"obj-133",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-133",
-						0
-					],
-					"destination": [
-						"obj-1",
+						"obj-135",
 						0
 					]
 				}
@@ -10352,7 +15511,7 @@
 						0
 					],
 					"destination": [
-						"obj-138",
+						"obj-1",
 						0
 					]
 				}
@@ -10360,35 +15519,35 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-138",
-						0
-					],
-					"destination": [
 						"obj-136",
 						0
+					],
+					"destination": [
+						"obj-139",
+						0
 					]
 				}
 			},
 			{
 				"patchline": {
 					"source": [
-						"obj-4",
+						"obj-139",
 						0
 					],
 					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-137",
 						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-137",
-						0
 					],
 					"destination": [
-						"obj-136",
+						"obj-140",
 						0
 					]
 				}
@@ -10396,11 +15555,47 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-136",
+						"obj-140",
 						0
 					],
 					"destination": [
-						"obj-4",
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-138",
+						0
+					],
+					"destination": [
+						"obj-141",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-141",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-142",
+						0
+					],
+					"destination": [
+						"obj-145",
 						0
 					]
 				}
@@ -10409,6 +15604,18 @@
 				"patchline": {
 					"source": [
 						"obj-145",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-143",
 						0
 					],
 					"destination": [
@@ -10432,11 +15639,23 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-144",
+						0
+					],
+					"destination": [
+						"obj-147",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-147",
 						0
 					],
 					"destination": [
-						"obj-148",
+						"obj-1",
 						0
 					]
 				}
@@ -10445,6 +15664,18 @@
 				"patchline": {
 					"source": [
 						"obj-148",
+						0
+					],
+					"destination": [
+						"obj-151",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-151",
 						0
 					],
 					"destination": [
@@ -10460,30 +15691,6 @@
 						0
 					],
 					"destination": [
-						"obj-150",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-150",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-151",
-						0
-					],
-					"destination": [
 						"obj-152",
 						0
 					]
@@ -10497,6 +15704,18 @@
 					],
 					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-150",
+						0
+					],
+					"destination": [
+						"obj-153",
 						0
 					]
 				}
@@ -10508,7 +15727,7 @@
 						0
 					],
 					"destination": [
-						"obj-154",
+						"obj-1",
 						0
 					]
 				}
@@ -10517,6 +15736,18 @@
 				"patchline": {
 					"source": [
 						"obj-154",
+						0
+					],
+					"destination": [
+						"obj-157",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-157",
 						0
 					],
 					"destination": [
@@ -10532,30 +15763,6 @@
 						0
 					],
 					"destination": [
-						"obj-156",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-156",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-157",
-						0
-					],
-					"destination": [
 						"obj-158",
 						0
 					]
@@ -10569,6 +15776,18 @@
 					],
 					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-156",
+						0
+					],
+					"destination": [
+						"obj-159",
 						0
 					]
 				}
@@ -10580,7 +15799,7 @@
 						0
 					],
 					"destination": [
-						"obj-160",
+						"obj-1",
 						0
 					]
 				}
@@ -10589,6 +15808,18 @@
 				"patchline": {
 					"source": [
 						"obj-160",
+						0
+					],
+					"destination": [
+						"obj-163",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-163",
 						0
 					],
 					"destination": [
@@ -10604,7 +15835,7 @@
 						0
 					],
 					"destination": [
-						"obj-162",
+						"obj-164",
 						0
 					]
 				}
@@ -10612,7 +15843,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-162",
+						"obj-164",
 						0
 					],
 					"destination": [
@@ -10624,11 +15855,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-163",
+						"obj-162",
 						0
 					],
 					"destination": [
-						"obj-164",
+						"obj-165",
 						0
 					]
 				}
@@ -10636,7 +15867,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-164",
+						"obj-165",
 						0
 					],
 					"destination": [
@@ -10652,7 +15883,19 @@
 						0
 					],
 					"destination": [
-						"obj-167",
+						"obj-169",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-169",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -10661,6 +15904,18 @@
 				"patchline": {
 					"source": [
 						"obj-167",
+						0
+					],
+					"destination": [
+						"obj-170",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-170",
 						0
 					],
 					"destination": [
@@ -10676,19 +15931,7 @@
 						0
 					],
 					"destination": [
-						"obj-169",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-169",
-						0
-					],
-					"destination": [
-						"obj-1",
+						"obj-171",
 						0
 					]
 				}
@@ -10700,7 +15943,7 @@
 						0
 					],
 					"destination": [
-						"obj-172",
+						"obj-1",
 						0
 					]
 				}
@@ -10709,6 +15952,18 @@
 				"patchline": {
 					"source": [
 						"obj-172",
+						0
+					],
+					"destination": [
+						"obj-175",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-175",
 						0
 					],
 					"destination": [
@@ -10724,19 +15979,7 @@
 						0
 					],
 					"destination": [
-						"obj-174",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-174",
-						0
-					],
-					"destination": [
-						"obj-1",
+						"obj-176",
 						0
 					]
 				}
@@ -10748,6 +15991,18 @@
 						0
 					],
 					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-174",
+						0
+					],
+					"destination": [
 						"obj-177",
 						0
 					]
@@ -10757,6 +16012,30 @@
 				"patchline": {
 					"source": [
 						"obj-177",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-178",
+						0
+					],
+					"destination": [
+						"obj-181",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-181",
 						0
 					],
 					"destination": [
@@ -10772,7 +16051,7 @@
 						0
 					],
 					"destination": [
-						"obj-180",
+						"obj-182",
 						0
 					]
 				}
@@ -10780,7 +16059,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-180",
+						"obj-182",
 						0
 					],
 					"destination": [
@@ -10792,7 +16071,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-182",
+						"obj-180",
 						0
 					],
 					"destination": [
@@ -10820,7 +16099,19 @@
 						0
 					],
 					"destination": [
-						"obj-185",
+						"obj-187",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-187",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -10829,6 +16120,18 @@
 				"patchline": {
 					"source": [
 						"obj-185",
+						0
+					],
+					"destination": [
+						"obj-188",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-188",
 						0
 					],
 					"destination": [
@@ -10841,30 +16144,6 @@
 				"patchline": {
 					"source": [
 						"obj-186",
-						0
-					],
-					"destination": [
-						"obj-187",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-187",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-188",
 						0
 					],
 					"destination": [
@@ -10892,7 +16171,19 @@
 						0
 					],
 					"destination": [
-						"obj-191",
+						"obj-193",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-193",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -10901,6 +16192,18 @@
 				"patchline": {
 					"source": [
 						"obj-191",
+						0
+					],
+					"destination": [
+						"obj-194",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-194",
 						0
 					],
 					"destination": [
@@ -10913,30 +16216,6 @@
 				"patchline": {
 					"source": [
 						"obj-192",
-						0
-					],
-					"destination": [
-						"obj-193",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-193",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-194",
 						0
 					],
 					"destination": [
@@ -10964,7 +16243,19 @@
 						0
 					],
 					"destination": [
-						"obj-197",
+						"obj-199",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-199",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -10973,6 +16264,18 @@
 				"patchline": {
 					"source": [
 						"obj-197",
+						0
+					],
+					"destination": [
+						"obj-200",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-200",
 						0
 					],
 					"destination": [
@@ -10988,7 +16291,7 @@
 						0
 					],
 					"destination": [
-						"obj-199",
+						"obj-201",
 						0
 					]
 				}
@@ -10996,11 +16299,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-199",
+						"obj-201",
 						0
 					],
 					"destination": [
-						"obj-136",
+						"obj-1",
 						0
 					]
 				}
@@ -11008,11 +16311,23 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-200",
-						1
+						"obj-202",
+						0
 					],
 					"destination": [
-						"obj-198",
+						"obj-205",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-205",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -11024,7 +16339,7 @@
 						0
 					],
 					"destination": [
-						"obj-204",
+						"obj-206",
 						0
 					]
 				}
@@ -11032,7 +16347,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-204",
+						"obj-206",
 						0
 					],
 					"destination": [
@@ -11044,7 +16359,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-206",
+						"obj-204",
 						0
 					],
 					"destination": [
@@ -11072,7 +16387,19 @@
 						0
 					],
 					"destination": [
-						"obj-209",
+						"obj-211",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-211",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -11081,6 +16408,18 @@
 				"patchline": {
 					"source": [
 						"obj-209",
+						0
+					],
+					"destination": [
+						"obj-212",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-212",
 						0
 					],
 					"destination": [
@@ -11093,30 +16432,6 @@
 				"patchline": {
 					"source": [
 						"obj-210",
-						0
-					],
-					"destination": [
-						"obj-211",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-211",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-212",
 						0
 					],
 					"destination": [
@@ -11144,7 +16459,31 @@
 						0
 					],
 					"destination": [
-						"obj-215",
+						"obj-218",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-218",
+						0
+					],
+					"destination": [
+						"obj-216",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-216",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -11153,6 +16492,30 @@
 				"patchline": {
 					"source": [
 						"obj-215",
+						0
+					],
+					"destination": [
+						"obj-219",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-219",
+						0
+					],
+					"destination": [
+						"obj-217",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-217",
 						0
 					],
 					"destination": [
@@ -11284,11 +16647,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-230",
+						"obj-231",
 						0
 					],
 					"destination": [
-						"obj-231",
+						"obj-234",
 						0
 					]
 				}
@@ -11296,11 +16659,35 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-231",
+						"obj-234",
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-232",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-4",
+						0
+					],
+					"destination": [
+						"obj-233",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-233",
+						0
+					],
+					"destination": [
+						"obj-232",
 						0
 					]
 				}
@@ -11312,67 +16699,7 @@
 						0
 					],
 					"destination": [
-						"obj-233",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-233",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-236",
-						0
-					],
-					"destination": [
-						"obj-237",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-237",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-238",
-						0
-					],
-					"destination": [
-						"obj-239",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-239",
-						0
-					],
-					"destination": [
-						"obj-1",
+						"obj-4",
 						0
 					]
 				}
@@ -11452,20 +16779,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-1",
-						0
-					],
-					"destination": [
 						"obj-247",
 						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						1
 					],
 					"destination": [
 						"obj-248",
@@ -11476,6 +16791,1014 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-248",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-249",
+						0
+					],
+					"destination": [
+						"obj-250",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-250",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-251",
+						0
+					],
+					"destination": [
+						"obj-252",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-252",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-253",
+						0
+					],
+					"destination": [
+						"obj-254",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-254",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-255",
+						0
+					],
+					"destination": [
+						"obj-256",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-256",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-257",
+						0
+					],
+					"destination": [
+						"obj-258",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-258",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-259",
+						0
+					],
+					"destination": [
+						"obj-260",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-260",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-261",
+						0
+					],
+					"destination": [
+						"obj-262",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-262",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-263",
+						0
+					],
+					"destination": [
+						"obj-264",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-264",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-266",
+						0
+					],
+					"destination": [
+						"obj-267",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-267",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-268",
+						0
+					],
+					"destination": [
+						"obj-269",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-269",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-270",
+						0
+					],
+					"destination": [
+						"obj-271",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-271",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-273",
+						0
+					],
+					"destination": [
+						"obj-274",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-274",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-276",
+						0
+					],
+					"destination": [
+						"obj-277",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-277",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-279",
+						0
+					],
+					"destination": [
+						"obj-280",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-280",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-281",
+						0
+					],
+					"destination": [
+						"obj-282",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-282",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-283",
+						0
+					],
+					"destination": [
+						"obj-284",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-284",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-285",
+						0
+					],
+					"destination": [
+						"obj-286",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-286",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-287",
+						0
+					],
+					"destination": [
+						"obj-288",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-288",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-289",
+						0
+					],
+					"destination": [
+						"obj-290",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-290",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-291",
+						0
+					],
+					"destination": [
+						"obj-292",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-292",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-293",
+						0
+					],
+					"destination": [
+						"obj-294",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-294",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-295",
+						0
+					],
+					"destination": [
+						"obj-296",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-296",
+						0
+					],
+					"destination": [
+						"obj-232",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-297",
+						1
+					],
+					"destination": [
+						"obj-295",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-300",
+						0
+					],
+					"destination": [
+						"obj-301",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-301",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-303",
+						0
+					],
+					"destination": [
+						"obj-304",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-304",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-305",
+						0
+					],
+					"destination": [
+						"obj-306",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-306",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-307",
+						0
+					],
+					"destination": [
+						"obj-308",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-308",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-309",
+						0
+					],
+					"destination": [
+						"obj-310",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-310",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-311",
+						0
+					],
+					"destination": [
+						"obj-312",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-312",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-317",
+						0
+					],
+					"destination": [
+						"obj-318",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-318",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-319",
+						0
+					],
+					"destination": [
+						"obj-320",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-320",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-321",
+						0
+					],
+					"destination": [
+						"obj-322",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-322",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-323",
+						0
+					],
+					"destination": [
+						"obj-324",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-324",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-325",
+						0
+					],
+					"destination": [
+						"obj-326",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-326",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-327",
+						0
+					],
+					"destination": [
+						"obj-328",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-328",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-329",
+						0
+					],
+					"destination": [
+						"obj-330",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-330",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-333",
+						0
+					],
+					"destination": [
+						"obj-334",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-334",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-335",
+						0
+					],
+					"destination": [
+						"obj-336",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-336",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-338",
+						0
+					],
+					"destination": [
+						"obj-339",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-339",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-340",
+						0
+					],
+					"destination": [
+						"obj-341",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-341",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-342",
+						0
+					],
+					"destination": [
+						"obj-343",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-343",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						0
+					],
+					"destination": [
+						"obj-344",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						1
+					],
+					"destination": [
+						"obj-345",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-1",
 						2
 					],
@@ -11501,390 +17824,6 @@
 				"patchline": {
 					"source": [
 						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-134",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-218",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-240",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-200",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-113",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-117",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-134",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-218",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-200",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-135",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-145",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-147",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-149",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-151",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-153",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-155",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-157",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-159",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-161",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-163",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-166",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-168",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-171",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-173",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-176",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-179",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-198",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-206",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-210",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-214",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-220",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-228",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
 						2
 					],
 					"destination": [
@@ -11896,11 +17835,95 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-5",
+						"obj-1",
 						2
 					],
 					"destination": [
-						"obj-232",
+						"obj-315",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-337",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-297",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-113",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-117",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-230",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-315",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-297",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -11912,19 +17935,7 @@
 						2
 					],
 					"destination": [
-						"obj-236",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-238",
+						"obj-231",
 						0
 					]
 				}
@@ -11968,8 +17979,20 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-92",
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-247",
 						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
 					],
 					"destination": [
 						"obj-249",
@@ -11980,20 +18003,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-249",
-						0
-					],
-					"destination": [
-						"obj-250",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-249",
-						1
+						"obj-5",
+						2
 					],
 					"destination": [
 						"obj-251",
@@ -12004,20 +18015,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-249",
+						"obj-5",
 						2
-					],
-					"destination": [
-						"obj-252",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-249",
-						0
 					],
 					"destination": [
 						"obj-253",
@@ -12028,68 +18027,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-253",
-						0
-					],
-					"destination": [
-						"obj-254",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-250",
-						0
-					],
-					"destination": [
-						"obj-119",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-254",
-						0
-					],
-					"destination": [
-						"obj-118",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-251",
-						0
-					],
-					"destination": [
-						"obj-124",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-252",
-						0
-					],
-					"destination": [
-						"obj-126",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-92",
-						4
+						"obj-5",
+						2
 					],
 					"destination": [
 						"obj-255",
@@ -12100,20 +18039,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-255",
-						0
-					],
-					"destination": [
-						"obj-256",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-255",
-						1
+						"obj-5",
+						2
 					],
 					"destination": [
 						"obj-257",
@@ -12124,44 +18051,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-256",
-						0
-					],
-					"destination": [
-						"obj-196",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-257",
-						0
-					],
-					"destination": [
-						"obj-196",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-92",
-						1
-					],
-					"destination": [
-						"obj-258",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-258",
-						0
+						"obj-5",
+						2
 					],
 					"destination": [
 						"obj-259",
@@ -12172,43 +18063,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-258",
-						1
-					],
-					"destination": [
-						"obj-260",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-259",
-						0
-					],
-					"destination": [
-						"obj-194",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-260",
-						0
-					],
-					"destination": [
-						"obj-194",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-92",
+						"obj-5",
 						2
 					],
 					"destination": [
@@ -12220,35 +18075,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						0
-					],
-					"destination": [
-						"obj-159",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-261",
-						1
-					],
-					"destination": [
-						"obj-157",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-261",
+						"obj-5",
 						2
 					],
 					"destination": [
-						"obj-145",
+						"obj-263",
 						0
 					]
 				}
@@ -12256,11 +18087,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						3
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-166",
+						"obj-266",
 						0
 					]
 				}
@@ -12268,11 +18099,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						4
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-232",
+						"obj-268",
 						0
 					]
 				}
@@ -12280,11 +18111,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						5
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-161",
+						"obj-270",
 						0
 					]
 				}
@@ -12292,11 +18123,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						6
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-149",
+						"obj-273",
 						0
 					]
 				}
@@ -12304,11 +18135,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						7
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-173",
+						"obj-276",
 						0
 					]
 				}
@@ -12316,11 +18147,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						8
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-151",
+						"obj-295",
 						0
 					]
 				}
@@ -12328,11 +18159,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						9
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-147",
+						"obj-303",
 						0
 					]
 				}
@@ -12340,11 +18171,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						10
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-176",
+						"obj-307",
 						0
 					]
 				}
@@ -12352,11 +18183,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						11
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-153",
+						"obj-311",
 						0
 					]
 				}
@@ -12364,11 +18195,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						12
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-155",
+						"obj-317",
 						0
 					]
 				}
@@ -12376,11 +18207,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						13
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-163",
+						"obj-325",
 						0
 					]
 				}
@@ -12388,11 +18219,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						14
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-179",
+						"obj-327",
 						0
 					]
 				}
@@ -12400,11 +18231,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						15
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-182",
+						"obj-329",
 						0
 					]
 				}
@@ -12412,11 +18243,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						16
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-184",
+						"obj-333",
 						0
 					]
 				}
@@ -12424,11 +18255,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						17
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-186",
+						"obj-335",
 						0
 					]
 				}
@@ -12436,11 +18267,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						18
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-188",
+						"obj-338",
 						0
 					]
 				}
@@ -12448,11 +18279,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						19
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-190",
+						"obj-340",
 						0
 					]
 				}
@@ -12460,11 +18291,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						20
+						"obj-5",
+						2
 					],
 					"destination": [
-						"obj-192",
+						"obj-342",
 						0
 					]
 				}
@@ -12472,11 +18303,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						21
+						"obj-92",
+						0
 					],
 					"destination": [
-						"obj-168",
+						"obj-346",
 						0
 					]
 				}
@@ -12484,11 +18315,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						22
+						"obj-346",
+						0
 					],
 					"destination": [
-						"obj-171",
+						"obj-347",
 						0
 					]
 				}
@@ -12496,8 +18327,80 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
-						23
+						"obj-346",
+						1
+					],
+					"destination": [
+						"obj-348",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-346",
+						2
+					],
+					"destination": [
+						"obj-349",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-346",
+						0
+					],
+					"destination": [
+						"obj-350",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-350",
+						0
+					],
+					"destination": [
+						"obj-351",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-347",
+						0
+					],
+					"destination": [
+						"obj-215",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-351",
+						0
+					],
+					"destination": [
+						"obj-214",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-348",
+						0
 					],
 					"destination": [
 						"obj-220",
@@ -12508,11 +18411,443 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-349",
+						0
+					],
+					"destination": [
+						"obj-222",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-92",
+						4
+					],
+					"destination": [
+						"obj-352",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-352",
+						0
+					],
+					"destination": [
+						"obj-353",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-352",
+						1
+					],
+					"destination": [
+						"obj-354",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-353",
+						0
+					],
+					"destination": [
+						"obj-293",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-354",
+						0
+					],
+					"destination": [
+						"obj-293",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-92",
+						1
+					],
+					"destination": [
+						"obj-355",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-355",
+						0
+					],
+					"destination": [
+						"obj-356",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-355",
+						1
+					],
+					"destination": [
+						"obj-357",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-356",
+						0
+					],
+					"destination": [
+						"obj-291",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-357",
+						0
+					],
+					"destination": [
+						"obj-291",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-92",
+						2
+					],
+					"destination": [
+						"obj-358",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						0
+					],
+					"destination": [
+						"obj-257",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						1
+					],
+					"destination": [
+						"obj-251",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						2
+					],
+					"destination": [
+						"obj-241",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						3
+					],
+					"destination": [
+						"obj-268",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						4
+					],
+					"destination": [
+						"obj-329",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						5
+					],
+					"destination": [
+						"obj-259",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						6
+					],
+					"destination": [
+						"obj-243",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						7
+					],
+					"destination": [
+						"obj-270",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						8
+					],
+					"destination": [
+						"obj-249",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						9
+					],
+					"destination": [
+						"obj-245",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						10
+					],
+					"destination": [
+						"obj-247",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						11
+					],
+					"destination": [
+						"obj-273",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						12
+					],
+					"destination": [
+						"obj-253",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						13
+					],
+					"destination": [
+						"obj-255",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						14
+					],
+					"destination": [
 						"obj-261",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						15
+					],
+					"destination": [
+						"obj-276",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						16
+					],
+					"destination": [
+						"obj-279",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						17
+					],
+					"destination": [
+						"obj-281",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						18
+					],
+					"destination": [
+						"obj-283",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						19
+					],
+					"destination": [
+						"obj-285",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						20
+					],
+					"destination": [
+						"obj-287",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						21
+					],
+					"destination": [
+						"obj-289",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						22
+					],
+					"destination": [
+						"obj-263",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						23
+					],
+					"destination": [
+						"obj-266",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
 						24
 					],
 					"destination": [
-						"obj-228",
+						"obj-317",
 						0
 					]
 				}
@@ -12520,11 +18855,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
+						"obj-358",
 						25
 					],
 					"destination": [
-						"obj-230",
+						"obj-325",
 						0
 					]
 				}
@@ -12532,11 +18867,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
+						"obj-358",
 						26
 					],
 					"destination": [
-						"obj-206",
+						"obj-327",
 						0
 					]
 				}
@@ -12544,11 +18879,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
+						"obj-358",
 						27
 					],
 					"destination": [
-						"obj-210",
+						"obj-303",
 						0
 					]
 				}
@@ -12556,11 +18891,23 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-261",
+						"obj-358",
 						28
 					],
 					"destination": [
-						"obj-214",
+						"obj-307",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-358",
+						29
+					],
+					"destination": [
+						"obj-311",
 						0
 					]
 				}

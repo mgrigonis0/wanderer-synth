@@ -1161,6 +1161,47 @@ static void testGlobalAttack() {
     fails += expect(reset, "Clear all sets Attack to 0");
 }
 
+static void testGlobalRelease() {
+    std::printf("Global Release\n");
+    // for each hit: its fade-out as a share of what follows its fade-in (gl - at); Env on / off
+    auto share = [](double gr, bool env, double& mean, double& lo) {
+        Rig a;
+        a.tempo(120);
+        a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+        ParamSet& ps = a.m->files[0].ps;
+        ps.b[LOOP] = 0; ps.r[LOOP] = 0; ps.b[RCHANCE] = 0; ps.r[RCHANCE] = 0;
+        ps.b[SWENV] = env ? 1.f : 0.f;
+        a.m->sendParams(0, 3);
+        a.msg("grelease", {gr});
+        a.play(true);
+        double sum = 0; int n = 0; lo = 1e9;
+        for (int b = 0; b < 400; b++) {
+            a.run(0.005);
+            for (int k = 0; k < NVOICE; k++) {
+                const Voice& v = a.pl->fp[0].v[k];
+                if (!v.act || v.age > 220 || v.gl - v.at < 64) continue;
+                const double r = v.dc / (v.gl - v.at);
+                sum += r; n++; lo = std::min(lo, r);
+            }
+        }
+        mean = n ? sum / n : 0;
+    };
+    double m0, l0, m5, l5, m1, l1, me, le, mo, lo;
+    share(0, true, m0, l0); share(50, true, m5, l5); share(100, true, m1, l1);
+    share(0, false, mo, lo); share(100, false, me, le);
+    std::printf("    fade-out / rest of hit: 0 %%: mean %.2f, 50 %%: mean %.2f (lowest %.2f), 100 %%: mean %.2f (lowest %.2f)\n", m0, m5, l5, m1, l1);
+    fails += expect(m0 < 0.4, "at 0 hits keep their own short fade-out");
+    fails += expect(l5 > 0.49, "50 %: every hit fades over at least half of what follows its fade-in");
+    fails += expect(l1 > 0.99, "100 %: every hit fades from right after its attack to its end");
+    fails += expect(std::fabs(me - mo) < 1e-9, "a file with Env off stays as it is");
+    Rig b;
+    b.msg("grelease", {70});
+    b.msg("clearall", {1}); b.msg("clearall", {1});
+    bool reset = false;
+    for (auto& o : b.host.outs) if (o.sel == "gset" && o.str == "grelease" && !o.nums.empty() && o.nums[0] == 0) reset = true;
+    fails += expect(reset, "Clear all sets Release to 0");
+}
+
 static void testLengthFloor() {
     std::printf("Random Length floor\n");
     Rig a;
@@ -1302,6 +1343,38 @@ static void testKey() {
 
 // ---- memory slots never touch Groove and Shape (they stay free for automation: a recall moving an automated dial
 // makes Live switch its automation off) ----
+static void testMixParams() {
+    std::printf("Mix as Live parameters (Vol / Stereo / Mute)\n");
+    Rig a;
+    a.tempo(120);
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    a.msg("pvol", {0, -9}); a.msg("pstereo", {0, 150}); a.msg("pmute", {0, 1});
+    fails += expect(std::fabs(denormOf(VOL, a.m->files[0].ps.b[VOL]) + 9) < 0.01 && std::fabs(denormOf(MSTEREO, a.m->files[0].ps.b[MSTEREO]) - 150) < 0.01
+                    && a.m->files[0].mute, "the parameters set the file's Volume, Stereo and Mute");
+    bool echoed = false;
+    for (auto& o : a.host.outs) if (o.sel == "mixvol") echoed = true;
+    fails += expect(echoed, "the engine sends the values back (the view sets the controls)");
+    a.msg("pmute", {0, 0});
+    fails += expect(!a.m->files[0].mute, "Mute off");
+    a.msg("pvol", {1, -20});
+    fails += expect(a.m->files[1].state == F_EMPTY, "an empty slot ignores them");
+    // memory slots and Undo leave the mix alone
+    a.msg("slot", {0}); a.msg("store", {1});
+    a.msg("pvol", {0, 3}); a.msg("pstereo", {0, 40});
+    a.msg("slot", {0});
+    fails += expect(std::fabs(denormOf(VOL, a.m->files[0].ps.b[VOL]) - 3) < 0.01 && std::fabs(denormOf(MSTEREO, a.m->files[0].ps.b[MSTEREO]) - 40) < 0.01,
+                    "a slot recall keeps the current Volume and Stereo");
+    a.msg("pvol", {0, -4});
+    a.msg("undo");
+    fails += expect(std::fabs(denormOf(VOL, a.m->files[0].ps.b[VOL]) + 4) < 0.01, "Undo keeps them too");
+    // while a set loads, Live re-sends the saved values: ignored (the engine's state wins)
+    Rig b;
+    b.m->restored = false;
+    b.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    b.msg("pvol", {0, -30});
+    fails += expect(std::fabs(denormOf(VOL, b.m->files[0].ps.b[VOL])) < 0.01, "ignored while the set is loading");
+}
+
 static void testSlotGlobals() {
     std::printf("Slots leave Groove / Shape alone\n");
     Rig a;
@@ -1563,10 +1636,12 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "bus") testBus();
     if (only.empty() || only == "slotauto") testSlotAuto();
     if (only.empty() || only == "gattack") testGlobalAttack();
+    if (only.empty() || only == "grelease") testGlobalRelease();
     if (only.empty() || only == "lenfloor") testLengthFloor();
     if (only.empty() || only == "backlog") testBacklog();
     if (only.empty() || only == "key") testKey();
     if (only.empty() || only == "slotglobals") testSlotGlobals();
+    if (only.empty() || only == "mixparams") testMixParams();
     if (only.empty() || only == "offset") testOffset();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();

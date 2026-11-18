@@ -552,6 +552,7 @@ private:
         if (!swPitch) { hvPenv = 0; hvGlide = 0; pfile = 0; pitchoff = 0; }
         if (!swEnv) { hvAtt = 0; hvDec = PDEF[DEC].def; hvGate = 1; hvPan = 0; hvWidth = 1; }
         gAttNow = swEnv ? clampd(g[G_GATT] / 100, -1, 1) : 0;   // global Attack; Env off: the file stays as it is
+        gRelNow = swEnv ? clampd(g[G_GREL] / 100, 0, 1) : 0;    // global Release; Env off: the same
         const bool ptch = g[G_PTCH] > 0.5;
         if (!ptch) { hvPenv = 0; hvGlide = 0; hvGspread = 0; }    // Pitch off: no pitch change of any kind (global Pitch still applies)
         if (g[G_REV] < 0.5) hvRev = 0;
@@ -701,6 +702,7 @@ private:
     bool keyOnNow = false;      // Key mode decided this hit's move (trigger -> startVoice)
     double keySemisNow = 0;
     double gAttNow = 0;         // global Attack for the hit being started (-1..1)
+    double gRelNow = 0;         // global Release for the hit being started (0..1)
     void startVoice(int f, FilePlayer& F, int hit, int hk, int hslice, double hseed, bool dorep, double spc, double pfile, int rq,
                     double qa, double hvStart, double hvLen, double hvRev, double hvLoop, double hvPenv, double hvPdec,
                     double hvGlide, double hvAtt, double hvDec, double hvGate, double hvVol, double hvPan, double hvWidth,
@@ -746,6 +748,9 @@ private:
         nat += natAdd;
         if (gAttNow < 0) nat = std::max(0.003 * sr, nat * (1 + gAttNow));
         double ndc = std::max(0.004 * sr, hvDec * sr / 1000);
+        // global Release: the fade-out takes at least this share of what follows the fade-in (100 %: the hit starts
+        // fading right after its attack and reaches silence exactly at its end); 0 = the file's own Dec
+        if (gRelNow > 0) ndc = std::max(ndc, gRelNow * std::max(0.0, ngl - nat));
         if (nat + ndc > ngl) { double k2 = ngl / (nat + ndc); nat = std::max(0.002 * sr, nat * k2); ndc = std::max(0.003 * sr, ndc * k2); }
         const double th = (hvPan + 1) * M_PI * 0.25;
         double nla = 0, nlb = 0;

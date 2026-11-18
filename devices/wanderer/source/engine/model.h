@@ -230,6 +230,16 @@ public:
         if (m == "mmute") { const int f = (int)n(0, -1); if (f >= 0 && f < NF) setMute(f, n(1) != 0); return; }
         if (m == "msolo") { const int f = (int)n(0, -1); if (f >= 0 && f < NF) setSolo(f, n(1) != 0); return; }
         if (m == "fstereo") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, MSTEREO, "b", clampd(n(1), 0, 200)); return; }
+        // the Mix's Live parameters (invisible controls over the Mix view): ignored while a set loads (Live re-sends
+        // their saved values then; the engine's own state wins and is sent back to them)
+        if (m == "pvol" || m == "pstereo" || m == "pmute") {
+            const int f = (int)n(0, -1);
+            if (settling() || f < 0 || f >= NF || files[f].state == F_EMPTY) return;
+            if (m == "pvol") setValue(f, VOL, "b", clampd(n(1), -36, 6));
+            else if (m == "pstereo") setValue(f, MSTEREO, "b", clampd(n(1), 0, 200));
+            else if ((n(1) != 0) != files[f].mute) setMute(f, n(1) != 0);
+            return;
+        }
         if (m == "fvol") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, VOL, "b", clampd(n(1), -36, 6)); return; }
         if (m == "undo") { if (n(0, 1) != 0) undo(); return; }
         if (m == "slicetoggle") { sliceToggle((int)n(0)); return; }
@@ -268,7 +278,7 @@ public:
             {"chaos", G_CHAOS}, {"gdensity", G_GDENS}, {"gpitch", G_GPITCH}, {"gscale", G_GSCALE}, {"macro", G_MACRO},
             {"gtrip", G_TRIP}, {"gdot", G_DOT}, {"gptch", G_PTCH}, {"grev", G_REV}, {"quant", G_QUANT}, {"qhit", G_QHIT},
             {"glen", G_GLEN}, {"even", G_EVEN}, {"comp", G_COMP}, {"stereo", G_STEREO}, {"volume", G_VOLUME},
-            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}, {"gattack", G_GATT}, {"gkey", G_GKEY}, {"gsteps", G_GSTEPS}, {"gfine", G_GFINE}};
+            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}, {"gattack", G_GATT}, {"gkey", G_GKEY}, {"gsteps", G_GSTEPS}, {"gfine", G_GFINE}, {"grelease", G_GREL}};
         if (m == "gkey") { global(G_GKEY, n(0)); ui("key", {gv[G_GKEY]}); return; }   // the waveform shows slice notes
         for (auto& gl : GL) if (m == gl.first) { global(gl.second, n(0)); return; }
     }
@@ -779,7 +789,9 @@ public:
         for (int f = 0; f < NF; f++) {
             FileModel& F = files[f];
             UndoFile& x = u->f[f];
+            const float keepVol = F.ps.b[VOL], keepSt = F.ps.b[MSTEREO];   // Undo leaves the mix alone too
             F.ps = x.ps;
+            F.ps.b[VOL] = keepVol; F.ps.b[MSTEREO] = keepSt;
             sendParams(f, 3);
             if (F.state != F_READY) continue;
             if ((int)x.w.size() == F.tab.ns) {
@@ -1207,6 +1219,7 @@ public:
             FileModel& F = files[f];
             for (int p = 0; p < NP; p++) {
                 if (!std::strcmp(PDEF[p].tab, "detect")) continue;
+                if (p == VOL || p == MSTEREO) continue;   // the mix is not part of slots (it is automatable on its own)
                 F.ps.b[p] = S.ps[f].b[p];
                 if (p < NK) { F.ps.r[p] = S.ps[f].r[p]; F.ps.m[p] = S.ps[f].m[p]; }
             }
@@ -1247,7 +1260,7 @@ public:
         // the global controls back to their defaults (Out stays as set: Even, Comp, Stereo, Volume, Limit)
         static const std::pair<const char*, double> D[] = {
             {"macro", 100}, {"quant", 100}, {"glen", 0}, {"qhit", 2}, {"gmethod", 0}, {"chaos", 50}, {"gdensity", 0},
-            {"gpitch", 0}, {"gfilter", 0}, {"gattack", 0}, {"gkey", 0}, {"gsteps", 0}, {"gfine", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
+            {"gpitch", 0}, {"gfilter", 0}, {"gattack", 0}, {"gkey", 0}, {"gsteps", 0}, {"gfine", 0}, {"grelease", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
             {"glock", 1}, {"locklen", 0}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}};
         for (auto& d : D) { Out o; o.sel = "gset"; o.str = d.first; o.nums = {d.second}; host->ui(o); }
         sendAll();
