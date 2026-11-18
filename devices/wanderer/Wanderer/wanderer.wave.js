@@ -60,8 +60,18 @@ function mixclick(part, f) {
     if (part === "num") { outlet(0, "select", f); return; }
     if (part === "s" && fst[f] !== 0) { fso[f] = fso[f] ? 0 : 1; outlet(0, "msolo", f, fso[f]); mgraphics.redraw(); }
 }
+// only when a control really differs (a change made elsewhere: the Env page's Vol, Init, a loaded set). Writing a
+// parameter from the device counts in Live as touching it and switches its automation off (11-18b: every value the
+// automation sent came back here and was written again, so playing greyed the lane).
+var OVTOL = { v: 0.05, w: 0.5, m: 0.5 };
 function syncOverlays(k, arr) {
-    for (var f = 0; f < 16; f++) { var o = ovl(k, f); if (o) o.message("set", arr[f]); }
+    for (var f = 0; f < 16; f++) {
+        var o = ovl(k, f);
+        if (!o) continue;
+        var cur = o.getvalueof();
+        if (cur instanceof Array) cur = cur[0];
+        if (typeof cur !== "number" || Math.abs(cur - arr[f]) > OVTOL[k]) o.message("set", arr[f]);
+    }
 }
 function loadbang() { showOverlays(view === 1); }
 

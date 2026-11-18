@@ -12,9 +12,17 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-18b** (Max window: `wanderer~ 2026-11-18b (engine) ready`, `wanderer: patch 2026-11-18b`). Offline
+- Build **2026-11-18c** (Max window: `wanderer~ 2026-11-18c (engine) ready`, `wanderer: patch 2026-11-18c`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1377 px wide (Groove 188).
   103 Live parameters.
+- 11-18c: in 11-18b a click on a Mix fader showed its automation (the fix worked), but playing greyed it: every
+  value the automation sent came back as "mixvol" and the view wrote it into the parameter again ("set"); a device
+  writing its own parameter counts in Live as touching it. Now `syncOverlays` writes only when the control's value
+  (`getvalueof`) differs (Vol > 0.05 dB, Stereo > 0.5 %, Mute). Rule: never echo a parameter's own value back.
+  Proposed, not built (mockup `design/ui-groove-tight-mockup.html`, awaiting OK): Groove tightened to 160 px
+  (Length/Filter, Attack/Release, Density/Quant | bar | Steps/Fine; Quant to as a live.menu on the strip, its 1/16
+  didn't fit on 15 px buttons), and Release as a forced tail (hits play on past their end, up to ~1.5 s at 100 %,
+  whatever Length is; the 11-18a share-of-hit fade was inaudible on short hits).
 - 11-18b: 11-18a's Mix controls never got the clicks (the user: no automation lane on click). Cause: Live draws a
   jsui above Live controls whatever the patch order (11-16a: the memory cells covered the Slot menu that came after
   them). Fix: in the Mix view the wave jsui sets its own `ignoreclick` (clicks fall through) and every clickable part
@@ -66,7 +74,7 @@ and the Drumgen bus.
   file list + Drop + Clear all, SLICING column), **Groove** with global **Steps / Fine**, grouped waveform strip,
   Random depth bars (`design/ui-groove-mockup.html`; design canvas "Wanderer UI redesign concept" on claude.ai).
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e, 11-18b (11-17c seen; 11-18a: Mix clicks did not reach the controls) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e, 11-18c (11-17c seen; 11-18b: a Mix click shows the lane; Release too weak, Quant to labels cut) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -208,7 +216,7 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-18b (drag in a fresh copy; Max window: `wanderer: Mix controls 81 / 81` on entering Mix): Release (0 = as before; 100 % = every hit decays to its end); Groove
+Live test 11-18c (drag in a fresh copy; automate a Mix fader and play: the lane stays active; Max window: `wanderer: Mix controls 81 / 81` on entering Mix): Release (0 = as before; 100 % = every hit decays to its end); Groove
 layout; Mix: drag faders / Stereo / M (they move the drawn ones), click a fader -> its automation lane, automate
 "3 Vol" and recall a Slot (the automation keeps running), Wave view clicks on slices still work. Then from 11-17e: the upright bass loop with a key set should be mostly white now; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
 bottom row, all clickable); automate a Groove / Shape dial
