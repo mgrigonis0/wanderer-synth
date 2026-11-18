@@ -40,11 +40,25 @@ var mdrag = null, wdrag = null;
 var fadeTask = new Task(fadeTick, this);
 fadeTask.interval = 40;
 
-// the invisible Live controls over the Mix view
-var OVK = ["v", "w", "m"];
+// the invisible controls over the Mix view: Live parameters for Volume / Stereo / Mute ("mxv/mxw/mxm<f>") and plain
+// buttons for the numbers, Solo and the Wave tab ("mxn/mxs<f>", "mxt", which send "mixclick ..." back here). In Mix
+// this jsui ignores clicks so they fall through to them (Live draws a jsui above Live controls whatever the order).
+var OVK = ["v", "w", "m", "n", "s"];
 function ovl(k, f) { return this.patcher ? this.patcher.getnamed("mx" + k + f) : null; }
 function showOverlays(on) {
-    for (var f = 0; f < 16; f++) for (var k = 0; k < 3; k++) { var o = ovl(OVK[k], f); if (o) o.hidden = on ? 0 : 1; }
+    var shown = 0;
+    for (var f = 0; f < 16; f++) for (var k = 0; k < OVK.length; k++) { var o = ovl(OVK[k], f); if (o) { o.hidden = on ? 0 : 1; shown++; } }
+    var t = this.patcher ? this.patcher.getnamed("mxt") : null;
+    if (t) { t.hidden = on ? 0 : 1; shown++; }
+    try { this.box.ignoreclick = on ? 1 : 0; } catch (e) { post("wanderer: Mix view could not pass clicks on: " + e + "\n"); }
+    if (on) post("wanderer: Mix controls " + shown + " / 81\n");
+}
+// a click on one of the Mix view's buttons
+function mixclick(part, f) {
+    if (part === "wave") { view = 0; showOverlays(false); mgraphics.redraw(); return; }
+    if (f === undefined || f < 0 || f > 15) return;
+    if (part === "num") { outlet(0, "select", f); return; }
+    if (part === "s" && fst[f] !== 0) { fso[f] = fso[f] ? 0 : 1; outlet(0, "msolo", f, fso[f]); mgraphics.redraw(); }
 }
 function syncOverlays(k, arr) {
     for (var f = 0; f < 16; f++) { var o = ovl(k, f); if (o) o.message("set", arr[f]); }

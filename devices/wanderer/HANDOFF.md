@@ -12,9 +12,17 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-18a** (Max window: `wanderer~ 2026-11-18a (engine) ready`, `wanderer: patch 2026-11-18a`). Offline
+- Build **2026-11-18b** (Max window: `wanderer~ 2026-11-18b (engine) ready`, `wanderer: patch 2026-11-18b`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1377 px wide (Groove 188).
   103 Live parameters.
+- 11-18b: 11-18a's Mix controls never got the clicks (the user: no automation lane on click). Cause: Live draws a
+  jsui above Live controls whatever the patch order (11-16a: the memory cells covered the Slot menu that came after
+  them). Fix: in the Mix view the wave jsui sets its own `ignoreclick` (clicks fall through) and every clickable part
+  there has an invisible control: the 48 parameters plus plain live.text buttons for the numbers (`mxn<f>`), Solo
+  (`mxs<f>`) and the Wave tab (`mxt`), which send `mixclick num|s <f>` / `mixclick wave` back to the jsui (`[sel 1]`:
+  live.text buttons send 1 on press, 0 on release). Max window on entering Mix: `wanderer: Mix controls 81 / 81`.
+  Random depths are dials beside their buttons again (the user prefers them to 11-16c's slider bars; same
+  parameter names).
 - 11-18a: global **Release** (Groove, under Attack; `G_GREL` "grelease" 0..100): every hit's fade-out is at least
   that share of what follows its fade-in (100 % = fades from right after the attack to silence at the hit's end; 0 =
   each file's own Dec, default 10 ms, which is why hits ended fast). Env off untouched; Clear all -> 0; not in slots.
@@ -58,7 +66,7 @@ and the Drumgen bus.
   file list + Drop + Clear all, SLICING column), **Groove** with global **Steps / Fine**, grouped waveform strip,
   Random depth bars (`design/ui-groove-mockup.html`; design canvas "Wanderer UI redesign concept" on claude.ai).
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e, 11-18a (11-17c seen) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e, 11-18b (11-17c seen; 11-18a: Mix clicks did not reach the controls) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -174,7 +182,7 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
 - UI: section panels only (`background 1`). Cells: Slicing 44, Groove/Shape 36 (`MC`), Out/Memory 34. Groove (188):
   Length/Density, Attack/Release, Filter/Quant | thin blue bar | Steps/Fine (lighter ring); strip row: Free|Lock,
   "Bars" 1|2|4|8, Quant to 1/4..1/32. Waveform strip: 7 buttons in groups (`WX`): Free|Lock · Mute|Solo · Init|Clear ·
-  Random. Random: one "Depth" label, depths as `live.numbox` slider bars (same parameter names as the old dials).
+  Random. Random: each depth a dial beside its button (11-18b; 11-16c..18a had slider bars).
   Every panel title is a `header()` (the Memory title's text is narrower than its line, for the Slot menu). Extra
   panels: a foreground panel covers controls it overlaps (11-16c), and background-layer extras did not show at all
   (11-17a), so marks are foreground panels placed in gaps, touching no control.
@@ -185,6 +193,8 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
 - A dict (or its name) in the pattr, box-level-only `parameter_enable` on a pattr: Live saves an empty blob / a name.
 - One store for everything: over Max's message limit. FluCoMa: extra install, queue stuck in long sessions.
 - 16 hidden `live.drop` holders fed with `set`; resolving drops in the external: neither worked in Live.
+- Live controls laid over a jsui (11-18a): the jsui still takes the clicks; the jsui must ignore clicks instead.
+- Random depth slider bars (11-16c): the user found dials beside the buttons easier to read and grab.
 - A full-size background panel (drawn over every control). Random buttons inside Groove/Shape (no room at 169 px).
 - Collapsing by `devicewidth` (Live ignores it); renaming boxes to script them (risks parameter names).
 - Lowering only Random's Length floor inside the shared Start/Length/Gate budget: Length stayed long (2 in 400 rolls
@@ -198,7 +208,7 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-18a (drag in a fresh copy): Release (0 = as before; 100 % = every hit decays to its end); Groove
+Live test 11-18b (drag in a fresh copy; Max window: `wanderer: Mix controls 81 / 81` on entering Mix): Release (0 = as before; 100 % = every hit decays to its end); Groove
 layout; Mix: drag faders / Stereo / M (they move the drawn ones), click a fader -> its automation lane, automate
 "3 Vol" and recall a Slot (the automation keeps running), Wave view clicks on slices still work. Then from 11-17e: the upright bass loop with a key set should be mostly white now; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
 bottom row, all clickable); automate a Groove / Shape dial

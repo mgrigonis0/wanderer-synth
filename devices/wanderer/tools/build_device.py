@@ -94,7 +94,7 @@ TXT = (0.925, 0.925, 0.925)
 INFO = {
     "files": "The 16 file slots with their names (1-8 left, 9-16 right). Click one to show and edit it. Teal = loaded, red = not found (click to find it), amber bar = locked, blue bar = soloed, grey bar = muted.",
     "drop": "Drop audio files here. A file goes into the selected slot if it is empty, otherwise into the next empty one.",
-    "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader (double-click: 0 dB); under it the file's Stereo: drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide (double-click: 100 %); then Mute (M) and Solo (S); click a number to select the file.",
+    "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader; under it the file's Stereo: drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide; then Mute (M) and Solo (S); click a number to select the file. Volume, Stereo and Mute are Live parameters (3 Vol ...): automatable, and clicking one shows its automation; to reset one, select it and press Delete.",
     "rtab": "Opens the Random slot panel: which file slots Random All, Sound and Rhythm may change. Filled while any slot is left out.",
     "rsel": "Which file slots Random All, Sound and Rhythm change. Click a slot: filled = Random changes it, outlined = Random leaves it alone. Random file and the tab Randoms still work on any slot. Saved with the set.",
     "gsteps": "Steps: the whole groove later (+) or earlier (-), in 16ths (up to 2 bars). Locked loops rotate (they wrap at their length); Free mode's grid moves. A change lands on the next bar line, so nothing is doubled or skipped.",
@@ -406,6 +406,23 @@ for f in range(16):
     for src, kind, yy in ((v, "pvol", 520), (w, "pstereo", 545), (m, "pmute", 570)):
         pre = obj(f"prepend {kind} {f}", (1900 + f * 30, yy, 100, 22))
         wire(src, 0, pre, 0); wire(pre, 0, eng, 0)
+# ...and invisible buttons (not parameters) for the rest of the Mix view: each file's number (select) and Solo, and
+# the Wave tab. In the Mix view the jsui ignores clicks (they would not reach the Live controls under it: Live draws a
+# jsui above them whatever the patch order, as the memory cells covered the Slot menu in 11-16a), so every click
+# there lands on one of these; the buttons hand theirs back to the jsui ("mixclick ...").
+def mixbutton(vn, pres, msgtext, x, y):
+    bt = box("live.text", (x, y, 20, 15), ins=1, outs=2, outtypes=["", ""], pres=pres, text="", texton="", mode=0,
+             varname=vn, parameter_enable=0, hidden=1, bgcolor=CLEAR, bgoncolor=CLEAR, activebgcolor=CLEAR,
+             activebgoncolor=CLEAR, textcolor=CLEAR, textoncolor=CLEAR, activetextcolor=CLEAR, activetextoncolor=CLEAR,
+             bordercolor=CLEAR, focusbordercolor=CLEAR)
+    sel = obj("sel 1", (x, y + 20, 40, 22), ins=2, outs=2, outtypes=["bang", ""])
+    mm = msg(msgtext, (x, y + 45, 80, 22))
+    wire(bt, 0, sel, 0); wire(sel, 0, mm, 0); wire(mm, 0, wave, 0)
+for f in range(16):
+    xf = wx + f * (MSW + 2)
+    mixbutton(f"mxn{f}", (xf, Y0 + 16, MSW, 10), f"mixclick num {f}", 1900 + f * 30, 620)
+    mixbutton(f"mxs{f}", (xf, Y0 + 122, MSW, 11), f"mixclick s {f}", 1900 + f * 30, 700)
+mixbutton("mxt", (wx + WAVE_W - 2 * 25 - 2, Y0, 25, 11), "mixclick wave", 2400, 620)   # = tabs() in the jsui
 # Free / Lock of the selected file: two buttons that show the file's state ("fstate" from the engine sets them)
 ffree = box("live.text", (1500, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + WX[0]), STRIP_Y, WC, SH),
             text="Free", texton="Free", mode=1, parameter_enable=0, **info("flock", "Free / Lock"), fontsize=8.5,
@@ -550,12 +567,12 @@ for i, (bn, bt, bl, dn, dl) in enumerate((("grand", "All", "Random all", "rdall"
                                           ("grrhythm", "Rhythm", "Random Rhythm", "rdrhythm", "Rhythm Depth"))):
     y = ROWA + i * RROW
     button(bn, bt, (PX["random"] + IP, y + 13, RBW, 18), C["groove"], longn=bl, at=(i * 80, 360), filled=True)
-    if i == 0:
-        label("Depth", PX["random"] + IP + RBW + CG, ROWA, RDW, size=8)
-    # depth: a slider bar beside the button (like Limit); one "Depth" heading over the three
-    dd = box("live.numbox", (1700 + i * 60, 600, 44, 15), ins=1, outs=2, outtypes=["", "float"],
-             pres=(PX["random"] + IP + RBW + CG, y + 15, RDW, 14), varname=dl, parameter_enable=1, **info(dn, dl), fontsize=8.0,
-             activeslidercolor=rgba(C["groove"]), textcolor=rgba(TXT), bordercolor=rgba(BTN), appearance=1,
+    # depth: a dial beside its button (11-18b: back from the 11-16c slider bars, the user's choice: easier to read and
+    # to grab); same parameter names, so sets and automation carry over
+    dd = box("live.dial", (1700 + i * 60, 600, 44, 44), ins=1, outs=2, outtypes=["", "float"],
+             pres=(PX["random"] + IP + RBW + CG, y, RDW, 44), varname=dl, parameter_enable=1, **info(dn, dl), fontsize=8.5,
+             activedialcolor=rgba(C["groove"]), activeneedlecolor=rgba(C["groove"]), dialcolor=rgba((0.055, 0.055, 0.063)),
+             textcolor=rgba(TXT), showname=0, shownumber=1,
              saved_attribute_attributes=valueof(dl, "Depth", 0, 0, 100, 100, 5))
     ctl[dn] = dd
     bang_at_init.append(dd)
