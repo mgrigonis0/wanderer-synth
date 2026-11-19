@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-11-18_
+_Last updated: 2026-11-19_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
@@ -12,9 +12,14 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-18c** (Max window: `wanderer~ 2026-11-18c (engine) ready`, `wanderer: patch 2026-11-18c`). Offline
+- Build **2026-11-19a** (Max window: `wanderer~ 2026-11-19a (engine) ready`, `wanderer: patch 2026-11-19a`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1377 px wide (Groove 188).
   103 Live parameters.
+- 11-19a: 11-18c still greyed a Mix lane while drawing automation: the echo of each value arrives after the next
+  one, so "differs from the control" was true and the stale value was written back. Now the engine wraps the views'
+  update for a parameter's own change in `pecho 1` / `pecho 0` and `wanderer.wave.js` never writes during it; for
+  other messages it writes only files whose value changed in that message (and all on the first values after load).
+  Rule: a parameter's own value never comes back into it.
 - 11-18c: in 11-18b a click on a Mix fader showed its automation (the fix worked), but playing greyed it: every
   value the automation sent came back as "mixvol" and the view wrote it into the parameter again ("set"); a device
   writing its own parameter counts in Live as touching it. Now `syncOverlays` writes only when the control's value
@@ -74,7 +79,7 @@ and the Drumgen bus.
   file list + Drop + Clear all, SLICING column), **Groove** with global **Steps / Fine**, grouped waveform strip,
   Random depth bars (`design/ui-groove-mockup.html`; design canvas "Wanderer UI redesign concept" on claude.ai).
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e, 11-18c (11-17c seen; 11-18b: a Mix click shows the lane; Release too weak, Quant to labels cut) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e, 11-19a (11-17c seen; 11-18b: a Mix click shows the lane; Release too weak, Quant to labels cut; 11-18c: drawing a lane greyed it) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -216,7 +221,7 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-18c (drag in a fresh copy; automate a Mix fader and play: the lane stays active; Max window: `wanderer: Mix controls 81 / 81` on entering Mix): Release (0 = as before; 100 % = every hit decays to its end); Groove
+Live test 11-19a (drag in a fresh copy; draw a Mix fader's automation, stopped and playing: the lane stays active; Max window: `wanderer: Mix controls 81 / 81` on entering Mix): Release (0 = as before; 100 % = every hit decays to its end); Groove
 layout; Mix: drag faders / Stereo / M (they move the drawn ones), click a fader -> its automation lane, automate
 "3 Vol" and recall a Slot (the automation keeps running), Wave view clicks on slices still work. Then from 11-17e: the upright bass loop with a key set should be mostly white now; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
 bottom row, all clickable); automate a Groove / Shape dial

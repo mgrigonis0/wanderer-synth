@@ -60,12 +60,18 @@ function mixclick(part, f) {
     if (part === "num") { outlet(0, "select", f); return; }
     if (part === "s" && fst[f] !== 0) { fso[f] = fso[f] ? 0 : 1; outlet(0, "msolo", f, fso[f]); mgraphics.redraw(); }
 }
-// only when a control really differs (a change made elsewhere: the Env page's Vol, Init, a loaded set). Writing a
-// parameter from the device counts in Live as touching it and switches its automation off (11-18b: every value the
-// automation sent came back here and was written again, so playing greyed the lane).
+// Writing a parameter from the device counts in Live as touching it and switches its automation off, so a control
+// is written only when its file's value changed elsewhere (the Env page's Vol, Init, a loaded set): never for a change
+// the parameters made themselves (the engine wraps those in "pecho 1 / 0"; 11-18c compared values instead, but while
+// automation is drawn or ramps an echo arrives after the next value and was written back), never for files whose
+// value did not change in this message, and not when the control already holds it.
 var OVTOL = { v: 0.05, w: 0.5, m: 0.5 };
-function syncOverlays(k, arr) {
+var echo = 0;
+function pecho(v) { echo = v ? 1 : 0; }
+function syncOverlays(k, arr, changed) {
+    if (echo) return;
     for (var f = 0; f < 16; f++) {
+        if (!changed[f]) continue;
         var o = ovl(k, f);
         if (!o) continue;
         var cur = o.getvalueof();
@@ -73,6 +79,13 @@ function syncOverlays(k, arr) {
         if (typeof cur !== "number" || Math.abs(cur - arr[f]) > OVTOL[k]) o.message("set", arr[f]);
     }
 }
+function diff(old, a, isNum) {
+    var c = [];
+    for (var i = 0; i < 16; i++) c.push(i < a.length && (isNum ? Math.abs(a[i] - old[i]) > 1e-6 : ((a[i] ? 1 : 0) !== old[i])));
+    return c;
+}
+var synced = false;   // the first values after load go to every control
+function changedAll(c) { if (!synced) { for (var i = 0; i < 16; i++) c[i] = true; } return c; }
 function loadbang() { showOverlays(view === 1); }
 
 function col(c, a) { mgraphics.set_source_rgba(c[0], c[1], c[2], a === undefined ? 1 : a); }
@@ -344,10 +357,10 @@ function hit(f, k) {
 }
 function setArr(dst, a, isNum) { for (var i = 0; i < 16 && i < a.length; i++) dst[i] = isNum ? a[i] : (a[i] ? 1 : 0); if (view === 1) mgraphics.redraw(); }
 function files() { var a = arrayfromargs(arguments); for (var i = 0; i < 16 && i < a.length; i++) fst[i] = Math.round(a[i]); if (view === 1) mgraphics.redraw(); }
-function fmutes() { setArr(fmu, arrayfromargs(arguments), false); syncOverlays("m", fmu); }
+function fmutes() { var a = arrayfromargs(arguments), c = changedAll(diff(fmu, a, false)); setArr(fmu, a, false); syncOverlays("m", fmu, c); }
 function fsolos() { setArr(fso, arrayfromargs(arguments), false); }
-function mixvol() { setArr(vol, arrayfromargs(arguments), true); syncOverlays("v", vol); }
-function mixwid() { setArr(wid, arrayfromargs(arguments), true); syncOverlays("w", wid); }
+function mixvol() { var a = arrayfromargs(arguments), c = changedAll(diff(vol, a, true)); setArr(vol, a, true); syncOverlays("v", vol, c); }
+function mixwid() { var a = arrayfromargs(arguments), c = changedAll(diff(wid, a, true)); setArr(wid, a, true); syncOverlays("w", wid, c); synced = true; }
 function status(f) { var a = arrayfromargs(arguments); if (Math.round(f) === file) { statusText = a.slice(1).join(" "); mgraphics.redraw(); } }
 function anything() { }
 function bang() { mgraphics.redraw(); }

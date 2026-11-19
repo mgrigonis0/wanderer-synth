@@ -1353,7 +1353,17 @@ static void testMixParams() {
                     && a.m->files[0].mute, "the parameters set the file's Volume, Stereo and Mute");
     bool echoed = false;
     for (auto& o : a.host.outs) if (o.sel == "mixvol") echoed = true;
-    fails += expect(echoed, "the engine sends the values back (the view sets the controls)");
+    fails += expect(echoed, "the engine sends the values back (the view draws them)");
+    { // the echo of a parameter's own change is wrapped in "pecho 1 / 0", so the view never writes it back
+        a.host.outs.clear();
+        a.msg("pvol", {0, -5});
+        int st = 0; bool inside = false;
+        for (auto& o : a.host.outs) {
+            if (o.sel == "pecho") st = (int)o.nums[0];
+            if (o.sel == "mixvol") inside = st == 1;
+        }
+        fails += expect(inside && st == 0, "a parameter's own change comes back marked (pecho), and the mark is cleared");
+    }
     a.msg("pmute", {0, 0});
     fails += expect(!a.m->files[0].mute, "Mute off");
     a.msg("pvol", {1, -20});

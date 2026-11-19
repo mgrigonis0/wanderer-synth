@@ -235,9 +235,13 @@ public:
         if (m == "pvol" || m == "pstereo" || m == "pmute") {
             const int f = (int)n(0, -1);
             if (settling() || f < 0 || f >= NF || files[f].state == F_EMPTY) return;
+            // "pecho 1 / 0" around the views' update: what follows came from the parameters themselves, so the view
+            // must not write it back (Live's automation would be overridden: an echo arrives after the next value)
+            ui("pecho", {1});
             if (m == "pvol") setValue(f, VOL, "b", clampd(n(1), -36, 6));
             else if (m == "pstereo") setValue(f, MSTEREO, "b", clampd(n(1), 0, 200));
             else if ((n(1) != 0) != files[f].mute) setMute(f, n(1) != 0);
+            ui("pecho", {0});
             return;
         }
         if (m == "fvol") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, VOL, "b", clampd(n(1), -36, 6)); return; }
