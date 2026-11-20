@@ -18,7 +18,7 @@
 		"openrect": [
 			0.0,
 			0.0,
-			1377.0,
+			1346.0,
 			169.0
 		],
 		"bglocked": 0,
@@ -38,7 +38,7 @@
 		"boxanimatetime": 200,
 		"enablehscroll": 1,
 		"enablevscroll": 1,
-		"devicewidth": 1377.0,
+		"devicewidth": 1346.0,
 		"description": "Wanderer",
 		"digest": "",
 		"tags": "",
@@ -189,7 +189,7 @@
 					"presentation_rect": [
 						710.0,
 						4.0,
-						321.0,
+						290.0,
 						161.0
 					],
 					"bgcolor": [
@@ -219,7 +219,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1036.0,
+						1005.0,
 						4.0,
 						14.0,
 						161.0
@@ -251,7 +251,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1055.0,
+						1024.0,
 						4.0,
 						56.0,
 						161.0
@@ -283,7 +283,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1116.0,
+						1085.0,
 						4.0,
 						87.0,
 						161.0
@@ -315,7 +315,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1208.0,
+						1177.0,
 						4.0,
 						79.0,
 						161.0
@@ -347,7 +347,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1292.0,
+						1261.0,
 						4.0,
 						79.0,
 						161.0
@@ -2343,7 +2343,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-11-19a"
+					"text": "patch 2026-11-20a"
 				}
 			},
 			{
@@ -12753,7 +12753,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "config 1377 464 241 710 246 1055 56 1116 61"
+					"text": "config 1346 464 241 710 246 1024 56 1085 61"
 				}
 			},
 			{
@@ -12791,7 +12791,7 @@
 					"presentation_rect": [
 						713.0,
 						5.0,
-						194.0,
+						163.0,
 						14.0
 					],
 					"textcolor": [
@@ -12821,7 +12821,7 @@
 					"presentation_rect": [
 						716.0,
 						19.0,
-						188.0,
+						157.0,
 						2.0
 					],
 					"bgcolor": [
@@ -12850,7 +12850,7 @@
 					"text": "SHAPE",
 					"presentation": 1,
 					"presentation_rect": [
-						908.0,
+						877.0,
 						5.0,
 						120.0,
 						14.0
@@ -12880,7 +12880,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						911.0,
+						880.0,
 						19.0,
 						114.0,
 						2.0
@@ -12910,7 +12910,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						907.0,
+						876.0,
 						24.0,
 						1.0,
 						137.0
@@ -12940,7 +12940,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						863.0,
+						833.0,
 						26.0,
 						2.0,
 						104.0
@@ -13051,8 +13051,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						760.0,
-						600.0,
+						1120.0,
+						660.0,
 						44.0,
 						48.0
 					],
@@ -13067,10 +13067,10 @@
 						36.0,
 						50.0
 					],
-					"varname": "Density",
+					"varname": "Filter",
 					"parameter_enable": 1,
-					"annotation": "More or fewer hits for every file. Below 0 some hits become rests, so the rhythm keeps its shape.",
-					"annotation_name": "Density",
+					"annotation": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
+					"annotation_name": "Filter",
 					"fontsize": 8.5,
 					"activedialcolor": [
 						0.416,
@@ -13100,13 +13100,13 @@
 					"shownumber": 1,
 					"saved_attribute_attributes": {
 						"valueof": {
-							"parameter_longname": "Density",
-							"parameter_shortname": "Density",
+							"parameter_longname": "Filter",
+							"parameter_shortname": "Filter",
 							"parameter_type": 0,
 							"parameter_mmin": -100,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 0,
+							"parameter_unitstyle": 5,
 							"parameter_initial": [
 								0
 							]
@@ -13121,15 +13121,15 @@
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						760.0,
-						655.0,
+						1120.0,
+						715.0,
 						100.0,
 						22.0
 					],
 					"outlettype": [
 						""
 					],
-					"text": "prepend gdensity"
+					"text": "prepend gfilter"
 				}
 			},
 			{
@@ -13150,7 +13150,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						765.0,
+						755.0,
 						24.0,
 						36.0,
 						50.0
@@ -13238,14 +13238,14 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						765.0,
+						755.0,
 						82.0,
 						36.0,
 						50.0
 					],
 					"varname": "Release",
 					"parameter_enable": 1,
-					"annotation": "Every hit's fade-out, as a share of the hit: at 0 each file keeps its own Dec (a short fade at the end); turning it up makes hits fade over more of their length; at 100 % a hit starts fading right after its attack and reaches silence exactly where it ends (Length decides where that is). For the next hits. A file with Env switched off stays as it is. Not part of memory slots.",
+					"annotation": "A forced tail on every hit: hits play on past their end and fade out over the added time, up to 1.5 s at 100 % (about 0.4 s at 50 %), whatever Length and the file's own settings are. 0 = as before. For the next hits. A file plays at most 5 hits at once, so in dense patterns the oldest tail is cut. A file with Env switched off stays as it is. Not part of memory slots.",
 					"annotation_name": "Release",
 					"fontsize": 8.5,
 					"activedialcolor": [
@@ -13315,8 +13315,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						1120.0,
-						660.0,
+						760.0,
+						600.0,
 						44.0,
 						48.0
 					],
@@ -13326,15 +13326,15 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						815.0,
+						794.0,
 						24.0,
 						36.0,
 						50.0
 					],
-					"varname": "Filter",
+					"varname": "Density",
 					"parameter_enable": 1,
-					"annotation": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
-					"annotation_name": "Filter",
+					"annotation": "More or fewer hits for every file. Below 0 some hits become rests, so the rhythm keeps its shape.",
+					"annotation_name": "Density",
 					"fontsize": 8.5,
 					"activedialcolor": [
 						0.416,
@@ -13364,13 +13364,13 @@
 					"shownumber": 1,
 					"saved_attribute_attributes": {
 						"valueof": {
-							"parameter_longname": "Filter",
-							"parameter_shortname": "Filter",
+							"parameter_longname": "Density",
+							"parameter_shortname": "Density",
 							"parameter_type": 0,
 							"parameter_mmin": -100,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
+							"parameter_unitstyle": 0,
 							"parameter_initial": [
 								0
 							]
@@ -13385,15 +13385,15 @@
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						1120.0,
-						715.0,
+						760.0,
+						655.0,
 						100.0,
 						22.0
 					],
 					"outlettype": [
 						""
 					],
-					"text": "prepend gfilter"
+					"text": "prepend gdensity"
 				}
 			},
 			{
@@ -13414,7 +13414,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						815.0,
+						794.0,
 						82.0,
 						36.0,
 						50.0
@@ -13502,7 +13502,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						868.0,
+						837.0,
 						24.0,
 						36.0,
 						50.0
@@ -13590,7 +13590,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						868.0,
+						837.0,
 						82.0,
 						36.0,
 						50.0
@@ -13678,7 +13678,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						911.0,
+						880.0,
 						24.0,
 						36.0,
 						50.0
@@ -13766,7 +13766,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						950.0,
+						919.0,
 						24.0,
 						36.0,
 						50.0
@@ -13854,7 +13854,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						989.0,
+						958.0,
 						24.0,
 						36.0,
 						50.0
@@ -13945,7 +13945,7 @@
 					"presentation_rect": [
 						716.0,
 						146.0,
-						48.0,
+						40.0,
 						15.0
 					],
 					"num_lines_patching": 1,
@@ -14041,9 +14041,9 @@
 					"text": "Bars",
 					"presentation": 1,
 					"presentation_rect": [
-						764.0,
+						759.0,
 						146.0,
-						24.0,
+						20.0,
 						13.0
 					],
 					"textcolor": [
@@ -14075,9 +14075,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						788.0,
+						780.0,
 						146.0,
-						48.0,
+						46.0,
 						15.0
 					],
 					"num_lines_patching": 1,
@@ -14163,14 +14163,14 @@
 			{
 				"box": {
 					"id": "obj-367",
-					"maxclass": "live.tab",
+					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
 					"patching_rect": [
 						1300.0,
 						600.0,
 						60.0,
-						30.0
+						15.0
 					],
 					"outlettype": [
 						"",
@@ -14179,51 +14179,34 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						844.0,
+						832.0,
 						146.0,
-						60.0,
+						41.0,
 						15.0
 					],
-					"num_lines_patching": 1,
-					"num_lines_presentation": 1,
 					"varname": "Quant To",
+					"parameter_enable": 1,
 					"annotation": "The grid Quant pulls hits onto. Triplet waits use triplet lines when Trip is allowed.",
 					"annotation_name": "Quant To",
-					"activebgoncolor": [
-						0.416,
-						0.659,
-						0.941,
-						1.0
-					],
-					"activetextoncolor": [
-						0.08,
-						0.08,
-						0.08,
-						1.0
-					],
+					"fontsize": 8.0,
 					"bgcolor": [
 						0.165,
 						0.169,
 						0.184,
 						1.0
 					],
-					"bgoncolor": [
+					"textcolor": [
+						0.925,
+						0.925,
+						0.925,
+						1.0
+					],
+					"arrowcolor": [
 						0.416,
 						0.659,
 						0.941,
 						1.0
 					],
-					"textcolor": [
-						0.85,
-						0.85,
-						0.85,
-						1.0
-					],
-					"fontsize": 7.5,
-					"rounded": 3,
-					"spacing_x": 2,
-					"spacing_y": 2,
-					"parameter_enable": 1,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Quant To",
@@ -14282,7 +14265,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						911.0,
+						880.0,
 						82.0,
 						36.0,
 						56.0
@@ -14367,7 +14350,7 @@
 					"text": "Key",
 					"presentation": 1,
 					"presentation_rect": [
-						948.0,
+						917.0,
 						80.0,
 						34.0,
 						13.0
@@ -14401,7 +14384,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						950.0,
+						919.0,
 						93.0,
 						30.0,
 						15.0
@@ -14493,7 +14476,7 @@
 					"text": "Scale",
 					"presentation": 1,
 					"presentation_rect": [
-						981.0,
+						950.0,
 						80.0,
 						46.0,
 						13.0
@@ -14527,7 +14510,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						983.0,
+						952.0,
 						93.0,
 						42.0,
 						15.0
@@ -14618,7 +14601,7 @@
 					"text": "Allow",
 					"presentation": 1,
 					"presentation_rect": [
-						948.0,
+						917.0,
 						109.0,
 						79.0,
 						13.0
@@ -14652,7 +14635,7 @@
 					"text": "Trip",
 					"presentation": 1,
 					"presentation_rect": [
-						950.0,
+						919.0,
 						124.0,
 						23.0,
 						16.5
@@ -14764,7 +14747,7 @@
 					"text": "Dot",
 					"presentation": 1,
 					"presentation_rect": [
-						976.0,
+						945.0,
 						124.0,
 						23.0,
 						16.5
@@ -14876,7 +14859,7 @@
 					"text": "Pitch",
 					"presentation": 1,
 					"presentation_rect": [
-						1002.0,
+						971.0,
 						124.0,
 						23.0,
 						16.5
@@ -14988,7 +14971,7 @@
 					"text": "Rev",
 					"presentation": 1,
 					"presentation_rect": [
-						950.0,
+						919.0,
 						143.5,
 						23.0,
 						16.5
@@ -15100,7 +15083,7 @@
 					"text": "Buzz",
 					"presentation": 1,
 					"presentation_rect": [
-						976.0,
+						945.0,
 						143.5,
 						23.0,
 						16.5
@@ -15212,7 +15195,7 @@
 					"text": "Rep",
 					"presentation": 1,
 					"presentation_rect": [
-						1002.0,
+						971.0,
 						143.5,
 						23.0,
 						16.5
@@ -15436,7 +15419,7 @@
 					"text": "Undo",
 					"presentation": 1,
 					"presentation_rect": [
-						911.0,
+						880.0,
 						146.0,
 						36.0,
 						15.0
@@ -15548,7 +15531,7 @@
 					"text": "<",
 					"presentation": 1,
 					"presentation_rect": [
-						1037.0,
+						1006.0,
 						6.0,
 						12.0,
 						157.0
@@ -15648,7 +15631,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1061.0,
+						1030.0,
 						8.0,
 						44.0,
 						153.0
@@ -15675,7 +15658,7 @@
 					"text": "RANDOM",
 					"presentation": 1,
 					"presentation_rect": [
-						1119.0,
+						1088.0,
 						5.0,
 						81.0,
 						14.0
@@ -15705,7 +15688,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1122.0,
+						1091.0,
 						19.0,
 						75.0,
 						2.0
@@ -15740,7 +15723,7 @@
 					"text": "All",
 					"presentation": 1,
 					"presentation_rect": [
-						1122.0,
+						1091.0,
 						37.0,
 						38.0,
 						18.0
@@ -15851,7 +15834,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1163.0,
+						1132.0,
 						24.0,
 						34.0,
 						44.0
@@ -15940,7 +15923,7 @@
 					"text": "Sound",
 					"presentation": 1,
 					"presentation_rect": [
-						1122.0,
+						1091.0,
 						83.0,
 						38.0,
 						18.0
@@ -16051,7 +16034,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1163.0,
+						1132.0,
 						70.0,
 						34.0,
 						44.0
@@ -16140,7 +16123,7 @@
 					"text": "Rhythm",
 					"presentation": 1,
 					"presentation_rect": [
-						1122.0,
+						1091.0,
 						129.0,
 						38.0,
 						18.0
@@ -16251,7 +16234,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1163.0,
+						1132.0,
 						116.0,
 						34.0,
 						44.0
@@ -16336,7 +16319,7 @@
 					"text": "MEMORY",
 					"presentation": 1,
 					"presentation_rect": [
-						1209.0,
+						1178.0,
 						5.0,
 						50.0,
 						14.0
@@ -16366,7 +16349,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1212.0,
+						1181.0,
 						19.0,
 						71.0,
 						2.0
@@ -16399,7 +16382,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1212.0,
+						1181.0,
 						22.0,
 						71.0,
 						92.0
@@ -16426,7 +16409,7 @@
 					"text": "Slide",
 					"presentation": 1,
 					"presentation_rect": [
-						1210.0,
+						1179.0,
 						114.0,
 						75.0,
 						13.0
@@ -16460,7 +16443,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1212.0,
+						1181.0,
 						129.0,
 						71.0,
 						14.0
@@ -16550,7 +16533,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1259.0,
+						1228.0,
 						6.0,
 						24.0,
 						11.0
@@ -16642,7 +16625,7 @@
 					"text": "Store",
 					"presentation": 1,
 					"presentation_rect": [
-						1212.0,
+						1181.0,
 						146.0,
 						34.0,
 						15.0
@@ -16754,7 +16737,7 @@
 					"text": "Clear",
 					"presentation": 1,
 					"presentation_rect": [
-						1249.0,
+						1218.0,
 						146.0,
 						34.0,
 						15.0
@@ -17140,7 +17123,7 @@
 					"text": "OUT",
 					"presentation": 1,
 					"presentation_rect": [
-						1293.0,
+						1262.0,
 						5.0,
 						77.0,
 						14.0
@@ -17170,7 +17153,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1296.0,
+						1265.0,
 						19.0,
 						71.0,
 						2.0
@@ -17204,7 +17187,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1296.0,
+						1265.0,
 						24.0,
 						34.0,
 						50.0
@@ -17292,7 +17275,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1333.0,
+						1302.0,
 						24.0,
 						34.0,
 						50.0
@@ -17376,7 +17359,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1339.0,
+						1308.0,
 						71.0,
 						22.0,
 						3.0
@@ -17404,7 +17387,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1296.0,
+						1265.0,
 						82.0,
 						34.0,
 						50.0
@@ -17492,7 +17475,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1333.0,
+						1302.0,
 						82.0,
 						34.0,
 						50.0
@@ -17580,7 +17563,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1296.0,
+						1265.0,
 						134.0,
 						71.0,
 						13.0
@@ -17661,7 +17644,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1296.0,
+						1265.0,
 						149.0,
 						71.0,
 						5.0
@@ -17711,7 +17694,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1296.0,
+						1265.0,
 						156.0,
 						71.0,
 						5.0
@@ -24034,7 +24017,7 @@
 						6
 					],
 					"destination": [
-						"obj-342",
+						"obj-348",
 						0
 					]
 				}
@@ -24058,7 +24041,7 @@
 						8
 					],
 					"destination": [
-						"obj-348",
+						"obj-342",
 						0
 					]
 				}

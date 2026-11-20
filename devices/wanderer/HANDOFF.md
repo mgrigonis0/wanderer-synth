@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-11-19_
+_Last updated: 2026-11-20_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
@@ -12,9 +12,16 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-19a** (Max window: `wanderer~ 2026-11-19a (engine) ready`, `wanderer: patch 2026-11-19a`). Offline
-  tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1377 px wide (Groove 188).
+- Build **2026-11-20a** (Max window: `wanderer~ 2026-11-20a (engine) ready`, `wanderer: patch 2026-11-20a`). Offline
+  tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1346 px wide (Groove 160).
   103 Live parameters.
+- 11-20a: Groove tightened (`design/ui-groove-tight-mockup.html`; the user asked whether it was built, taken as the
+  OK): column pitch MC + CG like Shape; Length/Filter, Attack/Release | Density/Quant, bar, Steps/Fine; strip:
+  Free|Lock 40, "Bars", 1|2|4|8, **Quant to as a live.menu** (same parameter "Quant To"; 15 px buttons showed "1/1").
+  **Release is a forced tail**: `relAdd = 1.5 s · r²` added to the hit after the burst / Loop caps and all of it fade
+  (`ndc += relAdd`); the hit reads on past its slice up to the file's end (as Attack's swell). 50 % ≈ +0.375 s,
+  100 % = +1.5 s, whatever Length is (11-18a's share-of-hit fade was inaudible on short hits). Env off untouched; at
+  most 5 voices per file, so dense patterns cut the oldest tail. Render hash unchanged at 0.
 - 11-19a: 11-18c still greyed a Mix lane while drawing automation: the echo of each value arrives after the next
   one, so "differs from the control" was true and the stale value was written back. Now the engine wraps the views'
   update for a parameter's own change in `pecho 1` / `pecho 0` and `wanderer.wave.js` never writes during it; for
@@ -24,10 +31,6 @@ and the Drumgen bus.
   value the automation sent came back as "mixvol" and the view wrote it into the parameter again ("set"); a device
   writing its own parameter counts in Live as touching it. Now `syncOverlays` writes only when the control's value
   (`getvalueof`) differs (Vol > 0.05 dB, Stereo > 0.5 %, Mute). Rule: never echo a parameter's own value back.
-  Proposed, not built (mockup `design/ui-groove-tight-mockup.html`, awaiting OK): Groove tightened to 160 px
-  (Length/Filter, Attack/Release, Density/Quant | bar | Steps/Fine; Quant to as a live.menu on the strip, its 1/16
-  didn't fit on 15 px buttons), and Release as a forced tail (hits play on past their end, up to ~1.5 s at 100 %,
-  whatever Length is; the 11-18a share-of-hit fade was inaudible on short hits).
 - 11-18b: 11-18a's Mix controls never got the clicks (the user: no automation lane on click). Cause: Live draws a
   jsui above Live controls whatever the patch order (11-16a: the memory cells covered the Slot menu that came after
   them). Fix: in the Mix view the wave jsui sets its own `ignoreclick` (clicks fall through) and every clickable part
@@ -79,7 +82,7 @@ and the Drumgen bus.
   file list + Drop + Clear all, SLICING column), **Groove** with global **Steps / Fine**, grouped waveform strip,
   Random depth bars (`design/ui-groove-mockup.html`; design canvas "Wanderer UI redesign concept" on claude.ai).
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e, 11-19a (11-17c seen; 11-18b: a Mix click shows the lane; Release too weak, Quant to labels cut; 11-18c: drawing a lane greyed it) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e, 11-19a, 11-20a (11-17c seen; 11-18b: a Mix click shows the lane; Release too weak, Quant to labels cut; 11-18c: drawing a lane greyed it) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -97,7 +100,7 @@ and the Drumgen bus.
   `pitch_eval.cpp`: the note detector on generated material (CI) and optionally a file + labels. `./engine_test <group>` (e.g. `clicks`, `offset`, `key`, `slotglobals`, `grelease`, `mixparams`, `slotauto`, `gattack`, `lenfloor`,
   `backlog`, `gfilter`, `bus`), none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds;
   `--slice` on real .wav files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
-- `design/`: approved mockups, newest `ui-release-mockup.html` (Groove with Release), `ui-notebar-mockup.html` (Key note bars), `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
+- `design/`: approved mockups, newest `ui-groove-tight-mockup.html` (Groove tightened), `ui-release-mockup.html` (Groove with Release), `ui-notebar-mockup.html` (Key note bars), `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
   menu), `ui-key-mockup.html` (Key mode), `ui-29-mockup.html` (Attack). Fold tabs are not drawn (14 px strips, `<` /
   `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
@@ -192,9 +195,9 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
 - Dropped names: `live.drop` hands a TEMP name; `wanderer.drop.js` resolves it; copied to `~/Music/Wanderer Samples/`.
 - Limit: 0 off; ≤ 10 a −0.3 dB catch; up to +18 dB drive, tanh from 75; 2 ms lookahead. Named "Limiter".
 - Fades S-shaped (≥ 3 ms attack, 4 ms release, 5 ms cut). Hits = plain + brightened energy; Notes = spectral flux.
-- UI: section panels only (`background 1`). Cells: Slicing 44, Groove/Shape 36 (`MC`), Out/Memory 34. Groove (188):
-  Length/Density, Attack/Release, Filter/Quant | thin blue bar | Steps/Fine (lighter ring); strip row: Free|Lock,
-  "Bars" 1|2|4|8, Quant to 1/4..1/32. Waveform strip: 7 buttons in groups (`WX`): Free|Lock · Mute|Solo · Init|Clear ·
+- UI: section panels only (`background 1`). Cells: Slicing 44, Groove/Shape 36 (`MC`), Out/Memory 34. Groove (160):
+  Length/Filter, Attack/Release, Density/Quant | thin blue bar | Steps/Fine (lighter ring); strip row: Free|Lock,
+  "Bars" 1|2|4|8, Quant to menu. Waveform strip: 7 buttons in groups (`WX`): Free|Lock · Mute|Solo · Init|Clear ·
   Random. Random: each depth a dial beside its button (11-18b; 11-16c..18a had slider bars).
   Every panel title is a `header()` (the Memory title's text is narrower than its line, for the Slot menu). Extra
   panels: a foreground panel covers controls it overlaps (11-16c), and background-layer extras did not show at all
@@ -221,7 +224,8 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-19a (drag in a fresh copy; draw a Mix fader's automation, stopped and playing: the lane stays active; Max window: `wanderer: Mix controls 81 / 81` on entering Mix): Release (0 = as before; 100 % = every hit decays to its end); Groove
+Live test 11-20a (drag in a fresh copy; Release at 50 / 100 % on short hits: audible tails; the tight Groove and the
+Quant to menu; draw a Mix fader's automation, stopped and playing: the lane stays active; Max window: `wanderer: Mix controls 81 / 81` on entering Mix): Release (0 = as before; 100 % = every hit decays to its end); Groove
 layout; Mix: drag faders / Stereo / M (they move the drawn ones), click a fader -> its automation lane, automate
 "3 Vol" and recall a Slot (the automation keeps running), Wave view clicks on slices still work. Then from 11-17e: the upright bass loop with a key set should be mostly white now; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
 bottom row, all clickable); automate a Groove / Shape dial

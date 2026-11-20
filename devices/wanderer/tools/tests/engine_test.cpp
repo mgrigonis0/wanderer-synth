@@ -1162,9 +1162,9 @@ static void testGlobalAttack() {
 }
 
 static void testGlobalRelease() {
-    std::printf("Global Release\n");
-    // for each hit: its fade-out as a share of what follows its fade-in (gl - at); Env on / off
-    auto share = [](double gr, bool env, double& mean, double& lo) {
+    std::printf("Global Release (a forced tail)\n");
+    // each hit's length and fade-out at Release 0 / 50 / 100 %, short hits (Length low), Env on / off
+    auto measure = [](double gr, bool env, double& gl, double& dc, double& rd) {
         Rig a;
         a.tempo(120);
         a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
@@ -1172,28 +1172,29 @@ static void testGlobalRelease() {
         ps.b[LOOP] = 0; ps.r[LOOP] = 0; ps.b[RCHANCE] = 0; ps.r[RCHANCE] = 0;
         ps.b[SWENV] = env ? 1.f : 0.f;
         a.m->sendParams(0, 3);
+        a.msg("glen", {-63});
         a.msg("grelease", {gr});
         a.play(true);
-        double sum = 0; int n = 0; lo = 1e9;
+        double sg = 0, sd = 0, sr2 = 0; int n = 0;
         for (int b = 0; b < 400; b++) {
             a.run(0.005);
             for (int k = 0; k < NVOICE; k++) {
                 const Voice& v = a.pl->fp[0].v[k];
-                if (!v.act || v.age > 220 || v.gl - v.at < 64) continue;
-                const double r = v.dc / (v.gl - v.at);
-                sum += r; n++; lo = std::min(lo, r);
+                if (!v.act || v.age > 220) continue;
+                sg += v.gl; sd += v.dc; sr2 += std::fabs(v.b - v.a); n++;
             }
         }
-        mean = n ? sum / n : 0;
+        gl = n ? sg / n / 44100 : 0; dc = n ? sd / n / 44100 : 0; rd = n ? sr2 / n / 44100 : 0;
     };
-    double m0, l0, m5, l5, m1, l1, me, le, mo, lo;
-    share(0, true, m0, l0); share(50, true, m5, l5); share(100, true, m1, l1);
-    share(0, false, mo, lo); share(100, false, me, le);
-    std::printf("    fade-out / rest of hit: 0 %%: mean %.2f, 50 %%: mean %.2f (lowest %.2f), 100 %%: mean %.2f (lowest %.2f)\n", m0, m5, l5, m1, l1);
-    fails += expect(m0 < 0.4, "at 0 hits keep their own short fade-out");
-    fails += expect(l5 > 0.49, "50 %: every hit fades over at least half of what follows its fade-in");
-    fails += expect(l1 > 0.99, "100 %: every hit fades from right after its attack to its end");
-    fails += expect(std::fabs(me - mo) < 1e-9, "a file with Env off stays as it is");
+    double g0, d0, r0, g5, d5, r5, g1, d1, r1, ge, de, re, go, dO, ro;
+    measure(0, true, g0, d0, r0); measure(50, true, g5, d5, r5); measure(100, true, g1, d1, r1);
+    measure(0, false, go, dO, ro); measure(100, false, ge, de, re);
+    std::printf("    hit length / fade-out / audio read (s): 0 %%: %.3f / %.3f / %.3f, 50 %%: %.3f / %.3f / %.3f, 100 %%: %.3f / %.3f / %.3f\n",
+                g0, d0, r0, g5, d5, r5, g1, d1, r1);
+    fails += expect(std::fabs(g5 - g0 - 0.375) < 0.03 && d5 > 0.37, "50 %: hits play ~0.375 s longer and fade over it");
+    fails += expect(std::fabs(g1 - g0 - 1.5) < 0.05 && d1 > 1.49, "100 %: hits play ~1.5 s longer, all of it fading");
+    fails += expect(r1 > r0 + 0.5, "the tail reads on past the slice (real audio, not silence)");
+    fails += expect(std::fabs(ge - go) < 1e-9 && std::fabs(de - dO) < 1e-9, "a file with Env off stays as it is");
     Rig b;
     b.msg("grelease", {70});
     b.msg("clearall", {1}); b.msg("clearall", {1});

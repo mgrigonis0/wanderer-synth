@@ -742,15 +742,19 @@ private:
         double rgw = hit == 3 ? F.rgap[std::max(0, hk - 1)] : spc;
         if (hit == 3 || dorep) ngl = std::min(ngl, std::max(128.0, rgw / std::max(1e-9, wnps)));   // a burst stays clean
         if (hvLoop > 0) ngl = std::min(ngl, std::max(128.0, 1 / std::max(1e-9, wnps)));            // Loop: at most one bar
+        // global Release (11-20a): a forced tail. Every hit plays on past its end by relAdd (up to 1.5 s at 100 %,
+        // squared: fine near 0) and fades out over it, whatever Length and the file's own settings are. Added after
+        // the burst / Loop caps so it is always heard. (11-18a faded over a share of the hit: on short hits that
+        // stayed short, so nothing was heard.)
+        const double relAdd = gRelNow > 0 ? 1.5 * sr * gRelNow * gRelNow : 0;
+        ngl += relAdd;
         double nat = std::max(0.003 * sr, hvAtt * sr / 1000);
         // (Quant only decides where hits start; it doesn't touch the fade-in.)
         // global Attack: right adds natAdd (above); left takes the file's own fade-in toward the quickest
         nat += natAdd;
         if (gAttNow < 0) nat = std::max(0.003 * sr, nat * (1 + gAttNow));
         double ndc = std::max(0.004 * sr, hvDec * sr / 1000);
-        // global Release: the fade-out takes at least this share of what follows the fade-in (100 %: the hit starts
-        // fading right after its attack and reaches silence exactly at its end); 0 = the file's own Dec
-        if (gRelNow > 0) ndc = std::max(ndc, gRelNow * std::max(0.0, ngl - nat));
+        ndc += relAdd;   // the tail is all fade (from where the hit would have started its own fade-out)
         if (nat + ndc > ngl) { double k2 = ngl / (nat + ndc); nat = std::max(0.002 * sr, nat * k2); ndc = std::max(0.003 * sr, ndc * k2); }
         const double th = (hvPan + 1) * M_PI * 0.25;
         double nla = 0, nlb = 0;
@@ -777,9 +781,9 @@ private:
             for (int k = 0; k < NVOICE; k++) if (F.v[k].kill && F.v[k].duck < qd) { qd = F.v[k].duck; nv = k; }
             if (nv < 0) nv = oldest >= 0 ? oldest : 0;
         }
-        // a hit made longer by Attack needs more audio: it reads on past its slice (reversed: starts further in), up to
+        // a hit made longer by Attack or Release needs more audio: it reads on past its slice (reversed: starts further in), up to
         // the file's end. A looping hit has its audio already (the loop part is set from the slice above).
-        if (natAdd > 0 && nlb <= nla) rb0 = std::max(rb0, std::min((double)st->frames - 1, ra0 + ngl * spdur * bsrr));
+        if ((natAdd > 0 || relAdd > 0) && nlb <= nla) rb0 = std::max(rb0, std::min((double)st->frames - 1, ra0 + ngl * spdur * bsrr));
         Voice& v = F.v[nv];
         v = Voice();
         v.act = true;

@@ -102,7 +102,7 @@ INFO = {
     "mixvol": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
     "mixstereo": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
     "mixmute": "Mute this file (the Mix view's M). A Live parameter: automatable.",
-    "grelease": "Every hit's fade-out, as a share of the hit: at 0 each file keeps its own Dec (a short fade at the end); turning it up makes hits fade over more of their length; at 100 % a hit starts fading right after its attack and reaches silence exactly where it ends (Length decides where that is). For the next hits. A file with Env switched off stays as it is. Not part of memory slots.",
+    "grelease": "A forced tail on every hit: hits play on past their end and fade out over the added time, up to 1.5 s at 100 % (about 0.4 s at 50 %), whatever Length and the file's own settings are. 0 = as before. For the next hits. A file plays at most 5 hits at once, so in dense patterns the oldest tail is cut. A file with Env switched off stays as it is. Not part of memory slots.",
     "gattack": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits get longer and swell up (+50: about 250 ms, +100: about 1 s), playing on past their slice into the audio that follows; bursts stay short. Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
     "gfilter": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
     "ptab": "Folds the file settings (Clock, Slice, Play ...) away: everything to the right slides left and the device gets shorter. Click again to open.",
@@ -258,9 +258,8 @@ RBW, RDW = 38, 34             # Random panel: button and depth dial widths (just
 MC = 36                       # Groove / Shape dial cell (labels such as Density, Mutate need about 31 px)
 MH = 3 * MC + 2 * CG          # Shape: 114
 BARG = 4                      # room for the thin bar that marks Steps / Fine
-MG = 188                      # Groove: 4 dial columns (the last, Steps / Fine, after the bar); the strip row holds
-                              # Free / Lock, Bars and Quant to, which need this width for "1/16" and "1/32"
-GP = (MG - BARG - MC) / 3     # Groove's dial column pitch (49.3)
+GP = MC + CG                  # Groove's dial column pitch: as tight as Shape (11-20a; 11-18a's 49 px left wide gaps)
+MG = 3 * GP + BARG + MC       # Groove: 4 dial columns, the last (Steps / Fine) after the bar: 160
 OC = 34                       # Out and Memory cell (the Random dials are 34 and show their names fine)
 OIP = 4                       # their panel padding
 PT = 14                       # the Page fold tab (stays visible when the Page panel is folded away)
@@ -479,33 +478,40 @@ box("panel", (1100, 900, 2, 40), ins=1, outs=0, pres=(PX["master"] + IP + MG + 3
     bgcolor=rgba((0.18, 0.184, 0.204)), border=0, rounded=0, ignoreclick=1)
 DH = 50
 mx_ = lambda i, off: cellx("master", i, off, MC)
-# Groove (approved mockup ui-release-mockup.html): Length/Density, Attack/Release, Filter/Quant, then Steps/Fine
-# marked by a thin blue bar and a lighter ring; the strip row: Free / Lock, Bars, Quant to (under Quant).
+# Groove (approved mockup ui-groove-tight-mockup.html): sound on the left (Length / Filter, Attack / Release), timing
+# on the right (Density / Quant, then Steps / Fine marked by a thin blue bar and a lighter ring); the strip row: Free /
+# Lock, Bars, and Quant to as a menu (four buttons this narrow cut "1/16" to "1/1").
 # (Background-layer panels did not show in Live, so the mark is a foreground line in the gap, like the divider.)
 # Shape: Macro, Chaos, Mutate on top.
 def gx(i):
     return round(PX["master"] + IP + G0 + i * GP + (BARG if i == 3 else 0))
-GX = gx(3) - 5                           # the bar, in the gap before Steps / Fine
+GX = gx(3) - 4                           # the bar, in the gap before Steps / Fine
 box("panel", (1100, 910, 2, 40), ins=1, outs=0, pres=(GX, ROWA + 2, 2, ROWB + DH - ROWA - 4),
     bgcolor=rgba(C["groove"], 0.55), border=0, rounded=1, ignoreclick=1)
 LIGHT = (0.663, 0.804, 0.969)
 dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (gx(0), ROWA, MC, DH), at=(120, 0))
-dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (gx(0), ROWB, MC, DH), at=(60, 0))
+dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, C["groove"], (gx(0), ROWB, MC, DH), at=(420, 60))
 dial("gattack", "Attack", "Attack", -100, 100, 0, 5, C["groove"], (gx(1), ROWA, MC, DH), at=(480, 60))
 dial("grelease", "Release", "Release", 0, 100, 0, 5, C["groove"], (gx(1), ROWB, MC, DH), at=(660, 60))
-dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, C["groove"], (gx(2), ROWA, MC, DH), at=(420, 60))
+dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (gx(2), ROWA, MC, DH), at=(60, 0))
 dial("quant", "Quant", "Quant", 0, 100, 100, 5, C["groove"], (gx(2), ROWB, MC, DH), at=(0, 0))
 dial("gsteps", "Steps", "Steps", -32, 32, 0, 0, LIGHT, (gx(3), ROWA, MC, DH), at=(540, 60))
 dial("gfine", "Fine", "Fine", -50, 50, 0, 5, LIGHT, (gx(3), ROWB, MC, DH), at=(600, 60))
 dial("macro", "Macro", "Macro", 0, 175, 100, 5, C["shape"], (mx_(0, S0), ROWA, MC, DH), at=(180, 0))
 dial("chaos", "Chaos", "Chaos", 0, 100, 50, 5, C["shape"], (mx_(1, S0), ROWA, MC, DH), at=(240, 0))
 dial("mutate", "Mutate", "Mutate", 0, 100, 0, 5, C["shape"], (mx_(2, S0), ROWA, MC, DH), at=(300, 0))
-# the strip row: Free / Lock, Bars (label + 4 buttons), then Quant to under Quant, to Groove's right edge
+# the strip row: Free / Lock, Bars (label + 4 buttons), then Quant to (a menu) to Groove's right edge
 G_X0 = PX["master"] + IP + G0
-tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, C["amber"], (G_X0, STRIP_Y, 48, SH), 1, at=(80, 0))
-label("Bars", G_X0 + 50, STRIP_Y + 2, 20, size=8)
-tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, C["amber"], (G_X0 + 72, STRIP_Y, 48, SH), 1, at=(160, 0))
-tab("qhit", "Quant To", "Quant to", ["1/4", "1/8", "1/16", "1/32"], 2, C["groove"], (G_X0 + 128, STRIP_Y, MG - 128, SH), 1, at=(0, 0))
+tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, C["amber"], (G_X0, STRIP_Y, 40, SH), 1, at=(80, 0))
+label("Bars", G_X0 + 45, STRIP_Y + 2, 16, size=8)
+tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, C["amber"], (G_X0 + 64, STRIP_Y, 46, SH), 1, at=(160, 0))
+qto = box("live.menu", (1300, 600, 60, 15), ins=1, outs=3, outtypes=["", "", "float"],
+          pres=(G_X0 + 116, STRIP_Y, MG - 116, SH), varname="Quant To", parameter_enable=1, **info("qhit", "Quant To"),
+          fontsize=8.0, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["groove"]),
+          saved_attribute_attributes=valueof("Quant To", "Quant to", 2, 0, 3, 2, 9, enum=["1/4", "1/8", "1/16", "1/32"]))
+ctl["qhit"] = qto
+bang_at_init.append(qto)
+to_engine("qhit", qto, 1300, 640)
 # Shape, rows 2-4: Pitch under Macro; Scale and Allow share the right block (75 px)
 RX, RW = mx_(1, S0), 2 * MC + CG
 dial("gpitch", "Pitch", "Pitch", -24, 24, 0, 7, C["shape"], (mx_(0, S0), ROWB, MC, 56), at=(360, 0))
