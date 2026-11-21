@@ -2343,7 +2343,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-11-20a"
+					"text": "patch 2026-11-21a"
 				}
 			},
 			{
@@ -15731,7 +15731,7 @@
 					"texton": "All",
 					"mode": 0,
 					"varname": "Random all",
-					"annotation": "New random settings for every file, every tab but Detect (and fresh loops for locked files). The dial: how far they move. Undo steps back.",
+					"annotation": "New random settings for every file, every tab but Detect (locked loops: re-drawn as much as the dial says). The dial: how far they move. Undo steps back.",
 					"annotation_name": "Random all",
 					"fontsize": 8.5,
 					"activebgoncolor": [
@@ -15841,7 +15841,7 @@
 					],
 					"varname": "Random Depth",
 					"parameter_enable": 1,
-					"annotation": "How far Random All moves the settings: 100 % = a completely new roll, lower = a nudge.",
+					"annotation": "How far Random All moves the settings: 100 % = a completely new roll, lower = a nudge. On a locked loop it is the share of the loop re-drawn: at 5 % a step or two change (always at least one you can hear), at 100 % a whole new loop.",
 					"annotation_name": "Random Depth",
 					"fontsize": 8.5,
 					"activedialcolor": [
@@ -16131,7 +16131,7 @@
 					"texton": "Rhythm",
 					"mode": 0,
 					"varname": "Random Rhythm",
-					"annotation": "New random rhythm for every file: Clock and Repeat (and fresh loops for locked files). The sound stays. Undo steps back.",
+					"annotation": "New random rhythm for every file: Clock and Repeat; on locked files the loop is re-drawn as much as the dial says. The sound stays. Undo steps back.",
 					"annotation_name": "Random Rhythm",
 					"fontsize": 8.5,
 					"activebgoncolor": [
@@ -16241,7 +16241,7 @@
 					],
 					"varname": "Rhythm Depth",
 					"parameter_enable": 1,
-					"annotation": "How far Random Rhythm moves the settings: 100 % = a completely new roll, lower = a nudge.",
+					"annotation": "How far Random Rhythm moves the settings: 100 % = a completely new roll, lower = a nudge. On a locked loop it is the share of the loop re-drawn: at 5 % a step or two change (always at least one you can hear), the rest stays exactly; at 100 % a whole new loop.",
 					"annotation_name": "Rhythm Depth",
 					"fontsize": 8.5,
 					"activedialcolor": [

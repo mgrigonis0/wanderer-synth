@@ -1047,8 +1047,7 @@ public:
         if (F.state != F_READY) return;
         pushUndo();
         randomize(sel, -1, depth[1]);
-        freshPattern(sel);
-        cmd(C_NUDGE, sel, 0);
+        rerollPattern(sel, depth[1]);
         sendPage();
         dirty();
     }
@@ -1058,7 +1057,7 @@ public:
         if (offTabs(files[sel].ps) & (1u << t)) return;   // the section is switched off: nothing to roll
         if (files[sel].state == F_READY) pushUndo();
         randomize(sel, t, depth[2 + t]);
-        if (!std::strcmp(TABS[t], "clock") || !std::strcmp(TABS[t], "repeat")) { freshPattern(sel); cmd(C_NUDGE, sel, 0); }   // a locked loop is re-drawn
+        if (!std::strcmp(TABS[t], "clock") || !std::strcmp(TABS[t], "repeat")) rerollPattern(sel, depth[2 + t]);   // a locked loop is re-drawn (partly, below 100 %)
         sendPage();
         dirty();
     }
@@ -1081,11 +1080,62 @@ public:
         for (int f = 0; f < NF; f++) {
             if (files[f].state != F_READY || !rsel[f]) continue;   // a slot switched off in the Random slot panel stays as it is
             randomizeTabs(f, mask, amt);
-            if (timing) { freshPattern(f); cmd(C_NUDGE, f, 0); }
+            if (timing) rerollPattern(f, amt);
         }
         sendPage();
         dirty();
     }
+
+    // A Rhythm / All / clock-or-repeat dice on a locked file (11-21a): at depth < 100 % the loop is only partly
+    // re-drawn. A complete new loop is generated from the (just nudged) settings, both are laid on the 1/32 grid, and
+    // of the steps where they would sound different (a hit appears or goes, another slice, another onset) exactly
+    // depth x that count are taken from the new loop (at least one, so every click is heard); every other step keeps
+    // its hits exactly. The loop is swapped in place (it seeks to where it is), so the kept hits stay in time. At 100 %
+    // (and for a loop that is empty) the whole new loop is used, starting on the next 1/16, as before.
+    void rerollPattern(int f, double amt) {
+        FileModel& F = files[f];
+        if (!F.lock || F.state != F_READY) return;
+        if (amt >= 0.999 || F.pat.cnt == 0) { freshPattern(f); cmd(C_NUDGE, f, 0); return; }
+        const double ST = 1.0 / 32;
+        std::unique_ptr<Pattern> B(new Pattern);
+        const Pattern& A = F.pat;
+        int ns = 0;
+        std::vector<std::vector<int>> sa, sb;
+        std::vector<int> cand;
+        for (int attempt = 0; attempt < 4 && cand.empty(); attempt++) {   // the new loop may happen to equal the old
+            *B = generatePattern(f);
+            ns = std::max(1, (int)std::lround(B->len / ST));
+            sa.assign((size_t)ns, {}); sb.assign((size_t)ns, {});
+            auto stepOf = [&](const Hit& h) { return (int)std::floor(h.ph / ST + 1e-6); };
+            for (int i = 0; i < A.cnt; i++) { const int st = stepOf(A.hits[i]); if (st >= 0 && st < ns) sa[(size_t)st].push_back(i); }
+            for (int i = 0; i < B->cnt; i++) { const int st = stepOf(B->hits[i]); if (st >= 0 && st < ns) sb[(size_t)st].push_back(i); }
+            cand.clear();
+            for (int st = 0; st < ns; st++) {
+                const auto &x = sa[(size_t)st], &y = sb[(size_t)st];
+                bool d = x.size() != y.size();
+                for (size_t k = 0; !d && k < x.size(); k++)
+                    d = A.hits[x[k]].slice != B->hits[y[k]].slice || std::fabs(A.hits[x[k]].ph - B->hits[y[k]].ph) > 1e-6;
+                if (d) cand.push_back(st);
+            }
+        }
+        if (cand.empty()) return;
+        const int take = std::min((int)cand.size(), std::max(1, (int)std::lround(amt * cand.size())));
+        for (int i = 0; i < take; i++) {   // pick `take` of them at random
+            const int j = i + (int)std::floor(rng.u() * (cand.size() - i));
+            std::swap(cand[(size_t)i], cand[(size_t)std::min(j, (int)cand.size() - 1)]);
+        }
+        std::vector<char> fromB((size_t)ns, 0);
+        for (int i = 0; i < take; i++) fromB[(size_t)cand[(size_t)i]] = 1;
+        std::unique_ptr<Pattern> R(new Pattern);
+        R->len = B->len;
+        for (int st = 0; st < ns; st++)
+            for (int i : fromB[(size_t)st] ? sb[(size_t)st] : sa[(size_t)st])
+                if (R->cnt < PAT_MAX) R->hits[R->cnt++] = fromB[(size_t)st] ? B->hits[i] : A.hits[i];
+        F.pat = *R;
+        lastReroll = take;
+        sendPattern(f, 0);
+    }
+    int lastReroll = 0;   // steps swapped by the last partial re-draw (tests)
 
     void freshPattern(int f) {
         if (!files[f].lock || files[f].state != F_READY) return;

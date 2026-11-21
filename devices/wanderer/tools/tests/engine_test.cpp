@@ -1386,6 +1386,75 @@ static void testMixParams() {
     fails += expect(std::fabs(denormOf(VOL, b.m->files[0].ps.b[VOL])) < 0.01, "ignored while the set is loading");
 }
 
+static void testReroll() {
+    std::printf("Rhythm Random on a locked loop: only part of it is re-drawn\n");
+    Rig a;
+    a.tempo(120);
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    a.msg("select", {0});
+    a.msg("locklen", {2});   // 4 bars: plenty of steps
+    a.play(true);
+    a.run(1);
+    a.msg("flock", {1});
+    a.run(0.5);
+    auto steps = [](const Pattern& p) {   // step -> "slice@onset" list, 1/32 grid
+        std::map<int, std::string> m;
+        for (int i = 0; i < p.cnt; i++) {
+            const int st = (int)std::floor(p.hits[i].ph * 32 + 1e-6);
+            m[st] += std::to_string(p.hits[i].slice) + "@" + std::to_string(p.hits[i].ph) + " ";
+        }
+        return m;
+    };
+    auto changed = [&](const Pattern& x, const Pattern& y) {
+        auto mx = steps(x), my = steps(y);
+        int c = 0;
+        for (int st = 0; st < 32 * 16; st++) if (mx[st] != my[st]) c++;
+        return c;
+    };
+    bool lowOk = true, keepOk = true;
+    int minC = 99, maxC = 0;
+    for (int k = 0; k < 12; k++) {   // 5 %: one or two steps change per click, the rest stays exactly
+        const Pattern before = a.m->files[0].pat;
+        a.msg("rdrhythm", {5}); a.msg("grrhythm", {1});
+        const Pattern& after = a.m->files[0].pat;
+        const int c = changed(before, after);
+        minC = std::min(minC, c); maxC = std::max(maxC, c);
+        lowOk = lowOk && c >= 1 && c == a.m->lastReroll;
+        // every hit outside the changed steps is the very same hit (slice, onset, sound offsets, repeat, seed)
+        auto mb = steps(before), ma = steps(after);
+        for (int i = 0; i < after.cnt; i++) {
+            const Hit& h = after.hits[i];
+            const int st = (int)std::floor(h.ph * 32 + 1e-6);
+            if (mb[st] != ma[st]) continue;
+            bool found = false;
+            for (int j = 0; j < before.cnt && !found; j++) {
+                const Hit& o = before.hits[j];
+                found = o.ph == h.ph && o.slice == h.slice && o.rep == h.rep && o.seed == h.seed && !std::memcmp(o.off, h.off, sizeof o.off);
+            }
+            keepOk = keepOk && found;
+        }
+    }
+    std::printf("    5 %%: %d to %d steps changed per click\n", minC, maxC);
+    fails += expect(lowOk && minC >= 1 && maxC <= 3, "5 %: every click changes at least one audible step, only a few");
+    fails += expect(keepOk, "the other steps keep their exact hits");
+    // 50 %: about half of the differing steps; 100 %: a whole new loop
+    const Pattern b50 = a.m->files[0].pat;
+    a.msg("rdrhythm", {50}); a.msg("grrhythm", {1});
+    const int c50 = changed(b50, a.m->files[0].pat);
+    const Pattern b100 = a.m->files[0].pat;
+    a.msg("rdrhythm", {100}); a.msg("grrhythm", {1});
+    const int c100 = changed(b100, a.m->files[0].pat);
+    std::printf("    50 %%: %d steps changed, 100 %%: %d\n", c50, c100);
+    fails += expect(c50 > maxC && c100 > c50, "more depth, more of the loop re-drawn; 100 % = a new loop");
+    // Undo takes a click back
+    const Pattern u0 = a.m->files[0].pat;
+    a.msg("rdrhythm", {10}); a.msg("grrhythm", {1});
+    a.msg("undo");
+    a.run(0.2);
+    fails += expect(changed(u0, a.m->files[0].pat) == 0, "Undo restores the loop");
+    a.run(4);   // plays on cleanly
+}
+
 static void testSlotGlobals() {
     std::printf("Slots leave Groove / Shape alone\n");
     Rig a;
@@ -1653,6 +1722,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "key") testKey();
     if (only.empty() || only == "slotglobals") testSlotGlobals();
     if (only.empty() || only == "mixparams") testMixParams();
+    if (only.empty() || only == "reroll") testReroll();
     if (only.empty() || only == "offset") testOffset();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();

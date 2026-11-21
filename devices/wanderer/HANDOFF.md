@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-11-20_
+_Last updated: 2026-11-21_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
@@ -12,9 +12,16 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-20a** (Max window: `wanderer~ 2026-11-20a (engine) ready`, `wanderer: patch 2026-11-20a`). Offline
+- Build **2026-11-21a** (Max window: `wanderer~ 2026-11-21a (engine) ready`, `wanderer: patch 2026-11-21a`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1346 px wide (Groove 160).
   103 Live parameters.
+- 11-21a: **partial re-roll of locked loops** (`Model::rerollPattern`): Rhythm / All / the clock-or-repeat dice on a
+  locked file below 100 % no longer throw the loop away. A whole new loop is generated from the nudged settings; both
+  are laid on the 1/32 grid (the clock's finest value; Repeat's 1/64 stays inside its hit); of the steps where they
+  differ audibly (hit count, slice, onset) exactly round(depth x count) are taken from the new loop, at least one
+  (the user: a count, not chances, so 1-5 % always changes something); every other step keeps its hits exactly. The
+  loop is swapped in place (`sendPattern(f, 0)`: seeks to where it is), no nudge. 100 % or an empty loop = the whole
+  new loop + nudge, as before. Test `reroll` (4 bars: 5 % -> 2-3 steps a click; 50 % ~ 40; 100 % ~ 65; Undo).
 - 11-20a: Groove tightened (`design/ui-groove-tight-mockup.html`; the user asked whether it was built, taken as the
   OK): column pitch MC + CG like Shape; Length/Filter, Attack/Release | Density/Quant, bar, Steps/Fine; strip:
   Free|Lock 40, "Bars", 1|2|4|8, **Quant to as a live.menu** (same parameter "Quant To"; 15 px buttons showed "1/1").
@@ -82,7 +89,7 @@ and the Drumgen bus.
   file list + Drop + Clear all, SLICING column), **Groove** with global **Steps / Fine**, grouped waveform strip,
   Random depth bars (`design/ui-groove-mockup.html`; design canvas "Wanderer UI redesign concept" on claude.ai).
 - **The user reports everything up to 2026-10-28a working in Live**, and 11-06a's Attack knob and tab look.
-  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e, 11-19a, 11-20a (11-17c seen; 11-18b: a Mix click shows the lane; Release too weak, Quant to labels cut; 11-18c: drawing a lane greyed it) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
+  Not yet tested in Live: 11-07a/b, 11-12a, 11-17a/b/d/e, 11-19a, 11-20a, 11-21a (11-17c seen; 11-18b: a Mix click shows the lane; Release too weak, Quant to labels cut; 11-18c: drawing a lane greyed it) (11-16b's Slot menu works; 11-16c's layout seen). Very long sessions.
 
 ## Structure
 - `source/engine/` (header-only C++17, no Max deps): `params.h` (`PDEF`, `TABS`), `types.h` (slice table, loops,
@@ -97,7 +104,7 @@ and the Drumgen bus.
   `tools/build_device.py` (never hand-edit; reads `version.h`; layout constants at "layout (1x)", panel order `ORDER`,
   Clear-all list `GSET`).
 - `tools/tests/` (`harness.h`, `engine_test.cpp`): `g++ -std=c++17 -O2 -o engine_test engine_test.cpp -lpthread`;
-  `pitch_eval.cpp`: the note detector on generated material (CI) and optionally a file + labels. `./engine_test <group>` (e.g. `clicks`, `offset`, `key`, `slotglobals`, `grelease`, `mixparams`, `slotauto`, `gattack`, `lenfloor`,
+  `pitch_eval.cpp`: the note detector on generated material (CI) and optionally a file + labels. `./engine_test <group>` (e.g. `clicks`, `offset`, `key`, `slotglobals`, `grelease`, `mixparams`, `reroll`, `slotauto`, `gattack`, `lenfloor`,
   `backlog`, `gfilter`, `bus`), none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds;
   `--slice` on real .wav files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
 - `design/`: approved mockups, newest `ui-groove-tight-mockup.html` (Groove tightened), `ui-release-mockup.html` (Groove with Release), `ui-notebar-mockup.html` (Key note bars), `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
@@ -177,7 +184,8 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   (the user's rule; it used to cap attacks at 15 ms).
 - Random: Start and Gate share one "how much is heard" budget (rarely both short); Length is rolled on its own,
   evenly 15–100 % (`PDEF[LENGTH].rlo`), about 3 in 10 under 40 %. Loop on in ~1 roll of 5. Detect never rolled.
-  Groups: Rhythm = clock + repeat, Sound = slice, play, pitch, env, filter, grain; All/Rhythm re-draw locked loops.
+  Groups: Rhythm = clock + repeat, Sound = slice, play, pitch, env, filter, grain; All/Rhythm re-draw locked loops
+  as much as their depth (11-21a: per 1/32 step, a counted share of the audible differences, at least one).
 - Loops: the end crossfades into what precedes the loop start; a loop at the file's very start (reversed: very end)
   has nothing there, so it wraps first and fades the start in from where the end would have continued (`v.wrapped`).
 - A hit reads at least 10 ms of the file (or the rest of its slice): shorter was a blip between the 2 ms edge fades.
@@ -224,7 +232,8 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-20a (drag in a fresh copy; Release at 50 / 100 % on short hits: audible tails; the tight Groove and the
+Live test 11-21a (drag in a fresh copy; Rhythm at 5 % on a locked loop: each click changes a hit or two, the rest
+stays; Release at 50 / 100 % on short hits: audible tails; the tight Groove and the
 Quant to menu; draw a Mix fader's automation, stopped and playing: the lane stays active; Max window: `wanderer: Mix controls 81 / 81` on entering Mix): Release (0 = as before; 100 % = every hit decays to its end); Groove
 layout; Mix: drag faders / Stereo / M (they move the drawn ones), click a fader -> its automation lane, automate
 "3 Vol" and recall a Slot (the automation keeps running), Wave view clicks on slices still work. Then from 11-17e: the upright bass loop with a key set should be mostly white now; tidied Groove (blue bar left of Steps / Fine, Free/Lock + Bars on the
