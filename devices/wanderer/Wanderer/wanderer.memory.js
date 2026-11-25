@@ -11,12 +11,12 @@ mgraphics.relative_coords = 0;
 mgraphics.autofill = 0;
 
 var FONT = "Menlo";
-// theme "Carbon" (Rshaper THEME.md): greys carry the layout; the accent (Wanderer violet) only marks what is set or
+// theme "Carbon v2" (Rshaper THEME.md): greys carry the layout; the accent (Wanderer violet) only marks what is set or
 // moves. The same values in every wanderer.*.js view and in tools/build_device.py.
 var ACCENT = [0.584, 0.518, 0.824];
-var BG = [0.122, 0.122, 0.122], INK = [0.098, 0.098, 0.098], TRACK = [0.302, 0.302, 0.302], DIVIDER = [0.184, 0.184, 0.184];
-var TEXT = [0.925, 0.925, 0.925], LABEL = [0.722, 0.722, 0.722], DIM = [0.369, 0.369, 0.369], SECOND = [0.812, 0.812, 0.812];
-var CELLC = [0.165, 0.165, 0.165];      // a filled cell (loaded file, stored slot)
+var BG = [0.122, 0.122, 0.125], INK = [0.098, 0.094, 0.102], TRACK = [0.294, 0.298, 0.306], DIVIDER = [0.18, 0.18, 0.188];
+var TEXT = [0.937, 0.933, 0.937], LABEL = [0.718, 0.718, 0.722], DIM = [0.369, 0.373, 0.376], SECOND = [0.804, 0.804, 0.812];
+var CELLC = [0.165, 0.165, 0.173];      // a filled cell (loaded file, stored slot)
 var HEAD = 0;   // the title "MEMORY" is drawn by the patch now (it covered the Slot menu when drawn here)
 var used = [0, 0, 0, 0, 0, 0, 0, 0], cur = 0;
 

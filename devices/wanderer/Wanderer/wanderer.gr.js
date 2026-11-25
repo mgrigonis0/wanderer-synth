@@ -11,7 +11,7 @@ var gr = 0, shown = -1;
 
 function paint() {
     var s = mgraphics.size, w = s[0], h = s[1];
-    mgraphics.set_source_rgba(0.078, 0.078, 0.078, 1);          // Carbon: a display well ...
+    mgraphics.set_source_rgba(0.063, 0.059, 0.067, 1);          // Carbon: a display well ...
     mgraphics.rectangle_rounded(0, 0, w, h, 1, 1); mgraphics.fill();
     var f = Math.min(1, gr / 12);
     if (f > 0.005) {

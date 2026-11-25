@@ -79,7 +79,7 @@ def rgba(c, a=1.0):
 
 
 # --------------------------------------------------------------------------------------------- colours
-# Theme "Carbon" (mgrigonis0/Rshaper THEME.md, shared by every device): greys carry the layout, one accent per device
+# Theme "Carbon v2" (mgrigonis0/Rshaper THEME.md; v2 2026-11-26: neutrals "a quarter as cool", near-black wells, shared by every device): greys carry the layout, one accent per device
 # (Wanderer: violet) marks only what is set or moves: dial arcs, On buttons, the bar before each title. Never labels,
 # values, title text, panels or outlines. The same values are at the top of every wanderer.*.js view.
 def _hex(h):
@@ -87,15 +87,15 @@ def _hex(h):
 
 
 ACCENT = _hex("#9584d2")      # Wanderer's accent (11-25b: dimmed from the theme's #a48eec, the user found it too strong)
-BG = _hex("#191919")          # device background (Live's own device colour shows; no full-size panel, see below)
-PANEL = _hex("#1f1f1f")       # section panels
-WELL = _hex("#141414")        # displays, menu fields
-TRACK = _hex("#4d4d4d")       # dial tracks, off-button outlines
-DIVIDER = _hex("#2f2f2f")     # separators
-TXT = _hex("#ececec")         # values, titles, pointers
-LABEL = _hex("#b8b8b8")       # control labels, off-button text
-DIM = _hex("#5e5e5e")         # hints only
-SECOND = _hex("#cfcfcf")      # neutral drawing
+BG = _hex("#19181a")          # device background (Live's own device colour shows; no full-size panel, see below)
+PANEL = _hex("#1f1f20")       # section panels
+WELL = _hex("#100f11")        # displays, menu fields
+TRACK = _hex("#4b4c4e")       # dial tracks, off-button outlines
+DIVIDER = _hex("#2e2e30")     # separators
+TXT = _hex("#efeeef")         # values, titles, pointers
+LABEL = _hex("#b7b7b8")       # control labels, off-button text
+DIM = _hex("#5e5f60")         # hints only
+SECOND = _hex("#cdcdcf")      # neutral drawing
 ALERT = _hex("#e8806e")       # warnings only
 SANS_B, SANS_M, MONO = "Ableton Sans Bold", "Ableton Sans Medium", "Menlo"
 RND = 1                       # corner radius everywhere

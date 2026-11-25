@@ -44,7 +44,7 @@ const pr = new Array(34).fill(0); pr[9] = 25; pr[10] = 12; pr[0] = 20;
 const pm = new Array(34).fill(0); pm[9] = 1; pm[10] = 2; pm[0] = 1;
 
 const DEMO = {
-    deviceBg: "#191919",
+    deviceBg: "#19181a",
     meter: 0.62,
     params: { "Lock Mode": 1, Quant: 75, Length: 20, Attack: -30, Release: 40, Density: 15, Steps: 0, Fine: 12,
         Macro: 100, Chaos: 50, Mutate: 10, Pitch: 0, Key: 3, Scale: 2, Slide: 2, "Random Depth": 60, "Sound Depth": 100,

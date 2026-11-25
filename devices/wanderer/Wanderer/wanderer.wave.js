@@ -17,14 +17,17 @@ mgraphics.init();
 mgraphics.relative_coords = 0;
 mgraphics.autofill = 0;
 
-// theme "Carbon" (Rshaper THEME.md): greys carry the layout; the accent (Wanderer violet) only marks what is set or
+// theme "Carbon v2" (Rshaper THEME.md): greys carry the layout; the accent (Wanderer violet) only marks what is set or
 // moves (the waveform, faders, On buttons, a slice as it plays). The same values in every wanderer.*.js view.
 var FONT = "Ableton Sans Medium", FONTB = "Ableton Sans Bold", MONO = "Menlo";
 var ACCENT = [0.584, 0.518, 0.824];
-var BG = [0.122, 0.122, 0.122], WBG = [0.078, 0.078, 0.078], GRID = [0.114, 0.114, 0.114];
-var INK = [0.098, 0.098, 0.098], TRACK = [0.302, 0.302, 0.302], DIVIDER = [0.184, 0.184, 0.184];
-var TEXT = [0.925, 0.925, 0.925], LABEL = [0.722, 0.722, 0.722], DIM = [0.369, 0.369, 0.369], SECOND = [0.812, 0.812, 0.812];
-var CELLC = [0.165, 0.165, 0.165];      // a loaded file's number cell
+var BG = [0.122, 0.122, 0.125], WBG = [0.063, 0.059, 0.067], GRID = [0.11, 0.11, 0.114];
+var INK = [0.098, 0.094, 0.102], TRACK = [0.294, 0.298, 0.306], DIVIDER = [0.18, 0.18, 0.188];
+var TEXT = [0.937, 0.933, 0.937], LABEL = [0.718, 0.718, 0.722], DIM = [0.369, 0.373, 0.376], SECOND = [0.804, 0.804, 0.812];
+var CELLC = [0.165, 0.165, 0.173];      // a loaded file's number cell
+// Carbon v2 displays: a filled shape is a vertical gradient in the tint (accent 45 % into label), 55 % -> 8 %,
+// with a 0.9 px edge line in the tint at 90 %. No large light-grey fills.
+var TINT = [0.45 * ACCENT[0] + 0.55 * LABEL[0], 0.45 * ACCENT[1] + 0.55 * LABEL[1], 0.45 * ACCENT[2] + 0.55 * LABEL[2]];
 var HEAD = 14;
 var STATES = ["empty", "", "file not found: click its slot to find it", "loading", "slicing"];
 
@@ -92,6 +95,12 @@ function changedAll(c) { if (!synced) { for (var i = 0; i < 16; i++) c[i] = true
 function loadbang() { showOverlays(view === 1); }
 
 function col(c, a) { mgraphics.set_source_rgba(c[0], c[1], c[2], a === undefined ? 1 : a); }
+// the tint as a vertical gradient from y0 to y1; stops = [[offset, opacity], ...] (opacity scaled by k)
+function tintGrad(y0, y1, stops, k) {
+    var g = mgraphics.pattern_create_linear(0, y0, 0, y1);
+    for (var i = 0; i < stops.length; i++) g.add_color_stop_rgba(stops[i][0], TINT[0], TINT[1], TINT[2], stops[i][1] * (k === undefined ? 1 : k));
+    mgraphics.set_source(g);
+}
 function text(s, x, y, size, c, a, align, w, font) {
     mgraphics.select_font_face(font || FONT);
     mgraphics.set_font_size(size);
@@ -163,8 +172,9 @@ function paint() {
     for (var i = 1; i < np; i++) mgraphics.line_to(a.x + i / (np - 1) * a.w, mid - Math.max(peaks[i * 2], 0.004) * half);
     for (i = np - 1; i >= 0; i--) mgraphics.line_to(a.x + i / (np - 1) * a.w, mid - Math.min(peaks[i * 2 + 1], -0.004) * half);
     mgraphics.close_path();
-    col(ACCENT, 0.3); mgraphics.fill_preserve();
-    col(ACCENT, 0.95); mgraphics.set_line_width(0.6); mgraphics.stroke();
+    // a waveform is mirrored, so is its gradient: 55 % at the peaks (top and bottom) fading to 8 % at the middle
+    tintGrad(a.y + 3, a.y + a.h - 3, [[0, 0.55], [0.5, 0.08], [1, 0.55]]); mgraphics.fill_preserve();
+    col(TINT, 0.9); mgraphics.set_line_width(0.9); mgraphics.stroke();
     // slices: off = darkened, hovered / just played = lit, weights at the bottom in Weighted order
     for (i = 0; i < ns; i++) {
         var x0 = sx(a, starts[i]), x1 = i + 1 < ns ? sx(a, starts[i + 1]) : a.x + a.w;
@@ -172,7 +182,7 @@ function paint() {
         if (i === hover) { col(TEXT, 0.07); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
         if (i === flash && flashT > 0) { col(ACCENT, 0.3 * flashT); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
         if (i > 0) { col(SECOND, 0.35); mgraphics.rectangle(x0, a.y, 0.6, a.h); mgraphics.fill(); }
-        if (weighted) { var wh = Math.max(1.5, wts[i] * 22); col(SECOND, 0.75); mgraphics.rectangle(x0 + 1.5, a.y + a.h - wh - 1.5, Math.max(1, x1 - x0 - 3), wh); mgraphics.fill(); }
+        if (weighted) { var wh = Math.max(1.5, wts[i] * 22); col(TINT, 0.75); mgraphics.rectangle(x0 + 1.5, a.y + a.h - wh - 1.5, Math.max(1, x1 - x0 - 3), wh); mgraphics.fill(); }
         if (keyOn && i < notes.length) noteLabel(notes[i], en[i], x0, x1, a);
     }
 }
@@ -218,7 +228,8 @@ function paintMix(a) {
         col(TRACK); mgraphics.rectangle(x, m.fy + m.fh * (1 - volN(0)), m.sw, 0.6); mgraphics.fill();
         if (fst[f] !== 0) {
             var lv = m.fy + m.fh * (1 - volN(vol[f]));
-            col(ACCENT, on ? 0.7 : 0.25); mgraphics.rectangle_rounded(x + 1.5, lv, m.sw - 3, m.fy + m.fh - lv, 1, 1); mgraphics.fill();
+            tintGrad(lv, m.fy + m.fh, [[0, 0.55], [1, 0.08]], on ? 1 : 0.4);
+            mgraphics.rectangle(x + 1.5, lv, m.sw - 3, m.fy + m.fh - lv); mgraphics.fill();
             col(on ? TEXT : LABEL, on ? 1 : 0.5); mgraphics.rectangle(x + 1, lv - 0.75, m.sw - 2, 1.5); mgraphics.fill();
             if (on && act[f] > 0.02) {
                 var mh = (m.fy + m.fh - lv) * act[f];

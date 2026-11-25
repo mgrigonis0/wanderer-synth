@@ -135,6 +135,11 @@
             fill: function () { ctx.fill(); path = null; ctx.beginPath(); },
             fill_preserve: function () { ctx.fill(); },
             stroke: function () { ctx.lineCap = lineCap; ctx.stroke(); path = null; ctx.beginPath(); },
+            pattern_create_linear: function (x0, y0, x1, y1) {
+                var g = ctx.createLinearGradient(x0, y0, x1, y1);
+                return { g: g, add_color_stop_rgba: function (o, R, G, B, A) { g.addColorStop(o, "rgba(" + Math.round(R * 255) + "," + Math.round(G * 255) + "," + Math.round(B * 255) + "," + A + ")"); } };
+            },
+            set_source: function (p) { ctx.fillStyle = ctx.strokeStyle = p.g; },
             set_line_width: function (w) { ctx.lineWidth = w; },
             set_line_cap: function (c) { lineCap = c; },
             select_font_face: function (n) { fontSpec.name = n; },
