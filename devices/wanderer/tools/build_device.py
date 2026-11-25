@@ -86,7 +86,7 @@ def _hex(h):
     return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
 
-ACCENT = _hex("#a48eec")      # Wanderer's accent
+ACCENT = _hex("#9584d2")      # Wanderer's accent (11-25b: dimmed from the theme's #a48eec, the user found it too strong)
 BG = _hex("#191919")          # device background (Live's own device colour shows; no full-size panel, see below)
 PANEL = _hex("#1f1f1f")       # section panels
 WELL = _hex("#141414")        # displays, menu fields

@@ -12,13 +12,13 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-25a** (Max window: `wanderer~ 2026-11-25a (engine) ready`, `wanderer: patch 2026-11-25a`). Offline
+- Build **2026-11-25a** (Max window: `wanderer~ 2026-11-25b (engine) ready`, `wanderer: patch 2026-11-25b`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1346 px wide (Groove 160).
   103 Live parameters.
 - 11-25a: **theme "Carbon"** (mgrigonis0/Rshaper `THEME.md`, shared by all the user's devices; the user asked to
   retheme). Look only: engine and parameters unchanged (103, same names), layout unchanged except the knob labels.
   Greys carry the layout (panel `#1f1f1f`, well `#141414`, track `#4d4d4d`, text `#ececec`, label `#b8b8b8`); one
-  accent, Wanderer violet `#a48eec`, for dial arcs, On buttons, the bar before each title, the waveform, faders, a
+  accent, Wanderer violet (11-25b: `#9584d2`, 5.1:1 on the panel; the theme's `#a48eec` was too strong for the user), for dial arcs, On buttons, the bar before each title, the waveform, faders, a
   playing slice. The section colours (teal / blue / orange / violet / salmon) and the 9 page-tab colours are gone; Lock
   (was amber) and Solo (was blue) are accent like every On button; missing files and unsure notes use alert `#e8806e`.
   Titles: a 2 x 10 accent bar + bold 7.5 text, no rule under them. Knobs: the label is now a live.comment above a
@@ -247,7 +247,7 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-25a, the Carbon look, against `design/ui-carbon-preview.png`: in Live check (1) Ableton Sans Bold /
+Live test 11-25a/b, the Carbon look, against `design/ui-carbon-preview.png`: in Live check (1) Ableton Sans Bold /
 Medium and Menlo are found by name (live.comment, live.dial, jsui); (2) live.dial's `activefgdialcolor` really is the
 ring's unlit part (grey ring, violet value arc); (3) off buttons / tabs show a grey outline on the panel, On ones
 filled violet (the `active*` colours); (4) knob labels sit above their dials, nothing clipped; (5) the 6.5-6.8 px

@@ -14,7 +14,7 @@ mgraphics.autofill = 0;
 // theme "Carbon" (Rshaper THEME.md): greys carry the layout; the accent (Wanderer violet) only marks what is set or
 // moves. The same values in every wanderer.*.js view and in tools/build_device.py.
 var FONT = "Ableton Sans Medium", FONTB = "Ableton Sans Bold", MONO = "Menlo";
-var ACCENT = [0.643, 0.557, 0.925];
+var ACCENT = [0.584, 0.518, 0.824];
 var BG = [0.122, 0.122, 0.122];          // the panel (#1f1f1f)
 var INK = [0.098, 0.098, 0.098];         // text on the accent (#191919)
 var WELL = [0.078, 0.078, 0.078];
