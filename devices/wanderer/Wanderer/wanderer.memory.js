@@ -1,5 +1,5 @@
 // wanderer.memory.js — the 8 memory slots (jsui, Max 8 / ES5). Click: recall that slot (and make it the one
-// Store and Clear act on). Filled = stored, dashed = empty, outlined = selected.
+// Store and Clear act on). Filled = stored, outlined = empty, outlined in white = selected.
 // in: "slots <8 used flags> <current>"     out: "slot <i>"
 // A click never touches the automatable "Slot" parameter: when it did (11-06a), Live sent the parameter's earlier
 // value back and the selection jumped to an older slot, so Store wrote into the wrong one.
@@ -10,9 +10,13 @@ mgraphics.init();
 mgraphics.relative_coords = 0;
 mgraphics.autofill = 0;
 
-var FONT = "Ableton Sans Medium";
-var BG = [0.11, 0.114, 0.125];
-var VIOLET = [0.663, 0.545, 0.91], PALE = [0.79, 0.71, 1.0];
+var FONT = "Menlo";
+// theme "Carbon" (Rshaper THEME.md): greys carry the layout; the accent (Wanderer violet) only marks what is set or
+// moves. The same values in every wanderer.*.js view and in tools/build_device.py.
+var ACCENT = [0.643, 0.557, 0.925];
+var BG = [0.122, 0.122, 0.122], INK = [0.098, 0.098, 0.098], TRACK = [0.302, 0.302, 0.302], DIVIDER = [0.184, 0.184, 0.184];
+var TEXT = [0.925, 0.925, 0.925], LABEL = [0.722, 0.722, 0.722], DIM = [0.369, 0.369, 0.369], SECOND = [0.812, 0.812, 0.812];
+var CELLC = [0.165, 0.165, 0.165];      // a filled cell (loaded file, stored slot)
 var HEAD = 0;   // the title "MEMORY" is drawn by the patch now (it covered the Slot menu when drawn here)
 var used = [0, 0, 0, 0, 0, 0, 0, 0], cur = 0;
 
@@ -29,18 +33,13 @@ function paint() {
     for (var i = 0; i < 8; i++) {
         var c = cell(i);
         mgraphics.set_line_width(1);
-        if (used[i]) {
-            col([0.176, 0.157, 0.251]); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 3, 3); mgraphics.fill();
-            col([0.365, 0.31, 0.549]); mgraphics.rectangle_rounded(c.x + 0.5, c.y + 0.5, c.w - 1, c.h - 1, 3, 3); mgraphics.stroke();
-        } else {
-            col([0.133, 0.137, 0.149]); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 3, 3); mgraphics.fill();
-            col([0.24, 0.243, 0.263]); mgraphics.rectangle_rounded(c.x + 0.5, c.y + 0.5, c.w - 1, c.h - 1, 3, 3); mgraphics.stroke();
-        }
-        if (i === cur) { col(PALE); mgraphics.set_line_width(1.5); mgraphics.rectangle_rounded(c.x + 0.75, c.y + 0.75, c.w - 1.5, c.h - 1.5, 3, 3); mgraphics.stroke(); }
-        mgraphics.set_font_size(9);
+        if (used[i]) { col(CELLC); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 1, 1); mgraphics.fill(); }
+        else { col(DIVIDER); mgraphics.rectangle_rounded(c.x + 0.5, c.y + 0.5, c.w - 1, c.h - 1, 1, 1); mgraphics.stroke(); }
+        if (i === cur) { col(TEXT); mgraphics.rectangle_rounded(c.x + 0.5, c.y + 0.5, c.w - 1, c.h - 1, 1, 1); mgraphics.stroke(); }
+        mgraphics.set_font_size(7.5);
         var t = "" + (i + 1), m = mgraphics.text_measure(t);
-        col(used[i] ? [0.89, 0.85, 1] : [0.42, 0.42, 0.44]);
-        mgraphics.move_to(c.x + (c.w - m[0]) / 2, c.y + c.h / 2 + 3.2); mgraphics.show_text(t);
+        col(used[i] ? TEXT : DIM);
+        mgraphics.move_to(c.x + (c.w - m[0]) / 2, c.y + c.h / 2 + 2.6); mgraphics.show_text(t);
     }
 }
 

@@ -17,19 +17,22 @@ mgraphics.init();
 mgraphics.relative_coords = 0;
 mgraphics.autofill = 0;
 
-var FONT = "Ableton Sans Medium";
-var BG = [0.11, 0.114, 0.125], WBG = [0.078, 0.082, 0.094];
-var TEAL = [0.31, 0.765, 0.753], LIGHT = [0.5, 0.88, 0.867], AMBER = [0.949, 0.722, 0.294], VIOLET = [0.663, 0.545, 0.91];
-var DIM = [0.66, 0.66, 0.68];
+// theme "Carbon" (Rshaper THEME.md): greys carry the layout; the accent (Wanderer violet) only marks what is set or
+// moves (the waveform, faders, On buttons, a slice as it plays). The same values in every wanderer.*.js view.
+var FONT = "Ableton Sans Medium", FONTB = "Ableton Sans Bold", MONO = "Menlo";
+var ACCENT = [0.643, 0.557, 0.925];
+var BG = [0.122, 0.122, 0.122], WBG = [0.078, 0.078, 0.078], GRID = [0.114, 0.114, 0.114];
+var INK = [0.098, 0.098, 0.098], TRACK = [0.302, 0.302, 0.302], DIVIDER = [0.184, 0.184, 0.184];
+var TEXT = [0.925, 0.925, 0.925], LABEL = [0.722, 0.722, 0.722], DIM = [0.369, 0.369, 0.369], SECOND = [0.812, 0.812, 0.812];
+var CELLC = [0.165, 0.165, 0.165];      // a loaded file's number cell
 var HEAD = 14;
-var BLUE = [0.416, 0.659, 0.941], BTN = [0.165, 0.169, 0.184], INK = [0.08, 0.08, 0.08], TRACKC = [0.055, 0.055, 0.063];
 var STATES = ["empty", "", "file not found: click its slot to find it", "loading", "slicing"];
 
 var file = 0, state = 0, frames = 0, ns = 0, weighted = 0, name = "", statusText = "";
 var starts = [], en = [], wts = [], peaks = [];
 var notes = [], keyOn = 0;           // Key mode: per slice note * 4 + state (0 none, 1 unsure, 2 sure); Key menu set
 var NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-var RED = [0.91, 0.44, 0.41];
+var ALERT = [0.91, 0.502, 0.431];
 var flash = -1, flashT = 0, hover = -1;
 var drag = null;
 // Mix
@@ -89,8 +92,8 @@ function changedAll(c) { if (!synced) { for (var i = 0; i < 16; i++) c[i] = true
 function loadbang() { showOverlays(view === 1); }
 
 function col(c, a) { mgraphics.set_source_rgba(c[0], c[1], c[2], a === undefined ? 1 : a); }
-function text(s, x, y, size, c, a, align, w) {
-    mgraphics.select_font_face(FONT);
+function text(s, x, y, size, c, a, align, w, font) {
+    mgraphics.select_font_face(font || FONT);
     mgraphics.set_font_size(size);
     var m = mgraphics.text_measure(s);
     var tx = align === "r" ? x + w - m[0] : (align === "c" ? x + (w - m[0]) / 2 : x);
@@ -98,12 +101,12 @@ function text(s, x, y, size, c, a, align, w) {
     mgraphics.move_to(tx, y);
     mgraphics.show_text(s);
 }
-function measure(s, size) { mgraphics.select_font_face(FONT); mgraphics.set_font_size(size); return mgraphics.text_measure(s)[0]; }
+function measure(s, size, font) { mgraphics.select_font_face(font || FONT); mgraphics.set_font_size(size); return mgraphics.text_measure(s)[0]; }
 // s cut with "…" so it is at most maxw wide
-function fit(s, size, maxw) {
-    if (measure(s, size) <= maxw) return s;
+function fit(s, size, maxw, font) {
+    if (measure(s, size, font) <= maxw) return s;
     var lo = 0, hi = s.length;
-    while (lo < hi) { var mid = Math.floor((lo + hi + 1) / 2); if (measure(s.slice(0, mid) + "\u2026", size) <= maxw) lo = mid; else hi = mid - 1; }
+    while (lo < hi) { var mid = Math.floor((lo + hi + 1) / 2); if (measure(s.slice(0, mid) + "\u2026", size, font) <= maxw) lo = mid; else hi = mid - 1; }
     return s.slice(0, lo).replace(/\s+$/, "") + "\u2026";
 }
 function area() { var s = mgraphics.size; return { x: 0, y: HEAD + 2, w: s[0], h: s[1] - HEAD - 2 }; }
@@ -115,11 +118,13 @@ function drawTabs() {
     var t = tabs(), lab = ["Wave", "Mix"];
     for (var k = 0; k < 2; k++) {
         var x = t.x + k * (t.w + 2), on = view === k;
-        col(on ? TEAL : BTN); mgraphics.rectangle_rounded(x, t.y, t.w, t.h, 2.5, 2.5); mgraphics.fill();
-        if (!on) { col(TEAL, 0.7); mgraphics.set_line_width(0.8); mgraphics.rectangle_rounded(x + 0.4, t.y + 0.4, t.w - 0.8, t.h - 0.8, 2.5, 2.5); mgraphics.stroke(); }
-        text(lab[k], x, t.y + 8.3, 7.5, on ? INK : TEAL, 1, "c", t.w);
+        if (on) { col(ACCENT); mgraphics.rectangle_rounded(x, t.y, t.w, t.h, 1, 1); mgraphics.fill(); }
+        else { col(TRACK); mgraphics.set_line_width(1); mgraphics.rectangle_rounded(x + 0.5, t.y + 0.5, t.w - 1, t.h - 1, 1, 1); mgraphics.stroke(); }
+        text(lab[k], x, t.y + 8.2, 7, on ? INK : LABEL, 1, "c", t.w, on ? FONTB : FONT);
     }
 }
+// Carbon section title: an accent bar (2 x 10) before the text; no rule under it
+function titleBar() { col(ACCENT); mgraphics.rectangle(0, 0, 2, 10); mgraphics.fill(); }
 function dbText(v) { return (v > 0 ? "+" : "") + v.toFixed(1) + " dB"; }
 
 function paint() {
@@ -128,11 +133,11 @@ function paint() {
     drawTabs();
     var t = tabs();
     if (view === 1) {
-        text("MIX", 0, 10, 9.5, TEAL);
-        var right = fst[file] ? dbText(vol[file]) + "  \u00b7  " + Math.round(wid[file]) + " %" : "", rw = right ? measure(right, 8) + 8 : 0;
-        if (right) text(right, 0, 10, 8, DIM, 1, "r", t.x - 6);
-        text(fit((file + 1) + "  " + (fst[file] ? name : "empty slot"), 8, t.x - 6 - rw - 26), 26, 10, 8, DIM);
-        col(TEAL, 0.55); mgraphics.rectangle_rounded(0, HEAD - 3, s[0], 2, 1, 1); mgraphics.fill();
+        titleBar();
+        text("MIX", 6, 8.5, 7.5, TEXT, 1, 0, 0, FONTB);
+        var right = fst[file] ? dbText(vol[file]) + " \u00b7 " + Math.round(wid[file]) + " %" : "", rw = right ? measure(right, 7.5, MONO) + 8 : 0;
+        if (right) text(right, 0, 8.5, 7.5, TEXT, 1, "r", t.x - 6, MONO);
+        text(fit((file + 1) + "  " + (fst[file] ? name : "empty slot"), 7.5, t.x - 6 - rw - 30), 30, 8.5, 7.5, LABEL);
         paintMix(a);
         return;
     }
@@ -143,35 +148,36 @@ function paint() {
         var hn = noteName(notes[hover]);
         info += "  \u00b7  slice " + (hover + 1) + ": " + (hn || "no pitch");
     }
-    var room = t.x - 6, iw = Math.min(measure(info, 8), room * 0.6);   // the name keeps at least 40 %
-    text(fit(info, 8, iw + 0.5), 0, 10, 8, DIM, 1, "r", room);
-    text(fit((file + 1) + "  " + (name || "empty slot"), 9.5, room - iw - 8), 0, 10, 9.5, TEAL);
-    col(TEAL, 0.55); mgraphics.rectangle_rounded(0, HEAD - 3, s[0], 2, 1, 1); mgraphics.fill();
-    // waveform
-    col(WBG); mgraphics.rectangle_rounded(a.x, a.y, a.w, a.h, 3, 3); mgraphics.fill();
+    var room = t.x - 6, iw = Math.min(measure(info, 7), room * 0.6);   // the name keeps at least 40 %
+    text(fit(info, 7, iw + 0.5), 0, 8.5, 7, LABEL, 1, "r", room);
+    titleBar();
+    text(fit((file + 1) + "  " + (name || "empty slot"), 7.5, room - iw - 14, FONTB), 6, 8.5, 7.5, TEXT, 1, 0, 0, FONTB);
+    // waveform: a display well, grid lines at the quarters and the middle
+    col(WBG); mgraphics.rectangle_rounded(a.x, a.y, a.w, a.h, 1, 1); mgraphics.fill();
     var mid = a.y + a.h / 2;
-    col([0.17, 0.173, 0.19]); mgraphics.rectangle(a.x, mid, a.w, 0.5); mgraphics.fill();
+    col(GRID); mgraphics.rectangle(a.x, mid, a.w, 0.6); mgraphics.fill();
+    for (var gq = 1; gq < 4; gq++) { mgraphics.rectangle(a.x + a.w * gq / 4, a.y, 0.6, a.h); mgraphics.fill(); }
     if (state !== 1 || peaks.length < 4) return;
     var np = peaks.length / 2, half = a.h / 2 - 3;
     mgraphics.move_to(a.x, mid - peaks[0] * half);
     for (var i = 1; i < np; i++) mgraphics.line_to(a.x + i / (np - 1) * a.w, mid - Math.max(peaks[i * 2], 0.004) * half);
     for (i = np - 1; i >= 0; i--) mgraphics.line_to(a.x + i / (np - 1) * a.w, mid - Math.min(peaks[i * 2 + 1], -0.004) * half);
     mgraphics.close_path();
-    col(TEAL, 0.38); mgraphics.fill_preserve();
-    col(LIGHT, 0.9); mgraphics.set_line_width(0.6); mgraphics.stroke();
+    col(ACCENT, 0.3); mgraphics.fill_preserve();
+    col(ACCENT, 0.95); mgraphics.set_line_width(0.6); mgraphics.stroke();
     // slices: off = darkened, hovered / just played = lit, weights at the bottom in Weighted order
     for (i = 0; i < ns; i++) {
         var x0 = sx(a, starts[i]), x1 = i + 1 < ns ? sx(a, starts[i + 1]) : a.x + a.w;
-        if (!en[i]) { col([0, 0, 0], 0.55); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
-        if (i === hover) { col(LIGHT, 0.1); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
-        if (i === flash && flashT > 0) { col(AMBER, 0.28 * flashT); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
-        if (i > 0) { col([1, 1, 1], 0.3); mgraphics.rectangle(x0, a.y, 0.6, a.h); mgraphics.fill(); }
-        if (weighted) { var wh = Math.max(1.5, wts[i] * 22); col(VIOLET, 0.85); mgraphics.rectangle(x0 + 1.5, a.y + a.h - wh - 1.5, Math.max(1, x1 - x0 - 3), wh); mgraphics.fill(); }
+        if (!en[i]) { col(WBG, 0.72); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
+        if (i === hover) { col(TEXT, 0.07); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
+        if (i === flash && flashT > 0) { col(ACCENT, 0.3 * flashT); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
+        if (i > 0) { col(SECOND, 0.35); mgraphics.rectangle(x0, a.y, 0.6, a.h); mgraphics.fill(); }
+        if (weighted) { var wh = Math.max(1.5, wts[i] * 22); col(SECOND, 0.75); mgraphics.rectangle(x0 + 1.5, a.y + a.h - wh - 1.5, Math.max(1, x1 - x0 - 3), wh); mgraphics.fill(); }
         if (keyOn && i < notes.length) noteLabel(notes[i], en[i], x0, x1, a);
     }
 }
 // Key mode: a 2 px bar along the top of every slice (drawn however narrow it is) and the note at its top left where it
-// fits. White = one clear note, red (label with "?") = unsure (chord, mix; the strongest note heard), nothing = no
+// fits. White = one clear note, alert red (label with "?") = unsure (chord, mix; the strongest note heard), nothing = no
 // pitch. Grey on a switched-off slice (grey means off everywhere). The header names the pointed slice's note.
 function noteName(v) {
     var st = ((v % 4) + 4) % 4;
@@ -182,7 +188,7 @@ function noteName(v) {
 function noteLabel(v, on, x0, x1, a) {
     var st = ((v % 4) + 4) % 4;
     if (st === 0) return;
-    var c = on ? (st === 2 ? [0.92, 0.92, 0.93] : RED) : DIM, al = on ? 1 : 0.6;
+    var c = on ? (st === 2 ? TEXT : ALERT) : DIM, al = on ? 1 : 0.8;
     col(c, al); mgraphics.rectangle(x0 + 0.8, a.y + 0.5, Math.max(1, x1 - x0 - 1.6), 2); mgraphics.fill();
     var nm = noteName(v);
     if (measure(nm, 7.5) > x1 - x0 - 3) return;
@@ -203,40 +209,41 @@ function paintMix(a) {
     for (var f = 0; f < 16; f++) {
         var x = a.x + f * (m.sw + m.gap), loaded = fst[f] === 1, on = audible(f);
         // number
-        col(loaded ? [0.122, 0.227, 0.227] : [0.133, 0.137, 0.149], loaded && !on ? 0.5 : 1);
-        mgraphics.rectangle_rounded(x, m.numY, m.sw, m.numH, 2, 2); mgraphics.fill();
-        if (f === file) { col(LIGHT); mgraphics.set_line_width(1.2); mgraphics.rectangle_rounded(x + 0.6, m.numY + 0.6, m.sw - 1.2, m.numH - 1.2, 2, 2); mgraphics.stroke(); }
-        text("" + (f + 1), x, m.numY + 7.6, 7, loaded ? (on ? [0.85, 0.96, 0.96] : [0.43, 0.55, 0.54]) : [0.42, 0.42, 0.44], 1, "c", m.sw);
+        if (loaded) { col(CELLC); mgraphics.rectangle_rounded(x, m.numY, m.sw, m.numH, 1, 1); mgraphics.fill(); }
+        else { col(DIVIDER); mgraphics.set_line_width(1); mgraphics.rectangle_rounded(x + 0.5, m.numY + 0.5, m.sw - 1, m.numH - 1, 1, 1); mgraphics.stroke(); }
+        if (f === file) { col(TEXT); mgraphics.set_line_width(1); mgraphics.rectangle_rounded(x + 0.5, m.numY + 0.5, m.sw - 1, m.numH - 1, 1, 1); mgraphics.stroke(); }
+        text("" + (f + 1), x, m.numY + 7.5, 6.8, loaded ? (on ? TEXT : LABEL) : DIM, loaded && !on ? 0.6 : 1, "c", m.sw, MONO);
         // fader: the file's Volume; a faint line at 0 dB; the light line inside shows what it plays
-        col(TRACKC); mgraphics.rectangle_rounded(x, m.fy, m.sw, m.fh, 2, 2); mgraphics.fill();
-        col([1, 1, 1], 0.18); mgraphics.rectangle(x, m.fy + m.fh * (1 - volN(0)), m.sw, 0.6); mgraphics.fill();
+        col(WBG); mgraphics.rectangle_rounded(x, m.fy, m.sw, m.fh, 1, 1); mgraphics.fill();
+        col(TRACK); mgraphics.rectangle(x, m.fy + m.fh * (1 - volN(0)), m.sw, 0.6); mgraphics.fill();
         if (fst[f] !== 0) {
             var lv = m.fy + m.fh * (1 - volN(vol[f]));
-            col(TEAL, on ? 0.7 : 0.28); mgraphics.rectangle_rounded(x + 1.5, lv, m.sw - 3, m.fy + m.fh - lv, 1.5, 1.5); mgraphics.fill();
-            col(on ? LIGHT : DIM); mgraphics.rectangle(x + 1, lv - 0.8, m.sw - 2, 1.6); mgraphics.fill();
+            col(ACCENT, on ? 0.7 : 0.25); mgraphics.rectangle_rounded(x + 1.5, lv, m.sw - 3, m.fy + m.fh - lv, 1, 1); mgraphics.fill();
+            col(on ? TEXT : LABEL, on ? 1 : 0.5); mgraphics.rectangle(x + 1, lv - 0.75, m.sw - 2, 1.5); mgraphics.fill();
             if (on && act[f] > 0.02) {
                 var mh = (m.fy + m.fh - lv) * act[f];
-                col([0.92, 1, 1], 0.85); mgraphics.rectangle(x + m.sw / 2 - 0.5, m.fy + m.fh - mh, 1, mh); mgraphics.fill();
+                col(TEXT, 0.85); mgraphics.rectangle(x + m.sw / 2 - 0.5, m.fy + m.fh - mh, 1, mh); mgraphics.fill();
             }
         }
         // Stereo: the bar's width is the file's stereo image (a line = mono, half = 100 %, full = 200 %);
         // faint ticks mark 100 %
-        col(TRACKC); mgraphics.rectangle_rounded(x, m.wY, m.sw, m.bh, 2, 2); mgraphics.fill();
-        col([1, 1, 1], 0.22);
+        col(WBG); mgraphics.rectangle_rounded(x, m.wY, m.sw, m.bh, 1, 1); mgraphics.fill();
+        col(TRACK);
         mgraphics.rectangle(x + m.sw / 4 + 0.4, m.wY + 2, 0.5, m.bh - 4); mgraphics.fill();
         mgraphics.rectangle(x + 3 * m.sw / 4 - 0.9, m.wY + 2, 0.5, m.bh - 4); mgraphics.fill();
         if (fst[f] !== 0) {
             var half = Math.max(0.6, (m.sw / 2 - 1.5) * wid[f] / 200), plain = Math.round(wid[f]) === 100;
-            col(plain ? TEAL : LIGHT, on ? (plain ? 0.6 : 0.95) : 0.3);
+            col(ACCENT, on ? (plain ? 0.6 : 0.95) : 0.25);
             mgraphics.rectangle_rounded(x + m.sw / 2 - half, m.wY + 2.5, half * 2, m.bh - 5, 1, 1); mgraphics.fill();
         }
         // M and S
-        var bs = [["M", m.mY, fmu[f], [0.85, 0.85, 0.85]], ["S", m.sY, fso[f], BLUE]];
+        // Carbon buttons: off = a track outline, label text; on = filled accent
+        var bs = [["M", m.mY, fmu[f]], ["S", m.sY, fso[f]]];
         for (var k = 0; k < 2; k++) {
             var b = bs[k];
-            col(b[2] ? b[3] : BTN); mgraphics.rectangle_rounded(x, b[1], m.sw, m.bh, 2, 2); mgraphics.fill();
-            if (!b[2]) { col(b[3], loaded ? 0.55 : 0.2); mgraphics.set_line_width(0.7); mgraphics.rectangle_rounded(x + 0.35, b[1] + 0.35, m.sw - 0.7, m.bh - 0.7, 2, 2); mgraphics.stroke(); }
-            text(b[0], x, b[1] + 8, 7, b[2] ? INK : b[3], b[2] ? 1 : (loaded ? 1 : 0.3), "c", m.sw);
+            if (b[2]) { col(ACCENT); mgraphics.rectangle_rounded(x, b[1], m.sw, m.bh, 1, 1); mgraphics.fill(); }
+            else { col(loaded ? TRACK : DIVIDER); mgraphics.set_line_width(1); mgraphics.rectangle_rounded(x + 0.5, b[1] + 0.5, m.sw - 1, m.bh - 1, 1, 1); mgraphics.stroke(); }
+            text(b[0], x, b[1] + 8, 7, b[2] ? INK : (loaded ? LABEL : DIM), 1, "c", m.sw, b[2] ? FONTB : FONT);
         }
     }
 }

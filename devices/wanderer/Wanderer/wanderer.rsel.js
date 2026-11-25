@@ -10,16 +10,20 @@ mgraphics.init();
 mgraphics.relative_coords = 0;
 mgraphics.autofill = 0;
 
-var FONT = "Ableton Sans Medium";
-var BG = [0.11, 0.114, 0.125];
-var BLUE = [0.416, 0.659, 0.941], INK = [0.078, 0.078, 0.078], BTN = [0.165, 0.169, 0.184];
+var FONT = "Ableton Sans Bold", MONO = "Menlo";
+// theme "Carbon" (Rshaper THEME.md): greys carry the layout; the accent (Wanderer violet) only marks what is set or
+// moves. The same values in every wanderer.*.js view and in tools/build_device.py.
+var ACCENT = [0.643, 0.557, 0.925];
+var BG = [0.122, 0.122, 0.122], INK = [0.098, 0.098, 0.098], TRACK = [0.302, 0.302, 0.302], DIVIDER = [0.184, 0.184, 0.184];
+var TEXT = [0.925, 0.925, 0.925], LABEL = [0.722, 0.722, 0.722], DIM = [0.369, 0.369, 0.369], SECOND = [0.812, 0.812, 0.812];
+var CELLC = [0.165, 0.165, 0.165];      // a filled cell (loaded file, stored slot)
 var HEAD = 14;
 var on = [], loaded = [], tinted = -1;
 for (var i = 0; i < 16; i++) { on[i] = 1; loaded[i] = 0; }
 
 function col(c, a) { mgraphics.set_source_rgba(c[0], c[1], c[2], a === undefined ? 1 : a); }
-function text(s, x, y, size, c, a, w) {
-    mgraphics.select_font_face(FONT);
+function text(s, x, y, size, c, a, w, font) {
+    mgraphics.select_font_face(font || FONT);
     mgraphics.set_font_size(size);
     var m = mgraphics.text_measure(s);
     col(c, a);
@@ -35,20 +39,19 @@ function cell(i) {
 function paint() {
     var s = mgraphics.size;
     col(BG); mgraphics.rectangle(0, 0, s[0], s[1]); mgraphics.fill();
-    text("SLOTS", 0, 10, 9.5, BLUE);
-    col(BLUE, 0.55); mgraphics.rectangle_rounded(0, HEAD - 3, s[0], 2, 1, 1); mgraphics.fill();
+    col(ACCENT); mgraphics.rectangle(0, -1, 2, 10); mgraphics.fill();     // Carbon title: accent bar, text, no rule
+    text("SLOTS", 6, 7.5, 7.5, TEXT);
     for (var i = 0; i < 16; i++) {
         var c = cell(i), has = loaded[i], fg;
-        mgraphics.set_line_width(1.2);
-        if (on[i]) {
-            col(BLUE, has ? 1 : 0.28); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 2.5, 2.5); mgraphics.fill();
-            fg = has ? INK : [0.43, 0.55, 0.69];
-        } else {
-            col(BTN); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 2.5, 2.5); mgraphics.fill();
-            col(BLUE, has ? 1 : 0.4); mgraphics.rectangle_rounded(c.x + 0.6, c.y + 0.6, c.w - 1.2, c.h - 1.2, 2.5, 2.5); mgraphics.stroke();
-            fg = has ? [0.6, 0.6, 0.63] : [0.33, 0.34, 0.36];
+        mgraphics.set_line_width(1);
+        if (on[i]) {   // Carbon On button: filled accent
+            col(ACCENT, has ? 1 : 0.3); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 1, 1); mgraphics.fill();
+            fg = has ? INK : LABEL;
+        } else {       // off: a track outline
+            col(has ? TRACK : DIVIDER); mgraphics.rectangle_rounded(c.x + 0.5, c.y + 0.5, c.w - 1, c.h - 1, 1, 1); mgraphics.stroke();
+            fg = has ? LABEL : DIM;
         }
-        text("" + (i + 1), c.x, c.y + c.h / 2 + 3, 8, fg, 1, c.w);
+        text("" + (i + 1), c.x, c.y + c.h / 2 + 2.7, 7.5, fg, 1, c.w, MONO);
     }
 }
 
@@ -57,9 +60,10 @@ function tint() {
     for (var i = 0; i < 16; i++) if (!on[i]) any = 1;
     if (any === tinted) return;
     tinted = any;
-    // the tab shows its "on" colours while folded: filled blue when Random is selective, plain otherwise
-    if (any) { outlet(1, "activebgoncolor", BLUE[0], BLUE[1], BLUE[2], 1); outlet(1, "activetextoncolor", INK[0], INK[1], INK[2], 1); }
-    else { outlet(1, "activebgoncolor", BTN[0], BTN[1], BTN[2], 1); outlet(1, "activetextoncolor", BLUE[0], BLUE[1], BLUE[2], 1); }
+    // the tab shows its "on" colours while folded: filled accent when Random is selective, plain otherwise
+    var bgc = any ? ACCENT : BG, tc = any ? INK : LABEL;
+    outlet(1, "activebgoncolor", bgc[0], bgc[1], bgc[2], 1); outlet(1, "bgoncolor", bgc[0], bgc[1], bgc[2], 1);
+    outlet(1, "activetextoncolor", tc[0], tc[1], tc[2], 1); outlet(1, "textoncolor", tc[0], tc[1], tc[2], 1);
 }
 
 function onclick(x, y) {

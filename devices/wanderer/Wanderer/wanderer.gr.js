@@ -11,12 +11,12 @@ var gr = 0, shown = -1;
 
 function paint() {
     var s = mgraphics.size, w = s[0], h = s[1];
-    mgraphics.set_source_rgba(0.055, 0.055, 0.063, 1);
-    mgraphics.rectangle_rounded(0, 0, w, h, 2, 2); mgraphics.fill();
+    mgraphics.set_source_rgba(0.078, 0.078, 0.078, 1);          // Carbon: a display well ...
+    mgraphics.rectangle_rounded(0, 0, w, h, 1, 1); mgraphics.fill();
     var f = Math.min(1, gr / 12);
     if (f > 0.005) {
-        mgraphics.set_source_rgba(0.937, 0.541, 0.47, 1);
-        mgraphics.rectangle_rounded(w - w * f, 0, w * f, h, 2, 2); mgraphics.fill();
+        mgraphics.set_source_rgba(0.643, 0.557, 0.925, 1);      // ... the reduction in the accent (it moves)
+        mgraphics.rectangle_rounded(w - w * f, 0, w * f, h, 1, 1); mgraphics.fill();
     }
 }
 

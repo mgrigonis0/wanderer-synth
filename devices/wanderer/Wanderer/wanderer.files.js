@@ -1,7 +1,7 @@
 // wanderer.files.js — the 16 file slots in the SOURCE panel (jsui, Max 8 / ES5): number + name, two columns.
-// Click: select (a missing file asks where it went). Teal = loaded, dashed = empty, red = missing, dim = loading /
-// slicing. Bar: blue = soloed, amber = locked, grey = muted. Silent files (muted, or not soloed while another is) are
-// dimmed. A slot glows briefly when it plays. The title "FILES" is drawn by the patch (header()).
+// Click: select (a missing file asks where it went). Filled = loaded, outlined = empty, alert red = missing, dim =
+// loading / slicing; the selected one is outlined in white. Left edge mark: accent = locked, white = soloed, grey = muted.
+// Silent files (muted, or not soloed while another is) are dimmed. A slot glows (accent) briefly when it plays. The title "FILES" is drawn by the patch (header()).
 // in:  "files <16 states>", "fnames <16 names>", "flocks <16>", "fmutes <16>", "fsolos <16>", "sel <f>", "hit <f> <slice>"
 // out: "select <f>"
 
@@ -11,11 +11,15 @@ mgraphics.init();
 mgraphics.relative_coords = 0;
 mgraphics.autofill = 0;
 
-var FONT = "Ableton Sans Medium";
-var BG = [0.11, 0.114, 0.125];
-var TEAL = [0.31, 0.765, 0.753], LIGHT = [0.5, 0.88, 0.867], AMBER = [0.949, 0.722, 0.294], RED = [0.937, 0.47, 0.42];
+var FONT = "Ableton Sans Medium", MONO = "Menlo";
+// theme "Carbon" (Rshaper THEME.md): greys carry the layout; the accent (Wanderer violet) only marks what is set or
+// moves. The same values in every wanderer.*.js view and in tools/build_device.py.
+var ACCENT = [0.643, 0.557, 0.925];
+var BG = [0.122, 0.122, 0.122], INK = [0.098, 0.098, 0.098], TRACK = [0.302, 0.302, 0.302], DIVIDER = [0.184, 0.184, 0.184];
+var TEXT = [0.925, 0.925, 0.925], LABEL = [0.722, 0.722, 0.722], DIM = [0.369, 0.369, 0.369], SECOND = [0.812, 0.812, 0.812];
+var CELLC = [0.165, 0.165, 0.165];      // a filled cell (loaded file, stored slot)
+var ALERT = [0.91, 0.502, 0.431];
 var HEAD = 0;   // title drawn by the patch
-var BLUE = [0.416, 0.659, 0.941];
 var st = [], lk = [], mu = [], so = [], glow = [], nm = [], sel = 0;
 for (var i = 0; i < 16; i++) { st[i] = 0; lk[i] = 0; mu[i] = 0; so[i] = 0; glow[i] = 0; nm[i] = ""; }
 function anySolo() { for (var i = 0; i < 16; i++) if (so[i]) return true; return false; }
@@ -23,8 +27,8 @@ var glowTask = new Task(glowTick, this);
 glowTask.interval = 50;
 
 function col(c, a) { mgraphics.set_source_rgba(c[0], c[1], c[2], a === undefined ? 1 : a); }
-function text(s, x, y, size, c, a, w) {
-    mgraphics.select_font_face(FONT);
+function text(s, x, y, size, c, a, w, font) {
+    mgraphics.select_font_face(font || FONT);
     mgraphics.set_font_size(size);
     var m = mgraphics.text_measure(s);
     col(c, a);
@@ -52,22 +56,21 @@ function paint() {
     for (var i = 0; i < 16; i++) {
         var c = cell(i), state = st[i], fg, silent = mu[i] || (solo && !so[i]);
         mgraphics.set_line_width(1);
-        if (state === 2) { col([0.165, 0.114, 0.118]); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 2.5, 2.5); mgraphics.fill(); col(RED, 0.8); mgraphics.rectangle_rounded(c.x + 0.5, c.y + 0.5, c.w - 1, c.h - 1, 2.5, 2.5); mgraphics.stroke(); fg = RED; }
+        if (state === 2) { col(ALERT); mgraphics.rectangle_rounded(c.x + 0.5, c.y + 0.5, c.w - 1, c.h - 1, 1, 1); mgraphics.stroke(); fg = ALERT; }
         else if (state === 1 || state >= 3) {
-            col([0.122, 0.227, 0.227], state === 1 && !silent ? 1 : 0.55); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 2.5, 2.5); mgraphics.fill();
-            if (glow[i] > 0) { col(LIGHT, 0.35 * glow[i]); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 2.5, 2.5); mgraphics.fill(); }
-            fg = silent ? [0.43, 0.55, 0.54] : [0.85, 0.96, 0.96];
+            col(CELLC, state === 1 && !silent ? 1 : 0.55); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 1, 1); mgraphics.fill();
+            if (glow[i] > 0) { col(ACCENT, 0.4 * glow[i]); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 1, 1); mgraphics.fill(); }
+            fg = silent ? LABEL : TEXT;
         } else {
-            col([0.133, 0.137, 0.149]); mgraphics.rectangle_rounded(c.x, c.y, c.w, c.h, 2.5, 2.5); mgraphics.fill();
-            col([0.24, 0.243, 0.263]); mgraphics.rectangle_rounded(c.x + 0.5, c.y + 0.5, c.w - 1, c.h - 1, 2.5, 2.5); mgraphics.stroke();
-            fg = [0.42, 0.42, 0.44];
+            col(DIVIDER); mgraphics.rectangle_rounded(c.x + 0.5, c.y + 0.5, c.w - 1, c.h - 1, 1, 1); mgraphics.stroke();
+            fg = DIM;
         }
-        if (i === sel) { col(LIGHT); mgraphics.set_line_width(1.5); mgraphics.rectangle_rounded(c.x + 0.75, c.y + 0.75, c.w - 1.5, c.h - 1.5, 2.5, 2.5); mgraphics.stroke(); }
-        var ty = c.y + c.h / 2 + 2.8, nx = c.x + 13;
-        text("" + (i + 1), c.x + 2, ty, 7, fg, 0.6, 9);
+        if (i === sel) { col(TEXT); mgraphics.set_line_width(1); mgraphics.rectangle_rounded(c.x + 0.5, c.y + 0.5, c.w - 1, c.h - 1, 1, 1); mgraphics.stroke(); }
+        var ty = c.y + c.h / 2 + 2.6, nx = c.x + 13;
+        text("" + (i + 1), c.x + 2, ty, 6.5, fg, state === 0 ? 1 : 0.6, 9, MONO);
         var label = state === 0 ? "" : nm[i];
-        if (label) text(fit(label, 7.5, c.w - (nx - c.x) - 3), nx, ty, 7.5, fg, state >= 3 ? 0.6 : 1);
-        if (so[i] || lk[i] || mu[i]) { col(so[i] ? BLUE : (lk[i] ? AMBER : [0.33, 0.34, 0.36])); mgraphics.rectangle_rounded(c.x + 3, c.y + c.h - 2.5, c.w - 6, 1.5, 1, 1); mgraphics.fill(); }
+        if (label) text(fit(label, 6.8, c.w - (nx - c.x) - 3), nx, ty, 6.8, fg, state >= 3 || silent ? 0.6 : 1);
+        if (so[i] || lk[i] || mu[i]) { col(so[i] ? TEXT : (lk[i] ? ACCENT : TRACK)); mgraphics.rectangle(c.x, c.y, 2, c.h); mgraphics.fill(); }
     }
 }
 

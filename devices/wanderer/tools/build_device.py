@@ -79,20 +79,30 @@ def rgba(c, a=1.0):
 
 
 # --------------------------------------------------------------------------------------------- colours
-C = {
-    "teal": (0.31, 0.765, 0.753), "groove": (0.416, 0.659, 0.941), "shape": (0.941, 0.627, 0.314),
-    "memory": (0.663, 0.545, 0.91), "detect": (0.77, 0.77, 0.78), "out": (0.937, 0.541, 0.47),
-    "amber": (0.949, 0.722, 0.294), "green": (0.612, 0.8, 0.353),
-}
-DEV_BG = (0.239, 0.243, 0.255)
-PANEL = (0.11, 0.114, 0.125)
-BTN = (0.165, 0.169, 0.184)
-INK = (0.08, 0.08, 0.08)
-TXT = (0.925, 0.925, 0.925)
+# Theme "Carbon" (mgrigonis0/Rshaper THEME.md, shared by every device): greys carry the layout, one accent per device
+# (Wanderer: violet) marks only what is set or moves: dial arcs, On buttons, the bar before each title. Never labels,
+# values, title text, panels or outlines. The same values are at the top of every wanderer.*.js view.
+def _hex(h):
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+
+
+ACCENT = _hex("#a48eec")      # Wanderer's accent
+BG = _hex("#191919")          # device background (Live's own device colour shows; no full-size panel, see below)
+PANEL = _hex("#1f1f1f")       # section panels
+WELL = _hex("#141414")        # displays, menu fields
+TRACK = _hex("#4d4d4d")       # dial tracks, off-button outlines
+DIVIDER = _hex("#2f2f2f")     # separators
+TXT = _hex("#ececec")         # values, titles, pointers
+LABEL = _hex("#b8b8b8")       # control labels, off-button text
+DIM = _hex("#5e5e5e")         # hints only
+SECOND = _hex("#cfcfcf")      # neutral drawing
+ALERT = _hex("#e8806e")       # warnings only
+SANS_B, SANS_M, MONO = "Ableton Sans Bold", "Ableton Sans Medium", "Menlo"
+RND = 1                       # corner radius everywhere
 
 # --------------------------------------------------------------------------------------------- Info View
 INFO = {
-    "files": "The 16 file slots with their names (1-8 left, 9-16 right). Click one to show and edit it. Teal = loaded, red = not found (click to find it), amber bar = locked, blue bar = soloed, grey bar = muted.",
+    "files": "The 16 file slots with their names (1-8 left, 9-16 right). Click one to show and edit it. Filled = loaded, outlined = empty, red = not found (click to find it). The mark on the left edge: violet = locked, white = soloed, grey = muted.",
     "drop": "Drop audio files here. A file goes into the selected slot if it is empty, otherwise into the next empty one.",
     "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader; under it the file's Stereo: drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide; then Mute (M) and Solo (S); click a number to select the file. Volume, Stereo and Mute are Live parameters (3 Vol ...): automatable, and clicking one shows its automation; to reset one, select it and press Delete.",
     "rtab": "Opens the Random slot panel: which file slots Random All, Sound and Rhythm may change. Filled while any slot is left out.",
@@ -279,26 +289,30 @@ DEVICE_W = x - 5 + 6
 # full-size panel covered everything in 15b/15c.
 for k in ORDER:
     box("panel", (970, 20, 40, 30), ins=1, outs=0, pres=(PX[k], PY, PANEL_W[k], PH), bgcolor=rgba(PANEL), border=0,
-        rounded=6, background=1, ignoreclick=1, mode=0)
+        rounded=RND, background=1, ignoreclick=1, mode=0)
 
 
 def cellx(panel, i, offset=0, cell=CELL, ip=IP):
     return PX[panel] + ip + offset + i * (cell + CG)
 
 
-def header(panel, title, color, offset=0, width=None, textw=None):
+def header(panel, title, offset=0, width=None, textw=None):
+    """Carbon section title: an accent bar (2 x 10) then the title in text colour, bold, upper case; no rule under it.
+    (A foreground panel for the bar: background-layer extras never showed in Live, 11-17a.)"""
     ip = PIP.get(panel, IP)
     w = width if width is not None else PANEL_W[panel] - 2 * ip
+    x0 = PX[panel] + ip + offset
+    box("panel", (1100, 40 + len(boxes), 2, 10), ins=1, outs=0, pres=(x0, Y0 - 1, 2, 10),
+        bgcolor=rgba(ACCENT), border=0, rounded=0, ignoreclick=1)
     box("live.comment", (1000, 40 + len(boxes), 80, 18), text=title, ins=1, outs=0,
-        pres=(PX[panel] + ip + offset - 3, Y0 - 3, (textw if textw else w) + 6, 14), textcolor=rgba(color), fontname="Ableton Sans Bold",
-        fontsize=9.5, fontface=1)
-    box("panel", (1100, 40 + len(boxes), 80, 2), ins=1, outs=0, pres=(PX[panel] + ip + offset, Y0 + 11, w, 2),
-        bgcolor=rgba(color, 0.55), border=0, rounded=1, ignoreclick=1)
+        pres=(x0 + 3, Y0 - 3, (textw if textw else w) - 3, 14), textcolor=rgba(TXT), fontname=SANS_B,
+        fontsize=7.5, fontface=1)
 
 
-def label(text, x, y, w, color=TXT, size=8.5):
-    box("live.comment", (1200, 40 + len(boxes), 60, 18), text=text, ins=1, outs=0, pres=(x - 2, y - 2, w + 4, 13),
-        textcolor=rgba(color), fontsize=size, textjustification=1)
+def label(text, x, y, w, color=LABEL, size=6.8):
+    """Carbon control label: upper case, medium, label colour, centred."""
+    box("live.comment", (1200, 40 + len(boxes), 60, 18), text=text.upper(), ins=1, outs=0, pres=(x - 2, y - 2, w + 4, 12),
+        textcolor=rgba(color), fontname=SANS_M, fontsize=size, textjustification=1)
 
 
 ctl = {}           # name -> object id
@@ -311,11 +325,21 @@ def to_engine(name, src, x, y):
     wire(pre, 0, eng, 0)
 
 
-def dial(name, longn, short, lo, hi, init, ustyle, color, pres, expo=1.0, units=None, at=(0, 0)):
-    d = box("live.dial", (700 + at[0], 600 + at[1], 44, 48), ins=1, outs=2, outtypes=["", "float"], pres=pres,
-            varname=longn, parameter_enable=1, **info(name, longn), fontsize=8.5,
-            activedialcolor=rgba(color), activeneedlecolor=rgba(color), dialcolor=rgba((0.055, 0.055, 0.063)),
-            textcolor=rgba(TXT), showname=1, shownumber=1,
+# live.dial (Max 8): "dialcolor" = the value arc, "fgdialcolor" = the rest of the ring; active* = used while the
+# object's active attribute is 1 (always here). Both sets get the same colours.
+DIALC = dict(activedialcolor=rgba(ACCENT), dialcolor=rgba(ACCENT), activefgdialcolor=rgba(TRACK), fgdialcolor=rgba(TRACK),
+             activeneedlecolor=rgba(TXT), needlecolor=rgba(TXT), textcolor=rgba(TXT), fontname=MONO, fontsize=7.5)
+LBLH = 9                      # a dial's label sits above it (Carbon: label quieter than the value)
+
+
+def dial(name, longn, short, lo, hi, init, ustyle, pres, expo=1.0, units=None, at=(0, 0), text=None):
+    """Carbon knob cell: the label (upper case, label colour) as a comment on top, under it the live.dial without its
+    own name, its value in mono, text colour. The parameter names stay (automation and sets carry over)."""
+    x, y, w, h = pres
+    label(text or short, x, y + 1, w)
+    d = box("live.dial", (700 + at[0], 600 + at[1], 44, 48), ins=1, outs=2, outtypes=["", "float"],
+            pres=(x, y + LBLH, w, h - LBLH), varname=longn, parameter_enable=1, **info(name, longn), **DIALC,
+            showname=0, shownumber=1,
             saved_attribute_attributes=valueof(longn, short, 0, lo, hi, init, ustyle, expo, units))
     ctl[name] = d
     bang_at_init.append(d)
@@ -323,13 +347,20 @@ def dial(name, longn, short, lo, hi, init, ustyle, color, pres, expo=1.0, units=
     return d
 
 
-def tab(name, longn, short, items, init, color, pres, lines_, param=True, at=(0, 0)):
+# Carbon buttons: off = a 1 px track outline, label-coloured text; on = filled accent, text in the background colour
+# live.text / live.tab draw from the active* colours (the active attribute is 1); the plain ones are for active 0.
+# The old device set mostly the plain ones, so Live's defaults showed through: now both sets are given.
+OFFON = dict(activebgcolor=rgba(PANEL), bgcolor=rgba(PANEL), activebgoncolor=rgba(ACCENT), bgoncolor=rgba(ACCENT),
+             activetextcolor=rgba(LABEL), textcolor=rgba(LABEL), activetextoncolor=rgba(BG), textoncolor=rgba(BG),
+             bordercolor=rgba(TRACK), focusbordercolor=rgba(TRACK), rounded=RND)
+
+
+def tab(name, longn, short, items, init, pres, lines_, param=True, at=(0, 0)):
     extra = {"parameter_enable": 1, "saved_attribute_attributes": valueof(longn, short, 2, 0, len(items) - 1, init, 9, enum=items)} \
         if param else {"parameter_enable": 0}
     t = box("live.tab", (1300 + at[0], 600 + at[1], 60, 30), ins=1, outs=3, outtypes=["", "", "float"], pres=pres,
             num_lines_patching=lines_, num_lines_presentation=lines_, varname=longn, **info(name, longn),
-            activebgoncolor=rgba(color), activetextoncolor=rgba(INK), bgcolor=rgba(BTN), bgoncolor=rgba(color),
-            textcolor=rgba((0.85, 0.85, 0.85)), fontsize=7.5, rounded=3, spacing_x=2, spacing_y=2, **extra)
+            **OFFON, fontname=SANS_M, fontsize=7.5, spacing_x=2, spacing_y=2, **extra)
     ctl[name] = t
     if param:
         bang_at_init.append(t)
@@ -337,15 +368,13 @@ def tab(name, longn, short, items, init, color, pres, lines_, param=True, at=(0,
     return t
 
 
-def button(name, text_, pres, color, toggle=False, param=True, init=0, longn=None, at=(0, 0), filled=False):
+def button(name, text_, pres, toggle=False, param=True, init=0, longn=None, at=(0, 0)):
     longn = longn or text_
     extra = {"parameter_enable": 1, "saved_attribute_attributes": valueof(longn, longn, 2, 0, 1, init, 9, enum=["off", "on"])} \
         if param else {"parameter_enable": 0}
     b = box("live.text", (1500 + at[0], 600 + at[1], 60, 17), ins=1, outs=2, outtypes=["", ""], pres=pres,
-            text=text_, texton=text_, mode=1 if toggle else 0, varname=longn, **info(name, longn), fontsize=8.5,
-            activebgoncolor=rgba(color), activetextoncolor=rgba(INK), bgcolor=rgba(BTN), bgoncolor=rgba(color),
-            activebgcolor=rgba(color, 0.25) if not filled else rgba(color, 0.35), textcolor=rgba(color if not toggle else (0.85, 0.85, 0.85)),
-            bordercolor=rgba(color, 0.9), rounded=3, **extra)
+            text=text_, texton=text_, mode=1 if toggle else 0, varname=longn, **info(name, longn),
+            fontname=SANS_M, fontsize=7.5, **OFFON, **extra)
     ctl[name] = b
     to_engine(name, b, 1500 + at[0], 630 + at[1])
     return b
@@ -359,16 +388,16 @@ DROP_Y = STRIP_Y - 3 - DROPH   # Drop sits above Clear all, which is on the stri
 LIST_Y = Y0 + 14
 FILES_H = DROP_Y - 3 - LIST_Y
 DX = fx + FLW + 7              # the slicing column
-header("files", "FILES", C["teal"], 0, FLW)
-header("files", "SLICING", C["detect"], FLW + 7, CELL)
-box("panel", (1100, 915, 2, 40), ins=1, outs=0, pres=(DX - 4, ROWA, 1, PH - 8 - 16), bgcolor=rgba((0.18, 0.184, 0.204)),
+header("files", "FILES", 0, FLW)
+header("files", "SLICING", FLW + 7, CELL)
+box("panel", (1100, 915, 2, 40), ins=1, outs=0, pres=(DX - 4, ROWA, 1, PH - 8 - 16), bgcolor=rgba(DIVIDER),
     border=0, rounded=0, ignoreclick=1, background=1, mode=0)  # behind the controls (a foreground panel covered Steps / Fine)
 files = box("jsui", (40, 500, FLW, 120), ins=1, outs=1, pres=(fx, LIST_Y, FLW, FILES_H), filename="wanderer.files.js",
             parameter_enable=0, border=0, **info("files", "Files"))
 # live.drop only takes drops as a parameter (type "file"); invisible = never stored, never re-sent at load
 drop = box("live.drop", (40, 650, 44, 30), ins=1, outs=2, pres=(fx, DROP_Y, FLW, DROPH), legend="Drop files here", varname="drop",
            parameter_enable=1, saved_attribute_attributes={"valueof": {"parameter_invisible": 2, "parameter_longname": "Drop",
-                                                                      "parameter_shortname": "Drop", "parameter_type": 4}}, **info("drop", "Drop"), fontsize=8.0, textcolor=rgba(C["teal"]), bordercolor=rgba(C["teal"], 0.8))
+                                                                      "parameter_shortname": "Drop", "parameter_type": 4}}, **info("drop", "Drop"), fontname=SANS_M, fontsize=7.5, textcolor=rgba(LABEL), bordercolor=rgba(TRACK))
 # the name Live hands over -> a full path (Max's File object finds Live's copies), then the engine
 pdrop = obj("prepend drop", (40, 690, 80, 22))
 jdrop = obj("js wanderer.drop.js", (40, 720, 120, 22))
@@ -424,38 +453,40 @@ for f in range(16):
 mixbutton("mxt", (wx + WAVE_W - 2 * 25 - 2, Y0, 25, 11), "mixclick wave", 2400, 620)   # = tabs() in the jsui
 # Free / Lock of the selected file: two buttons that show the file's state ("fstate" from the engine sets them)
 ffree = box("live.text", (1500, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + WX[0]), STRIP_Y, WC, SH),
-            text="Free", texton="Free", mode=1, parameter_enable=0, **info("flock", "Free / Lock"), fontsize=8.5,
-            activebgoncolor=rgba(C["teal"]), activetextoncolor=rgba(INK), bgcolor=rgba(BTN), bgoncolor=rgba(C["teal"]),
-            textcolor=rgba((0.85, 0.85, 0.85)), rounded=3)
+            text="Free", texton="Free", mode=1, parameter_enable=0, **info("flock", "Free / Lock"),
+            fontname=SANS_M, fontsize=7.5, **OFFON)
 flockb = box("live.text", (1570, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + WX[1]), STRIP_Y, WC, SH),
-             text="Lock", texton="Lock", mode=1, parameter_enable=0, **info("flock", "Free / Lock"), fontsize=8.5,
-             activebgoncolor=rgba(C["amber"]), activetextoncolor=rgba(INK), bgcolor=rgba(BTN), bgoncolor=rgba(C["amber"]),
-             textcolor=rgba((0.85, 0.85, 0.85)), rounded=3)
+             text="Lock", texton="Lock", mode=1, parameter_enable=0, **info("flock", "Free / Lock"),
+             fontname=SANS_M, fontsize=7.5, **OFFON)
 mfree = msg("flock 0", (1500, 590, 50, 22)); mlock = msg("flock 1", (1570, 590, 50, 22))
 tfree = obj("t b", (1500, 575, 24, 22), outtypes=["bang"]); tlock = obj("t b", (1570, 575, 24, 22), outtypes=["bang"])
 wire(ffree, 0, tfree, 0); wire(tfree, 0, mfree, 0); wire(mfree, 0, eng, 0)
 wire(flockb, 0, tlock, 0); wire(tlock, 0, mlock, 0); wire(mlock, 0, eng, 0)
 # Mute / Solo: a press sends "flip" (the value the switch sends is ignored); the engine's state comes back through
 # "fstate" -> "set". A switch that sent its own on/off could not unmute in Live (16b): its value fell out of step.
-button("fmuteflip", "Mute", ((wx + WX[2]), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), toggle=True, param=False, at=(0, 40))
-button("fsoloflip", "Solo", ((wx + WX[3]), STRIP_Y, WC, SH), C["groove"], toggle=True, param=False, at=(320, 40))
-button("finit", "Init", ((wx + WX[4]), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), param=False, at=(80, 40))
-button("fclear", "Clear", ((wx + WX[5]), STRIP_Y, WC, SH), (0.85, 0.85, 0.85), param=False, at=(160, 40))
-button("frand", "Random", ((wx + WX[6]), STRIP_Y, WC, SH), C["teal"], param=False, longn="Random file", at=(240, 40))
+button("fmuteflip", "Mute", ((wx + WX[2]), STRIP_Y, WC, SH), toggle=True, param=False, at=(0, 40))
+button("fsoloflip", "Solo", ((wx + WX[3]), STRIP_Y, WC, SH), toggle=True, param=False, at=(320, 40))
+button("finit", "Init", ((wx + WX[4]), STRIP_Y, WC, SH), param=False, at=(80, 40))
+button("fclear", "Clear", ((wx + WX[5]), STRIP_Y, WC, SH), param=False, at=(160, 40))
+button("frand", "Random", ((wx + WX[6]), STRIP_Y, WC, SH), param=False, longn="Random file", at=(240, 40))
 
 # ---- the per-file page ----
 pgx = PX["page"] + IP
 page = box("jsui", (400, 500, PAGE_W, 153), ins=1, outs=1, pres=(pgx, Y0, PAGE_W, PH - 8), filename="wanderer.page.js",
            parameter_enable=0, border=0, **info("page", "File settings"))
 
+MENU = dict(fontname=MONO, bgcolor=rgba(WELL), activebgcolor=rgba(WELL), textcolor=rgba(TXT), activetextcolor=rgba(TXT),
+            arrowcolor=rgba(LABEL), bordercolor=rgba(TRACK), focusbordercolor=rgba(TRACK))
+# a fold tab looks the same open or folded (its "<" / ">" says which); rsel.js fills the Random one while selective
+FOLD = dict(OFFON, activebgoncolor=rgba(PANEL), bgoncolor=rgba(PANEL), activetextoncolor=rgba(LABEL), textoncolor=rgba(LABEL))
+
 # ---- fold tab: hides the Page panel, slides everything to its right to the left, narrows the device ----
 # the tab stays put; wanderer.collapse.js finds the boxes by position (no renaming, so Live's parameter names stay).
 # The value is a hidden stored parameter, so the set reopens the way it was left.
 ptab = box("live.text", (1500, 700, PT, 40), ins=1, outs=2, outtypes=["", ""],
            pres=(PX["ptab"] + 1, PY + 2, PT - 2, PH - 4), text="<", texton=">", mode=1, varname="Page Folded",
-           parameter_enable=1, **info("ptab", "Fold file settings"), fontsize=11.0,
-           activebgoncolor=rgba(C["teal"], 0.35), activetextoncolor=rgba(C["teal"]), bgcolor=rgba(BTN), bgoncolor=rgba(BTN),
-           textcolor=rgba(C["teal"]), rounded=3,
+           parameter_enable=1, **info("ptab", "Fold file settings"), fontname=SANS_M, fontsize=10.0,
+           **FOLD,
            saved_attribute_attributes=valueof("Page Folded", "Fold", 2, 0, 1, 0, 9, enum=["open", "folded"], invisible=1))
 bang_at_init.append(ptab)
 PSHIFT = PANEL_W["page"] + 5
@@ -472,10 +503,10 @@ wire(pcol, 0, thisdev, 0)
 # ---- groove + shape ----
 G0 = 0
 S0 = MG + 7                   # Shape starts after Groove, a 7 px gap with the divider in the middle
-header("master", "GROOVE", C["groove"], G0, MG)
-header("master", "SHAPE", C["shape"], S0, MH)
+header("master", "GROOVE", G0, MG)
+header("master", "SHAPE", S0, MH)
 box("panel", (1100, 900, 2, 40), ins=1, outs=0, pres=(PX["master"] + IP + MG + 3, ROWA, 1, PH - 8 - 16),
-    bgcolor=rgba((0.18, 0.184, 0.204)), border=0, rounded=0, ignoreclick=1)
+    bgcolor=rgba(DIVIDER), border=0, rounded=0, ignoreclick=1)
 DH = 50
 mx_ = lambda i, off: cellx("master", i, off, MC)
 # Groove (approved mockup ui-groove-tight-mockup.html): sound on the left (Length / Filter, Attack / Release), timing
@@ -487,41 +518,40 @@ def gx(i):
     return round(PX["master"] + IP + G0 + i * GP + (BARG if i == 3 else 0))
 GX = gx(3) - 4                           # the bar, in the gap before Steps / Fine
 box("panel", (1100, 910, 2, 40), ins=1, outs=0, pres=(GX, ROWA + 2, 2, ROWB + DH - ROWA - 4),
-    bgcolor=rgba(C["groove"], 0.55), border=0, rounded=1, ignoreclick=1)
-LIGHT = (0.663, 0.804, 0.969)
-dial("glen", "Length", "Length", -100, 100, 0, 0, C["groove"], (gx(0), ROWA, MC, DH), at=(120, 0))
-dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, C["groove"], (gx(0), ROWB, MC, DH), at=(420, 60))
-dial("gattack", "Attack", "Attack", -100, 100, 0, 5, C["groove"], (gx(1), ROWA, MC, DH), at=(480, 60))
-dial("grelease", "Release", "Release", 0, 100, 0, 5, C["groove"], (gx(1), ROWB, MC, DH), at=(660, 60))
-dial("gdensity", "Density", "Density", -100, 100, 0, 0, C["groove"], (gx(2), ROWA, MC, DH), at=(60, 0))
-dial("quant", "Quant", "Quant", 0, 100, 100, 5, C["groove"], (gx(2), ROWB, MC, DH), at=(0, 0))
-dial("gsteps", "Steps", "Steps", -32, 32, 0, 0, LIGHT, (gx(3), ROWA, MC, DH), at=(540, 60))
-dial("gfine", "Fine", "Fine", -50, 50, 0, 5, LIGHT, (gx(3), ROWB, MC, DH), at=(600, 60))
-dial("macro", "Macro", "Macro", 0, 175, 100, 5, C["shape"], (mx_(0, S0), ROWA, MC, DH), at=(180, 0))
-dial("chaos", "Chaos", "Chaos", 0, 100, 50, 5, C["shape"], (mx_(1, S0), ROWA, MC, DH), at=(240, 0))
-dial("mutate", "Mutate", "Mutate", 0, 100, 0, 5, C["shape"], (mx_(2, S0), ROWA, MC, DH), at=(300, 0))
+    bgcolor=rgba(TRACK), border=0, rounded=0, ignoreclick=1)
+dial("glen", "Length", "Length", -100, 100, 0, 0, (gx(0), ROWA, MC, DH), at=(120, 0))
+dial("gfilter", "Filter", "Filter", -100, 100, 0, 5, (gx(0), ROWB, MC, DH), at=(420, 60))
+dial("gattack", "Attack", "Attack", -100, 100, 0, 5, (gx(1), ROWA, MC, DH), at=(480, 60))
+dial("grelease", "Release", "Release", 0, 100, 0, 5, (gx(1), ROWB, MC, DH), at=(660, 60))
+dial("gdensity", "Density", "Density", -100, 100, 0, 0, (gx(2), ROWA, MC, DH), at=(60, 0))
+dial("quant", "Quant", "Quant", 0, 100, 100, 5, (gx(2), ROWB, MC, DH), at=(0, 0))
+dial("gsteps", "Steps", "Steps", -32, 32, 0, 0, (gx(3), ROWA, MC, DH), at=(540, 60))
+dial("gfine", "Fine", "Fine", -50, 50, 0, 5, (gx(3), ROWB, MC, DH), at=(600, 60))
+dial("macro", "Macro", "Macro", 0, 175, 100, 5, (mx_(0, S0), ROWA, MC, DH), at=(180, 0))
+dial("chaos", "Chaos", "Chaos", 0, 100, 50, 5, (mx_(1, S0), ROWA, MC, DH), at=(240, 0))
+dial("mutate", "Mutate", "Mutate", 0, 100, 0, 5, (mx_(2, S0), ROWA, MC, DH), at=(300, 0))
 # the strip row: Free / Lock, Bars (label + 4 buttons), then Quant to (a menu) to Groove's right edge
 G_X0 = PX["master"] + IP + G0
-tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, C["amber"], (G_X0, STRIP_Y, 40, SH), 1, at=(80, 0))
-label("Bars", G_X0 + 45, STRIP_Y + 2, 16, size=8)
-tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, C["amber"], (G_X0 + 64, STRIP_Y, 46, SH), 1, at=(160, 0))
+tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, (G_X0, STRIP_Y, 40, SH), 1, at=(80, 0))
+label("Bars", G_X0 + 45, STRIP_Y + 3, 16)
+tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, (G_X0 + 64, STRIP_Y, 46, SH), 1, at=(160, 0))
 qto = box("live.menu", (1300, 600, 60, 15), ins=1, outs=3, outtypes=["", "", "float"],
           pres=(G_X0 + 116, STRIP_Y, MG - 116, SH), varname="Quant To", parameter_enable=1, **info("qhit", "Quant To"),
-          fontsize=8.0, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["groove"]),
+          fontsize=7.5, **MENU,
           saved_attribute_attributes=valueof("Quant To", "Quant to", 2, 0, 3, 2, 9, enum=["1/4", "1/8", "1/16", "1/32"]))
 ctl["qhit"] = qto
 bang_at_init.append(qto)
 to_engine("qhit", qto, 1300, 640)
 # Shape, rows 2-4: Pitch under Macro; Scale and Allow share the right block (75 px)
 RX, RW = mx_(1, S0), 2 * MC + CG
-dial("gpitch", "Pitch", "Pitch", -24, 24, 0, 7, C["shape"], (mx_(0, S0), ROWB, MC, 56), at=(360, 0))
+dial("gpitch", "Pitch", "Pitch", -24, 24, 0, 7, (mx_(0, S0), ROWB, MC, 56), at=(360, 0))
 # Key (- / C..B) and Scale share the row: Key 30 px, Scale the rest (42 px; "HarMin", "MajPen" still fit at 8 pt)
 KW = 30
 SX, SW = RX + KW + CG, RW - KW - CG
 label("Key", RX, ROWB, KW)
 keym = box("live.menu", (1500, 900, 60, 15), ins=1, outs=3, outtypes=["", "", "float"],
            pres=(RX, ROWB + 11, KW, 15), varname="Key", parameter_enable=1, **info("gkey", "Key"),
-           fontsize=8.0, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["shape"]),
+           fontsize=7.5, **MENU,
            saved_attribute_attributes=valueof("Key", "Key", 2, 0, 12, 0, 9, enum=[
                "-", "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]))
 ctl["gkey"] = keym
@@ -530,7 +560,7 @@ to_engine("gkey", keym, 1500, 930)
 label("Scale", SX, ROWB, SW)
 scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
             pres=(SX, ROWB + 11, SW, 15), varname="Scale", parameter_enable=1, **info("gscale", "Scale"),
-            fontsize=8.0, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["shape"]),
+            fontsize=7.5, **MENU,
             saved_attribute_attributes=valueof("Scale", "Scale", 2, 0, 11, 0, 9, enum=[
                 "Chrom", "Major", "Minor", "Dorian", "Phryg", "Lydian", "Mixo", "HarMin",
                 "MajPen", "MinPen", "Fifths", "Octave"]))
@@ -541,22 +571,21 @@ label("Allow", RX, ROWB + 29, RW)
 aw = (RW - 2 * CG) / 3
 for i, (n, t) in enumerate((("gtrip", "Trip"), ("gdot", "Dot"), ("gptch", "Pitch"), ("grev", "Rev"), ("gbuzz", "Buzz"), ("grepeat", "Rep"))):
     # a 3 x 2 block: Trip Dot Pitch / Rev Buzz Rep; every switch starts off
-    button(n, t, (RX + (i % 3) * (aw + CG), ROWB + 42 + (i // 3) * 19.5, aw, 16.5), C["shape"], toggle=True,
+    button(n, t, (RX + (i % 3) * (aw + CG), ROWB + 42 + (i // 3) * 19.5, aw, 16.5), toggle=True,
            init=0, longn="Allow " + t, at=(i * 70, 200))
 for n in ("gtrip", "gdot", "gptch", "grev", "gbuzz", "grepeat"):
     for b in boxes:
         if b["box"]["id"] == ctl[n]:
             b["box"]["fontsize"] = 7.5
 # strip: Undo (Clear all lives in the Files panel, the Random buttons in their own panel)
-clearall = button("clearall", "Clear all", (PX["files"] + IP, STRIP_Y, FLW, SH), (0.75, 0.75, 0.77), at=(80, 300))
-undob = button("undo", "Undo", (mx_(0, S0), STRIP_Y, MC, SH), (0.75, 0.75, 0.77), at=(160, 300))
+clearall = button("clearall", "Clear all", (PX["files"] + IP, STRIP_Y, FLW, SH), at=(80, 300))
+undob = button("undo", "Undo", (mx_(0, S0), STRIP_Y, MC, SH), at=(160, 300))
 
 # ---- the Random slot panel: which slots Random All / Sound / Rhythm change (folded by default) ----
 rtab = box("live.text", (1650, 700, PT, 40), ins=1, outs=2, outtypes=["", ""],
            pres=(PX["rtab"] + 1, PY + 2, PT - 2, PH - 4), text="<", texton=">", mode=1, varname="Random Slots Folded",
-           parameter_enable=1, **info("rtab", "Random slots"), fontsize=11.0,
-           activebgoncolor=rgba(BTN), activetextoncolor=rgba(C["groove"]), bgcolor=rgba(BTN), bgoncolor=rgba(BTN),
-           textcolor=rgba(C["groove"]), rounded=3,
+           parameter_enable=1, **info("rtab", "Random slots"), fontname=SANS_M, fontsize=10.0,
+           **FOLD,
            saved_attribute_attributes=valueof("Random Slots Folded", "Slots", 2, 0, 1, 1, 9, enum=["open", "folded"], invisible=1))
 bang_at_init.append(rtab)
 rfold = obj("prepend fold 1", (1650, 745, 90, 22))
@@ -566,19 +595,18 @@ rsel = box("jsui", (800, 500, FC, 153), ins=1, outs=2, pres=(PX["rsel"] + IP, Y0
 wire(rsel, 1, rtab, 0)   # tints the tab while any slot is left out
 
 # ---- random: three rows of [button | how far it moves]; Detect is never touched ----
-header("random", "RANDOM", C["groove"])
+header("random", "RANDOM")
 RROW = 46
 for i, (bn, bt, bl, dn, dl) in enumerate((("grand", "All", "Random all", "rdall", "Random Depth"),
                                           ("grsound", "Sound", "Random Sound", "rdsound", "Sound Depth"),
                                           ("grrhythm", "Rhythm", "Random Rhythm", "rdrhythm", "Rhythm Depth"))):
     y = ROWA + i * RROW
-    button(bn, bt, (PX["random"] + IP, y + 13, RBW, 18), C["groove"], longn=bl, at=(i * 80, 360), filled=True)
+    button(bn, bt, (PX["random"] + IP, y + 13, RBW, 18), longn=bl, at=(i * 80, 360))
     # depth: a dial beside its button (11-18b: back from the 11-16c slider bars, the user's choice: easier to read and
     # to grab); same parameter names, so sets and automation carry over
     dd = box("live.dial", (1700 + i * 60, 600, 44, 44), ins=1, outs=2, outtypes=["", "float"],
-             pres=(PX["random"] + IP + RBW + CG, y, RDW, 44), varname=dl, parameter_enable=1, **info(dn, dl), fontsize=8.5,
-             activedialcolor=rgba(C["groove"]), activeneedlecolor=rgba(C["groove"]), dialcolor=rgba((0.055, 0.055, 0.063)),
-             textcolor=rgba(TXT), showname=0, shownumber=1,
+             pres=(PX["random"] + IP + RBW + CG, y, RDW, 44), varname=dl, parameter_enable=1, **info(dn, dl), **DIALC,
+             showname=0, shownumber=1,
              saved_attribute_attributes=valueof(dl, "Depth", 0, 0, 100, 100, 5))
     ctl[dn] = dd
     bang_at_init.append(dd)
@@ -590,13 +618,13 @@ MW = 2 * OC + CG
 MEM_H = 106
 # the title is drawn like every other panel's (live.comment + line), not in the jsui: the jsui covered the Slot menu
 # beside the title in Live (11-16a). The jsui starts below the title and holds only the cells.
-header("memory", "MEMORY", C["memory"], 0, MW, textw=MW - 27)   # one line under title + Slot
+header("memory", "MEMORY", 0, MW, textw=MW - 27)   # one line under title + Slot
 mem = box("jsui", (700, 500, 75, 112), ins=1, outs=1, pres=(mx, Y0 + 14, MW, MEM_H - 14), filename="wanderer.memory.js",
           parameter_enable=0, border=0, **info("memory", "Memory"))
 label("Slide", mx, Y0 + MEM_H + 2, MW)
 slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
             pres=(mx, Y0 + MEM_H + 15, MW, 14), varname="Slide", parameter_enable=1, **info("slide", "Slide"),
-            fontsize=8.0, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["memory"]),
+            fontsize=7.5, **MENU,
             saved_attribute_attributes=valueof("Slide", "Slide", 2, 0, 6, 0, 9,
                                                enum=["Off", "1/4", "1 bar", "2 bar", "4 bar", "8 bar", "16 bar"]))
 ctl["slide"] = slide
@@ -608,37 +636,38 @@ to_engine("slide", slide, 1400, 1030)
 # value back and the selection jumped). Not in bang_at_init; ignored while the set loads. Above the jsui (made later).
 slotp = box("live.menu", (1500, 1000, 60, 15), ins=1, outs=3, outtypes=["", "", "float"], varname="Slot",
             pres=(mx + MW - 24, Y0 - 2, 24, 11), parameter_enable=1, **info("slotp", "Slot"),   # above the title line (Y0 + 11)
-            fontsize=7.5, bgcolor=rgba(BTN), textcolor=rgba(TXT), arrowcolor=rgba(C["memory"]),
+            fontsize=7.5, **MENU,
             saved_attribute_attributes=valueof("Slot", "Slot", 2, 0, 8, 0, 9, enum=["-", "1", "2", "3", "4", "5", "6", "7", "8"]))
 ctl["aslot"] = slotp
 to_engine("aslot", slotp, 1500, 1030)
-button("store", "Store", (mx, STRIP_Y, OC, SH), C["memory"], at=(160, 300))
-button("clearslot", "Clear", (mx + OC + CG, STRIP_Y, OC, SH), (0.85, 0.85, 0.85), longn="Clear Slot", at=(240, 300))
+button("store", "Store", (mx, STRIP_Y, OC, SH), at=(160, 300))
+button("clearslot", "Clear", (mx + OC + CG, STRIP_Y, OC, SH), longn="Clear Slot", at=(240, 300))
 
 # ---- slicing (all files): the SOURCE panel's right column ----
-dial("msens", "Detect Sens", "Sens", -50, 50, 0, 0, C["detect"], (DX, ROWA, CELL, DH), at=(420, 0))
-dial("mlen", "Detect Min Len", "Min len", -100, 100, 0, 0, C["detect"], (DX, ROWB, CELL, DH), at=(480, 0))
-tab("gmethod", "Detect Method", "Method", ["Hits", "Notes"], 0, C["detect"], (DX, STRIP_Y, CELL, SH), 1, at=(240, 0))
+dial("msens", "Detect Sens", "Sens", -50, 50, 0, 0, (DX, ROWA, CELL, DH), at=(420, 0))
+dial("mlen", "Detect Min Len", "Min len", -100, 100, 0, 0, (DX, ROWB, CELL, DH), at=(480, 0))
+tab("gmethod", "Detect Method", "Method", ["Hits", "Notes"], 0, (DX, STRIP_Y, CELL, SH), 1, at=(240, 0))
 for b in boxes:
     if b["box"]["id"] == ctl["gmethod"]:
         b["box"]["fontsize"] = 7.0
 
 # ---- out ----
-header("out", "OUT", C["out"])
-dial("even", "Even", "Even", 0, 100, 0, 5, C["out"], (cellx("out", 0, 0, OC, OIP), ROWA, OC, DH), at=(540, 0))
-dial("comp", "Comp", "Comp", 0, 100, 0, 5, C["out"], (cellx("out", 1, 0, OC, OIP), ROWA, OC, DH), at=(600, 0))
+header("out", "OUT")
+dial("even", "Even", "Even", 0, 100, 0, 5, (cellx("out", 0, 0, OC, OIP), ROWA, OC, DH), at=(540, 0))
+dial("comp", "Comp", "Comp", 0, 100, 0, 5, (cellx("out", 1, 0, OC, OIP), ROWA, OC, DH), at=(600, 0))
 # the gain-reduction bar sits in the gap between Comp's value and the Volume label below
 gr = box("jsui", (900, 500, 30, 5), ins=1, outs=0, pres=(cellx("out", 1, 0, OC, OIP) + 6, ROWA + DH - 3, OC - 12, 3),
          filename="wanderer.gr.js", parameter_enable=0, border=0)
-dial("stereo", "Stereo", "Stereo", 0, 200, 100, 5, C["out"], (cellx("out", 0, 0, OC, OIP), ROWB, OC, DH), at=(660, 0))
-dial("volume", "Volume", "Volume", -70, 6, 0, 4, C["out"], (cellx("out", 1, 0, OC, OIP), ROWB, OC, DH), at=(720, 0))
+dial("stereo", "Stereo", "Stereo", 0, 200, 100, 5, (cellx("out", 0, 0, OC, OIP), ROWB, OC, DH), at=(660, 0))
+dial("volume", "Volume", "Volume", -70, 6, 0, 4, (cellx("out", 1, 0, OC, OIP), ROWB, OC, DH), at=(720, 0))
 # Limit: a slider (0 off, 10 safety catch, up to 100 pushed hard). Its own parameter name, so sets saved with the old
 # on/off button open at the default instead of reading "on" (1) as 1 %.
 LIM_Y = ROWB + DH + 2            # the Limit box sits on top of the level meter, both the full width of the panel
 lim = box("live.numbox", (1760, 600, 44, 15), ins=1, outs=2, outtypes=["", "float"],
           pres=(PX["out"] + OIP, LIM_Y, 2 * OC + CG, 13), varname="Limiter", parameter_enable=1,
-          **info("limit", "Limiter"), fontsize=8.0, activeslidercolor=rgba(C["out"]), textcolor=rgba(TXT),
-          bordercolor=rgba(BTN), appearance=1,
+          **info("limit", "Limiter"), fontname=MONO, fontsize=7.5, activeslidercolor=rgba(ACCENT, 0.55),
+          activebgcolor=rgba(WELL), bgcolor=rgba(WELL), textcolor=rgba(TXT), activetextcolor=rgba(TXT),
+          bordercolor=rgba(TRACK), focusbordercolor=rgba(TRACK), appearance=1,
           saved_attribute_attributes=valueof("Limiter", "Limit", 1, 0, 100, 10, 9, units="Limit %d"))
 ctl["limit"] = lim
 bang_at_init.append(lim)
@@ -646,7 +675,7 @@ to_engine("limit", lim, 1760, 630)
 for k in range(2):
     mt = box("live.meter~", (1000 + 40 * k, 360, 30, 6), ins=1, outs=1, outtypes=["list"],
              pres=(PX["out"] + OIP, LIM_Y + 15 + k * 7, 2 * OC + CG, 5), orientation=1, parameter_enable=0,
-             coldcolor=rgba(C["green"]), warmcolor=rgba(C["amber"]), hotcolor=rgba(C["out"]), offcolor=rgba((0.055, 0.055, 0.063)))
+             coldcolor=rgba(ACCENT), warmcolor=rgba(SECOND), overloadcolor=rgba(ALERT), hotcolor=rgba(ALERT), offcolor=rgba(WELL))
     wire(eng, k, mt, 0)
 
 # ---- wiring of the views ----
@@ -665,8 +694,9 @@ wire(route, 0, unp, 0); wire(unp, 0, s1, 0); wire(unp, 1, s2, 0); wire(unp, 2, s
 wire(s1, 0, flockb, 0); wire(s0, 0, ffree, 0); wire(s2, 0, ctl["fmuteflip"], 0); wire(s3, 0, ctl["fsoloflip"], 0)
 # Undo is greyed out when there is nothing to undo ("undo <steps>")
 usel = obj("sel 0", (480, 440, 40, 22), ins=2, outs=2, outtypes=["bang", ""])
-ugrey = msg("textcolor 0.75 0.75 0.77 0.35, bordercolor 0.75 0.75 0.77 0.3", (480, 470, 300, 22))
-uon = msg("textcolor 0.75 0.75 0.77 1., bordercolor 0.75 0.75 0.77 0.9", (480, 500, 300, 22))
+_c = lambda name, c, a=1.0: f"{name} {c[0]:.3f} {c[1]:.3f} {c[2]:.3f} {a}"
+ugrey = msg(", ".join((_c("activetextcolor", DIM), _c("textcolor", DIM), _c("bordercolor", TRACK, 0.5))), (480, 470, 300, 22))
+uon = msg(", ".join((_c("activetextcolor", LABEL), _c("textcolor", LABEL), _c("bordercolor", TRACK))), (480, 500, 300, 22))
 wire(route, 4, usel, 0); wire(usel, 0, ugrey, 0); wire(usel, 1, uon, 0); wire(ugrey, 0, undob, 0); wire(uon, 0, undob, 0)
 # Clear All asks to be pressed again
 sel = obj("sel 1 0", (300, 440, 60, 22), ins=3, outs=3, outtypes=["bang", "bang", ""])

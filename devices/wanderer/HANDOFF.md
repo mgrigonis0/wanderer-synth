@@ -12,9 +12,21 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-21a** (Max window: `wanderer~ 2026-11-21a (engine) ready`, `wanderer: patch 2026-11-21a`). Offline
+- Build **2026-11-25a** (Max window: `wanderer~ 2026-11-25a (engine) ready`, `wanderer: patch 2026-11-25a`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1346 px wide (Groove 160).
   103 Live parameters.
+- 11-25a: **theme "Carbon"** (mgrigonis0/Rshaper `THEME.md`, shared by all the user's devices; the user asked to
+  retheme). Look only: engine and parameters unchanged (103, same names), layout unchanged except the knob labels.
+  Greys carry the layout (panel `#1f1f1f`, well `#141414`, track `#4d4d4d`, text `#ececec`, label `#b8b8b8`); one
+  accent, Wanderer violet `#a48eec`, for dial arcs, On buttons, the bar before each title, the waveform, faders, a
+  playing slice. The section colours (teal / blue / orange / violet / salmon) and the 9 page-tab colours are gone; Lock
+  (was amber) and Solo (was blue) are accent like every On button; missing files and unsure notes use alert `#e8806e`.
+  Titles: a 2 x 10 accent bar + bold 7.5 text, no rule under them. Knobs: the label is now a live.comment above a
+  live.dial with `showname 0` (as the Random depth dials), value in Menlo. Buttons: off = 1 px track outline, on =
+  filled accent; live.text / live.tab now get the `active*` colours (the ones Live draws with; the old device set
+  mostly the inactive ones). Corners radius 1. Files list: status is a 2 px mark on the cell's left edge (accent
+  locked, white soloed, grey muted). Preview: `design/ui-carbon-preview*.png` (before: `ui-carbon-before.png`), from
+  `tools/preview/render.mjs`.
 - 11-21a: **partial re-roll of locked loops** (`Model::rerollPattern`): Rhythm / All / the clock-or-repeat dice on a
   locked file below 100 % no longer throw the loop away. A whole new loop is generated from the nudged settings; both
   are laid on the 1/32 grid (the clock's finest value; Repeat's 1/64 stays inside its hit); of the steps where they
@@ -107,7 +119,10 @@ and the Drumgen bus.
   `pitch_eval.cpp`: the note detector on generated material (CI) and optionally a file + labels. `./engine_test <group>` (e.g. `clicks`, `offset`, `key`, `slotglobals`, `grelease`, `mixparams`, `reroll`, `slotauto`, `gattack`, `lenfloor`,
   `backlog`, `gfilter`, `bus`), none runs all. `pitch_proto.cpp`: the note detector's test bench (generated sounds;
   `--slice` on real .wav files). Sanitizer run: add `-O1 -g -fsanitize=address,undefined`.
-- `design/`: approved mockups, newest `ui-groove-tight-mockup.html` (Groove tightened), `ui-release-mockup.html` (Groove with Release), `ui-notebar-mockup.html` (Key note bars), `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
+- `tools/preview/`: `node tools/preview/render.mjs [out.png] [--ref <rev>] [--mix] [--tab <n>]` draws the generated
+  patch's presentation view (Live objects approximated from their attributes; every jsui runs its real .js through
+  an mgraphics shim, fed demo messages) with Playwright + Chrome. For colour / layout checks before a Live test.
+- `design/`: Carbon previews `ui-carbon-preview.png`, `-mix.png`, `ui-carbon-before.png`; approved mockups, newest `ui-groove-tight-mockup.html` (Groove tightened), `ui-release-mockup.html` (Groove with Release), `ui-notebar-mockup.html` (Key note bars), `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
   menu), `ui-key-mockup.html` (Key mode), `ui-29-mockup.html` (Attack). Fold tabs are not drawn (14 px strips, `<` /
   `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
@@ -204,7 +219,7 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
 - Limit: 0 off; ≤ 10 a −0.3 dB catch; up to +18 dB drive, tanh from 75; 2 ms lookahead. Named "Limiter".
 - Fades S-shaped (≥ 3 ms attack, 4 ms release, 5 ms cut). Hits = plain + brightened energy; Notes = spectral flux.
 - UI: section panels only (`background 1`). Cells: Slicing 44, Groove/Shape 36 (`MC`), Out/Memory 34. Groove (160):
-  Length/Filter, Attack/Release, Density/Quant | thin blue bar | Steps/Fine (lighter ring); strip row: Free|Lock,
+  Length/Filter, Attack/Release, Density/Quant | thin grey bar | Steps/Fine; strip row: Free|Lock,
   "Bars" 1|2|4|8, Quant to menu. Waveform strip: 7 buttons in groups (`WX`): Free|Lock · Mute|Solo · Init|Clear ·
   Random. Random: each depth a dial beside its button (11-18b; 11-16c..18a had slider bars).
   Every panel title is a `header()` (the Memory title's text is narrower than its line, for the Slot menu). Extra
@@ -232,7 +247,11 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-21a (drag in a fresh copy; Rhythm at 5 % on a locked loop: each click changes a hit or two, the rest
+Live test 11-25a, the Carbon look, against `design/ui-carbon-preview.png`: in Live check (1) Ableton Sans Bold /
+Medium and Menlo are found by name (live.comment, live.dial, jsui); (2) live.dial's `activefgdialcolor` really is the
+ring's unlit part (grey ring, violet value arc); (3) off buttons / tabs show a grey outline on the panel, On ones
+filled violet (the `active*` colours); (4) knob labels sit above their dials, nothing clipped; (5) the 6.5-6.8 px
+labels are readable at 100 %. Then, still open, 11-21a (drag in a fresh copy; Rhythm at 5 % on a locked loop: each click changes a hit or two, the rest
 stays; Release at 50 / 100 % on short hits: audible tails; the tight Groove and the
 Quant to menu; draw a Mix fader's automation, stopped and playing: the lane stays active; Max window: `wanderer: Mix controls 81 / 81` on entering Mix): Release (0 = as before; 100 % = every hit decays to its end); Groove
 layout; Mix: drag faders / Stereo / M (they move the drawn ones), click a fader -> its automation lane, automate

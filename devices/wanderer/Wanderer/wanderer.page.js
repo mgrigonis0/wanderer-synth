@@ -11,18 +11,21 @@ mgraphics.init();
 mgraphics.relative_coords = 0;
 mgraphics.autofill = 0;
 
-var FONT = "Ableton Sans Medium";
-var BG = [0.11, 0.114, 0.125];
-var TRACK = [0.055, 0.055, 0.063];
+// theme "Carbon" (Rshaper THEME.md): greys carry the layout; the accent (Wanderer violet) only marks what is set or
+// moves. The same values in every wanderer.*.js view and in tools/build_device.py.
+var FONT = "Ableton Sans Medium", FONTB = "Ableton Sans Bold", MONO = "Menlo";
+var ACCENT = [0.643, 0.557, 0.925];
+var BG = [0.122, 0.122, 0.122];          // the panel (#1f1f1f)
+var INK = [0.098, 0.098, 0.098];         // text on the accent (#191919)
+var WELL = [0.078, 0.078, 0.078];
+var TRACK = [0.302, 0.302, 0.302];
+var DIVIDER = [0.184, 0.184, 0.184];
 var TEXT = [0.925, 0.925, 0.925];
-var DIM = [0.66, 0.66, 0.68];
-var BTN = [0.165, 0.169, 0.184];
-var BTNLINE = [0.29, 0.294, 0.314];
+var LABEL = [0.722, 0.722, 0.722];
 
 var TABS = [
-    ["clock", "Clock", [0.941, 0.376, 0.416]], ["slice", "Slice", [0.663, 0.545, 0.91]], ["play", "Play", [0.612, 0.8, 0.353]],
-    ["pitch", "Pitch", [0.941, 0.627, 0.314]], ["env", "Env", [0.937, 0.541, 0.47]], ["filter", "Filter", [0.91, 0.8, 0.369]],
-    ["repeat", "Repeat", [0.898, 0.478, 0.659]], ["grain", "Grain", [0.498, 0.82, 0.682]], ["detect", "Detect", [0.77, 0.77, 0.78]]
+    ["clock", "Clock"], ["slice", "Slice"], ["play", "Play"], ["pitch", "Pitch"], ["env", "Env"], ["filter", "Filter"],
+    ["repeat", "Repeat"], ["grain", "Grain"], ["detect", "Detect"]
 ];
 
 // parameter indices (must match the engine's enum P)
@@ -107,8 +110,8 @@ function fmt(p, v) {
     if (u === "int+") return (v > 0.5 ? "+" : "") + Math.round(v);
     return "" + v;
 }
-function text(s, x, y, size, c, a, align, w) {
-    mgraphics.select_font_face(FONT);
+function text(s, x, y, size, c, a, align, w, font) {
+    mgraphics.select_font_face(font || FONT);
     mgraphics.set_font_size(size);
     var m = mgraphics.text_measure(s);
     var tx = align === "c" ? x + (w - m[0]) / 2 : (align === "r" ? x + w - m[0] : x);
@@ -130,46 +133,42 @@ function paint() {
     var sz = mgraphics.size, w = sz[0], h = sz[1];
     hot = [];
     col(BG); mgraphics.rectangle(0, 0, w, h); mgraphics.fill();
-    var tc = TABS[cur][2];
-    // tabs
+    // tabs: the selected one filled with the accent; the others outlined. A section switched off: its tab name is
+    // quieter, and the selected tab is muted (the accent at 35 %) instead of filled, so on / off show there too
     var th = (h - 8 * 3) / 9;
     for (var i = 0; i < 9; i++) {
-        var y = i * (th + 3), on = i === cur, c = TABS[i][2];
+        var y = i * (th + 3), on = i === cur;
         var sw = SWITCH[TABS[i][0]], swon = sw === undefined ? true : B[sw] > 0.5;
-        // the selected tab is filled in its colour; if its section is switched off it is muted instead (its colour at
-        // 35 % with a coloured border), so on / off can be told apart on the selected tab too
-        var muted = on && !swon && !oldEngine;
-        if (muted) {
-            col(BTN); rrect(0, y, TABW, th, 3); mgraphics.fill();
-            col(c, 0.35); rrect(0, y, TABW, th, 3); mgraphics.fill();
-            col(c); mgraphics.set_line_width(1.2); rrect(0.6, y + 0.6, TABW - 1.2, th - 1.2, 2.5); mgraphics.stroke();
-        } else { col(on ? c : BTN); rrect(0, y, TABW, th, 3); mgraphics.fill(); }
-        text(TABS[i][1], 4, y + th / 2 + 3.5, 9, on && !muted ? [0.08, 0.08, 0.08] : c, swon || on ? 1 : 0.45);
+        var muted = on && !swon && !oldEngine, filled = on && !muted;
+        if (muted) { col(ACCENT, 0.35); rrect(0, y, TABW, th, 1); mgraphics.fill(); }
+        else if (filled) { col(ACCENT); rrect(0, y, TABW, th, 1); mgraphics.fill(); }
+        else { col(TRACK); mgraphics.set_line_width(1); rrect(0.5, y + 0.5, TABW - 1, th - 1, 1); mgraphics.stroke(); }
+        text(TABS[i][1], 5, y + th / 2 + 2.8, 7.5, filled ? INK : (on ? TEXT : LABEL), swon || on ? 1 : 0.5, 0, 0, filled ? FONTB : FONT);
         hot.push({ x: 0, y: y, w: TABW, h: th, kind: "tab", i: i });
         if (sw !== undefined) {   // the section switch: a filled square = on, an outline = off
-            var qs = 7.5, qx = TABW - 4 - qs, qy = y + (th - qs) / 2, qc = on && !muted ? [0.08, 0.08, 0.08] : c;
-            if (oldEngine) { col(qc, 0.3); mgraphics.set_line_width(1.2); rrect(qx + 0.6, qy + 0.6, qs - 1.2, qs - 1.2, 1.5); mgraphics.stroke(); }
-            else if (swon) { col(qc); rrect(qx, qy, qs, qs, 1.5); mgraphics.fill(); }
-            else { col(qc, on ? 1 : 0.7); mgraphics.set_line_width(1.2); rrect(qx + 0.6, qy + 0.6, qs - 1.2, qs - 1.2, 1.5); mgraphics.stroke(); }
+            var qs = 7, qx = TABW - 4 - qs, qy = y + (th - qs) / 2, qc = filled ? INK : (on ? TEXT : LABEL);
+            if (oldEngine) { col(qc, 0.3); mgraphics.set_line_width(1); rrect(qx + 0.5, qy + 0.5, qs - 1, qs - 1, 1); mgraphics.stroke(); }
+            else if (swon) { col(qc); rrect(qx, qy, qs, qs, 1); mgraphics.fill(); }
+            else { col(qc, on ? 1 : 0.6); mgraphics.set_line_width(1); rrect(qx + 0.5, qy + 0.5, qs - 1, qs - 1, 1); mgraphics.stroke(); }
             if (!oldEngine) hot.push({ x: TABW - 16, y: y, w: 16, h: th, kind: "sw", p: sw });
         }
     }
     var x0 = TABW + GAP;
-    // colour line beside the page, header
-    col(tc, 0.7); rrect(x0, 0, 2, h, 1); mgraphics.fill();
+    col(DIVIDER); mgraphics.rectangle(x0, 0, 1, h); mgraphics.fill();
+    // header: an accent bar, the tab's name; on the right whether its section is on
     var px = x0 + 6, pw = w - px;
-    text(TABS[cur][1].toUpperCase(), px, 10, 9.5, tc);
+    col(ACCENT); mgraphics.rectangle(px, 0, 2, 10); mgraphics.fill();
+    text(TABS[cur][1].toUpperCase(), px + 6, 8.5, 7.5, TEXT, 1, 0, 0, FONTB);
     var cursw = SWITCH[TABS[cur][0]], curoff = cursw !== undefined && B[cursw] < 0.5;
-    if (cursw !== undefined) text(curoff ? "OFF · bypassed" : "ON", px, 10, 7.5, curoff ? DIM : tc, 1, "r", pw);
-    col(tc, 0.55); rrect(px, HEAD - 3, pw, 2, 1); mgraphics.fill();
+    if (cursw !== undefined) text(curoff ? "off · bypassed" : "on", px, 8.5, 7.5, curoff ? LABEL : TEXT, 1, "r", pw, MONO);
     // the two rows
     var rows = PAGES[TABS[cur][0]];
     for (var r = 0; r < 2; r++) {
         var row = rows[r], cx = px, cy = HEAD + 2 + r * (ROWH + 2);
         for (var k = 0; k < row.length; k++) {
             var it = row[k], span = it.span || 1, cw = span * CELL + (span - 1) * CGAP;
-            if (it.d !== undefined) drawDial(it.d, cx, cy, tc);
-            else if (it.t || it.e !== undefined) drawSwitches(it, cx, cy, cw, tc);
+            if (it.d !== undefined) drawDial(it.d, cx, cy);
+            else if (it.t || it.e !== undefined) drawSwitches(it, cx, cy, cw);
             else if (it.note) drawNote(it.note, cx, cy, cw);
             cx += cw + CGAP;
         }
@@ -178,70 +177,77 @@ function paint() {
     var sy = h - STRIP;
     if (TABS[cur][0] !== "detect") {
         var bw = 2 * CELL + CGAP;
-        col(BTN); rrect(px, sy, bw, STRIP, STRIP / 2); mgraphics.fill();
-        col(tc); mgraphics.set_line_width(1); rrect(px + 0.5, sy + 0.5, bw - 1, STRIP - 1, STRIP / 2); mgraphics.stroke();
-        text("Random " + TABS[cur][1].toLowerCase(), px, sy + 10.5, 8.5, tc, 1, "c", bw);
+        col(TRACK); mgraphics.set_line_width(1); rrect(px + 0.5, sy + 0.5, bw - 1, STRIP - 1, 1); mgraphics.stroke();
+        text("Random " + TABS[cur][1].toLowerCase(), px, sy + 10, 7.5, LABEL, 1, "c", bw);
         hot.push({ x: px, y: sy, w: bw, h: STRIP, kind: "rnd" });
         var dx = px + bw + CGAP, dw = 2 * CELL + CGAP;
         // depth: a small bar you drag sideways
-        text("Depth", dx, sy + 10.5, 8, DIM);
+        text("DEPTH", dx, sy + 9.8, 6.8, LABEL);
         var bx = dx + 26, bw2 = dw - 26;
-        col(TRACK); rrect(bx, sy + 4, bw2, 7, 3); mgraphics.fill();
-        col(tc); rrect(bx, sy + 4, Math.max(3, bw2 * depth / 100), 7, 3); mgraphics.fill();
-        text(Math.round(depth) + "%", bx, sy + 10, 7, [0.08, 0.08, 0.08], depth > 30 ? 1 : 0, "c", bw2);
+        col(WELL); rrect(bx, sy + 3, bw2, 9, 1); mgraphics.fill();
+        col(TRACK); mgraphics.set_line_width(1); rrect(bx + 0.5, sy + 3.5, bw2 - 1, 8, 1); mgraphics.stroke();
+        col(ACCENT); rrect(bx + 1, sy + 4, Math.max(2, (bw2 - 2) * depth / 100), 7, 1); mgraphics.fill();
+        var fw = (bw2 - 2) * depth / 100, inside = fw > bw2 * 0.55;   // the value on the filled part, or on the rest
+        text(Math.round(depth) + " %", inside ? bx + 1 : bx + 1 + fw, sy + 10, 6.8, inside ? INK : TEXT, 1, "c", inside ? fw : bw2 - 2 - fw, MONO);
         hot.push({ x: bx, y: sy, w: bw2, h: STRIP, kind: "depth" });
     }
     // a switched-off section: its dials stay editable (set them up in advance) but are dimmed
     if (curoff) { col(BG, 0.62); mgraphics.rectangle(px - 2, HEAD, pw + 2, h - HEAD); mgraphics.fill(); }
 }
 
-function drawDial(p, x, y, c) {
+// Carbon dial: label (upper case, label colour) at the top, the ring (track 2.8 px, accent value arc from the start or
+// from 12 o'clock when bipolar, square ends), a pointer in text colour, the value in mono under it. Its per-hit range is
+// a thin accent arc just outside; under the value, fixed / rnd / walk.
+function drawDial(p, x, y) {
     var hasRange = p < NK && !STEADY[p];
-    var cx = x + CELL / 2, cy = y + 24, r = 10.5;
-    text(K[p][4], x - 4, y + 8, 8.5, TEXT, 1, "c", CELL + 8);
+    var cx = x + CELL / 2, cy = y + 23, r = 9.5;
+    text(K[p][4].toUpperCase(), x - 4, y + 7, 6.8, LABEL, 1, "c", CELL + 8);
     var n = norm(p, B[p]), a = -135 + 270 * n, a0 = BIP[p] ? 0 : -135;
-    mgraphics.set_line_cap("round");
-    mgraphics.set_line_width(3);
+    mgraphics.set_line_cap("butt");
+    mgraphics.set_line_width(2.8);
     col(TRACK); arc(cx, cy, r, -135, 135); mgraphics.stroke();
     if (hasRange && R[p] > 0.004) {        // the per-hit range: a thin outer arc around the value
         var rr = R[p] / 100 * 270;
-        col(c, 0.5); mgraphics.set_line_width(1.6);
+        col(ACCENT, 0.6); mgraphics.set_line_width(1.5);
         arc(cx, cy, r + 3.2, Math.max(-135, a - rr), Math.min(135, a + rr)); mgraphics.stroke();
     } else if (hasRange) {                 // a faint guide: where the range ring lives
-        col(c, 0.12); mgraphics.set_line_width(1);
+        col(TRACK, 0.45); mgraphics.set_line_width(0.8);
         arc(cx, cy, r + 3.2, -135, 135); mgraphics.stroke();
     }
-    mgraphics.set_line_width(3);
-    col(c); arc(cx, cy, r, a0, a); mgraphics.stroke();
+    mgraphics.set_line_width(2.8);
+    if (Math.abs(a - a0) > 0.5) { col(ACCENT); arc(cx, cy, r, a0, a); mgraphics.stroke(); }
     var t = (a - 90) * Math.PI / 180;
-    mgraphics.set_line_width(2);
-    mgraphics.move_to(cx, cy); mgraphics.line_to(cx + Math.cos(t) * (r - 2.5), cy + Math.sin(t) * (r - 2.5)); mgraphics.stroke();
-    text(fmt(p, B[p]), x - 4, y + 45, 8, TEXT, 0.85, "c", CELL + 8);
+    mgraphics.set_line_width(1.5);
+    col(TEXT);
+    mgraphics.move_to(cx + Math.cos(t) * r * 0.25, cy + Math.sin(t) * r * 0.25);
+    mgraphics.line_to(cx + Math.cos(t) * r * 0.95, cy + Math.sin(t) * r * 0.95); mgraphics.stroke();
+    text(fmt(p, B[p]), x - 4, y + 45, 7.5, TEXT, 1, "c", CELL + 8, MONO);
     hot.push({ x: x, y: y + 10, w: CELL, h: 30, kind: "dial", p: p, cx: cx, cy: cy, r: r });
     if (hasRange) {
         var mtxt = R[p] > 0.004 ? "±" + Math.round(R[p]) + (M[p] === 2 ? " walk" : (M[p] === 1 ? " rnd" : " fixed")) : (M[p] === 2 ? "walk" : (M[p] === 1 ? "rnd" : "fixed"));
-        text(mtxt, x - 4, y + 54, 7, c, R[p] > 0.004 ? 1 : 0.45, "c", CELL + 8);
+        text(mtxt, x - 4, y + 54, 6.5, LABEL, R[p] > 0.004 ? 1 : 0.55, "c", CELL + 8);
         hot.push({ x: x, y: y + 47, w: CELL, h: 9, kind: "mode", p: p });
     }
 }
 
-function drawSwitches(it, x, y, w, c) {
-    text(it.label, x, y + 8, 8.5, TEXT, 1, "c", w);
-    var n = it.n.length, cols = it.cols, rowsN = Math.ceil(n / cols);
+// Carbon buttons: off = 1 px track outline, label-coloured text; on = filled accent, text in the background colour
+function drawSwitches(it, x, y, w) {
+    text(it.label.toUpperCase(), x, y + 7, 6.8, LABEL, 1, "c", w);
+    var n = it.n.length, cols = it.cols;
     var bw = (w - (cols - 1) * CGAP) / cols, bh = 12, by0 = y + 13;
     for (var i = 0; i < n; i++) {
         var bx = x + (i % cols) * (bw + CGAP), by = by0 + Math.floor(i / cols) * (bh + 3);
         var on = it.t ? B[it.t[i]] > 0.5 : Math.round(B[it.e]) === i;
-        col(on ? c : BTN); rrect(bx, by, bw, bh, 2.5); mgraphics.fill();
-        if (!on) { col(BTNLINE); mgraphics.set_line_width(1); rrect(bx + 0.5, by + 0.5, bw - 1, bh - 1, 2.5); mgraphics.stroke(); }
-        text(it.n[i], bx, by + 8.8, 7.5, on ? [0.08, 0.08, 0.08] : [0.85, 0.85, 0.85], 1, "c", bw);
+        if (on) { col(ACCENT); rrect(bx, by, bw, bh, 1); mgraphics.fill(); }
+        else { col(TRACK); mgraphics.set_line_width(1); rrect(bx + 0.5, by + 0.5, bw - 1, bh - 1, 1); mgraphics.stroke(); }
+        text(it.n[i], bx, by + 8.6, 7.5, on ? INK : LABEL, 1, "c", bw, on ? FONTB : FONT);
         hot.push({ x: bx, y: by, w: bw, h: bh, kind: it.t ? "tog" : "enum", p: it.t ? it.t[i] : it.e, i: i });
     }
 }
 
 function drawNote(s, x, y, w) {
-    text(s.split(". ")[0] + ".", x, y + 14, 7.5, DIM);
-    if (s.indexOf(". ") > 0) text(s.split(". ")[1], x, y + 25, 7.5, DIM);
+    text(s.split(". ")[0] + ".", x, y + 14, 7, LABEL);
+    if (s.indexOf(". ") > 0) text(s.split(". ")[1], x, y + 25, 7, LABEL);
 }
 
 // ---------------------------------------------------------------------------------------------------- input
