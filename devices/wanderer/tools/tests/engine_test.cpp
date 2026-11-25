@@ -1435,7 +1435,9 @@ static void testReroll() {
         }
     }
     std::printf("    5 %%: %d to %d steps changed per click\n", minC, maxC);
-    fails += expect(lowOk && minC >= 1 && maxC <= 3, "5 %: every click changes at least one audible step, only a few");
+    // the engine takes round(5 % of the differing steps), at least 1; a 4-bar loop has 128 steps of 1/32, so at most
+    // round(6.4) = 6 (the old bound 3 failed on CI whenever more than ~70 steps differed: 4 is right then)
+    fails += expect(lowOk && minC >= 1 && maxC <= 6, "5 %: every click changes at least one audible step, only a few");
     fails += expect(keepOk, "the other steps keep their exact hits");
     // 50 %: about half of the differing steps; 100 %: a whole new loop
     const Pattern b50 = a.m->files[0].pat;
