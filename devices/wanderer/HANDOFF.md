@@ -12,7 +12,7 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-25a** (Max window: `wanderer~ 2026-11-26a (engine) ready`, `wanderer: patch 2026-11-26a`). Offline
+- Build **2026-11-26a** (Max window: `wanderer~ 2026-11-26a (engine) ready`, `wanderer: patch 2026-11-26a`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1346 px wide (Groove 160).
   103 Live parameters.
 - 11-26a: **Carbon v2** (THEME.md v2, 2026-11-26): the neutrals "a quarter as cool" (panel `#1f1f20`, well
