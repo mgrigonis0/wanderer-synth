@@ -443,9 +443,13 @@ def mixbutton(vn, pres, msgtext, x, y):
              varname=vn, parameter_enable=0, hidden=1, bgcolor=CLEAR, bgoncolor=CLEAR, activebgcolor=CLEAR,
              activebgoncolor=CLEAR, textcolor=CLEAR, textoncolor=CLEAR, activetextcolor=CLEAR, activetextoncolor=CLEAR,
              bordercolor=CLEAR, focusbordercolor=CLEAR)
-    sel = obj("sel 1", (x, y + 20, 40, 22), ins=2, outs=2, outtypes=["bang", ""])
-    mm = msg(msgtext, (x, y + 45, 80, 22))
-    wire(bt, 0, sel, 0); wire(sel, 0, mm, 0); wire(mm, 0, wave, 0)
+    # a live.text in Button mode sends a bang on click (Max reference; 11-18b assumed 1 / 0 and put [sel 1] here, which
+    # dropped every click: Mix numbers, Solo and the Wave tab did nothing, 11-26b). A bang goes straight on; should
+    # a number come instead, only the 1 counts (a 1-then-0 would otherwise flip Solo twice).
+    rb = obj("route bang", (x, y + 20, 60, 22), ins=2, outs=2)
+    sel = obj("sel 1", (x + 30, y + 45, 40, 22), ins=2, outs=2, outtypes=["bang", ""])
+    mm = msg(msgtext, (x, y + 70, 80, 22))
+    wire(bt, 0, rb, 0); wire(rb, 0, mm, 0); wire(rb, 1, sel, 0); wire(sel, 0, mm, 0); wire(mm, 0, wave, 0)
 for f in range(16):
     xf = wx + f * (MSW + 2)
     mixbutton(f"mxn{f}", (xf, Y0 + 16, MSW, 10), f"mixclick num {f}", 1900 + f * 30, 620)
@@ -773,6 +777,12 @@ def main():
         r = b["box"].get("presentation_rect")
         if r:
             assert r[0] >= 0 and r[1] >= 0 and r[0] + r[2] <= DEVICE_W + 0.01 and r[1] + r[3] <= DEV_H + 0.01, (b["box"].get("text"), r)
+    # a live.text in Button mode sends a bang: nothing may filter it with [sel ...] (11-26b: the Mix buttons were dead)
+    for l in lines:
+        s, d = l["patchline"]["source"], l["patchline"]["destination"]
+        sb, db = byid[s[0]], byid[d[0]]
+        if sb["maxclass"] == "live.text" and sb.get("mode", 0) == 0 and s[1] == 0:
+            assert not db.get("text", "").startswith("sel"), ("button mode live.text into", db.get("text"), sb.get("varname"))
     nparams = sum(1 for b in boxes if b["box"].get("parameter_enable") == 1)
     print(f"{len(boxes)} boxes, {len(lines)} connections, {nparams} Live parameters, device {DEVICE_W}x{DEV_H}")
 

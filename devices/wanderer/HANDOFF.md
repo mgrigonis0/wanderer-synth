@@ -12,9 +12,15 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-26a** (Max window: `wanderer~ 2026-11-26a (engine) ready`, `wanderer: patch 2026-11-26a`). Offline
+- Build **2026-11-26b** (Max window: `wanderer~ 2026-11-26b (engine) ready`, `wanderer: patch 2026-11-26b`). Offline
   tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1346 px wide (Groove 160).
   103 Live parameters.
+- 11-26b: **Mix view buttons fixed** (the user: stuck in Mix, Solo does nothing). The invisible plain buttons over the
+  Mix view (numbers `mxn<f>`, Solo `mxs<f>`, the Wave tab `mxt`) are live.text in Button mode, which sends a **bang**
+  (Max reference), not 1 / 0 as 11-18b assumed; their `[sel 1]` dropped every click. Now `[route bang]` -> the
+  `mixclick` message (a number, if one ever comes, still goes through `[sel 1]` so a 1-then-0 cannot flip Solo twice).
+  The generator now refuses a Button-mode live.text wired into a `[sel]`. Mix's M / faders / Stereo were fine (Live
+  parameters: toggles and sliders). The engine's Solo was checked offline: one press solos, `fstate` says so.
 - 11-26a: **Carbon v2** (THEME.md v2, 2026-11-26): the neutrals "a quarter as cool" (panel `#1f1f20`, well
   `#100f11`, track `#4b4c4e`, text `#efeeef`, label `#b7b7b8`, ...), and displays v2: the waveform, the Mix faders and
   the slice weights are filled with the tint (accent 45 % into label) as a vertical gradient 55 % -> 8 % (the
@@ -252,7 +258,7 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-26a, the Carbon v2 look, against `design/ui-carbon-preview.png`: in Live check (1) Ableton Sans Bold /
+Live test 11-26b: in Mix, click a number (selects it), an S (solos), Wave (back to the waveform); under the waveform, Solo and Free / Lock show the selected file's state (a 11-25 screenshot showed neither Free nor Lock lit: if still so, `fstate` -> `set` is not reaching them). Then the Carbon v2 look, against `design/ui-carbon-preview.png`: in Live check (1) Ableton Sans Bold /
 Medium and Menlo are found by name (live.comment, live.dial, jsui); (2) live.dial's `activefgdialcolor` really is the
 ring's unlit part (grey ring, violet value arc); (3) off buttons / tabs show a grey outline on the panel, On ones
 filled violet (the `active*` colours); (4) knob labels sit above their dials, nothing clipped; (5) the 6.5-6.8 px
