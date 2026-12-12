@@ -36,7 +36,7 @@ for (let i = 0; i < 250; i++) {
 }
 const notes = Array.from({ length: ns }, (_, i) => [33 * 4 + 2, 36 * 4 + 2, 0, 40 * 4 + 1, 33 * 4 + 2, 38 * 4 + 2, 31 * 4 + 2][i % 7]);
 // page values: every parameter at its default (as wanderer.page.js's K table), some ranges
-const pb = new Array(58).fill(0);
+const pb = new Array(59).fill(0);   // NP (12-12c: + Drift)
 Object.assign(pb, { 0: 50, 3: 30, 4: 100, 6: 100, 9: 3, 11: 80, 14: 10, 15: 100, 18: 100, 19: 6000, 20: 35, 22: 150,
     25: 3, 27: -40, 29: 80, 30: 2, 31: 100, 32: 10, 35: 25, 36: 100, 39: 1, 40: 1, 41: 1 });
 for (let i = 52; i < 58; i++) pb[i] = i === 57 ? 0 : 1;
@@ -59,7 +59,7 @@ const DEMO = {
             ["wnotes", ...notes], ["hit", 3, 7], ["fmutes", 0, 0, 0, 0, 1, ...Array(11).fill(0)], ["fsolos", ...Array(16).fill(0)],
             ["mixvol", 0, -3, -6, 2, -12, -1.5, 0, ...Array(9).fill(0)], ["mixwid", 100, 100, 160, 40, 200, 100, 100, ...Array(9).fill(100)],
             ["qfile", 100, 100, 40, 0, 70, 100, 100, ...Array(9).fill(100)], ["qswing", 0, 30, 0, 55, 10, 0, 20, ...Array(9).fill(0)],
-            ["qmaster", 75, 2],
+            ["qdrift", 0, 0, 35, 0, 60, 20, 0, ...Array(9).fill(0)], ["qmaster", 75, 2, 100],
             ...(mix ? [["onclick", 210, 4]] : []), ...(quant ? [["onclick", 237, 4]] : [])],
         "wanderer.page.js": [["wave", 3, 1, frames, 0, ns, 0, "bass_upright"], ["pb", ...pb], ["pr", ...pr], ["pm", ...pm], ["tab", tab, 60]],
         "wanderer.memory.js": [["slots", 1, 1, 1, 0, 1, 0, 0, 0, 1]],

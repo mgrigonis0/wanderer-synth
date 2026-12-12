@@ -244,11 +244,12 @@ public:
             ui("pecho", {0});
             return;
         }
-        // the Quant view: <file> <value>, and a reset of a whole row
+        // the Feel view: <file> <value>, and a reset of a whole row
         if (m == "fquant") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, FQUANT, "b", clampd(n(1), 0, 100)); return; }
+        if (m == "fdrift") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, DRIFT, "b", clampd(n(1), 0, 100)); return; }
         if (m == "fswing") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, SWING, "b", clampd(n(1), 0, 100)); return; }
         if (m == "qreset") {
-            const int p = s(0) == "swing" ? SWING : FQUANT;
+            const int p = s(0) == "swing" ? SWING : (s(0) == "drift" ? DRIFT : FQUANT);
             for (int f = 0; f < NF; f++) if (files[f].state != F_EMPTY) {
                 files[f].ps.b[p] = (float)defaultStored(p); sendParam(f, p);
                 if (f == sel) sendPageValue(p);
@@ -294,11 +295,11 @@ public:
             {"chaos", G_CHAOS}, {"gdensity", G_GDENS}, {"gpitch", G_GPITCH}, {"gscale", G_GSCALE}, {"macro", G_MACRO},
             {"gtrip", G_TRIP}, {"gdot", G_DOT}, {"gptch", G_PTCH}, {"grev", G_REV}, {"quant", G_QUANT}, {"qhit", G_QHIT},
             {"glen", G_GLEN}, {"even", G_EVEN}, {"comp", G_COMP}, {"stereo", G_STEREO}, {"volume", G_VOLUME},
-            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}, {"gattack", G_GATT}, {"gkey", G_GKEY}, {"gsteps", G_GSTEPS}, {"gfine", G_GFINE}, {"grelease", G_GREL}};
+            {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}, {"gattack", G_GATT}, {"gkey", G_GKEY}, {"gsteps", G_GSTEPS}, {"gfine", G_GFINE}, {"grelease", G_GREL}, {"gdrift", G_DRIFT}};
         if (m == "gkey") { global(G_GKEY, n(0)); ui("key", {gv[G_GKEY]}); return; }   // the waveform shows slice notes
         for (auto& gl : GL) if (m == gl.first) {
             global(gl.second, n(0));
-            if (gl.second == G_QUANT || gl.second == G_QHIT) sendQuant();   // the Quant view's header
+            if (gl.second == G_QUANT || gl.second == G_QHIT || gl.second == G_DRIFT) sendQuant();   // the Feel view's header
             return;
         }
     }
@@ -842,7 +843,7 @@ public:
         if (!std::strcmp(q.tab, "detect")) scheduleReslice(f, 400);
         if (p == SMODE && f == sel) sendWave();
         if (f == sel) sendPageValue(p);
-        if (p == VOL || p == MSTEREO || p == FQUANT || p == SWING) sendMix();
+        if (p == VOL || p == MSTEREO || p == FQUANT || p == SWING || p == DRIFT) sendMix();
         dirty();
     }
 
@@ -1201,6 +1202,9 @@ public:
                 ps.r[p] += (float)((tr - ps.r[p]) * amt);
                 rollMode(p);
                 if (q.steady) { ps.r[p] = 0; ps.m[p] = 0; }
+            } else if (q.kind == KNOB0 && p == DRIFT) {   // Drift: none in about half the rolls, otherwise a little to some
+                const double tb = rng.u() < 0.5 ? 0 : q.rlo + rng.u() * (q.rhi - q.rlo);
+                ps.b[p] += (float)((tb - ps.b[p]) * amt);
             } else if (q.kind == TOGGLE) {
                 if (rng.u() < amt) ps.b[p] = rng.u() < q.odds ? 1.f : 0.f;
             } else if (q.kind == ENUM) {
@@ -1331,7 +1335,7 @@ public:
         static const std::pair<const char*, double> D[] = {
             {"macro", 100}, {"quant", 100}, {"glen", 0}, {"qhit", 2}, {"gmethod", 0}, {"chaos", 50}, {"gdensity", 0},
             {"gpitch", 0}, {"gfilter", 0}, {"gattack", 0}, {"gkey", 0}, {"gsteps", 0}, {"gfine", 0}, {"grelease", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
-            {"glock", 1}, {"locklen", 0}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}};
+            {"glock", 1}, {"locklen", 0}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}, {"gdrift", 100}};
         for (auto& d : D) { Out o; o.sel = "gset"; o.str = d.first; o.nums = {d.second}; host->ui(o); }
         sendAll();
         dirty(500);
@@ -1473,12 +1477,16 @@ public:
         for (int f = 0; f < NF; f++) { v.push_back(denormOf(VOL, files[f].ps.b[VOL])); w.push_back(denormOf(MSTEREO, files[f].ps.b[MSTEREO])); }
         ui("mixvol", v);
         ui("mixwid", w);
-        std::vector<double> q, sw;   // the Quant view: every file's Follow and Swing (%)
-        for (int f = 0; f < NF; f++) { q.push_back(denormOf(FQUANT, files[f].ps.b[FQUANT])); sw.push_back(denormOf(SWING, files[f].ps.b[SWING])); }
+        std::vector<double> q, sw, dr;   // the Feel view: every file's own Quant, Swing and Drift (%)
+        for (int f = 0; f < NF; f++) {
+            q.push_back(denormOf(FQUANT, files[f].ps.b[FQUANT])); sw.push_back(denormOf(SWING, files[f].ps.b[SWING]));
+            dr.push_back(denormOf(DRIFT, files[f].ps.b[DRIFT]));
+        }
         ui("qfile", q);
         ui("qswing", sw);
+        ui("qdrift", dr);
     }
-    void sendQuant() { ui("qmaster", {gv[G_QUANT], gv[G_QHIT]}); }
+    void sendQuant() { ui("qmaster", {gv[G_QUANT], gv[G_QHIT], gv[G_DRIFT]}); }
     void sendAll() {
         sendFiles(); sendWave(); sendPage(); sendSlots(); sendMix(); sendQuant(); sendUndo(); sendRsel();
         ui("misc", {(double)slideIdx, depth[0] * 100});

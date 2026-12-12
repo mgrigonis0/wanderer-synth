@@ -12,9 +12,33 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-12b** (Max window: `wanderer~ 2026-12-12b (engine) ready`, `wanderer: patch 2026-12-12b`). Offline
-  tests all pass, 0 warnings. Device 169 px tall, 1352 px wide with the Random slots open, 1291 folded (the default).
-  103 Live parameters (the per-file Quant is an engine value per file, not a Live parameter).
+- Build **2026-12-12c** (Max window: `wanderer~ 2026-12-12c (engine) ready`, `wanderer: patch 2026-12-12c`). Offline
+  tests all pass, 0 warnings. Device 169 px tall: 1381 px wide with both folds open, 1074 with the file settings page
+  and the Random slots folded (both folded by default). 111 Live parameters (per-file Quant / Drift are engine values).
+- 12-12c: **redesign v2** (approved mockups `design/ui-redesign-v2.png`, `-open`, `-guides`; the user: "maximise
+  readability, logic of where each function sits"):
+  - **Order by scope:** Files + Slicing → this file (waveform: Wave | Mix | **Feel**; file settings page, **folded by
+    default**: rarely used) → **TIME | SOUND | VARIATION** (one panel, `master`) → Slots → Memory → Out. The Random
+    panel is gone: each section has its own Random on its strip line with a depth bar (Time: Random Rhythm, Sound:
+    Random Sound, Variation: Random all; same parameter names, the depths are now see-through horizontal sliders
+    over bars drawn by the panel view, `vbar`). **Undo** sits on Variation's title line.
+  - TIME: Density big, Length, Steps | Fine; All files Free | Lock + Bars, Quant, **Drift**; Quant to (items now read
+    "to 1/16"). SOUND: Attack, Release, Filter on three equal columns; Pitch under Attack, Key / Scale beside it.
+    VARIATION: Macro, Chaos, Mutate; Allow 3 x 2.
+  - **Vertical edges** (new RULEBOOK rule): boxes in different rows share column edges, one 2 px gap everywhere.
+  - **Drift (engine):** per-file `drift` (0-100, PDEF last, tab "clock": rolled by Random Rhythm / All / Random clock,
+    about half the rolls 0) and global `gdrift` (0-200 %, default 100; Clear all resets it). Only locked hits: each
+    hit index keeps `drift[i]` (-1..1), one walk step per pass (`0.8 d + 0.5 u`), reset when the hit's seed changes
+    (Mutate, re-roll). Push = d x min(1, fileDrift x global) x min(1/64 bar, 45 % of the wait), added after Quant
+    (works at file Quant 100). Messages `fdrift f v`, list `qdrift`, `qreset drift`; `qmaster` gets the global as its
+    3rd number. Tests in `feel`.
+  - **Buttons:** every visible button is now a Live parameter in Toggle mode (Live drew Button-mode ones with round
+    ends, and non-parameter ones never showed their lit state: Free / Lock / Mute / Solo under the waveform). One-press
+    buttons spring back (`[deferlow] -> set 0`); the former non-parameters are hidden parameters (`File Free`, `File
+    Lock`, `File Mute`, `File Solo`, `Init`, `Clear`, `Random file`). The generator refuses a visible non-parameter or
+    Button-mode button, and duplicate parameter names.
+  - Menus have no outline; the Slot menu is 14 tall centred on the title bar; Limit has no triangle; the Comp
+    reduction bar is 22 x 3, midway between Comp's value and Limit.
 - 12-12b: **mockup 8 built** (`design/ui-mockup-8.png`, approved; the user's 12-12a screenshot showed Live drawing
   live.dial rings a fixed ~24 px and 1-2 px Max panels ~4 px thick, so the 12-12a layout came out uneven):
   - **Panel views** (`wanderer.panel.js`, RULEBOOK "Split the view"): Files, Groove / Shape, Random, Memory and Out each
@@ -312,7 +336,11 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 12-12b: compare a screenshot at 100 % against `design/ui-mockup-8.png` (measure: titles, dividers 0.8 px, big
+Live test 12-12c: screenshot at 100 % against `design/ui-redesign-v2.png` (folded, the default) and `-open` (measure
+the column edges); Free / Lock / Mute / Solo under the waveform light up with the file's state; one-press buttons are
+square and work every press (Random, Init, Clear, Store, Undo, Clear all twice); the depth bars click and drag;
+Drift: a locked loop at file Quant 100 with Drift 60: hits move a little each pass; Time's Drift at 0 = exact again.
+Then from 12-12b: compare a screenshot at 100 % against `design/ui-mockup-8.png` (measure: titles, dividers 0.8 px, big
 knobs really big, nothing black or clipped under Comp; the meter moves L / R). Knobs: drag each up / down (is the
 drag speed usable on the small ones?), right-click -> Show Automation, automation moves the drawn knob, Clear all
 resets them. The Drop strip shows only its legend after a drop. Quant: one file at 100, another at 40 in the Quant

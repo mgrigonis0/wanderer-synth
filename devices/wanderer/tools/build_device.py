@@ -124,7 +124,7 @@ INFO = {
     "finit": "This file's settings back to their defaults (its slicing stays).",
     "fclear": "Empties this slot.",
     "frand": "New random settings for this file (Depth: Random All's). If it is locked, it also gets a fresh loop. Undo steps back.",
-    "quant": "Master Quant: loosens the files whose own Quant (Wave > Quant view) is below 100. At 100 they play at their own setting; lower pushes them further off the grid; at 0 they are fully loose. Files at 100 always stay on the grid set by Quant to.",
+    "quant": "Master Quant: loosens the files whose own Quant (Wave > Feel view) is below 100. At 100 they play at their own setting; lower pushes them further off the grid; at 0 they are fully loose. Files at 100 always stay on the grid set by Quant to.",
     "gdensity": "More or fewer hits for every file. Below 0 some hits become rests, so the rhythm keeps its shape.",
     "glen": "Every sound fuller (+) or shorter (-): Start, Length, Gate and release together.",
     "qhit": "The grid Quant pulls hits onto. Triplet waits use triplet lines when Trip is allowed.",
@@ -142,11 +142,12 @@ INFO = {
     "grev": "Allow reverse playback.",
     "grepeat": "Allow repeating: the bursts (Repeat tab) and Loop (Play tab). Off = every hit plays once; the settings are kept.",
     "gbuzz": "Allow buzz: repeats faster than 30 ms, loops shorter than 50 ms and evenly spaced grains, which turn into a pitched tone. Off = they stay rhythmic.",
-    "grand": "New random settings for every file, every tab but Detect (locked loops: re-drawn as much as the dial says). The dial: how far they move. Undo steps back.",
+    "grand": "New random settings for every file, every tab but Detect (locked loops: re-drawn as much as the bar says). The bar beside it: how far they move. Undo (top right) steps back.",
+    "gdrift": "Drift for every file at once: 100 % = each file's Drift as set in the Feel view, 0 = no drift anywhere, 200 = double (never past 1/64 bar, or 45 % of the gap to the next hit). Drift moves locked hits a little early or late, differently every pass.",
     "rdall": "How far Random All moves the settings: 100 % = a completely new roll, lower = a nudge. On a locked loop it is the share of the loop re-drawn: at 5 % a step or two change (always at least one you can hear), at 100 % a whole new loop.",
-    "grsound": "New random sound for every file: Slice, Play, Pitch, Env, Filter and Grain. The rhythm and locked loops stay. Undo steps back.",
+    "grsound": "Random Sound. New random sound for every file: Slice, Play, Pitch, Env, Filter and Grain. The rhythm and locked loops stay. Undo steps back.",
     "rdsound": "How far Random Sound moves the settings: 100 % = a completely new roll, lower = a nudge.",
-    "grrhythm": "New random rhythm for every file: Clock and Repeat; on locked files the loop is re-drawn as much as the dial says. The sound stays. Undo steps back.",
+    "grrhythm": "Random Rhythm. New random rhythm for every file: Clock (with Drift) and Repeat; on locked files the loop is re-drawn as much as the bar says. The sound stays. Undo steps back.",
     "rdrhythm": "How far Random Rhythm moves the settings: 100 % = a completely new roll, lower = a nudge. On a locked loop it is the share of the loop re-drawn: at 5 % a step or two change (always at least one you can hear), the rest stays exactly; at 100 % a whole new loop.",
     "clearall": "Empties every slot and memory and resets the device. Press twice within 2 seconds.",
     "memory": "Memory slots: click to recall (each file's settings, Free/Lock and loops, exactly as stored). Store saves into the selected slot, Clear empties it. Groove and Shape are never part of a slot, so they stay free for automation.",
@@ -264,21 +265,21 @@ WX = [k * WC + sum(WGI if _g[j] == _g[j + 1] else WGO for j in range(k)) for k i
 STRIP_Y = Y0 + 138
 SH = 15                       # strip height
 IP = 6                        # panel inner padding
-RBW = 38                      # Random panel: button width (just wide enough for "Rhythm")
-RBG, RDV = 7.4, 11.3          # Random: the gap from button to dial, half the dial's visible width (the 80 px panel)
-MC = 36                       # Groove / Shape dial cell (labels such as Density, Mutate need about 31 px)
-MH = 3 * MC + 2 * CG          # Shape: 114
-BARG = 4                      # room for the thin bar that marks Steps / Fine
-GP = MC + CG                  # Groove's dial column pitch: as tight as Shape (11-20a; 11-18a's 49 px left wide gaps)
-MG = 3 * GP + BARG + MC       # Groove: 4 dial columns, the last (Steps / Fine) after the bar: 160
+# the global panel (12-12c redesign): TIME | SOUND | VARIATION, one grid: a big column 41.5 and small ones 30, 7 apart;
+# Sound has three equal columns; the dividers have 5 px each side
+G_BIG, G_S, G_G = 41.5, 30, 7
+TIME_W = G_BIG + 3 * (G_G + G_S)          # 152.5
+SOUND_W = 104
+VAR_W = G_BIG + 2 * (G_G + G_S)           # 115.5
+GAP = 2                                   # between sibling boxes in every block (RULEBOOK: shared vertical edges)
 OC = 34                       # Out and Memory cell (the Random dials are 34 and show their names fine)
 OIP = 4                       # their panel padding
 PT = 14                       # the Page fold tab (stays visible when the Page panel is folded away)
 PIP = {"out": OIP, "memory": OIP, "files": 4.5}   # panel padding where it is not IP
 SG = 4.5                      # Files: the gap each side of the divider and after the slicing column
-PANEL_W = {"files": SG + FLW + SG + 1 + SG + CELL + SG, "wave": 2 * IP + WAVE_W, "page": 2 * IP + PAGE_W, "master": 2 * IP + MG + MH + 3 + 1 + 3,
-           "ptab": PT, "rtab": PT, "rsel": 2 * IP + FC, "random": 2 * IP + RBW + RBG + 2 * RDV, "memory": 2 * OIP + 2 * OC + CG, "out": 2 * OIP + 2 * OC + CG + OIP + 9}   # Out: + the meter (12-12b)
-ORDER = ["files", "wave", "ptab", "page", "master", "random", "rtab", "rsel", "memory", "out"]
+PANEL_W = {"files": SG + FLW + SG + 1 + SG + CELL + SG, "wave": 2 * IP + WAVE_W, "page": 2 * IP + PAGE_W, "master": 2 * IP + TIME_W + 10 + SOUND_W + 10 + VAR_W,
+           "ptab": PT, "rtab": PT, "rsel": 2 * IP + FC, "memory": 2 * OIP + 2 * OC + CG, "out": 2 * OIP + 2 * OC + CG + OIP + 9}   # Out: + the meter (12-12b)
+ORDER = ["files", "wave", "ptab", "page", "master", "rtab", "rsel", "memory", "out"]
 PX = {}
 x = 6
 for k in ORDER:
@@ -289,7 +290,7 @@ DEVICE_W = x - 5 + 6
 # the dark section panels: in the background layer (behind every control) and first in the file, as the old
 # device had its zones (that showed in Live). No full-size panel: Live's own device colour is the body, and a
 # full-size panel covered everything in 15b/15c.
-VIEWED = ["files", "master", "random", "memory", "out"]   # panels drawn by a background view (wanderer.panel.js)
+VIEWED = ["files", "master", "memory", "out"]   # panels drawn by a background view (wanderer.panel.js)
 for k in ORDER:
     if k in VIEWED:
         continue
@@ -392,14 +393,23 @@ def tab(name, longn, short, items, init, pres, lines_, param=True, at=(0, 0)):
 
 
 def button(name, text_, pres, toggle=False, param=True, init=0, longn=None, at=(0, 0)):
+    """Every visible button is a live.text in Toggle mode and a Live parameter (12-12c, measured in Live 12-12b):
+    Live drew Button-mode live.text with round ends, and a live.text that is not a parameter never showed its lit
+    state (Free / Lock / Mute / Solo under the waveform). param=False = a hidden parameter (not saved, not automatable).
+    A one-press button (toggle=False) springs back: its 1 goes out, then "set 0" (deferred) turns it off again, so
+    the next press sends 1 again (the engine acts on 1 only)."""
     longn = longn or text_
-    extra = {"parameter_enable": 1, "saved_attribute_attributes": valueof(longn, longn, 2, 0, 1, init, 9, enum=["off", "on"])} \
-        if param else {"parameter_enable": 0}
+    extra = {"parameter_enable": 1, "saved_attribute_attributes": valueof(longn, longn, 2, 0, 1, init, 9, enum=["off", "on"],
+                                                                          invisible=0 if param else 2)}
     b = box("live.text", (1500 + at[0], 600 + at[1], 60, 17), ins=1, outs=2, outtypes=["", ""], pres=pres,
-            text=text_, texton=text_, mode=1 if toggle else 0, varname=longn, **info(name, longn),
+            text=text_, texton=text_, mode=1, varname=longn, **info(name, longn),
             fontname=SANS_M, fontsize=7.5, **OFFON, **extra)
     ctl[name] = b
     to_engine(name, b, 1500 + at[0], 630 + at[1])
+    if not toggle:
+        dl = obj("deferlow", (1500 + at[0] + 70, 630 + at[1], 55, 22))
+        z = msg("set 0", (1500 + at[0] + 70, 655 + at[1], 40, 22))
+        wire(b, 0, dl, 0); wire(dl, 0, z, 0); wire(z, 0, b, 0)
     return b
 
 
@@ -487,10 +497,12 @@ mixbutton("mxt", (wx + WAVE_W - 3 * 25 - 4, Y0, 25, 11), "mixclick wave", 2400, 
 mixbutton("mxu", (wx + WAVE_W - 25, Y0, 25, 11), "mixclick quant", 2460, 620)
 # Free / Lock of the selected file: two buttons that show the file's state ("fstate" from the engine sets them)
 ffree = box("live.text", (1500, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + WX[0]), STRIP_Y, WC, SH),
-            text="Free", texton="Free", mode=1, parameter_enable=0, **info("flock", "Free / Lock"),
+            text="Free", texton="Free", mode=1, varname="File Free", **info("flock", "Free / Lock"),
+            parameter_enable=1, saved_attribute_attributes=valueof("File Free", "Free", 2, 0, 1, 0, 9, enum=["off", "on"], invisible=2),
             fontname=SANS_M, fontsize=7.5, **OFFON)
 flockb = box("live.text", (1570, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + WX[1]), STRIP_Y, WC, SH),
-             text="Lock", texton="Lock", mode=1, parameter_enable=0, **info("flock", "Free / Lock"),
+             text="Lock", texton="Lock", mode=1, varname="File Lock", **info("flock", "Free / Lock"),
+             parameter_enable=1, saved_attribute_attributes=valueof("File Lock", "Lock", 2, 0, 1, 0, 9, enum=["off", "on"], invisible=2),
              fontname=SANS_M, fontsize=7.5, **OFFON)
 mfree = msg("flock 0", (1500, 590, 50, 22)); mlock = msg("flock 1", (1570, 590, 50, 22))
 tfree = obj("t b", (1500, 575, 24, 22), outtypes=["bang"]); tlock = obj("t b", (1570, 575, 24, 22), outtypes=["bang"])
@@ -498,8 +510,8 @@ wire(ffree, 0, tfree, 0); wire(tfree, 0, mfree, 0); wire(mfree, 0, eng, 0)
 wire(flockb, 0, tlock, 0); wire(tlock, 0, mlock, 0); wire(mlock, 0, eng, 0)
 # Mute / Solo: a press sends "flip" (the value the switch sends is ignored); the engine's state comes back through
 # "fstate" -> "set". A switch that sent its own on/off could not unmute in Live (16b): its value fell out of step.
-button("fmuteflip", "Mute", ((wx + WX[2]), STRIP_Y, WC, SH), toggle=True, param=False, at=(0, 40))
-button("fsoloflip", "Solo", ((wx + WX[3]), STRIP_Y, WC, SH), toggle=True, param=False, at=(320, 40))
+button("fmuteflip", "Mute", ((wx + WX[2]), STRIP_Y, WC, SH), toggle=True, param=False, longn="File Mute", at=(0, 40))
+button("fsoloflip", "Solo", ((wx + WX[3]), STRIP_Y, WC, SH), toggle=True, param=False, longn="File Solo", at=(320, 40))
 button("finit", "Init", ((wx + WX[4]), STRIP_Y, WC, SH), param=False, at=(80, 40))
 button("fclear", "Clear", ((wx + WX[5]), STRIP_Y, WC, SH), param=False, at=(160, 40))
 button("frand", "Random", ((wx + WX[6]), STRIP_Y, WC, SH), param=False, longn="Random file", at=(240, 40))
@@ -510,7 +522,7 @@ page = box("jsui", (400, 500, PAGE_W, 153), ins=1, outs=1, pres=(pgx, Y0, PAGE_W
            parameter_enable=0, border=0, **info("page", "File settings"))
 
 MENU = dict(fontname=MONO, bgcolor=rgba(WELL), activebgcolor=rgba(WELL), textcolor=rgba(TXT), activetextcolor=rgba(TXT),
-            arrowcolor=rgba(LABEL), bordercolor=rgba(TRACK), focusbordercolor=rgba(TRACK))
+            arrowcolor=rgba(LABEL), bordercolor=rgba(WELL), focusbordercolor=rgba(WELL))   # no outline (12-12c)
 # a fold tab looks the same open or folded (its "<" / ">" says which); rsel.js fills the Random one while selective
 FOLD = dict(OFFON, activebgoncolor=rgba(PANEL), bgoncolor=rgba(PANEL), activetextoncolor=rgba(LABEL), textoncolor=rgba(LABEL))
 
@@ -521,7 +533,7 @@ ptab = box("live.text", (1500, 700, PT, 40), ins=1, outs=2, outtypes=["", ""],
            pres=(PX["ptab"] + 1, PY + 2, PT - 2, PH - 4), text="<", texton=">", mode=1, varname="Page Folded",
            parameter_enable=1, **info("ptab", "Fold file settings"), fontname=SANS_M, fontsize=10.0,
            **FOLD,
-           saved_attribute_attributes=valueof("Page Folded", "Fold", 2, 0, 1, 0, 9, enum=["open", "folded"], invisible=1))
+           saved_attribute_attributes=valueof("Page Folded", "Fold", 2, 0, 1, 1, 9, enum=["open", "folded"], invisible=1))   # folded by default (user 12-12: rarely used)
 bang_at_init.append(ptab)
 PSHIFT = PANEL_W["page"] + 5
 pcol = obj("js wanderer.collapse.js", (1500, 760, 150, 22), ins=1, outs=1)
@@ -534,77 +546,88 @@ wire(ptab, 0, pfold, 0); wire(pfold, 0, pcol, 0)
 wire(thisdev, 0, pcfg, 0); wire(pcfg, 0, pcol, 0)
 wire(pcol, 0, thisdev, 0)
 
-# ---- groove + shape (11-26c, the approved layout: one grid for both sections) ----
-# One big column (the section's main knob) and small columns, the same gap G between every column in both sections:
-# Groove = BIG + 3 (G + S), Shape = BIG + 2 (G + S), and the two with the divider (4.5 px each side) fill the panel.
-# Groove: Density big, Length, Steps, Fine | Attack, Release, Filter, Quant on the same columns below; Shape: Macro
-# big, Chaos, Mutate | Pitch (medium) under Macro, Key / Scale and the Allow switches beside it. Labels of a row share
-# one baseline in both sections. Undo moved to Random.
-GL = PX["master"] + IP
-G_S, G_G = 30, 7
-G_BIG = ((PANEL_W["master"] - 2 * IP - 10) - 5 * (G_G + G_S)) / 2
-GR = GL + G_BIG + 3 * (G_G + G_S)
-DIVX = GR + 5                     # the divider's centre
-SL = DIVX + 5
-SR = SL + G_BIG + 2 * (G_G + G_S)
-assert abs(SR - (PX["master"] + PANEL_W["master"] - IP)) < 0.01
-
-
-def gcols(x0, n):                 # centres: the big column, then n small ones
-    return [x0 + G_BIG / 2] + [x0 + G_BIG + G_G + G_S / 2 + i * (G_G + G_S) for i in range(n)]
-
-
-B1, B2, ROWLINE = 30, 101, 88   # label baselines of the two rows (shared by both sections) and the line between them
-header("master", "GROOVE", 0, GR - GL)
-header("master", "SHAPE", SL - GL, SR - SL)
-vline("master", DIVX, TITLE_Y, DIVX, BOTTOM)
-for x0, x1 in ((GL, GR), (SL, SR)):   # the line between the two rows
+# ---- the global panel (12-12c redesign, approved mockup design/ui-redesign-v2.png): what changes every file ----
+# TIME (when hits land) | SOUND (how they sound) | VARIATION (how much things move, what may happen). Each section has
+# its own Random (Rhythm, Sound, All) with its depth bar on the strip line; Undo sits on Variation's title line.
+# Vertical edges: in every block, boxes in different rows start and end on the same column edges (RULEBOOK).
+TL = PX["master"] + IP
+TR = TL + TIME_W
+D1 = TR + 5; SL = D1 + 5; SR = SL + SOUND_W
+D2 = SR + 5; VL = D2 + 5; VR = VL + VAR_W
+assert abs(VR - (PX["master"] + PANEL_W["master"] - IP)) < 0.01
+B1, B2, ROWLINE = 30, 101, 88   # label baselines of the two rows (shared by every section) and the line between them
+for d in (D1, D2):
+    vline("master", d, TITLE_Y, d, BOTTOM)
+for x0, x1 in ((TL, TR), (SL, SR), (VL, VR)):
     vline("master", x0, ROWLINE, x1, ROWLINE)
-gc = gcols(GL, 3)
-vknob("master", "gdensity", "Density", "Density", -100, 100, 0, 0, gc[0], B1, "big", at=(60, 0))
-vknob("master", "glen", "Length", "Length", -100, 100, 0, 0, gc[1], B1, at=(120, 0))
-vknob("master", "gsteps", "Steps", "Steps", -32, 32, 0, 0, gc[2], B1, at=(540, 60))
-vknob("master", "gfine", "Fine", "Fine", -50, 50, 0, 5, gc[3], B1, at=(600, 60))
-_bx = gc[2] - G_S / 2 - G_G / 2   # the thin line that marks Steps / Fine as a pair, in the gap before Steps
+
+
+def vbar(panel, name, longn, short, lo, hi, init, ustyle, pres, at=(0, 0)):
+    """A depth bar drawn by the panel view (well, outline, accent fill, value) under a see-through horizontal
+    live.slider (a click sets it, a drag moves it): the parameter (same names as the old depth dials)."""
+    x, y, w, h = pres
+    SPEC[panel].append({"k": "bar", "n": name, "x": x, "y": y, "w": w, "h": h, "lo": lo, "hi": hi, "v": init, "u": UNITS.get(ustyle, "int")})
+    d = box("live.slider", (700 + at[0], 600 + at[1], 44, 15), ins=1, outs=2, outtypes=["", "float"], pres=pres,
+            varname=longn, parameter_enable=1, **info(name, longn), **dict(SLIDER, orientation=1, relative=0),
+            saved_attribute_attributes=valueof(longn, short, 0, lo, hi, init, ustyle))
+    ctl[name] = d
+    bang_at_init.append(d)
+    to_engine(name, d, 700 + at[0], 655 + at[1])
+    VKNOBS.append((panel, name))
+    return d
+
+
+# TIME: Density big, Length, Steps | Fine; below: Free | Lock for all files and the loop Bars (Density's and Length's
+# columns), Quant and Drift on Steps' and Fine's; strip: Random (rhythm) + depth under Free | Lock, Quant to under
+# Quant and Drift
+header("master", "TIME", 0)
+tc = [TL + G_BIG / 2] + [TL + G_BIG + G_G + G_S / 2 + i * (G_G + G_S) for i in range(3)]
+vknob("master", "gdensity", "Density", "Density", -100, 100, 0, 0, tc[0], B1, "big", at=(60, 0))
+vknob("master", "glen", "Length", "Length", -100, 100, 0, 0, tc[1], B1, at=(120, 0))
+vknob("master", "gsteps", "Steps", "Steps", -32, 32, 0, 0, tc[2], B1, at=(540, 60))
+vknob("master", "gfine", "Fine", "Fine", -50, 50, 0, 5, tc[3], B1, at=(600, 60))
+_bx = tc[2] - G_S / 2 - G_G / 2   # the thin line that marks Steps / Fine as a pair
 vline("master", _bx, B1 - 5, _bx, B1 + 36, "track")
-vknob("master", "gattack", "Attack", "Attack", -100, 100, 0, 5, gc[0], B2, at=(480, 60))
-vknob("master", "grelease", "Release", "Release", 0, 100, 0, 5, gc[1], B2, at=(660, 60))
-vknob("master", "gfilter", "Filter", "Filter", -100, 100, 0, 5, gc[2], B2, at=(420, 60))
-vknob("master", "quant", "Quant", "Quant", 0, 100, 100, 5, gc[3], B2, at=(0, 0))
-sc = gcols(SL, 2)
-vknob("master", "macro", "Macro", "Macro", 0, 175, 100, 5, sc[0], B1, "big", at=(180, 0))
-vknob("master", "chaos", "Chaos", "Chaos", 0, 100, 50, 5, sc[1], B1, at=(240, 0))
-vknob("master", "mutate", "Mutate", "Mutate", 0, 100, 0, 5, sc[2], B1, at=(300, 0))
-vknob("master", "gpitch", "Pitch", "Pitch", -24, 24, 0, 7, sc[0], B2, "mid", at=(360, 0))
-# the strip row: Free | Lock, Bars (label + 4 buttons), Quant to (a menu) to Groove's right edge, 4 px apart
-tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, (GL, STRIP_Y, 46, SH), 1, at=(80, 0))
-vlabel("master", "Bars", GL + 59, STRIP_Y + 10)
-QTW = 38
-tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, (GL + 70, STRIP_Y, GR - QTW - 4 - (GL + 70), SH), 1, at=(160, 0))
+LW = G_BIG + G_G + G_S                    # the left block: Density's and Length's columns
+HW = (LW - GAP) / 2
+vlabel("master", "All files \u00b7 Bars", TL + LW / 2, B2)
+tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, (TL, B2 + 3, LW, SH), 1, at=(80, 0))
+tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, (TL, B2 + 3 + SH + 4, LW, SH), 1, at=(160, 0))
+vknob("master", "quant", "Quant", "Quant", 0, 100, 100, 5, tc[2], B2, at=(0, 0))
+vknob("master", "gdrift", "Drift Amount", "Drift", 0, 200, 100, 5, tc[3], B2, at=(780, 60))
+button("grrhythm", "Random", (TL, STRIP_Y, HW, SH), longn="Random Rhythm", at=(0, 360))
+vbar("master", "rdrhythm", "Rhythm Depth", "Depth", 0, 100, 100, 5, (TL + HW + GAP, STRIP_Y, HW, SH), at=(1700, 0))
+QX = tc[2] - G_S / 2
 qto = box("live.menu", (1300, 600, 60, 15), ins=1, outs=3, outtypes=["", "", "float"],
-          pres=(GR - QTW, STRIP_Y, QTW, SH), varname="Quant To", parameter_enable=1, **info("qhit", "Quant To"),
+          pres=(QX, STRIP_Y, TR - QX, SH), varname="Quant To", parameter_enable=1, **info("qhit", "Quant To"),
           fontsize=7.5, **MENU,
-          saved_attribute_attributes=valueof("Quant To", "Quant to", 2, 0, 3, 2, 9, enum=["1/4", "1/8", "1/16", "1/32"]))
+          saved_attribute_attributes=valueof("Quant To", "Quant to", 2, 0, 3, 2, 9, enum=["to 1/4", "to 1/8", "to 1/16", "to 1/32"]))
 ctl["qhit"] = qto
 bang_at_init.append(qto)
 to_engine("qhit", qto, 1300, 640)
-# right of Pitch: Key and Scale on the bottom row's label line, the Allow switches 3 x 2 down to the strip line
-RX = sc[0] + 13 + 1.5 + G_G       # Pitch's ring (r 13, its stroke) + the gap
-RW = SR - RX
-KW = 26
-SX, SW = RX + KW + 3, RW - KW - 3
-vlabel("master", "Key", RX + KW / 2, B2)
+
+# SOUND: three equal columns; Attack / Pitch / Random share the left one, Key / Scale / depth the block right of it
+header("master", "SOUND", SL - TL)
+C3 = SOUND_W / 3
+sc = [SL + C3 / 2 + i * C3 for i in range(3)]
+vknob("master", "gattack", "Attack", "Attack", -100, 100, 0, 5, sc[0], B1, at=(480, 60))
+vknob("master", "grelease", "Release", "Release", 0, 100, 0, 5, sc[1], B1, at=(660, 60))
+vknob("master", "gfilter", "Filter", "Filter", -100, 100, 0, 5, sc[2], B1, at=(420, 60))
+vknob("master", "gpitch", "Pitch", "Pitch", -24, 24, 0, 7, sc[0], B2, "mid", at=(360, 0))
+LC = C3 - GAP / 2                         # the left column's boxes end here (from SL)
+KX = SL + LC + GAP; KW = SR - KX
+vlabel("master", "Key", KX + KW / 2, B2)
 keym = box("live.menu", (1500, 900, 60, 15), ins=1, outs=3, outtypes=["", "", "float"],
-           pres=(RX, B2 + 3, KW, 13), varname="Key", parameter_enable=1, **info("gkey", "Key"),
+           pres=(KX, B2 + 3, KW, 13), varname="Key", parameter_enable=1, **info("gkey", "Key"),
            fontsize=7.5, **MENU,
            saved_attribute_attributes=valueof("Key", "Key", 2, 0, 12, 0, 9, enum=[
                "-", "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]))
 ctl["gkey"] = keym
 bang_at_init.append(keym)
 to_engine("gkey", keym, 1500, 930)
-vlabel("master", "Scale", SX + SW / 2, B2)
+vlabel("master", "Scale", KX + KW / 2, B2 + 23)
 scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
-            pres=(SX, B2 + 3, SW, 13), varname="Scale", parameter_enable=1, **info("gscale", "Scale"),
+            pres=(KX, B2 + 26, KW, 13), varname="Scale", parameter_enable=1, **info("gscale", "Scale"),
             fontsize=7.5, **MENU,
             saved_attribute_attributes=valueof("Scale", "Scale", 2, 0, 11, 0, 9, enum=[
                 "Chrom", "Major", "Minor", "Dorian", "Phryg", "Lydian", "Mixo", "HarMin",
@@ -612,17 +635,29 @@ scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "
 ctl["gscale"] = scale
 bang_at_init.append(scale)
 to_engine("gscale", scale, 1400, 930)
-vlabel("master", "Allow", RX + RW / 2, STRIP_Y - SH - 4 - 3)
-AG = 2
-aw = (RW - 2 * AG) / 3
+button("grsound", "Random", (SL, STRIP_Y, LC, SH), longn="Random Sound", at=(80, 360))
+vbar("master", "rdsound", "Sound Depth", "Depth", 0, 100, 100, 5, (KX, STRIP_Y, KW, SH), at=(1760, 0))
+
+# VARIATION: Macro big, Chaos, Mutate; Allow 3 x 2; strip: Random all over two Allow columns, its depth the third;
+# Undo on the title line in the third column
+header("master", "VARIATION", VL - TL)
+AW = (VAR_W - 2 * GAP) / 3
+vc = [VL + G_BIG / 2] + [VL + G_BIG + G_G + G_S / 2 + i * (G_G + G_S) for i in range(2)]
+vknob("master", "macro", "Macro", "Macro", 0, 175, 100, 5, vc[0], B1, "big", at=(180, 0))
+vknob("master", "chaos", "Chaos", "Chaos", 0, 100, 50, 5, vc[1], B1, at=(240, 0))
+vknob("master", "mutate", "Mutate", "Mutate", 0, 100, 0, 5, vc[2], B1, at=(300, 0))
+vlabel("master", "Allow", (VL + VR) / 2, B2)
 for i, (n, t) in enumerate((("gtrip", "Trip"), ("gdot", "Dot"), ("gptch", "Pitch"), ("grev", "Rev"), ("gbuzz", "Buzz"), ("grepeat", "Rep"))):
     # a 3 x 2 block: Trip Dot Pitch / Rev Buzz Rep; every switch starts off
-    button(n, t, (RX + (i % 3) * (aw + AG), STRIP_Y - (1 - i // 3) * (SH + 4), aw, SH), toggle=True,
+    button(n, t, (VL + (i % 3) * (AW + GAP), B2 + 3 + (i // 3) * (SH + 4), AW, SH), toggle=True,
            init=0, longn="Allow " + t, at=(i * 70, 200))
 for n in ("gtrip", "gdot", "gptch", "grev", "gbuzz", "grepeat"):
     for b in boxes:
         if b["box"]["id"] == ctl[n]:
             b["box"]["fontsize"] = 6.6
+button("grand", "Random all", (VL, STRIP_Y, 2 * AW + GAP, SH), longn="Random all", at=(160, 360))
+vbar("master", "rdall", "Random Depth", "Depth", 0, 100, 100, 5, (VR - AW, STRIP_Y, AW, SH), at=(1820, 0))
+undob = button("undo", "Undo", (VR - AW, TITLE_Y - 1.5, AW, 13), at=(160, 300))
 clearall = button("clearall", "Clear all", (fx, STRIP_Y, FLW, SH), at=(80, 300))
 
 # ---- the Random slot panel: which slots Random All / Sound / Rhythm change (folded by default) ----
@@ -637,23 +672,6 @@ wire(rtab, 0, rfold, 0); wire(rfold, 0, pcol, 0)
 rsel = box("jsui", (800, 500, FC, 153), ins=1, outs=2, pres=(PX["rsel"] + IP, Y0, FC, STRIP_Y + SH - Y0),
            filename="wanderer.rsel.js", parameter_enable=0, border=0, **info("rsel", "Random slots"))
 wire(rsel, 1, rtab, 0)   # tints the tab while any slot is left out
-
-# ---- random: three rows of [button | how far it moves]; Detect is never touched ----
-header("random", "RANDOM")
-# rows 39 apart from the content line; each button (16 high) centred on its knob's ring, the knob at the right edge
-RX0, RX1 = PX["random"] + IP, PX["random"] + PANEL_W["random"] - IP
-for i, (bn, bt, bl, dn, dl) in enumerate((("grand", "All", "Random all", "rdall", "Random Depth"),
-                                          ("grsound", "Sound", "Random Sound", "rdsound", "Sound Depth"),
-                                          ("grrhythm", "Rhythm", "Random Rhythm", "rdrhythm", "Rhythm Depth"))):
-    top = TOP + i * 39
-    cy, r, lw, vb = ring_geom("small", top - 3)
-    button(bn, bt, (RX0, cy - 8, RBW, 16), longn=bl, at=(i * 80, 360))
-    # depth: a knob beside its button (11-18b: the user's choice); same parameter names, so sets carry over
-    vknob("random", dn, dl, "Depth", 0, 100, 100, 5, RX1 - 11.25, top - 3, at=(1700 - 700 + i * 60, 0), show_label=False)
-
-# Undo (moved here from Shape, 11-26c): it mostly takes back a Random; the full width on the strip line, under a line
-vline("random", RX0, STRIP_Y - 4, RX1, STRIP_Y - 4)
-undob = button("undo", "Undo", (PX["random"] + IP, STRIP_Y, PANEL_W["random"] - 2 * IP, SH), at=(160, 300))
 
 # ---- memory ----
 mx = PX["memory"] + OIP
@@ -678,7 +696,7 @@ to_engine("slide", slide, 1400, 1030)
 # it: "aslot" -> the engine recalls that slot without an Undo step. Cell clicks don't touch it (Live sent its earlier
 # value back and the selection jumped). Not in bang_at_init; ignored while the set loads. Above the jsui (made later).
 slotp = box("live.menu", (1500, 1000, 60, 15), ins=1, outs=3, outtypes=["", "", "float"], varname="Slot",
-            pres=(mx + MW - 20, Y0 - 0.5, 20, 11), parameter_enable=1, **info("slotp", "Slot"),   # centred on the title bar
+            pres=(mx + MW - 20, TITLE_Y - 2, 20, 14), parameter_enable=1, **info("slotp", "Slot"),   # 14 = Live's least; centred on the title bar
             fontsize=7.5, **MENU,
             saved_attribute_attributes=valueof("Slot", "Slot", 2, 0, 8, 0, 9, enum=["-", "1", "2", "3", "4", "5", "6", "7", "8"]))
 ctl["aslot"] = slotp
@@ -705,10 +723,11 @@ vline("out", OL, ROWLINE, OR, ROWLINE)
 _ecx, _ccx = (OL + OR) / 2 - 17, (OL + OR) / 2 + 17
 vknob("out", "even", "Even", "Even", 0, 100, 0, 5, _ecx, B2, at=(540, 0))
 vknob("out", "comp", "Comp", "Comp", 0, 100, 0, 5, _ccx, B2, at=(600, 0))
-# gain reduction (Comp and Limit) as a 2.5 px bar under Comp's value; the jsui is 8 px tall (RULEBOOK: a jsui a few
+# gain reduction (Comp and Limit) as a 3 px bar under Comp's value, as wide as its ring; the jsui is 8 px tall (RULEBOOK: a jsui a few
 # px tall showed as a black box in Live, 12-12a) and draws only the bar, at its top
 _vb = ring_geom("small", B2)[3]
-gr = box("jsui", (900, 500, 30, 8), ins=1, outs=0, pres=(_ccx - 10, _vb + 2.5, 20, 8),
+_gy = (_vb + 1.5 + STRIP_Y) / 2 - 1.5       # the 3 px bar midway between the value's foot and Limit's top
+gr = box("jsui", (900, 500, 30, 8), ins=1, outs=0, pres=(_ccx - 11, _gy, 22, 8),
          filename="wanderer.gr.js", parameter_enable=0, border=0, ignoreclick=1)
 # Limit: a slider (0 off, 10 safety catch, up to 100 pushed hard). Its own parameter name, so sets saved with the old
 # on/off button open at the default instead of reading "on" (1) as 1 %.
@@ -717,6 +736,7 @@ lim = box("live.numbox", (1760, 600, 44, 15), ins=1, outs=2, outtypes=["", "floa
           **info("limit", "Limiter"), fontname=MONO, fontsize=7.5, activeslidercolor=rgba(ACCENT, 0.55),
           activebgcolor=rgba(WELL), bgcolor=rgba(WELL), textcolor=rgba(TXT), activetextcolor=rgba(TXT),
           bordercolor=rgba(TRACK), focusbordercolor=rgba(TRACK), appearance=1,
+          tricolor=CLEAR, tricolor2=CLEAR, activetricolor=CLEAR, activetricolor2=CLEAR,   # no triangle (12-12c)
           saved_attribute_attributes=valueof("Limiter", "Limit", 1, 0, 100, 10, 9, units="Limit %d"))
 ctl["limit"] = lim
 bang_at_init.append(lim)
@@ -748,7 +768,7 @@ def write_panel_spec():
         loc = []
         for it in items:
             it = dict(it)
-            for key in ("x", "cx", "x0", "x1"):
+            for key in ("x", "cx", "x0", "x1"):   # (a bar's w / h stay)
                 if key in it:
                     it[key] = round(it[key] - ox, 3)
             for key in ("y", "base", "y0", "y1"):
@@ -788,7 +808,7 @@ m1 = msg("text Sure?", (300, 500, 70, 22)); m0 = msg("text Clear all", (380, 500
 wire(route, 1, sel, 0); wire(sel, 0, m1, 0); wire(sel, 1, m0, 0); wire(m1, 0, clearall, 0); wire(m0, 0, clearall, 0)
 # Clear All resets the global controls
 GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "gfilter", "gattack", "grelease", "gkey", "gsteps", "gfine", "mutate", "gscale", "gtrip", "gdot",
-        "gptch", "grev", "gbuzz", "grepeat", "glock", "locklen", "slide", "msens", "mlen", "rdall", "rdsound", "rdrhythm"]
+        "gptch", "grev", "gbuzz", "grepeat", "glock", "locklen", "slide", "msens", "mlen", "rdall", "rdsound", "rdrhythm", "gdrift"]
 rg = obj("route " + " ".join(GSET), (200, 540, 500, 22), ins=2, outs=len(GSET) + 1)
 wire(route, 2, rg, 0)
 for k, n in enumerate(GSET):
@@ -864,6 +884,17 @@ def main():
         sb, db = byid[s[0]], byid[d[0]]
         if sb["maxclass"] == "live.text" and sb.get("mode", 0) == 0 and s[1] == 0:
             assert not db.get("text", "").startswith("sel"), ("button mode live.text into", db.get("text"), sb.get("varname"))
+    # every visible button is a parameter in Toggle mode (12-12c: Live drew the others round or never lit them)
+    for b in boxes:
+        bb = b["box"]
+        if bb["maxclass"] in ("live.text", "live.tab") and not bb.get("hidden") and bb.get("presentation_rect"):
+            assert bb.get("parameter_enable") == 1, ("visible button that is not a parameter", bb.get("text"), bb.get("varname"))
+            if bb["maxclass"] == "live.text":
+                assert bb.get("mode") == 1, ("visible Button-mode live.text", bb.get("text"))
+    longs = [b["box"]["saved_attribute_attributes"]["valueof"]["parameter_longname"] for b in boxes
+             if b["box"].get("parameter_enable") == 1 and "saved_attribute_attributes" in b["box"]]
+    dup = {n for n in longs if longs.count(n) > 1}
+    assert not dup, ("parameter names used twice", dup)
     # the see-through knob sliders: at least 14 px each way, and 9 px apart from any other in the same row (RULEBOOK)
     ks = [byid[ctl[n]]["presentation_rect"] for _, n in VKNOBS]
     for r in ks:

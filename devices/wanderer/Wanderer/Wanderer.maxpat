@@ -18,7 +18,7 @@
 		"openrect": [
 			0.0,
 			0.0,
-			1352.0,
+			1381.0,
 			169.0
 		],
 		"bglocked": 0,
@@ -38,7 +38,7 @@
 		"boxanimatetime": 200,
 		"enablehscroll": 1,
 		"enablevscroll": 1,
-		"devicewidth": 1352.0,
+		"devicewidth": 1381.0,
 		"description": "Wanderer",
 		"digest": "",
 		"tags": "",
@@ -155,7 +155,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1090.0,
+						1119.0,
 						4.0,
 						14.0,
 						161.0
@@ -187,7 +187,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1109.0,
+						1138.0,
 						4.0,
 						56.0,
 						161.0
@@ -207,7 +207,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-457",
+					"id": "obj-479",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -234,7 +234,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-458",
+					"id": "obj-480",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -248,7 +248,7 @@
 					"presentation_rect": [
 						710.0,
 						4.0,
-						290.0,
+						404.0,
 						161.0
 					],
 					"filename": "wanderer.panel.js",
@@ -261,7 +261,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-459",
+					"id": "obj-481",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -273,34 +273,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1005.0,
-						4.0,
-						80.0,
-						161.0
-					],
-					"filename": "wanderer.panel.js",
-					"parameter_enable": 0,
-					"border": 0,
-					"background": 1,
-					"ignoreclick": 1,
-					"varname": "panel_random"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-460",
-					"maxclass": "jsui",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						2810.0,
-						500.0,
-						60.0,
-						60.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						1170.0,
+						1199.0,
 						4.0,
 						79.0,
 						161.0
@@ -315,19 +288,19 @@
 			},
 			{
 				"box": {
-					"id": "obj-461",
+					"id": "obj-482",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						2880.0,
+						2810.0,
 						500.0,
 						60.0,
 						60.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1254.0,
+						1283.0,
 						4.0,
 						92.0,
 						161.0
@@ -2286,7 +2259,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-12-12b"
+					"text": "patch 2026-12-12c"
 				}
 			},
 			{
@@ -12616,9 +12589,29 @@
 					],
 					"texton": "Free",
 					"mode": 1,
-					"parameter_enable": 0,
+					"varname": "File Free",
 					"annotation": "Free: this file keeps inventing new hits. Lock: it repeats the last bars it played as a loop (Bars sets the length).",
 					"annotation_name": "Free / Lock",
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "File Free",
+							"parameter_shortname": "Free",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							],
+							"parameter_invisible": 2
+						}
+					},
 					"fontname": "Ableton Sans Medium",
 					"fontsize": 7.5,
 					"activebgcolor": [
@@ -12710,9 +12703,29 @@
 					],
 					"texton": "Lock",
 					"mode": 1,
-					"parameter_enable": 0,
+					"varname": "File Lock",
 					"annotation": "Free: this file keeps inventing new hits. Lock: it repeats the last bars it played as a loop (Bars sets the length).",
 					"annotation_name": "Free / Lock",
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "File Lock",
+							"parameter_shortname": "Lock",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							],
+							"parameter_invisible": 2
+						}
+					},
 					"fontname": "Ableton Sans Medium",
 					"fontsize": 7.5,
 					"activebgcolor": [
@@ -12876,9 +12889,9 @@
 					],
 					"texton": "Mute",
 					"mode": 1,
-					"varname": "Mute",
+					"varname": "File Mute",
 					"annotation": "Silences this file (it keeps its place in time).",
-					"annotation_name": "Mute",
+					"annotation_name": "File Mute",
 					"fontname": "Ableton Sans Medium",
 					"fontsize": 7.5,
 					"activebgcolor": [
@@ -12942,7 +12955,26 @@
 						1.0
 					],
 					"rounded": 1,
-					"parameter_enable": 0
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "File Mute",
+							"parameter_shortname": "File Mute",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							],
+							"parameter_invisible": 2
+						}
+					}
 				}
 			},
 			{
@@ -12989,9 +13021,9 @@
 					],
 					"texton": "Solo",
 					"mode": 1,
-					"varname": "Solo",
+					"varname": "File Solo",
 					"annotation": "Only soloed files play (several can be soloed). The others keep their place in time.",
-					"annotation_name": "Solo",
+					"annotation_name": "File Solo",
 					"fontname": "Ableton Sans Medium",
 					"fontsize": 7.5,
 					"activebgcolor": [
@@ -13055,7 +13087,26 @@
 						1.0
 					],
 					"rounded": 1,
-					"parameter_enable": 0
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "File Solo",
+							"parameter_shortname": "File Solo",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							],
+							"parameter_invisible": 2
+						}
+					}
 				}
 			},
 			{
@@ -13101,7 +13152,7 @@
 						15.0
 					],
 					"texton": "Init",
-					"mode": 0,
+					"mode": 1,
 					"varname": "Init",
 					"annotation": "This file's settings back to their defaults (its slicing stays).",
 					"annotation_name": "Init",
@@ -13168,7 +13219,26 @@
 						1.0
 					],
 					"rounded": 1,
-					"parameter_enable": 0
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Init",
+							"parameter_shortname": "Init",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							],
+							"parameter_invisible": 2
+						}
+					}
 				}
 			},
 			{
@@ -13192,6 +13262,42 @@
 			{
 				"box": {
 					"id": "obj-355",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1650.0,
+						670.0,
+						55.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "deferlow"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-356",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						1650.0,
+						695.0,
+						40.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "set 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-357",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -13214,7 +13320,7 @@
 						15.0
 					],
 					"texton": "Clear",
-					"mode": 0,
+					"mode": 1,
 					"varname": "Clear",
 					"annotation": "Empties this slot.",
 					"annotation_name": "Clear",
@@ -13281,12 +13387,31 @@
 						1.0
 					],
 					"rounded": 1,
-					"parameter_enable": 0
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Clear",
+							"parameter_shortname": "Clear",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							],
+							"parameter_invisible": 2
+						}
+					}
 				}
 			},
 			{
 				"box": {
-					"id": "obj-356",
+					"id": "obj-358",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13304,7 +13429,43 @@
 			},
 			{
 				"box": {
-					"id": "obj-357",
+					"id": "obj-359",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1730.0,
+						670.0,
+						55.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "deferlow"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-360",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						1730.0,
+						695.0,
+						40.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "set 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-361",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -13327,7 +13488,7 @@
 						15.0
 					],
 					"texton": "Random",
-					"mode": 0,
+					"mode": 1,
 					"varname": "Random file",
 					"annotation": "New random settings for this file (Depth: Random All's). If it is locked, it also gets a fresh loop. Undo steps back.",
 					"annotation_name": "Random file",
@@ -13394,12 +13555,31 @@
 						1.0
 					],
 					"rounded": 1,
-					"parameter_enable": 0
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Random file",
+							"parameter_shortname": "Random file",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							],
+							"parameter_invisible": 2
+						}
+					}
 				}
 			},
 			{
 				"box": {
-					"id": "obj-358",
+					"id": "obj-362",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13417,7 +13597,43 @@
 			},
 			{
 				"box": {
-					"id": "obj-359",
+					"id": "obj-363",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1810.0,
+						670.0,
+						55.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "deferlow"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-364",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						1810.0,
+						695.0,
+						40.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "set 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-365",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13446,7 +13662,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-360",
+					"id": "obj-366",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -13547,7 +13763,7 @@
 							"parameter_initial_enable": 1,
 							"parameter_unitstyle": 9,
 							"parameter_initial": [
-								0
+								1
 							],
 							"parameter_enum": [
 								"open",
@@ -13560,7 +13776,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-361",
+					"id": "obj-367",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13578,7 +13794,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-362",
+					"id": "obj-368",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -13591,12 +13807,12 @@
 					"outlettype": [
 						""
 					],
-					"text": "config 1352.0 464.0 241 710.0 246 1109.0 56 1170.0 61"
+					"text": "config 1381.0 464.0 241 710.0 246 1138.0 56 1199.0 61"
 				}
 			},
 			{
 				"box": {
-					"id": "obj-363",
+					"id": "obj-369",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13614,7 +13830,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-364",
+					"id": "obj-370",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -13703,7 +13919,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-365",
+					"id": "obj-371",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13721,7 +13937,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-366",
+					"id": "obj-372",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -13810,7 +14026,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-367",
+					"id": "obj-373",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13828,7 +14044,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-368",
+					"id": "obj-374",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -13917,7 +14133,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-369",
+					"id": "obj-375",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13935,7 +14151,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-370",
+					"id": "obj-376",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -14024,7 +14240,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-371",
+					"id": "obj-377",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14042,863 +14258,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-372",
-					"maxclass": "live.slider",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1180.0,
-						660.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						725.85,
-						105.0,
-						21.8,
-						32.80000000000001
-					],
-					"varname": "Attack",
-					"parameter_enable": 1,
-					"annotation": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits get longer and swell up (+50: about 250 ms, +100: about 1 s), playing on past their slice into the audio that follows; bursts stay short. Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
-					"annotation_name": "Attack",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"trioncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tribordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"modulationcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Attack",
-							"parameter_shortname": "Attack",
-							"parameter_type": 0,
-							"parameter_mmin": -100,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								0
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-373",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1180.0,
-						715.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend gattack"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-374",
-					"maxclass": "live.slider",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1360.0,
-						660.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						768.6,
-						105.0,
-						21.8,
-						32.80000000000001
-					],
-					"varname": "Release",
-					"parameter_enable": 1,
-					"annotation": "A forced tail on every hit: hits play on past their end and fade out over the added time, up to 1.5 s at 100 % (about 0.4 s at 50 %), whatever Length and the file's own settings are. 0 = as before. For the next hits. A file plays at most 5 hits at once, so in dense patterns the oldest tail is cut. A file with Env switched off stays as it is. Not part of memory slots.",
-					"annotation_name": "Release",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"trioncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tribordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"modulationcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Release",
-							"parameter_shortname": "Release",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								0
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-375",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1360.0,
-						715.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend grelease"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-376",
-					"maxclass": "live.slider",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1120.0,
-						660.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						805.6,
-						105.0,
-						21.8,
-						32.80000000000001
-					],
-					"varname": "Filter",
-					"parameter_enable": 1,
-					"annotation": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
-					"annotation_name": "Filter",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"trioncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tribordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"modulationcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Filter",
-							"parameter_shortname": "Filter",
-							"parameter_type": 0,
-							"parameter_mmin": -100,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								0
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-377",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1120.0,
-						715.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend gfilter"
-				}
-			},
-			{
-				"box": {
 					"id": "obj-378",
-					"maxclass": "live.slider",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						700.0,
-						600.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						842.6,
-						105.0,
-						21.8,
-						32.80000000000001
-					],
-					"varname": "Quant",
-					"parameter_enable": 1,
-					"annotation": "Master Quant: loosens the files whose own Quant (Wave > Quant view) is below 100. At 100 they play at their own setting; lower pushes them further off the grid; at 0 they are fully loose. Files at 100 always stay on the grid set by Quant to.",
-					"annotation_name": "Quant",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"trioncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tribordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"modulationcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Quant",
-							"parameter_shortname": "Quant",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								100
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-379",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						700.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend quant"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-380",
-					"maxclass": "live.slider",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						880.0,
-						600.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						882.25,
-						34.0,
-						34.0,
-						50.400000000000006
-					],
-					"varname": "Macro",
-					"parameter_enable": 1,
-					"annotation": "All files at once: 0 = clean (every knob toward neutral), 100 = as set, up to 175 = exaggerated.",
-					"annotation_name": "Macro",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"trioncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tribordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"modulationcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Macro",
-							"parameter_shortname": "Macro",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 175,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								100
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-381",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						880.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend macro"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-382",
-					"maxclass": "live.slider",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						940.0,
-						600.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						931.1,
-						34.0,
-						21.8,
-						32.8
-					],
-					"varname": "Chaos",
-					"parameter_enable": 1,
-					"annotation": "How much the per-hit ranges vary every hit. 50 = as drawn, 0 = no variation, 100 = double.",
-					"annotation_name": "Chaos",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"trioncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tribordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"modulationcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Chaos",
-							"parameter_shortname": "Chaos",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								50
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-383",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						940.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend chaos"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-384",
-					"maxclass": "live.slider",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1000.0,
-						600.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						968.1,
-						34.0,
-						21.8,
-						32.8
-					],
-					"varname": "Mutate",
-					"parameter_enable": 1,
-					"annotation": "Locked loops slowly change: after each pass, this share of hits gets a new slice and new values.",
-					"annotation_name": "Mutate",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"trioncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tribordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"modulationcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Mutate",
-							"parameter_shortname": "Mutate",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								0
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-385",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1000.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend mutate"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-386",
-					"maxclass": "live.slider",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1060.0,
-						600.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						884.75,
-						105.0,
-						29.0,
-						40.0
-					],
-					"varname": "Pitch",
-					"parameter_enable": 1,
-					"annotation": "Transposes every file.",
-					"annotation_name": "Pitch",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"trioncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tribordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"modulationcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Pitch",
-							"parameter_shortname": "Pitch",
-							"parameter_type": 0,
-							"parameter_mmin": -24,
-							"parameter_mmax": 24,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 7,
-							"parameter_initial": [
-								0
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-387",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1060.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend gpitch"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-388",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -14916,8 +14276,8 @@
 					"presentation": 1,
 					"presentation_rect": [
 						716.0,
-						146.0,
-						46.0,
+						104.0,
+						78.5,
 						15.0
 					],
 					"num_lines_patching": 1,
@@ -15013,7 +14373,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-389",
+					"id": "obj-379",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15031,7 +14391,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-390",
+					"id": "obj-380",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -15048,9 +14408,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						786.0,
-						146.0,
-						40.5,
+						716.0,
+						123.0,
+						78.5,
 						15.0
 					],
 					"num_lines_patching": 1,
@@ -15148,7 +14508,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-391",
+					"id": "obj-381",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15162,6 +14522,494 @@
 						""
 					],
 					"text": "prepend locklen"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-382",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						700.0,
+						600.0,
+						20.0,
+						44.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						805.6,
+						105.0,
+						21.8,
+						32.80000000000001
+					],
+					"varname": "Quant",
+					"parameter_enable": 1,
+					"annotation": "Master Quant: loosens the files whose own Quant (Wave > Feel view) is below 100. At 100 they play at their own setting; lower pushes them further off the grid; at 0 they are fully loose. Files at 100 always stay on the grid set by Quant to.",
+					"annotation_name": "Quant",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 1,
+					"orientation": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Quant",
+							"parameter_shortname": "Quant",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-383",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						700.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend quant"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-384",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1480.0,
+						660.0,
+						20.0,
+						44.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						842.6,
+						105.0,
+						21.8,
+						32.80000000000001
+					],
+					"varname": "Drift Amount",
+					"parameter_enable": 1,
+					"annotation": "Drift for every file at once: 100 % = each file's Drift as set in the Feel view, 0 = no drift anywhere, 200 = double (never past 1/64 bar, or 45 % of the gap to the next hit). Drift moves locked hits a little early or late, differently every pass.",
+					"annotation_name": "Drift Amount",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 1,
+					"orientation": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Drift Amount",
+							"parameter_shortname": "Drift",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 200,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-385",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1480.0,
+						715.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend gdrift"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-386",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1500.0,
+						960.0,
+						60.0,
+						17.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "Random",
+					"presentation": 1,
+					"presentation_rect": [
+						716.0,
+						146.0,
+						38.25,
+						15.0
+					],
+					"texton": "Random",
+					"mode": 1,
+					"varname": "Random Rhythm",
+					"annotation": "Random Rhythm. New random rhythm for every file: Clock (with Drift) and Repeat; on locked files the loop is re-drawn as much as the bar says. The sound stays. Undo steps back.",
+					"annotation_name": "Random Rhythm",
+					"fontname": "Ableton Sans Medium",
+					"fontsize": 7.5,
+					"activebgcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
+					],
+					"bgcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
+					],
+					"activebgoncolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"bgoncolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activetextcolor": [
+						0.7176470588235294,
+						0.7176470588235294,
+						0.7215686274509804,
+						1.0
+					],
+					"textcolor": [
+						0.7176470588235294,
+						0.7176470588235294,
+						0.7215686274509804,
+						1.0
+					],
+					"activetextoncolor": [
+						0.09803921568627451,
+						0.09411764705882353,
+						0.10196078431372549,
+						1.0
+					],
+					"textoncolor": [
+						0.09803921568627451,
+						0.09411764705882353,
+						0.10196078431372549,
+						1.0
+					],
+					"bordercolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"focusbordercolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"rounded": 1,
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Random Rhythm",
+							"parameter_shortname": "Random Rhythm",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-387",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1500.0,
+						990.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend grrhythm"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-388",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1570.0,
+						990.0,
+						55.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "deferlow"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-389",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						1570.0,
+						1015.0,
+						40.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "set 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-390",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2400.0,
+						600.0,
+						44.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						756.25,
+						146.0,
+						38.25,
+						15.0
+					],
+					"varname": "Rhythm Depth",
+					"parameter_enable": 1,
+					"annotation": "How far Random Rhythm moves the settings: 100 % = a completely new roll, lower = a nudge. On a locked loop it is the share of the loop re-drawn: at 5 % a step or two change (always at least one you can hear), the rest stays exactly; at 100 % a whole new loop.",
+					"annotation_name": "Rhythm Depth",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 0,
+					"orientation": 1,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Rhythm Depth",
+							"parameter_shortname": "Depth",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-391",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2400.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend rdrhythm"
 				}
 			},
 			{
@@ -15183,9 +15031,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						830.5,
+						801.5,
 						146.0,
-						38.0,
+						67.0,
 						15.0
 					],
 					"varname": "Quant To",
@@ -15225,15 +15073,15 @@
 						1.0
 					],
 					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
+						0.06274509803921569,
+						0.058823529411764705,
+						0.06666666666666667,
 						1.0
 					],
 					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
+						0.06274509803921569,
+						0.058823529411764705,
+						0.06666666666666667,
 						1.0
 					],
 					"saved_attribute_attributes": {
@@ -15249,10 +15097,10 @@
 								2
 							],
 							"parameter_enum": [
-								"1/4",
-								"1/8",
-								"1/16",
-								"1/32"
+								"to 1/4",
+								"to 1/8",
+								"to 1/16",
+								"to 1/32"
 							]
 						}
 					}
@@ -15279,6 +15127,434 @@
 			{
 				"box": {
 					"id": "obj-394",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1180.0,
+						660.0,
+						20.0,
+						44.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						884.9333333333334,
+						34.0,
+						21.8,
+						32.8
+					],
+					"varname": "Attack",
+					"parameter_enable": 1,
+					"annotation": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits get longer and swell up (+50: about 250 ms, +100: about 1 s), playing on past their slice into the audio that follows; bursts stay short. Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
+					"annotation_name": "Attack",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 1,
+					"orientation": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Attack",
+							"parameter_shortname": "Attack",
+							"parameter_type": 0,
+							"parameter_mmin": -100,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-395",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1180.0,
+						715.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend gattack"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-396",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1360.0,
+						660.0,
+						20.0,
+						44.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						919.6,
+						34.0,
+						21.8,
+						32.8
+					],
+					"varname": "Release",
+					"parameter_enable": 1,
+					"annotation": "A forced tail on every hit: hits play on past their end and fade out over the added time, up to 1.5 s at 100 % (about 0.4 s at 50 %), whatever Length and the file's own settings are. 0 = as before. For the next hits. A file plays at most 5 hits at once, so in dense patterns the oldest tail is cut. A file with Env switched off stays as it is. Not part of memory slots.",
+					"annotation_name": "Release",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 1,
+					"orientation": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Release",
+							"parameter_shortname": "Release",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-397",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1360.0,
+						715.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend grelease"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-398",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1120.0,
+						660.0,
+						20.0,
+						44.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						954.2666666666668,
+						34.0,
+						21.8,
+						32.8
+					],
+					"varname": "Filter",
+					"parameter_enable": 1,
+					"annotation": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
+					"annotation_name": "Filter",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 1,
+					"orientation": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Filter",
+							"parameter_shortname": "Filter",
+							"parameter_type": 0,
+							"parameter_mmin": -100,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-399",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1120.0,
+						715.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend gfilter"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-400",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1060.0,
+						600.0,
+						20.0,
+						44.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						881.3333333333334,
+						105.0,
+						29.0,
+						40.0
+					],
+					"varname": "Pitch",
+					"parameter_enable": 1,
+					"annotation": "Transposes every file.",
+					"annotation_name": "Pitch",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 1,
+					"orientation": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Pitch",
+							"parameter_shortname": "Pitch",
+							"parameter_type": 0,
+							"parameter_mmin": -24,
+							"parameter_mmax": 24,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 7,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-401",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1060.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend gpitch"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-402",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -15295,9 +15571,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						920.75,
+						914.1666666666666,
 						104.0,
-						26.0,
+						68.33333333333337,
 						13.0
 					],
 					"varname": "Key",
@@ -15337,15 +15613,15 @@
 						1.0
 					],
 					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
+						0.06274509803921569,
+						0.058823529411764705,
+						0.06666666666666667,
 						1.0
 					],
 					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
+						0.06274509803921569,
+						0.058823529411764705,
+						0.06666666666666667,
 						1.0
 					],
 					"saved_attribute_attributes": {
@@ -15381,7 +15657,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-395",
+					"id": "obj-403",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15399,7 +15675,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-396",
+					"id": "obj-404",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -15416,9 +15692,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						949.75,
-						104.0,
-						44.25,
+						914.1666666666666,
+						127.0,
+						68.33333333333337,
 						13.0
 					],
 					"varname": "Scale",
@@ -15458,15 +15734,15 @@
 						1.0
 					],
 					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
+						0.06274509803921569,
+						0.058823529411764705,
+						0.06666666666666667,
 						1.0
 					],
 					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
+						0.06274509803921569,
+						0.058823529411764705,
+						0.06666666666666667,
 						1.0
 					],
 					"saved_attribute_attributes": {
@@ -15501,7 +15777,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-397",
+					"id": "obj-405",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15519,7 +15795,602 @@
 			},
 			{
 				"box": {
-					"id": "obj-398",
+					"id": "obj-406",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1580.0,
+						960.0,
+						60.0,
+						17.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "Random",
+					"presentation": 1,
+					"presentation_rect": [
+						878.5,
+						146.0,
+						33.666666666666664,
+						15.0
+					],
+					"texton": "Random",
+					"mode": 1,
+					"varname": "Random Sound",
+					"annotation": "Random Sound. New random sound for every file: Slice, Play, Pitch, Env, Filter and Grain. The rhythm and locked loops stay. Undo steps back.",
+					"annotation_name": "Random Sound",
+					"fontname": "Ableton Sans Medium",
+					"fontsize": 7.5,
+					"activebgcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
+					],
+					"bgcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
+					],
+					"activebgoncolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"bgoncolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activetextcolor": [
+						0.7176470588235294,
+						0.7176470588235294,
+						0.7215686274509804,
+						1.0
+					],
+					"textcolor": [
+						0.7176470588235294,
+						0.7176470588235294,
+						0.7215686274509804,
+						1.0
+					],
+					"activetextoncolor": [
+						0.09803921568627451,
+						0.09411764705882353,
+						0.10196078431372549,
+						1.0
+					],
+					"textoncolor": [
+						0.09803921568627451,
+						0.09411764705882353,
+						0.10196078431372549,
+						1.0
+					],
+					"bordercolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"focusbordercolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"rounded": 1,
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Random Sound",
+							"parameter_shortname": "Random Sound",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-407",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1580.0,
+						990.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend grsound"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-408",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1650.0,
+						990.0,
+						55.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "deferlow"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-409",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						1650.0,
+						1015.0,
+						40.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "set 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-410",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2460.0,
+						600.0,
+						44.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						914.1666666666666,
+						146.0,
+						68.33333333333337,
+						15.0
+					],
+					"varname": "Sound Depth",
+					"parameter_enable": 1,
+					"annotation": "How far Random Sound moves the settings: 100 % = a completely new roll, lower = a nudge.",
+					"annotation_name": "Sound Depth",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 0,
+					"orientation": 1,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Sound Depth",
+							"parameter_shortname": "Depth",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-411",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2460.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend rdsound"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-412",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						880.0,
+						600.0,
+						20.0,
+						44.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						996.25,
+						34.0,
+						34.0,
+						50.400000000000006
+					],
+					"varname": "Macro",
+					"parameter_enable": 1,
+					"annotation": "All files at once: 0 = clean (every knob toward neutral), 100 = as set, up to 175 = exaggerated.",
+					"annotation_name": "Macro",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 1,
+					"orientation": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Macro",
+							"parameter_shortname": "Macro",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 175,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-413",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						880.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend macro"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-414",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						940.0,
+						600.0,
+						20.0,
+						44.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						1045.1,
+						34.0,
+						21.8,
+						32.8
+					],
+					"varname": "Chaos",
+					"parameter_enable": 1,
+					"annotation": "How much the per-hit ranges vary every hit. 50 = as drawn, 0 = no variation, 100 = double.",
+					"annotation_name": "Chaos",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 1,
+					"orientation": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Chaos",
+							"parameter_shortname": "Chaos",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								50
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-415",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						940.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend chaos"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-416",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1000.0,
+						600.0,
+						20.0,
+						44.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						1082.1,
+						34.0,
+						21.8,
+						32.8
+					],
+					"varname": "Mutate",
+					"parameter_enable": 1,
+					"annotation": "Locked loops slowly change: after each pass, this share of hits gets a new slice and new values.",
+					"annotation_name": "Mutate",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 1,
+					"orientation": 0,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Mutate",
+							"parameter_shortname": "Mutate",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								0
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-417",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1000.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend mutate"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-418",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -15536,9 +16407,9 @@
 					"text": "Trip",
 					"presentation": 1,
 					"presentation_rect": [
-						920.75,
-						127.0,
-						23.083333333333332,
+						992.5,
+						104.0,
+						37.166666666666664,
 						15.0
 					],
 					"texton": "Trip",
@@ -15632,7 +16503,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-399",
+					"id": "obj-419",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15650,7 +16521,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-400",
+					"id": "obj-420",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -15667,9 +16538,9 @@
 					"text": "Dot",
 					"presentation": 1,
 					"presentation_rect": [
-						945.8333333333334,
-						127.0,
-						23.083333333333332,
+						1031.6666666666667,
+						104.0,
+						37.166666666666664,
 						15.0
 					],
 					"texton": "Dot",
@@ -15763,7 +16634,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-401",
+					"id": "obj-421",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15781,7 +16652,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-402",
+					"id": "obj-422",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -15798,9 +16669,9 @@
 					"text": "Pitch",
 					"presentation": 1,
 					"presentation_rect": [
-						970.9166666666666,
-						127.0,
-						23.083333333333332,
+						1070.8333333333333,
+						104.0,
+						37.166666666666664,
 						15.0
 					],
 					"texton": "Pitch",
@@ -15894,7 +16765,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-403",
+					"id": "obj-423",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15912,7 +16783,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-404",
+					"id": "obj-424",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -15929,9 +16800,9 @@
 					"text": "Rev",
 					"presentation": 1,
 					"presentation_rect": [
-						920.75,
-						146.0,
-						23.083333333333332,
+						992.5,
+						123.0,
+						37.166666666666664,
 						15.0
 					],
 					"texton": "Rev",
@@ -16025,7 +16896,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-405",
+					"id": "obj-425",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16043,7 +16914,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-406",
+					"id": "obj-426",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16060,9 +16931,9 @@
 					"text": "Buzz",
 					"presentation": 1,
 					"presentation_rect": [
-						945.8333333333334,
-						146.0,
-						23.083333333333332,
+						1031.6666666666667,
+						123.0,
+						37.166666666666664,
 						15.0
 					],
 					"texton": "Buzz",
@@ -16156,7 +17027,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-407",
+					"id": "obj-427",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16174,7 +17045,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-408",
+					"id": "obj-428",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16191,9 +17062,9 @@
 					"text": "Rep",
 					"presentation": 1,
 					"presentation_rect": [
-						970.9166666666666,
-						146.0,
-						23.083333333333332,
+						1070.8333333333333,
+						123.0,
+						37.166666666666664,
 						15.0
 					],
 					"texton": "Rep",
@@ -16287,7 +17158,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-409",
+					"id": "obj-429",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16305,7 +17176,448 @@
 			},
 			{
 				"box": {
-					"id": "obj-410",
+					"id": "obj-430",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1660.0,
+						960.0,
+						60.0,
+						17.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "Random all",
+					"presentation": 1,
+					"presentation_rect": [
+						992.5,
+						146.0,
+						76.33333333333333,
+						15.0
+					],
+					"texton": "Random all",
+					"mode": 1,
+					"varname": "Random all",
+					"annotation": "New random settings for every file, every tab but Detect (locked loops: re-drawn as much as the bar says). The bar beside it: how far they move. Undo (top right) steps back.",
+					"annotation_name": "Random all",
+					"fontname": "Ableton Sans Medium",
+					"fontsize": 7.5,
+					"activebgcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
+					],
+					"bgcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
+					],
+					"activebgoncolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"bgoncolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activetextcolor": [
+						0.7176470588235294,
+						0.7176470588235294,
+						0.7215686274509804,
+						1.0
+					],
+					"textcolor": [
+						0.7176470588235294,
+						0.7176470588235294,
+						0.7215686274509804,
+						1.0
+					],
+					"activetextoncolor": [
+						0.09803921568627451,
+						0.09411764705882353,
+						0.10196078431372549,
+						1.0
+					],
+					"textoncolor": [
+						0.09803921568627451,
+						0.09411764705882353,
+						0.10196078431372549,
+						1.0
+					],
+					"bordercolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"focusbordercolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"rounded": 1,
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Random all",
+							"parameter_shortname": "Random all",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-431",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1660.0,
+						990.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend grand"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-432",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1730.0,
+						990.0,
+						55.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "deferlow"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-433",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						1730.0,
+						1015.0,
+						40.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "set 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-434",
+					"maxclass": "live.slider",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						2520.0,
+						600.0,
+						44.0,
+						15.0
+					],
+					"outlettype": [
+						"",
+						"float"
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						1070.8333333333333,
+						146.0,
+						37.166666666666664,
+						15.0
+					],
+					"varname": "Random Depth",
+					"parameter_enable": 1,
+					"annotation": "How far Random All moves the settings: 100 % = a completely new roll, lower = a nudge. On a locked loop it is the share of the loop re-drawn: at 5 % a step or two change (always at least one you can hear), at 100 % a whole new loop.",
+					"annotation_name": "Random Depth",
+					"showname": 0,
+					"shownumber": 0,
+					"relative": 0,
+					"orientation": 1,
+					"slidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"textcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"trioncolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tribordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"modulationcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Random Depth",
+							"parameter_shortname": "Depth",
+							"parameter_type": 0,
+							"parameter_mmin": 0,
+							"parameter_mmax": 100,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 5,
+							"parameter_initial": [
+								100
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-435",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						2520.0,
+						655.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend rdall"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-436",
+					"maxclass": "live.text",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						1660.0,
+						900.0,
+						60.0,
+						17.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "Undo",
+					"presentation": 1,
+					"presentation_rect": [
+						1070.8333333333333,
+						6.5,
+						37.166666666666664,
+						13.0
+					],
+					"texton": "Undo",
+					"mode": 1,
+					"varname": "Undo",
+					"annotation": "Steps back one change made by Random All / Sound / Rhythm, Random file, Random <tab>, Init or recalling a memory slot (the last 8).",
+					"annotation_name": "Undo",
+					"fontname": "Ableton Sans Medium",
+					"fontsize": 7.5,
+					"activebgcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
+					],
+					"bgcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
+					],
+					"activebgoncolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"bgoncolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activetextcolor": [
+						0.7176470588235294,
+						0.7176470588235294,
+						0.7215686274509804,
+						1.0
+					],
+					"textcolor": [
+						0.7176470588235294,
+						0.7176470588235294,
+						0.7215686274509804,
+						1.0
+					],
+					"activetextoncolor": [
+						0.09803921568627451,
+						0.09411764705882353,
+						0.10196078431372549,
+						1.0
+					],
+					"textoncolor": [
+						0.09803921568627451,
+						0.09411764705882353,
+						0.10196078431372549,
+						1.0
+					],
+					"bordercolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"focusbordercolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"rounded": 1,
+					"parameter_enable": 1,
+					"saved_attribute_attributes": {
+						"valueof": {
+							"parameter_longname": "Undo",
+							"parameter_shortname": "Undo",
+							"parameter_type": 2,
+							"parameter_mmin": 0,
+							"parameter_mmax": 1,
+							"parameter_initial_enable": 1,
+							"parameter_unitstyle": 9,
+							"parameter_initial": [
+								0
+							],
+							"parameter_enum": [
+								"off",
+								"on"
+							]
+						}
+					}
+				}
+			},
+			{
+				"box": {
+					"id": "obj-437",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1660.0,
+						930.0,
+						100.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend undo"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-438",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1730.0,
+						930.0,
+						55.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "deferlow"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-439",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						1730.0,
+						955.0,
+						40.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "set 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-440",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16328,7 +17640,7 @@
 						15.0
 					],
 					"texton": "Clear all",
-					"mode": 0,
+					"mode": 1,
 					"varname": "Clear all",
 					"annotation": "Empties every slot and memory and resets the device. Press twice within 2 seconds.",
 					"annotation_name": "Clear all",
@@ -16418,7 +17730,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-411",
+					"id": "obj-441",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16436,7 +17748,43 @@
 			},
 			{
 				"box": {
-					"id": "obj-412",
+					"id": "obj-442",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1650.0,
+						930.0,
+						55.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "deferlow"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-443",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						1650.0,
+						955.0,
+						40.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "set 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-444",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16453,7 +17801,7 @@
 					"text": "<",
 					"presentation": 1,
 					"presentation_rect": [
-						1091.0,
+						1120.0,
 						6.0,
 						12.0,
 						157.0
@@ -16550,7 +17898,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-413",
+					"id": "obj-445",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16568,7 +17916,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-414",
+					"id": "obj-446",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16584,7 +17932,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1115.0,
+						1144.0,
 						8.0,
 						44.0,
 						153.0
@@ -16598,852 +17946,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-415",
-					"maxclass": "live.text",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1500.0,
-						960.0,
-						60.0,
-						17.0
-					],
-					"outlettype": [
-						"",
-						""
-					],
-					"text": "All",
-					"presentation": 1,
-					"presentation_rect": [
-						1011.0,
-						27.9,
-						38.0,
-						16.0
-					],
-					"texton": "All",
-					"mode": 0,
-					"varname": "Random all",
-					"annotation": "New random settings for every file, every tab but Detect (locked loops: re-drawn as much as the dial says). The dial: how far they move. Undo steps back.",
-					"annotation_name": "Random all",
-					"fontname": "Ableton Sans Medium",
-					"fontsize": 7.5,
-					"activebgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
-					],
-					"bgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
-					],
-					"activebgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
-					],
-					"bgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
-					],
-					"activetextcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
-					],
-					"textcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
-					],
-					"activetextoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"rounded": 1,
-					"parameter_enable": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Random all",
-							"parameter_shortname": "Random all",
-							"parameter_type": 2,
-							"parameter_mmin": 0,
-							"parameter_mmax": 1,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 9,
-							"parameter_initial": [
-								0
-							],
-							"parameter_enum": [
-								"off",
-								"on"
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-416",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1500.0,
-						990.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend grand"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-417",
-					"maxclass": "live.slider",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1700.0,
-						600.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						1056.85,
-						25.0,
-						21.8,
-						32.8
-					],
-					"varname": "Random Depth",
-					"parameter_enable": 1,
-					"annotation": "How far Random All moves the settings: 100 % = a completely new roll, lower = a nudge. On a locked loop it is the share of the loop re-drawn: at 5 % a step or two change (always at least one you can hear), at 100 % a whole new loop.",
-					"annotation_name": "Random Depth",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"trioncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tribordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"modulationcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Random Depth",
-							"parameter_shortname": "Depth",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								100
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-418",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1700.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend rdall"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-419",
-					"maxclass": "live.text",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1580.0,
-						960.0,
-						60.0,
-						17.0
-					],
-					"outlettype": [
-						"",
-						""
-					],
-					"text": "Sound",
-					"presentation": 1,
-					"presentation_rect": [
-						1011.0,
-						66.9,
-						38.0,
-						16.0
-					],
-					"texton": "Sound",
-					"mode": 0,
-					"varname": "Random Sound",
-					"annotation": "New random sound for every file: Slice, Play, Pitch, Env, Filter and Grain. The rhythm and locked loops stay. Undo steps back.",
-					"annotation_name": "Random Sound",
-					"fontname": "Ableton Sans Medium",
-					"fontsize": 7.5,
-					"activebgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
-					],
-					"bgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
-					],
-					"activebgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
-					],
-					"bgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
-					],
-					"activetextcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
-					],
-					"textcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
-					],
-					"activetextoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"rounded": 1,
-					"parameter_enable": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Random Sound",
-							"parameter_shortname": "Random Sound",
-							"parameter_type": 2,
-							"parameter_mmin": 0,
-							"parameter_mmax": 1,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 9,
-							"parameter_initial": [
-								0
-							],
-							"parameter_enum": [
-								"off",
-								"on"
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-420",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1580.0,
-						990.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend grsound"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-421",
-					"maxclass": "live.slider",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1760.0,
-						600.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						1056.85,
-						64.0,
-						21.8,
-						32.80000000000001
-					],
-					"varname": "Sound Depth",
-					"parameter_enable": 1,
-					"annotation": "How far Random Sound moves the settings: 100 % = a completely new roll, lower = a nudge.",
-					"annotation_name": "Sound Depth",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"trioncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tribordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"modulationcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Sound Depth",
-							"parameter_shortname": "Depth",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								100
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-422",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1760.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend rdsound"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-423",
-					"maxclass": "live.text",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1660.0,
-						960.0,
-						60.0,
-						17.0
-					],
-					"outlettype": [
-						"",
-						""
-					],
-					"text": "Rhythm",
-					"presentation": 1,
-					"presentation_rect": [
-						1011.0,
-						105.9,
-						38.0,
-						16.0
-					],
-					"texton": "Rhythm",
-					"mode": 0,
-					"varname": "Random Rhythm",
-					"annotation": "New random rhythm for every file: Clock and Repeat; on locked files the loop is re-drawn as much as the dial says. The sound stays. Undo steps back.",
-					"annotation_name": "Random Rhythm",
-					"fontname": "Ableton Sans Medium",
-					"fontsize": 7.5,
-					"activebgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
-					],
-					"bgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
-					],
-					"activebgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
-					],
-					"bgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
-					],
-					"activetextcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
-					],
-					"textcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
-					],
-					"activetextoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"rounded": 1,
-					"parameter_enable": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Random Rhythm",
-							"parameter_shortname": "Random Rhythm",
-							"parameter_type": 2,
-							"parameter_mmin": 0,
-							"parameter_mmax": 1,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 9,
-							"parameter_initial": [
-								0
-							],
-							"parameter_enum": [
-								"off",
-								"on"
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-424",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1660.0,
-						990.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend grrhythm"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-425",
-					"maxclass": "live.slider",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1820.0,
-						600.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						1056.85,
-						103.0,
-						21.8,
-						32.80000000000001
-					],
-					"varname": "Rhythm Depth",
-					"parameter_enable": 1,
-					"annotation": "How far Random Rhythm moves the settings: 100 % = a completely new roll, lower = a nudge. On a locked loop it is the share of the loop re-drawn: at 5 % a step or two change (always at least one you can hear), the rest stays exactly; at 100 % a whole new loop.",
-					"annotation_name": "Rhythm Depth",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"trioncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tribordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"modulationcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Rhythm Depth",
-							"parameter_shortname": "Depth",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								100
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-426",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1820.0,
-						655.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend rdrhythm"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-427",
-					"maxclass": "live.text",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1660.0,
-						900.0,
-						60.0,
-						17.0
-					],
-					"outlettype": [
-						"",
-						""
-					],
-					"text": "Undo",
-					"presentation": 1,
-					"presentation_rect": [
-						1011.0,
-						146.0,
-						68.0,
-						15.0
-					],
-					"texton": "Undo",
-					"mode": 0,
-					"varname": "Undo",
-					"annotation": "Steps back one change made by Random All / Sound / Rhythm, Random file, Random <tab>, Init or recalling a memory slot (the last 8).",
-					"annotation_name": "Undo",
-					"fontname": "Ableton Sans Medium",
-					"fontsize": 7.5,
-					"activebgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
-					],
-					"bgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
-					],
-					"activebgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
-					],
-					"bgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
-					],
-					"activetextcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
-					],
-					"textcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
-					],
-					"activetextoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"rounded": 1,
-					"parameter_enable": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Undo",
-							"parameter_shortname": "Undo",
-							"parameter_type": 2,
-							"parameter_mmin": 0,
-							"parameter_mmax": 1,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 9,
-							"parameter_initial": [
-								0
-							],
-							"parameter_enum": [
-								"off",
-								"on"
-							]
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-428",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1660.0,
-						930.0,
-						100.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend undo"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-429",
+					"id": "obj-447",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17458,7 +17961,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1174.0,
+						1203.0,
 						22.0,
 						71.0,
 						92.0
@@ -17472,7 +17975,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-430",
+					"id": "obj-448",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -17489,7 +17992,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1174.0,
+						1203.0,
 						129.0,
 						71.0,
 						14.0
@@ -17531,15 +18034,15 @@
 						1.0
 					],
 					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
+						0.06274509803921569,
+						0.058823529411764705,
+						0.06666666666666667,
 						1.0
 					],
 					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
+						0.06274509803921569,
+						0.058823529411764705,
+						0.06666666666666667,
 						1.0
 					],
 					"saved_attribute_attributes": {
@@ -17569,7 +18072,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-431",
+					"id": "obj-449",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17587,7 +18090,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-432",
+					"id": "obj-450",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -17604,10 +18107,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1225.0,
-						7.5,
+						1254.0,
+						6.0,
 						20.0,
-						11.0
+						14.0
 					],
 					"varname": "Slot",
 					"parameter_enable": 1,
@@ -17646,15 +18149,15 @@
 						1.0
 					],
 					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
+						0.06274509803921569,
+						0.058823529411764705,
+						0.06666666666666667,
 						1.0
 					],
 					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
+						0.06274509803921569,
+						0.058823529411764705,
+						0.06666666666666667,
 						1.0
 					],
 					"saved_attribute_attributes": {
@@ -17686,7 +18189,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-433",
+					"id": "obj-451",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17704,7 +18207,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-434",
+					"id": "obj-452",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17721,13 +18224,13 @@
 					"text": "Store",
 					"presentation": 1,
 					"presentation_rect": [
-						1174.0,
+						1203.0,
 						146.0,
 						34.0,
 						15.0
 					],
 					"texton": "Store",
-					"mode": 0,
+					"mode": 1,
 					"varname": "Store",
 					"annotation": "Saves every file's settings, Free/Lock and loops into the selected memory slot (not Groove and Shape).",
 					"annotation_name": "Store",
@@ -17817,7 +18320,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-435",
+					"id": "obj-453",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17835,7 +18338,43 @@
 			},
 			{
 				"box": {
-					"id": "obj-436",
+					"id": "obj-454",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1730.0,
+						930.0,
+						55.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "deferlow"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-455",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						1730.0,
+						955.0,
+						40.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "set 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-456",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17852,13 +18391,13 @@
 					"text": "Clear",
 					"presentation": 1,
 					"presentation_rect": [
-						1211.0,
+						1240.0,
 						146.0,
 						34.0,
 						15.0
 					],
 					"texton": "Clear",
-					"mode": 0,
+					"mode": 1,
 					"varname": "Clear Slot",
 					"annotation": "Empties the selected memory slot.",
 					"annotation_name": "Clear Slot",
@@ -17948,7 +18487,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-437",
+					"id": "obj-457",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17966,7 +18505,43 @@
 			},
 			{
 				"box": {
-					"id": "obj-438",
+					"id": "obj-458",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1810.0,
+						930.0,
+						55.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "deferlow"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-459",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						1810.0,
+						955.0,
+						40.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "set 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-460",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18055,7 +18630,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-439",
+					"id": "obj-461",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18073,7 +18648,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-440",
+					"id": "obj-462",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18162,7 +18737,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-441",
+					"id": "obj-463",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18180,7 +18755,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-442",
+					"id": "obj-464",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -18295,7 +18870,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-443",
+					"id": "obj-465",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18313,7 +18888,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-444",
+					"id": "obj-466",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18329,7 +18904,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1261.0,
+						1290.0,
 						34.0,
 						34.0,
 						50.400000000000006
@@ -18402,7 +18977,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-445",
+					"id": "obj-467",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18420,7 +18995,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-446",
+					"id": "obj-468",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18436,7 +19011,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1304.6,
+						1333.6,
 						34.0,
 						21.8,
 						32.8
@@ -18509,7 +19084,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-447",
+					"id": "obj-469",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18527,7 +19102,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-448",
+					"id": "obj-470",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18543,7 +19118,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1265.6,
+						1294.6,
 						105.0,
 						21.8,
 						32.80000000000001
@@ -18616,7 +19191,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-449",
+					"id": "obj-471",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18634,7 +19209,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-450",
+					"id": "obj-472",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18650,7 +19225,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1299.6,
+						1328.6,
 						105.0,
 						21.8,
 						32.80000000000001
@@ -18723,7 +19298,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-451",
+					"id": "obj-473",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18741,7 +19316,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-452",
+					"id": "obj-474",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -18753,9 +19328,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1300.5,
-						138.3,
-						20.0,
+						1328.5,
+						140.15,
+						22.0,
 						8.0
 					],
 					"filename": "wanderer.gr.js",
@@ -18766,7 +19341,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-453",
+					"id": "obj-475",
 					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18782,7 +19357,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1258.0,
+						1287.0,
 						146.0,
 						71.0,
 						15.0
@@ -18836,6 +19411,30 @@
 						1.0
 					],
 					"appearance": 1,
+					"tricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"tricolor2": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetricolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activetricolor2": [
+						0,
+						0,
+						0,
+						0.0
+					],
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Limiter",
@@ -18855,7 +19454,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-454",
+					"id": "obj-476",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18873,7 +19472,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-455",
+					"id": "obj-477",
 					"maxclass": "live.meter~",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18888,7 +19487,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1333.0,
+						1362.0,
 						24.0,
 						4.0,
 						137.0
@@ -18929,7 +19528,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-456",
+					"id": "obj-478",
 					"maxclass": "live.meter~",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18944,7 +19543,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1338.0,
+						1367.0,
 						24.0,
 						4.0,
 						137.0
@@ -18985,7 +19584,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-462",
+					"id": "obj-483",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -19005,7 +19604,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-463",
+					"id": "obj-484",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19023,7 +19622,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-464",
+					"id": "obj-485",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19041,7 +19640,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-465",
+					"id": "obj-486",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19059,7 +19658,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-466",
+					"id": "obj-487",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19077,7 +19676,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-467",
+					"id": "obj-488",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19095,7 +19694,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-468",
+					"id": "obj-489",
 					"maxclass": "newobj",
 					"numinlets": 2,
 					"numoutlets": 2,
@@ -19114,7 +19713,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-469",
+					"id": "obj-490",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -19132,7 +19731,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-470",
+					"id": "obj-491",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -19150,7 +19749,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-471",
+					"id": "obj-492",
 					"maxclass": "newobj",
 					"numinlets": 3,
 					"numoutlets": 3,
@@ -19170,7 +19769,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-472",
+					"id": "obj-493",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -19188,7 +19787,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-473",
+					"id": "obj-494",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -19206,10 +19805,10 @@
 			},
 			{
 				"box": {
-					"id": "obj-474",
+					"id": "obj-495",
 					"maxclass": "newobj",
 					"numinlets": 2,
-					"numoutlets": 31,
+					"numoutlets": 32,
 					"patching_rect": [
 						200.0,
 						540.0,
@@ -19247,9 +19846,10 @@
 						"",
 						"",
 						"",
+						"",
 						""
 					],
-					"text": "route macro quant glen qhit gmethod chaos gdensity gpitch gfilter gattack grelease gkey gsteps gfine mutate gscale gtrip gdot gptch grev gbuzz grepeat glock locklen slide msens mlen rdall rdsound rdrhythm"
+					"text": "route macro quant glen qhit gmethod chaos gdensity gpitch gfilter gattack grelease gkey gsteps gfine mutate gscale gtrip gdot gptch grev gbuzz grepeat glock locklen slide msens mlen rdall rdsound rdrhythm gdrift"
 				}
 			}
 		],
@@ -24141,6 +24741,18 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-353",
+						0
+					],
+					"destination": [
+						"obj-355",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-355",
 						0
 					],
@@ -24157,7 +24769,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-353",
 						0
 					]
 				}
@@ -24189,11 +24801,35 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-357",
+						0
+					],
+					"destination": [
+						"obj-359",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-359",
+						0
+					],
+					"destination": [
+						"obj-360",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-360",
 						0
 					],
 					"destination": [
-						"obj-363",
+						"obj-357",
 						0
 					]
 				}
@@ -24201,19 +24837,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-363",
-						0
-					],
-					"destination": [
 						"obj-361",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-4",
 						0
 					],
 					"destination": [
@@ -24229,7 +24853,7 @@
 						0
 					],
 					"destination": [
-						"obj-361",
+						"obj-1",
 						0
 					]
 				}
@@ -24241,7 +24865,19 @@
 						0
 					],
 					"destination": [
-						"obj-4",
+						"obj-363",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-363",
+						0
+					],
+					"destination": [
+						"obj-364",
 						0
 					]
 				}
@@ -24253,19 +24889,7 @@
 						0
 					],
 					"destination": [
-						"obj-365",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-365",
-						0
-					],
-					"destination": [
-						"obj-1",
+						"obj-361",
 						0
 					]
 				}
@@ -24277,6 +24901,18 @@
 						0
 					],
 					"destination": [
+						"obj-369",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-369",
+						0
+					],
+					"destination": [
 						"obj-367",
 						0
 					]
@@ -24285,11 +24921,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-367",
+						"obj-4",
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-368",
 						0
 					]
 				}
@@ -24301,7 +24937,7 @@
 						0
 					],
 					"destination": [
-						"obj-369",
+						"obj-367",
 						0
 					]
 				}
@@ -24309,11 +24945,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-369",
+						"obj-367",
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-4",
 						0
 					]
 				}
@@ -24537,6 +25173,18 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-386",
+						0
+					],
+					"destination": [
+						"obj-388",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-388",
 						0
 					],
@@ -24553,7 +25201,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-386",
 						0
 					]
 				}
@@ -24777,6 +25425,18 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-406",
+						0
+					],
+					"destination": [
+						"obj-408",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-408",
 						0
 					],
@@ -24793,7 +25453,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-406",
 						0
 					]
 				}
@@ -24841,7 +25501,7 @@
 						0
 					],
 					"destination": [
-						"obj-361",
+						"obj-1",
 						0
 					]
 				}
@@ -24850,10 +25510,10 @@
 				"patchline": {
 					"source": [
 						"obj-414",
-						1
+						0
 					],
 					"destination": [
-						"obj-412",
+						"obj-415",
 						0
 					]
 				}
@@ -24865,7 +25525,7 @@
 						0
 					],
 					"destination": [
-						"obj-416",
+						"obj-1",
 						0
 					]
 				}
@@ -24877,7 +25537,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-417",
 						0
 					]
 				}
@@ -24889,7 +25549,7 @@
 						0
 					],
 					"destination": [
-						"obj-418",
+						"obj-1",
 						0
 					]
 				}
@@ -24901,7 +25561,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-419",
 						0
 					]
 				}
@@ -24913,7 +25573,7 @@
 						0
 					],
 					"destination": [
-						"obj-420",
+						"obj-1",
 						0
 					]
 				}
@@ -24925,7 +25585,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-421",
 						0
 					]
 				}
@@ -24937,7 +25597,7 @@
 						0
 					],
 					"destination": [
-						"obj-422",
+						"obj-1",
 						0
 					]
 				}
@@ -24949,7 +25609,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-423",
 						0
 					]
 				}
@@ -24961,7 +25621,7 @@
 						0
 					],
 					"destination": [
-						"obj-424",
+						"obj-1",
 						0
 					]
 				}
@@ -24973,7 +25633,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-425",
 						0
 					]
 				}
@@ -24985,7 +25645,7 @@
 						0
 					],
 					"destination": [
-						"obj-426",
+						"obj-1",
 						0
 					]
 				}
@@ -24997,7 +25657,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-427",
 						0
 					]
 				}
@@ -25009,7 +25669,7 @@
 						0
 					],
 					"destination": [
-						"obj-428",
+						"obj-1",
 						0
 					]
 				}
@@ -25018,6 +25678,18 @@
 				"patchline": {
 					"source": [
 						"obj-428",
+						0
+					],
+					"destination": [
+						"obj-429",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-429",
 						0
 					],
 					"destination": [
@@ -25053,6 +25725,18 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-430",
+						0
+					],
+					"destination": [
+						"obj-432",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-432",
 						0
 					],
@@ -25069,7 +25753,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-430",
 						0
 					]
 				}
@@ -25125,6 +25809,18 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-436",
+						0
+					],
+					"destination": [
+						"obj-438",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-438",
 						0
 					],
@@ -25141,7 +25837,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-436",
 						0
 					]
 				}
@@ -25173,6 +25869,18 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-440",
+						0
+					],
+					"destination": [
+						"obj-442",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-442",
 						0
 					],
@@ -25189,7 +25897,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-440",
 						0
 					]
 				}
@@ -25213,7 +25921,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-367",
 						0
 					]
 				}
@@ -25222,22 +25930,10 @@
 				"patchline": {
 					"source": [
 						"obj-446",
-						0
+						1
 					],
 					"destination": [
-						"obj-447",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-447",
-						0
-					],
-					"destination": [
-						"obj-1",
+						"obj-444",
 						0
 					]
 				}
@@ -25293,11 +25989,23 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-452",
+						0
+					],
+					"destination": [
+						"obj-453",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-453",
 						0
 					],
 					"destination": [
-						"obj-454",
+						"obj-1",
 						0
 					]
 				}
@@ -25305,11 +26013,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-454",
+						"obj-452",
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-454",
 						0
 					]
 				}
@@ -25317,7 +26025,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-1",
+						"obj-454",
 						0
 					],
 					"destination": [
@@ -25329,8 +26037,68 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-455",
+						0
+					],
+					"destination": [
+						"obj-452",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-456",
+						0
+					],
+					"destination": [
+						"obj-457",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-457",
+						0
+					],
+					"destination": [
 						"obj-1",
-						1
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-456",
+						0
+					],
+					"destination": [
+						"obj-458",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-458",
+						0
+					],
+					"destination": [
+						"obj-459",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-459",
+						0
 					],
 					"destination": [
 						"obj-456",
@@ -25341,11 +26109,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-365",
+						"obj-460",
 						0
 					],
 					"destination": [
-						"obj-458",
+						"obj-461",
 						0
 					]
 				}
@@ -25353,11 +26121,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-367",
+						"obj-461",
 						0
 					],
 					"destination": [
-						"obj-458",
+						"obj-1",
 						0
 					]
 				}
@@ -25365,11 +26133,191 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-369",
+						"obj-462",
 						0
 					],
 					"destination": [
-						"obj-458",
+						"obj-463",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-463",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-464",
+						0
+					],
+					"destination": [
+						"obj-465",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-465",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-466",
+						0
+					],
+					"destination": [
+						"obj-467",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-467",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-468",
+						0
+					],
+					"destination": [
+						"obj-469",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-469",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-470",
+						0
+					],
+					"destination": [
+						"obj-471",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-471",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-472",
+						0
+					],
+					"destination": [
+						"obj-473",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-473",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-475",
+						0
+					],
+					"destination": [
+						"obj-476",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-476",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						0
+					],
+					"destination": [
+						"obj-477",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						1
+					],
+					"destination": [
+						"obj-478",
 						0
 					]
 				}
@@ -25381,7 +26329,7 @@
 						0
 					],
 					"destination": [
-						"obj-458",
+						"obj-480",
 						0
 					]
 				}
@@ -25393,7 +26341,7 @@
 						0
 					],
 					"destination": [
-						"obj-458",
+						"obj-480",
 						0
 					]
 				}
@@ -25405,7 +26353,7 @@
 						0
 					],
 					"destination": [
-						"obj-458",
+						"obj-480",
 						0
 					]
 				}
@@ -25417,31 +26365,7 @@
 						0
 					],
 					"destination": [
-						"obj-458",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-379",
-						0
-					],
-					"destination": [
-						"obj-458",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-381",
-						0
-					],
-					"destination": [
-						"obj-458",
+						"obj-480",
 						0
 					]
 				}
@@ -25453,7 +26377,7 @@
 						0
 					],
 					"destination": [
-						"obj-458",
+						"obj-480",
 						0
 					]
 				}
@@ -25465,7 +26389,7 @@
 						0
 					],
 					"destination": [
-						"obj-458",
+						"obj-480",
 						0
 					]
 				}
@@ -25473,11 +26397,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-387",
+						"obj-391",
 						0
 					],
 					"destination": [
-						"obj-458",
+						"obj-480",
 						0
 					]
 				}
@@ -25485,11 +26409,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-418",
+						"obj-395",
 						0
 					],
 					"destination": [
-						"obj-459",
+						"obj-480",
 						0
 					]
 				}
@@ -25497,11 +26421,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-422",
+						"obj-397",
 						0
 					],
 					"destination": [
-						"obj-459",
+						"obj-480",
 						0
 					]
 				}
@@ -25509,11 +26433,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-426",
+						"obj-399",
 						0
 					],
 					"destination": [
-						"obj-459",
+						"obj-480",
 						0
 					]
 				}
@@ -25521,11 +26445,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-439",
+						"obj-401",
 						0
 					],
 					"destination": [
-						"obj-457",
+						"obj-480",
 						0
 					]
 				}
@@ -25533,11 +26457,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-441",
+						"obj-411",
 						0
 					],
 					"destination": [
-						"obj-457",
+						"obj-480",
 						0
 					]
 				}
@@ -25545,11 +26469,227 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-445",
+						"obj-413",
 						0
 					],
 					"destination": [
+						"obj-480",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-415",
+						0
+					],
+					"destination": [
+						"obj-480",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-417",
+						0
+					],
+					"destination": [
+						"obj-480",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-435",
+						0
+					],
+					"destination": [
+						"obj-480",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-461",
+						0
+					],
+					"destination": [
+						"obj-479",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-463",
+						0
+					],
+					"destination": [
+						"obj-479",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-467",
+						0
+					],
+					"destination": [
+						"obj-482",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-469",
+						0
+					],
+					"destination": [
+						"obj-482",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-471",
+						0
+					],
+					"destination": [
+						"obj-482",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-473",
+						0
+					],
+					"destination": [
+						"obj-482",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-103",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-110",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-365",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-447",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-474",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-446",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-103",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-110",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-365",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -25561,114 +26701,6 @@
 						0
 					],
 					"destination": [
-						"obj-461",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-449",
-						0
-					],
-					"destination": [
-						"obj-461",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-451",
-						0
-					],
-					"destination": [
-						"obj-461",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-103",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-110",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-359",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-429",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-452",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-414",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-103",
-						0
-					],
-					"destination": [
 						"obj-1",
 						0
 					]
@@ -25677,71 +26709,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-110",
+						"obj-446",
 						0
 					],
 					"destination": [
 						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-359",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-429",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-414",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-360",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-364",
 						0
 					]
 				}
@@ -25754,18 +26726,6 @@
 					],
 					"destination": [
 						"obj-366",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-368",
 						0
 					]
 				}
@@ -25873,30 +26833,6 @@
 						2
 					],
 					"destination": [
-						"obj-386",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-388",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
 						"obj-390",
 						0
 					]
@@ -25934,6 +26870,66 @@
 					],
 					"destination": [
 						"obj-396",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-398",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-400",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-402",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-404",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-410",
 						0
 					]
 				}
@@ -25957,7 +26953,7 @@
 						2
 					],
 					"destination": [
-						"obj-417",
+						"obj-414",
 						0
 					]
 				}
@@ -25969,7 +26965,7 @@
 						2
 					],
 					"destination": [
-						"obj-421",
+						"obj-416",
 						0
 					]
 				}
@@ -25981,55 +26977,7 @@
 						2
 					],
 					"destination": [
-						"obj-425",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-430",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-438",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-440",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-442",
+						"obj-434",
 						0
 					]
 				}
@@ -26053,18 +27001,6 @@
 						2
 					],
 					"destination": [
-						"obj-446",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
 						"obj-448",
 						0
 					]
@@ -26077,7 +27013,7 @@
 						2
 					],
 					"destination": [
-						"obj-450",
+						"obj-460",
 						0
 					]
 				}
@@ -26089,7 +27025,79 @@
 						2
 					],
 					"destination": [
-						"obj-453",
+						"obj-462",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-464",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-466",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-468",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-470",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-472",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-475",
 						0
 					]
 				}
@@ -26101,7 +27109,7 @@
 						0
 					],
 					"destination": [
-						"obj-462",
+						"obj-483",
 						0
 					]
 				}
@@ -26109,11 +27117,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-462",
+						"obj-483",
 						0
 					],
 					"destination": [
-						"obj-463",
+						"obj-484",
 						0
 					]
 				}
@@ -26121,11 +27129,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-462",
+						"obj-483",
 						1
 					],
 					"destination": [
-						"obj-464",
+						"obj-485",
 						0
 					]
 				}
@@ -26133,11 +27141,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-462",
+						"obj-483",
 						2
 					],
 					"destination": [
-						"obj-465",
+						"obj-486",
 						0
 					]
 				}
@@ -26145,11 +27153,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-462",
+						"obj-483",
 						0
 					],
 					"destination": [
-						"obj-466",
+						"obj-487",
 						0
 					]
 				}
@@ -26157,11 +27165,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-466",
+						"obj-487",
 						0
 					],
 					"destination": [
-						"obj-467",
+						"obj-488",
 						0
 					]
 				}
@@ -26169,7 +27177,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-463",
+						"obj-484",
 						0
 					],
 					"destination": [
@@ -26181,7 +27189,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-467",
+						"obj-488",
 						0
 					],
 					"destination": [
@@ -26193,7 +27201,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-464",
+						"obj-485",
 						0
 					],
 					"destination": [
@@ -26205,7 +27213,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-465",
+						"obj-486",
 						0
 					],
 					"destination": [
@@ -26221,7 +27229,7 @@
 						4
 					],
 					"destination": [
-						"obj-468",
+						"obj-489",
 						0
 					]
 				}
@@ -26229,11 +27237,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-468",
+						"obj-489",
 						0
 					],
 					"destination": [
-						"obj-469",
+						"obj-490",
 						0
 					]
 				}
@@ -26241,11 +27249,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-468",
+						"obj-489",
 						1
 					],
 					"destination": [
-						"obj-470",
+						"obj-491",
 						0
 					]
 				}
@@ -26253,11 +27261,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-469",
+						"obj-490",
 						0
 					],
 					"destination": [
-						"obj-427",
+						"obj-436",
 						0
 					]
 				}
@@ -26265,11 +27273,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-470",
+						"obj-491",
 						0
 					],
 					"destination": [
-						"obj-427",
+						"obj-436",
 						0
 					]
 				}
@@ -26281,7 +27289,7 @@
 						1
 					],
 					"destination": [
-						"obj-471",
+						"obj-492",
 						0
 					]
 				}
@@ -26289,11 +27297,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-471",
+						"obj-492",
 						0
 					],
 					"destination": [
-						"obj-472",
+						"obj-493",
 						0
 					]
 				}
@@ -26301,11 +27309,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-471",
+						"obj-492",
 						1
 					],
 					"destination": [
-						"obj-473",
+						"obj-494",
 						0
 					]
 				}
@@ -26313,11 +27321,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-472",
+						"obj-493",
 						0
 					],
 					"destination": [
-						"obj-410",
+						"obj-440",
 						0
 					]
 				}
@@ -26325,11 +27333,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-473",
+						"obj-494",
 						0
 					],
 					"destination": [
-						"obj-410",
+						"obj-440",
 						0
 					]
 				}
@@ -26341,7 +27349,7 @@
 						2
 					],
 					"destination": [
-						"obj-474",
+						"obj-495",
 						0
 					]
 				}
@@ -26349,11 +27357,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-495",
 						0
 					],
 					"destination": [
-						"obj-380",
+						"obj-412",
 						0
 					]
 				}
@@ -26361,11 +27369,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-495",
 						1
 					],
 					"destination": [
-						"obj-378",
+						"obj-382",
 						0
 					]
 				}
@@ -26373,11 +27381,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-495",
 						2
 					],
 					"destination": [
-						"obj-366",
+						"obj-372",
 						0
 					]
 				}
@@ -26385,7 +27393,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-495",
 						3
 					],
 					"destination": [
@@ -26397,11 +27405,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-495",
 						4
 					],
 					"destination": [
-						"obj-442",
+						"obj-464",
 						0
 					]
 				}
@@ -26409,11 +27417,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-495",
 						5
 					],
 					"destination": [
-						"obj-382",
+						"obj-414",
 						0
 					]
 				}
@@ -26421,92 +27429,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-495",
 						6
-					],
-					"destination": [
-						"obj-364",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						7
-					],
-					"destination": [
-						"obj-386",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						8
-					],
-					"destination": [
-						"obj-376",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						9
-					],
-					"destination": [
-						"obj-372",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						10
-					],
-					"destination": [
-						"obj-374",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						11
-					],
-					"destination": [
-						"obj-394",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						12
-					],
-					"destination": [
-						"obj-368",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						13
 					],
 					"destination": [
 						"obj-370",
@@ -26517,44 +27441,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
-						14
-					],
-					"destination": [
-						"obj-384",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						15
-					],
-					"destination": [
-						"obj-396",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						16
-					],
-					"destination": [
-						"obj-398",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						17
+						"obj-495",
+						7
 					],
 					"destination": [
 						"obj-400",
@@ -26565,8 +27453,44 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
-						18
+						"obj-495",
+						8
+					],
+					"destination": [
+						"obj-398",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						9
+					],
+					"destination": [
+						"obj-394",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						10
+					],
+					"destination": [
+						"obj-396",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						11
 					],
 					"destination": [
 						"obj-402",
@@ -26577,8 +27501,44 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
-						19
+						"obj-495",
+						12
+					],
+					"destination": [
+						"obj-374",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						13
+					],
+					"destination": [
+						"obj-376",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						14
+					],
+					"destination": [
+						"obj-416",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						15
 					],
 					"destination": [
 						"obj-404",
@@ -26589,11 +27549,59 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-495",
+						16
+					],
+					"destination": [
+						"obj-418",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						17
+					],
+					"destination": [
+						"obj-420",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						18
+					],
+					"destination": [
+						"obj-422",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						19
+					],
+					"destination": [
+						"obj-424",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
 						20
 					],
 					"destination": [
-						"obj-406",
+						"obj-426",
 						0
 					]
 				}
@@ -26601,11 +27609,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-495",
 						21
 					],
 					"destination": [
-						"obj-408",
+						"obj-428",
 						0
 					]
 				}
@@ -26613,11 +27621,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-495",
 						22
 					],
 					"destination": [
-						"obj-388",
+						"obj-378",
 						0
 					]
 				}
@@ -26625,8 +27633,80 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-495",
 						23
+					],
+					"destination": [
+						"obj-380",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						24
+					],
+					"destination": [
+						"obj-448",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						25
+					],
+					"destination": [
+						"obj-460",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						26
+					],
+					"destination": [
+						"obj-462",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						27
+					],
+					"destination": [
+						"obj-434",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						28
+					],
+					"destination": [
+						"obj-410",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						29
 					],
 					"destination": [
 						"obj-390",
@@ -26637,71 +27717,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
-						24
+						"obj-495",
+						30
 					],
 					"destination": [
-						"obj-430",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						25
-					],
-					"destination": [
-						"obj-438",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						26
-					],
-					"destination": [
-						"obj-440",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						27
-					],
-					"destination": [
-						"obj-417",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						28
-					],
-					"destination": [
-						"obj-421",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-474",
-						29
-					],
-					"destination": [
-						"obj-425",
+						"obj-384",
 						0
 					]
 				}

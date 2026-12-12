@@ -31,6 +31,8 @@ enum P {
                                 // processing is bypassed (last: old sets load all on). Never rolled by Random.
     FQUANT,                     // the Quant view: this file's own Quant (100 = always on the grid); the master only loosens it further
                                 // (100 = all of it, 0 = stays on the grid). Last: old sets load at 100. Never rolled.
+    DRIFT,                      // the Feel view: how far this file's locked hits wander from pass to pass (12-12c). Rolled
+                                // by Random with the Clock tab (Rhythm, All). Last: old sets load at 0.
     NP
 };
 
@@ -110,6 +112,7 @@ inline const ParamDef PDEF[NP] = {
     {"swrepeat","sw",    TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
     {"swgrain","sw",     TOGGLE, 0, 1, 1, 0,       0, 0, 0, 0, {0}, 0, 0, 0, false},
     {"fquant", "mix",    KNOB0, 0, 100, 1, 100,    -1, -1, 0, 0, {0}, 0, 0, 0, false},
+    {"drift",  "clock",  KNOB0, 0, 100, 1, 0,      0, 0.5, 0, 0, {0}, 0, 0, 0, false},
 };
 // clang-format on
 

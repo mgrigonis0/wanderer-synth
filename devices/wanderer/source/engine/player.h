@@ -72,6 +72,9 @@ struct FilePlayer {
     bool waslock = false, seek = true;
     double lpass = -1, lastlq = -1;
     int lptr = 0;
+    // Drift (12-12c): each locked hit's own wander, -1..1, a slow random walk taken one step per pass; a hit whose
+    // seed changed (Mutate, a re-roll) starts again from its home spot
+    float drift[PAT_MAX] = {}, dseed[PAT_MAX] = {};
     // repeats
     int rn = 0, ri = 0, rslice = -1, rstepv = 0, rtotal = 1;
     double rpt[16] = {}, rgap[16] = {};
@@ -119,7 +122,7 @@ public:
             fp[f].B = fp[f].A;
             fp[f].rng.reseed(1 + f * 7919 + 12345);
         }
-        g[G_CHAOS] = 50; g[G_MACRO] = 100;   // every Allow switch starts off
+        g[G_CHAOS] = 50; g[G_MACRO] = 100; g[G_DRIFT] = 100;   // every Allow switch starts off
         g[G_QHIT] = 2; g[G_STEREO] = 100; g[G_VOLUME] = 0; g[G_LIMIT] = 10; g[G_TEMPO] = 120; g[G_LOCKLEN] = 2;
         volS = 1; stereoS = 1;
     }
@@ -476,13 +479,20 @@ private:
                 // its natural time: the beat, swing, and its feel (early / late, never past 45 % of the wait before it)
                 const double lfeel = hitFeel(h.seed) * std::min(FEEL_MAX, 0.45 * lwt);
                 const double lfr = leph + swingoff(leph, swb) + lfeel, lfq = lqn + swingoff(lqn, swb);
-                const double leoff = std::min(lkl2 - 1e-4, mixd(lfr, lfq, qa));
+                // Drift: this hit's wander, whatever Quant says (the file's Drift x the global Drift, capped at the feel's limit)
+                const int li = F.lptr;
+                if (F.dseed[li] != h.seed) { F.dseed[li] = h.seed; F.drift[li] = 0; }
+                const double damt = clampd(mixd(F.A.b[DRIFT], F.B.b[DRIFT], sl) * g[G_DRIFT] / 100, 0, 1);
+                const double ldrift = F.drift[li] * damt * std::min(FEEL_MAX, 0.45 * lwt);
+                const double leoff = std::min(lkl2 - 1e-4, mixd(lfr, lfq, qa) + ldrift);
                 if (leoff <= lph) {
                     F.lastlq = lqn;
                     hit = 2; lh = &h;
                     hslice = h.slice;
                     hgrid = leph + std::floor(pos / lkl2) * lkl2;
                     hurep = h.rep; hseed = h.seed;
+                    // the next pass: one step of the walk, pulled back toward home so it never sticks at an edge
+                    F.drift[li] = (float)clampd(0.8 * F.drift[li] + 0.5 * (2 * F.rng.u() - 1), -1, 1);
                     F.lptr++;
                 }
             }

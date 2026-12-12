@@ -1675,6 +1675,39 @@ static void testFeel() {
             fails += expect(got, (std::string("the Quant view's Swing refreshes after ") + k).c_str());
         }
     }
+    // Drift (12-12c): a locked loop at file Quant 100 wanders pass to pass; 0 = exact; the global amount scales it
+    {
+        Rig c; setup(c);
+        std::vector<double> T0 = onsets(c, 2.0, 120);
+        c.msg("fdrift", {0, 100}); c.run(2.0);
+        std::vector<std::vector<double>> P;
+        for (int k = 0; k < 6; k++) P.push_back(onsets(c, 2.0, 120));
+        double mx = 0, moved = 0; int early = 0, late = 0; bool same = true;
+        for (auto& p : P) {
+            same = same && p.size() == T0.size();
+            for (double v : shifts(T0, p)) { mx = std::max(mx, std::fabs(v)); if (v < -0.0005) early++; if (v > 0.0005) late++; }
+        }
+        for (size_t i = 0; i < std::min(P[0].size(), P[1].size()); i++) moved = std::max(moved, std::fabs(frac(P[0][i]) - frac(P[1][i])));
+        std::printf("    Drift 100 %% (file Quant 100): largest push %.4f bar, %d early / %d late over 6 passes, pass-to-pass change %.4f\n", mx, early, late, moved);
+        fails += expect(same, "Drift keeps every hit");
+        fails += expect(early > 0 && late > 0 && moved > 0.0005, "Drift: hits wander early and late, differently each pass");
+        fails += expect(mx <= FEEL_MAX + 0.002, "Drift never goes past the feel's limit");
+        c.msg("gdrift", {0}); c.run(2.0);
+        double m0 = 0; for (double v : shifts(T0, onsets(c, 2.0, 120))) m0 = std::max(m0, std::fabs(v));
+        fails += expect(m0 < 0.001, "global Drift 0 %: the loop is exact again");
+        c.msg("gdrift", {100}); c.msg("fdrift", {0, 0}); c.run(2.0);
+        double m1 = 0; for (double v : shifts(T0, onsets(c, 2.0, 120))) m1 = std::max(m1, std::fabs(v));
+        fails += expect(m1 < 0.001, "file Drift 0 %: exact");
+        size_t k0 = c.host.outs.size(); c.msg("fdrift", {0, 40});
+        double dl = -1; for (size_t i = k0; i < c.host.outs.size(); i++) if (c.host.outs[i].sel == "qdrift" && !c.host.outs[i].nums.empty()) dl = c.host.outs[i].nums[0];
+        fails += expect(std::fabs(dl - 40) < 0.5, "the Feel view gets every file's Drift");
+        Model::Atom w; w.num = false; w.s = "drift"; c.m->message("qreset", {w});
+        fails += expect(denormOf(DRIFT, c.m->files[0].ps.b[DRIFT]) < 0.5, "reset sets Drift back to 0 %");
+        int rolled = 0; for (int k = 0; k < 8; k++) { c.msg("grrhythm", {1}); if (denormOf(DRIFT, c.m->files[0].ps.b[DRIFT]) > 0.5) rolled++; }
+        fails += expect(rolled > 0, "Random Rhythm rolls Drift");
+        const double before = c.m->files[0].ps.b[DRIFT]; c.msg("grsound", {1});
+        fails += expect(c.m->files[0].ps.b[DRIFT] == before, "Random Sound leaves Drift alone");
+    }
     // Free mode: loose hits come early and late too
     {
         Rig c; c.tempo(120); c.load(0, "/d.wav", drumLoop(120, 2, nullptr));
