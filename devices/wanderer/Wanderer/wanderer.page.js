@@ -35,7 +35,7 @@ var P = { dens: 0, cont: 1, swing: 2, spread: 3, wstr: 4, start: 5, length: 6, r
     ftvar: 34, sens: 35, minlen: 36, v1: 37, v2: 38, v4: 39, v8: 40, v16: 41, v32: 42, trip: 43, dot: 44, derived: 45,
     smode: 46, engine: 47, ftype: 48, rspace: 49, method: 50, mstereo: 51,
     swplay: 52, swpitch: 53, swenv: 54, swfilter: 55, swrepeat: 56, swgrain: 57 };
-var NK = 34, NP = 59;
+var NK = 34, NP = 61;
 // the section switch of each tab (Clock, Slice and Detect have none): off = that section does nothing to the sound
 var SWITCH = { play: P.swplay, pitch: P.swpitch, env: P.swenv, filter: P.swfilter, repeat: P.swrepeat, grain: P.swgrain };
 // knob ranges: [lo, hi, exponent, default, label, unit]

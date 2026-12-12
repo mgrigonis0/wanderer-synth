@@ -187,8 +187,7 @@ struct Analysis {
         }
         std::vector<long> kept{0};
         for (size_t i = 1; i < st.size(); i++) if (pk[i] >= top * 0.01) kept.push_back(st[i]);
-        if ((int)kept.size() > MAXS) kept.resize(MAXS);
-        return kept;
+        return kept;   // every cut: the range and the 256-slice limit are applied by runSliceJob (12-12d)
     }
 
     // opening loudness (RMS of the first 4096 samples) of each slice

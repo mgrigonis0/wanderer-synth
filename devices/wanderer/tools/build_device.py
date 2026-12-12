@@ -161,7 +161,7 @@ INFO = {
     "even": "Evens out loudness between slices: 100 % = every slice starts at the same level.",
     "comp": "Glues the output: more = lower threshold, higher ratio, matching make-up. The bar shows the gain reduction.",
     "stereo": "Stereo width of the whole output: 0 = mono, 100 % = as is, 200 % = extra wide.",
-    "volume": "Output level.",
+    "volume": "Output level, -inf to +24 dB (Limit catches the peaks).",
     "limit": "0 = off. 10 = a safety catch. Higher pushes the mix harder into the limiter: louder and denser; from 75 it adds soft clipping. The output never goes over -0.3 dB.",
 }
 
@@ -534,7 +534,7 @@ ptab = box("live.text", (1500, 700, PT, 40), ins=1, outs=2, outtypes=["", ""],
            parameter_enable=1, **info("ptab", "Fold file settings"), fontname=SANS_M, fontsize=10.0,
            **FOLD,
            saved_attribute_attributes=valueof("Page Folded", "Fold", 2, 0, 1, 1, 9, enum=["open", "folded"], invisible=1))   # folded by default (user 12-12: rarely used)
-bang_at_init.append(ptab)
+# not banged at load: a bang flips a Toggle-mode live.text (12-12c, both folds opened); collapse.js reads its value
 PSHIFT = PANEL_W["page"] + 5
 pcol = obj("js wanderer.collapse.js", (1500, 760, 150, 22), ins=1, outs=1)
 # fold 0: the Page panel; fold 1: the Random slot panel (each: its x, its width, where the part that slides starts, the shift)
@@ -666,7 +666,7 @@ rtab = box("live.text", (1650, 700, PT, 40), ins=1, outs=2, outtypes=["", ""],
            parameter_enable=1, **info("rtab", "Random slots"), fontname=SANS_M, fontsize=10.0,
            **FOLD,
            saved_attribute_attributes=valueof("Random Slots Folded", "Slots", 2, 0, 1, 1, 9, enum=["open", "folded"], invisible=1))
-bang_at_init.append(rtab)
+# not banged at load either (see the Page tab); collapse.js reads its value
 rfold = obj("prepend fold 1", (1650, 745, 90, 22))
 wire(rtab, 0, rfold, 0); wire(rfold, 0, pcol, 0)
 rsel = box("jsui", (800, 500, FC, 153), ins=1, outs=2, pres=(PX["rsel"] + IP, Y0, FC, STRIP_Y + SH - Y0),
@@ -717,7 +717,7 @@ for b in boxes:
 header("out", "OUT")
 OL = PX["out"] + OIP
 OR = OL + 2 * OC + CG              # the controls' right edge; the meter sits after it
-vknob("out", "volume", "Volume", "Volume", -70, 6, 0, 4, OL + 20, B1, "big", at=(720, 0))
+vknob("out", "volume", "Volume", "Volume", -70, 24, 0, 4, OL + 20, B1, "big", at=(720, 0))
 vknob("out", "stereo", "Stereo", "Stereo", 0, 200, 100, 5, OR - 13.5, B1, at=(660, 0))
 vline("out", OL, ROWLINE, OR, ROWLINE)
 _ecx, _ccx = (OL + OR) / 2 - 17, (OL + OR) / 2 + 17
@@ -884,6 +884,9 @@ def main():
         sb, db = byid[s[0]], byid[d[0]]
         if sb["maxclass"] == "live.text" and sb.get("mode", 0) == 0 and s[1] == 0:
             assert not db.get("text", "").startswith("sel"), ("button mode live.text into", db.get("text"), sb.get("varname"))
+    # no Toggle-mode live.text gets the load bang (a bang flips it: both folds opened in 12-12c)
+    for d in bang_at_init:
+        assert not (byid[d]["maxclass"] == "live.text" and byid[d].get("mode") == 1), ("load bang flips a toggle", byid[d].get("varname"))
     # every visible button is a parameter in Toggle mode (12-12c: Live drew the others round or never lit them)
     for b in boxes:
         bb = b["box"]

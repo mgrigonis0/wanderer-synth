@@ -33,6 +33,8 @@ enum P {
                                 // (100 = all of it, 0 = stays on the grid). Last: old sets load at 100. Never rolled.
     DRIFT,                      // the Feel view: how far this file's locked hits wander from pass to pass (12-12c). Rolled
                                 // by Random with the Clock tab (Rhythm, All). Last: old sets load at 0.
+    RSTART, RLEN,               // the slicing range (12-12d): where slicing starts and how long it runs, fractions of the
+                                // file. Moved with the waveform's markers; never rolled, not in Undo or the slots.
     NP
 };
 
@@ -113,6 +115,8 @@ inline const ParamDef PDEF[NP] = {
     {"swgrain","sw",     TOGGLE, 0, 1, 1, 0,       0, 0, 0, 0, {0}, 0, 0, 0, false},
     {"fquant", "mix",    KNOB0, 0, 100, 1, 100,    -1, -1, 0, 0, {0}, 0, 0, 0, false},
     {"drift",  "clock",  KNOB0, 0, 100, 1, 0,      0, 0.5, 0, 0, {0}, 0, 0, 0, false},
+    {"rstart", "detect", KNOB0, 0, 1, 1, 0,        -1, -1, 0, 0, {0}, 0, 0, 0, false},
+    {"rlen",   "detect", KNOB0, 0, 1, 1, 1,        -1, -1, 0, 0, {0}, 0, 0, 0, false},
 };
 // clang-format on
 

@@ -12,10 +12,26 @@ outlets = 1;
 
 var cfg = null, want = [], applied = null, boxes = null, errs = 0, firsterr = "";
 
+// the fold tabs' saved (or initial: folded) values, read straight from the tabs at load (12-12c): a "bang" to a
+// Toggle-mode live.text flips it, so the load bang opened both folds whatever was saved
+var TABNAMES = ["Page Folded", "Random Slots Folded"];
+function readTabs() {
+    var b = this.patcher.firstobject;
+    while (b) {
+        try {
+            var k = TABNAMES.indexOf("" + b.varname);
+            if (k >= 0 && want[k] === undefined) { var v = first(b.getvalueof()); want[k] = (v === undefined || v === null) ? 1 : (v ? 1 : 0); }
+        } catch (err) { }
+        b = b.nextobject;
+    }
+    for (var i = 0; i < TABNAMES.length; i++) if (want[i] === undefined) want[i] = 1;   // not found: folded, the default
+}
+
 function config() {
     var a = arrayfromargs(arguments);
     cfg = { fullW: a[0], folds: [] };
     for (var i = 1; i + 3 < a.length + 0; i += 4) cfg.folds.push({ x: a[i], w: a[i + 1], rightX: a[i + 2], shift: a[i + 3] });
+    readTabs();
     run();
 }
 

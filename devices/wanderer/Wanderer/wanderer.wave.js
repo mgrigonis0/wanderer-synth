@@ -164,6 +164,10 @@ function paint() {
     }
     // header: number + name, then what the slot is doing
     var info = state === 1 ? ns + " slices" + (statusText && statusText.indexOf("slices") < 0 ? "  ·  " + statusText : "") : (STATES[state] || statusText);
+    if (state === 1 && (rgS > 0.0005 || rgE < 0.9995 || rdrag)) {
+        var rr = rdrag ? rdrag : { s: rgS, e: rgE };
+        info = (rdrag ? "" : ns + " slices \u00b7 ") + mtime(rr.s) + "\u2013" + mtime(rr.e);
+    }
     if (state === 0) info = "drop a file on the strip at the left";
     if (state === 1 && keyOn && hover >= 0 && hover < notes.length) {    // Key mode: the pointed slice's note
         var hn = noteName(notes[hover]);
@@ -189,7 +193,7 @@ function paint() {
     col(TINT, 0.9); mgraphics.set_line_width(0.9); mgraphics.stroke();
     // slices: off = darkened, hovered / just played = lit, weights at the bottom in Weighted order
     for (i = 0; i < ns; i++) {
-        var x0 = sx(a, starts[i]), x1 = i + 1 < ns ? sx(a, starts[i + 1]) : a.x + a.w;
+        var x0 = sx(a, starts[i]), x1 = i + 1 < ns ? sx(a, starts[i + 1]) : a.x + rgE * a.w;
         if (!en[i]) { col(WBG, 0.72); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
         if (i === hover) { col(TEXT, 0.07); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
         if (i === flash && flashT > 0) { col(ACCENT, 0.3 * flashT); mgraphics.rectangle(x0, a.y, x1 - x0, a.h); mgraphics.fill(); }
@@ -197,7 +201,34 @@ function paint() {
         if (weighted) { var wh = Math.max(1.5, wts[i] * 22); col(TINT, 0.75); mgraphics.rectangle(x0 + 1.5, a.y + a.h - wh - 1.5, Math.max(1, x1 - x0 - 3), wh); mgraphics.fill(); }
         if (keyOn && i < notes.length) noteLabel(notes[i], en[i], x0, x1, a);
     }
+    drawRange(a);
 }
+// the range: what lies outside is dimmed (never sliced or played); two markers with a handle at top and bottom
+function rangeX(a) {
+    var s0 = rdrag ? rdrag.s : rgS, e0 = rdrag ? rdrag.e : rgE;
+    return { xs: a.x + s0 * a.w, xe: a.x + e0 * a.w };
+}
+function drawRange(a) {
+    var r = rangeX(a);
+    col(WBG, 0.72);
+    if (r.xs > a.x + 0.5) { mgraphics.rectangle(a.x, a.y, r.xs - a.x, a.h); mgraphics.fill(); }
+    if (r.xe < a.x + a.w - 0.5) { mgraphics.rectangle(r.xe, a.y, a.x + a.w - r.xe, a.h); mgraphics.fill(); }
+    col(ACCENT);
+    mgraphics.rectangle(r.xs, a.y, 1, a.h); mgraphics.fill();
+    mgraphics.rectangle(r.xe - 1, a.y, 1, a.h); mgraphics.fill();
+    mgraphics.rectangle(r.xs, a.y, 5, 8); mgraphics.fill(); mgraphics.rectangle(r.xs, a.y + a.h - 8, 5, 8); mgraphics.fill();
+    mgraphics.rectangle(r.xe - 5, a.y, 5, 8); mgraphics.fill(); mgraphics.rectangle(r.xe - 5, a.y + a.h - 8, 5, 8); mgraphics.fill();
+}
+function markerAt(x, y) {
+    var a = area();
+    if (view !== 0 || state !== 1 || y < a.y) return null;
+    var r = rangeX(a);
+    if (Math.abs(x - r.xs) <= MARK_HIT || (x >= r.xs && x <= r.xs + 5 && (y <= a.y + 8 || y >= a.y + a.h - 8))) return "s";
+    if (Math.abs(x - r.xe) <= MARK_HIT || (x <= r.xe && x >= r.xe - 5 && (y <= a.y + 8 || y >= a.y + a.h - 8))) return "e";
+    return null;
+}
+function mtime(f) { var t = f * frames / Math.max(1, rgSR), m = Math.floor(t / 60), sec = t - m * 60; return m + ":" + (sec < 10 ? "0" : "") + sec.toFixed(1); }
+function wregion(s0, l0, e0, sr0) { rgS = s0; rgL = l0; rgE = e0; if (sr0) rgSR = sr0; if (!rdrag) mgraphics.redraw(); }
 // Key mode: a 2 px bar along the top of every slice (drawn however narrow it is) and the note at its top left where it
 // fits. White = one clear note, alert red (label with "?") = unsure (chord, mix; the strongest note heard), nothing = no
 // pitch. Grey on a switched-off slice (grey means off everywhere). The header names the pointed slice's note.
@@ -363,10 +394,14 @@ function qdrift() { var a = arrayfromargs(arguments); for (var i = 0; i < 16 && 
 function qfile() { var a = arrayfromargs(arguments); for (var i = 0; i < 16 && i < a.length; i++) fol[i] = a[i]; if (view === 2) mgraphics.redraw(); }
 function qswing() { var a = arrayfromargs(arguments); for (var i = 0; i < 16 && i < a.length; i++) swg[i] = a[i]; if (view === 2) mgraphics.redraw(); }
 
+// the slicing range (12-12d): start, the length set, where the last slice ends (fractions), the sample rate
+var rgS = 0, rgL = 1, rgE = 1, rgSR = 44100, rdrag = null;
+var MARK_HIT = 4;                     // px either side of a marker that grab it
 function sliceAt(x) {
     var a = area();
     if (state !== 1 || ns < 1) return -1;
     var fr = (x - a.x) / a.w * frames, k = 0;
+    if (fr < rgS * frames || fr > rgE * frames) return -1;   // outside the range: no slice there
     while (k + 1 < ns && starts[k + 1] <= fr) k++;
     return k;
 }
@@ -403,6 +438,8 @@ function onclick(x, y) {
         return;
     }
     if (y < a.y) return;
+    var mk = markerAt(x, y);
+    if (mk) { rdrag = { which: mk, x0: x, s: rgS, e: rgE, s0: rgS, e0: rgE, moved: false }; return; }
     var k = sliceAt(x);
     if (k < 0) return;
     drag = { k: k, y0: y, moved: false, w0: wts[k] || 0.5 };
@@ -417,6 +454,18 @@ function ondrag(x, y, but) {
         if (mdrag && but) faderTo(mdrag.f, y, mdrag.m);
         if (wdrag && but) stereoTo(wdrag.f, y);
         if (!but) { mdrag = null; wdrag = null; }
+        return;
+    }
+    if (rdrag) {   // the range: the start moves the whole window (its length kept), the end sets the length
+        var ar = area(), d = (x - rdrag.x0) / ar.w, len = rdrag.e0 - rdrag.s0;
+        if (Math.abs(x - rdrag.x0) > 1) rdrag.moved = true;
+        if (rdrag.which === "s") { rdrag.s = Math.max(0, Math.min(1 - len, rdrag.s0 + d)); rdrag.e = rdrag.s + len; }
+        else { rdrag.e = Math.max(rdrag.s0 + Math.max(0.002, 2 / ar.w), Math.min(1, rdrag.e0 + d)); }
+        if (!but) {
+            if (rdrag.moved) { rgS = rdrag.s; rgE = rdrag.e; outlet(0, "region", rdrag.s, rdrag.e - rdrag.s); }
+            rdrag = null;
+        }
+        mgraphics.redraw();
         return;
     }
     if (!drag) return;
@@ -440,6 +489,7 @@ function ondblclick(x, y) {
         if (qh && qh.part === "slider" && fst[qh.f] !== 0) { qvals(qh.r)[qh.f] = qh.r.def; outlet(0, QMSG[qh.r.k], qh.f, qh.r.def); mgraphics.redraw(); }
         return;
     }
+    if (view === 0 && markerAt(x, y)) { rdrag = null; outlet(0, "region"); return; }   // a marker: back to the default range
     if (view !== 1) return;
     var h = mixAt(x, y);
     if (h && h.part === "fader" && fst[h.f] !== 0) { vol[h.f] = 0; outlet(0, "fvol", h.f, 0); mgraphics.redraw(); }

@@ -1583,6 +1583,47 @@ static void testOffset() {
 }
 
 // ---- feel: per-file Quant (leads; the master only loosens) and each hit's early / late push (11-26c, 12-12b) ----
+// ---- the slicing range (12-12d): start / end markers; a long file ends at its last full slice ----
+static void testRange() {
+    std::printf("Slicing range (start / end markers, the 256-slice limit)\n");
+    std::vector<long> truth;
+    Rig a; a.tempo(120);
+    a.load(0, "/long.wav", drumLoop(120, 30, &truth));   // 330 hits: more than 256
+    a.run(1.0);
+    const SliceTable& t = a.m->files[0].tab;
+    const long fr = t.frames;
+    const double rl = denormOf(RLEN, a.m->files[0].ps.b[RLEN]);
+    std::printf("    30 bars, %zu hits: %d slices, last ends at %.1f %% of the file (range length %.3f)\n", truth.size(), t.ns, 100.0 * t.end[t.ns - 1] / fr, rl);
+    fails += expect(t.ns == MAXS, "a long file keeps 256 slices");
+    fails += expect(t.end[t.ns - 1] < fr * 0.95 && std::fabs(t.end[t.ns - 1] - (float)truth[(size_t)MAXS]) < 0.03 * a.sr,
+                    "its last slice ends where the next cut would start (no long unsliced slice)");
+    fails += expect(rl < 0.95 && std::fabs(rl * fr - (t.end[t.ns - 1] - t.start[0])) < 0.002 * fr, "the range's length becomes that window");
+    // move the start: the window moves with it
+    a.msg("region", {0.25, rl}); a.run(1.0);
+    std::printf("    start at 25 %%: %d slices from %.1f %% to %.1f %%\n", t.ns, 100.0 * t.start[0] / fr, 100.0 * t.end[t.ns - 1] / fr);
+    fails += expect(std::fabs(t.start[0] - 0.25 * fr) < 0.002 * fr, "slicing starts at the start marker");
+    fails += expect(t.end[t.ns - 1] <= fr && t.end[t.ns - 1] - t.start[0] <= rl * fr + 0.002 * fr, "the window keeps its length (or less at the cap)");
+    bool inside = true;
+    for (int i = 0; i < t.ns; i++) inside = inside && t.start[i] >= 0.25 * fr - 2 && t.end[i] <= t.end[t.ns - 1] + 1;
+    fails += expect(inside, "every slice lies inside the range");
+    // a short range near the end: never past the file
+    a.msg("region", {0.9, 0.05}); a.run(1.0);
+    fails += expect(std::fabs(t.end[t.ns - 1] - 0.95 * fr) < 0.003 * fr && t.ns > 4, "a short range: its own start and end");
+    // the default again
+    a.msg("region"); a.run(1.0);
+    fails += expect(t.start[0] == 0 && t.ns == MAXS, "region with no numbers: back to the default");
+    // a short file slices whole: start 0, end at the end
+    Rig b; b.tempo(120); b.load(0, "/short.wav", drumLoop(120, 2, nullptr)); b.run(1.0);
+    const SliceTable& u = b.m->files[0].tab;
+    fails += expect(u.start[0] == 0 && std::fabs(u.end[u.ns - 1] - u.frames) < 1 && denormOf(RLEN, b.m->files[0].ps.b[RLEN]) > 0.999,
+                    "a file that fits: the whole of it, start to end");
+    // Random, Init, Undo never move it
+    b.msg("region", {0.2, 0.5}); b.run(1.0);
+    const double s0 = b.m->files[0].ps.b[RSTART], l0 = b.m->files[0].ps.b[RLEN];
+    b.msg("grand", {1}); b.msg("finit", {1}); b.msg("undo", {1}); b.msg("undo", {1});
+    fails += expect(b.m->files[0].ps.b[RSTART] == s0 && b.m->files[0].ps.b[RLEN] == l0, "Random, Init and Undo leave the range alone");
+}
+
 static void testFeel() {
     std::printf("Feel (per-file Quant, master loosens)\n");
     auto setup = [](Rig& a) {
@@ -1691,7 +1732,33 @@ static void testFeel() {
         std::printf("    Drift 100 %% (file Quant 100): largest push %.4f bar, %d early / %d late over 6 passes, pass-to-pass change %.4f\n", mx, early, late, moved);
         fails += expect(same, "Drift keeps every hit");
         fails += expect(early > 0 && late > 0 && moved > 0.0005, "Drift: hits wander early and late, differently each pass");
-        fails += expect(mx <= FEEL_MAX + 0.002, "Drift never goes past the feel's limit");
+        fails += expect(mx <= FEEL_MAX + 0.002, "Drift 100 % stays within 1/64 bar");
+        {   // global 200 %: the same walk (same seeds) pushed about twice as far, where the 45 % limit allows
+            auto sparse = [&](Rig& a) {   // a sparse loop (long waits): the 45 % limit stays out of the way
+                a.tempo(120); a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+                ParamSet& ps = a.m->files[0].ps;
+                ps.b[RCHANCE] = 0; ps.r[RCHANCE] = 0; ps.b[DENS] = 0.1f; ps.r[DENS] = 0; ps.b[SWING] = 0;
+                a.m->sendParams(0, 3);
+                a.msg("quant", {100}); a.msg("locklen", {0}); a.msg("glock", {1}); a.play(true); a.run(4.0);
+            };
+            Rig d; sparse(d); std::vector<double> T1 = onsets(d, 2.0, 120);
+            auto meanAbs = [&](int passes) {
+                double sum = 0; int n = 0;
+                for (int k = 0; k < passes; k++) for (double o : onsets(d, 2.0, 120)) {   // each onset to its nearest home (a pushed
+                    double best = 1;                                                     // hit can cross the window's edge)
+                    for (double t : T1) { double x = frac(o) - frac(t); x -= std::floor(x + 0.5); best = std::min(best, std::fabs(x)); }
+                    sum += best; n++;
+                }
+                return n ? sum / n : 0.0;
+            };
+            d.msg("fdrift", {0, 100}); d.run(4.0);
+            const double m100 = meanAbs(24);
+            d.msg("gdrift", {200}); d.run(4.0);
+            const double m200 = meanAbs(24);
+            const double r = m100 > 0 ? m200 / m100 : 0; const int nr = 1;
+            std::printf("    Drift 200 %% vs 100 %% (sparse loop): average push %.4f vs %.4f bar, %.2f x\n", m200, m100, r);
+            fails += expect(nr > 0 && r > 1.6 && r < 2.5, "global Drift 200 %: about twice as far as 100 %");
+        }
         c.msg("gdrift", {0}); c.run(2.0);
         double m0 = 0; for (double v : shifts(T0, onsets(c, 2.0, 120))) m0 = std::max(m0, std::fabs(v));
         fails += expect(m0 < 0.001, "global Drift 0 %: the loop is exact again");
@@ -1866,6 +1933,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "reroll") testReroll();
     if (only.empty() || only == "offset") testOffset();
     if (only.empty() || only == "feel") testFeel();
+    if (only.empty() || only == "range") testRange();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

@@ -12,9 +12,25 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-12c** (Max window: `wanderer~ 2026-12-12c (engine) ready`, `wanderer: patch 2026-12-12c`). Offline
+- Build **2026-12-12d** (Max window: `wanderer~ 2026-12-12d (engine) ready`, `wanderer: patch 2026-12-12d`). Offline
   tests all pass, 0 warnings. Device 169 px tall: 1381 px wide with both folds open, 1074 with the file settings page
   and the Random slots folded (both folded by default). 111 Live parameters (per-file Quant / Drift are engine values).
+- 12-12d:
+  - **Slicing range** (mockup `design/ui-slice-range-mockup.png`): per-file `rstart` / `rlen` (fractions, PDEF last,
+    tab "detect": never rolled; kept out of Undo and the slots; Init leaves them). The Wave view draws two markers
+    (accent lines, 5 x 8 handles top and bottom) and dims what lies outside. Dragging the start moves the window (its
+    visible length kept, stops at the file's end); dragging the end sets the length; double-click a marker = the
+    default; on release `region <start> <length>` -> re-slice. `analysis.slice` now returns every cut;
+    `runSliceJob` keeps the cuts inside the range and, past 256 slices, ends the last slice at the first cut that did
+    not fit (`SliceResult.end`, `capped`); `analysisDone` then sets `rlen` to that window, so a long file's default
+    is "start to the last full slice" and moving the start moves that window. The engine sends
+    `wregion <start> <len> <end> <sr>`; the header shows "N slices · m:ss–m:ss" when the range is not the whole file.
+    Test `range`.
+  - **Drift at 200 % doubles** (`min(amount x 1/64 bar, 45 % of the wait)`, amount 0..2); test: average push 1.9 x.
+  - **Folds closed at load:** the fold tabs no longer get the load bang (a bang flips a Toggle-mode live.text, which
+    opened both); `wanderer.collapse.js` reads their values itself (`getvalueof`, default folded). The generator
+    refuses a Toggle-mode live.text in the load bang.
+  - **Volume** up to +24 dB (was +6).
 - 12-12c: **redesign v2** (approved mockups `design/ui-redesign-v2.png`, `-open`, `-guides`; the user: "maximise
   readability, logic of where each function sits"):
   - **Order by scope:** Files + Slicing → this file (waveform: Wave | Mix | **Feel**; file settings page, **folded by
@@ -336,7 +352,12 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 12-12c: screenshot at 100 % against `design/ui-redesign-v2.png` (folded, the default) and `-open` (measure
+Live test 12-12d: a fresh Wanderer opens with both folds closed (Max window: "page folded, random slots folded");
+a long file (over 256 hits): the end marker sits at the last full slice, the tail dimmed and silent; drag the start:
+the window follows, re-slices on release; drag the end; double-click a marker. Volume above 0 dB. Drift at 200 %.
+Still open: double-click on the knobs does not reset them (user 12-12; Live's docs say Live UI objects reset on
+double-click: ask whether click + Delete resets them, then decide).
+Then 12-12c: screenshot at 100 % against `design/ui-redesign-v2.png` (folded, the default) and `-open` (measure
 the column edges); Free / Lock / Mute / Solo under the waveform light up with the file's state; one-press buttons are
 square and work every press (Random, Init, Clear, Store, Undo, Clear all twice); the depth bars click and drag;
 Drift: a locked loop at file Quant 100 with Drift 60: hits move a little each pass; Time's Drift at 0 = exact again.

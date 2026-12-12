@@ -37,6 +37,7 @@ struct SliceJob {
     double minSamps = 4410;
     bool fixed = false;         // use `starts` as they are (a reload with saved slicing); only measure the slices
     std::vector<long> starts;
+    double rstart = 0, rlen = 1;  // the slicing range, fractions of the file (12-12d)
 };
 
 struct SliceResult {
@@ -47,6 +48,8 @@ struct SliceResult {
     std::vector<std::array<float, NATK>> atk;
     std::vector<SliceNote> notes;   // Key mode: each slice's note (pitch.h)
     std::vector<float> peaks;   // waveform overview: NPEAK columns of (max, min)
+    long end = 0;               // where the last slice ends: the range's end, or the first cut past the 256th slice
+    bool capped = false;        // more cuts than MAXS in the range: the end was pulled in to the last full slice
 };
 
 constexpr int NPEAK = 400;
@@ -83,17 +86,32 @@ inline SliceResult runSliceJob(Analysis& an, const SliceJob& job) {
     res.frames = (long)an.mono.size();
     res.sr = an.sr;
     an.findAttacks();
+    // the range (12-12d): slices start at the range's start; cuts outside it are dropped; past MAXS slices the end is
+    // pulled in to the first cut that did not fit, so no unsliced stretch plays as one long slice
+    const long ra = (long)clampd(std::floor(job.rstart * res.frames), 0, std::max(0L, res.frames - 1));
+    const long rb = std::max(ra + 1, (long)std::min((double)res.frames, std::floor((job.rstart + job.rlen) * res.frames + 0.5)));
+    long capEnd = rb;
+    bool capped = false;
+    auto ranged = [&](const std::vector<long>& cuts) {
+        std::vector<long> s{ra};
+        const long gap = (long)std::max(0.01 * an.sr, job.minSamps);
+        for (long c : cuts) if (c > ra + gap / 2 && c < rb - 64) s.push_back(c);
+        return s;
+    };
     if (job.fixed) res.starts = job.starts;
     else {
-        res.starts = an.slice(job.method, job.sens, job.minSamps);
+        res.starts = ranged(an.slice(job.method, job.sens, job.minSamps));
         const double steps[3][2] = {{0.25, -1}, {0.5, -1}, {0.5, (double)(1 - job.method)}};
         for (int k = 0; k < 3 && res.starts.size() < 4; k++) {
             int m = steps[k][1] < 0 ? job.method : (int)steps[k][1];
-            std::vector<long> s2 = an.slice(m, std::min(1.0, job.sens + steps[k][0]), job.minSamps);
+            std::vector<long> s2 = ranged(an.slice(m, std::min(1.0, job.sens + steps[k][0]), job.minSamps));
             if (s2.size() > res.starts.size()) res.starts = s2;
         }
+        if ((int)res.starts.size() > MAXS) { capEnd = res.starts[(size_t)MAXS]; res.starts.resize(MAXS); capped = true; }
     }
-    if (res.starts.empty()) res.starts.push_back(0);
+    if (res.starts.empty()) res.starts.push_back(ra);
+    res.end = job.fixed ? std::max(res.starts.back() + 1, rb) : capEnd;
+    res.capped = capped;
     // the overview the waveform view draws
     res.peaks.assign(NPEAK * 2, 0.f);
     const long nfr = res.frames;
@@ -105,7 +123,7 @@ inline SliceResult runSliceJob(Analysis& an, const SliceJob& job) {
     }
     const size_t ns = res.starts.size();
     for (size_t i = 0; i < ns; i++) {
-        const long a = res.starts[i], b = i + 1 < ns ? res.starts[i + 1] : res.frames;
+        const long a = res.starts[i], b = i + 1 < ns ? res.starts[i + 1] : res.end;
         const double rms = an.openingRms(a, b);
         res.gain.push_back(rms > 0 ? (float)clampd(0.1 / rms, 0.063, 7.94) : 1.0f);   // Even: -20 dBFS, -24..+18 dB
         std::array<float, NATK> at{};
@@ -246,6 +264,15 @@ public:
         }
         // the Feel view: <file> <value>, and a reset of a whole row
         if (m == "fquant") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, FQUANT, "b", clampd(n(1), 0, 100)); return; }
+        // the slicing range (waveform markers): "region <start> <length>" for the selected file, fractions; "region" alone = the default
+        if (m == "region") {
+            FileModel& F = files[sel];
+            if (F.state != F_READY && F.state != F_ANALYZING) return;
+            const double rs = a.empty() ? 0 : clampd(n(0), 0, 0.999), rl = a.size() < 2 ? 1 : clampd(n(1), 0.001, 1 - rs);
+            F.ps.b[RSTART] = (float)normOf(RSTART, rs); F.ps.b[RLEN] = (float)normOf(RLEN, rl);
+            reslice(sel); dirty();
+            return;
+        }
         if (m == "fdrift") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, DRIFT, "b", clampd(n(1), 0, 100)); return; }
         if (m == "fswing") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, SWING, "b", clampd(n(1), 0, 100)); return; }
         if (m == "qreset") {
@@ -518,7 +545,7 @@ public:
         t.ns = ns; t.frames = r.frames; t.sr = r.sr;
         for (int i = 0; i < ns; i++) {
             t.start[i] = (float)r.starts[(size_t)i];
-            t.end[i] = (float)(i + 1 < ns ? r.starts[(size_t)i + 1] : r.frames);
+            t.end[i] = (float)(i + 1 < ns ? r.starts[(size_t)i + 1] : r.end);
             t.pos[i] = r.frames > 0 ? (float)((double)r.starts[(size_t)i] / r.frames) : 0;
             t.gain[i] = r.gain[(size_t)i];
             for (int k = 0; k < NATK; k++) t.atk[i][k] = r.atk[(size_t)i][(size_t)k];
@@ -540,6 +567,8 @@ public:
             } else { for (int i = 0; i < ns; i++) { t.en[i] = 1; t.w[i] = 0.5f; } }
         } else { for (int i = 0; i < ns; i++) { t.en[i] = 1; t.w[i] = 0.5f; } }
         F.keepEn.clear(); F.keepW.clear(); F.keepStarts.clear();
+        // the range as it came out: a capped end becomes the range's length, so moving the start moves this window
+        if (r.capped && r.frames > 0) F.ps.b[RLEN] = (float)normOf(RLEN, (double)(r.end - (long)t.start[0]) / r.frames);
         F.peaks = r.peaks;
         F.state = F_READY;
         sendTable(f);
@@ -811,8 +840,10 @@ public:
             FileModel& F = files[f];
             UndoFile& x = u->f[f];
             const float keepVol = F.ps.b[VOL], keepSt = F.ps.b[MSTEREO], keepFol = F.ps.b[FQUANT];   // Undo leaves the mix (and Follow) alone too
+            const float keepRs = F.ps.b[RSTART], keepRl = F.ps.b[RLEN];                              // ... and the slicing range
             F.ps = x.ps;
             F.ps.b[VOL] = keepVol; F.ps.b[MSTEREO] = keepSt; F.ps.b[FQUANT] = keepFol;
+            F.ps.b[RSTART] = keepRs; F.ps.b[RLEN] = keepRl;
             sendParams(f, 3);
             if (F.state != F_READY) continue;
             if ((int)x.w.size() == F.tab.ns) {
@@ -867,6 +898,8 @@ public:
         j.method = (int)F.ps.b[METHOD];
         j.sens = clampd(denormOf(SENS, F.ps.b[SENS]) + msens, 0, 100) / 100;
         j.minSamps = denormOf(MINLEN, F.ps.b[MINLEN]) * mlen * F.sr / 1000;
+        j.rstart = clampd(denormOf(RSTART, F.ps.b[RSTART]), 0, 1);
+        j.rlen = clampd(denormOf(RLEN, F.ps.b[RLEN]), 0, 1);
         return j;
     }
 
@@ -1293,7 +1326,7 @@ public:
             FileModel& F = files[f];
             for (int p = 0; p < NP; p++) {
                 if (!std::strcmp(PDEF[p].tab, "detect")) continue;
-                if (p == VOL || p == MSTEREO || p == FQUANT) continue;   // the mix (and Follow) is not part of slots
+                if (p == VOL || p == MSTEREO || p == FQUANT || p == RSTART || p == RLEN) continue;   // the mix (and Follow) and the range are not part of slots
                 F.ps.b[p] = S.ps[f].b[p];
                 if (p < NK) { F.ps.r[p] = S.ps[f].r[p]; F.ps.m[p] = S.ps[f].m[p]; }
             }
@@ -1449,6 +1482,9 @@ public:
         for (int i = 0; i < F.tab.ns; i++) nt.push_back(std::floor(F.tab.note[i] + 0.5) * 4 + F.tab.ncls[i]);
         ui("wnotes", nt); ui("key", {gv[G_GKEY]});
         ui("wpeaks", std::vector<double>(F.peaks.begin(), F.peaks.end()));
+        // the slicing range: start, the length set, and where the last slice ends (fractions of the file)
+        const double fr = std::max(1.0, (double)F.tab.frames);
+        ui("wregion", {denormOf(RSTART, F.ps.b[RSTART]), denormOf(RLEN, F.ps.b[RLEN]), F.tab.ns ? F.tab.end[F.tab.ns - 1] / fr : 1.0, F.tab.sr});
         status(sel, std::to_string(F.tab.ns) + " slices");
     }
 

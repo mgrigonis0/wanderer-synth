@@ -479,11 +479,12 @@ private:
                 // its natural time: the beat, swing, and its feel (early / late, never past 45 % of the wait before it)
                 const double lfeel = hitFeel(h.seed) * std::min(FEEL_MAX, 0.45 * lwt);
                 const double lfr = leph + swingoff(leph, swb) + lfeel, lfq = lqn + swingoff(lqn, swb);
-                // Drift: this hit's wander, whatever Quant says (the file's Drift x the global Drift, capped at the feel's limit)
+                // Drift: this hit's wander, whatever Quant says. The file's Drift x the global Drift (0..2): at 100 % up to
+                // 1/64 bar, at 200 % up to 1/32 (12-12d, user: "at 200 at least 2x"); never past 45 % of the wait before it
                 const int li = F.lptr;
                 if (F.dseed[li] != h.seed) { F.dseed[li] = h.seed; F.drift[li] = 0; }
-                const double damt = clampd(mixd(F.A.b[DRIFT], F.B.b[DRIFT], sl) * g[G_DRIFT] / 100, 0, 1);
-                const double ldrift = F.drift[li] * damt * std::min(FEEL_MAX, 0.45 * lwt);
+                const double damt = clampd(mixd(F.A.b[DRIFT], F.B.b[DRIFT], sl) * g[G_DRIFT] / 100, 0, 2);
+                const double ldrift = F.drift[li] * std::min(damt * FEEL_MAX, 0.45 * lwt);
                 const double leoff = std::min(lkl2 - 1e-4, mixd(lfr, lfq, qa) + ldrift);
                 if (leoff <= lph) {
                     F.lastlq = lqn;

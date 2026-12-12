@@ -36,7 +36,8 @@ for (let i = 0; i < 250; i++) {
 }
 const notes = Array.from({ length: ns }, (_, i) => [33 * 4 + 2, 36 * 4 + 2, 0, 40 * 4 + 1, 33 * 4 + 2, 38 * 4 + 2, 31 * 4 + 2][i % 7]);
 // page values: every parameter at its default (as wanderer.page.js's K table), some ranges
-const pb = new Array(59).fill(0);   // NP (12-12c: + Drift)
+const pb = new Array(61).fill(0);   // NP (12-12c: + Drift; 12-12d: + the slicing range)
+pb[60] = 1;                         // the range's length: the whole file
 Object.assign(pb, { 0: 50, 3: 30, 4: 100, 6: 100, 9: 3, 11: 80, 14: 10, 15: 100, 18: 100, 19: 6000, 20: 35, 22: 150,
     25: 3, 27: -40, 29: 80, 30: 2, 31: 100, 32: 10, 35: 25, 36: 100, 39: 1, 40: 1, 41: 1 });
 for (let i = 52; i < 58; i++) pb[i] = i === 57 ? 0 : 1;
@@ -55,7 +56,7 @@ const DEMO = {
         "wanderer.files.js": [["files", ...loaded.map((l, i) => (i === 6 ? 2 : l))], ["fnames", ...names], ["flocks", 1, 0, 1, 1, 0, 0, 0, ...Array(9).fill(0)],
             ["fmutes", 0, 0, 0, 0, 1, ...Array(11).fill(0)], ["fsolos", ...Array(16).fill(0)], ["sel", 3], ["hit", 0]],
         "wanderer.wave.js": [["files", ...loaded], ["wave", 3, 1, frames, 0, ns, 0, "bass_upright"], ["wstarts", ...starts],
-            ["wen", ...Array.from({ length: ns }, (_, i) => (i === 5 || i === 9 ? 0 : 1))], ["wpeaks", ...peaks], ["key", 3],
+            ["wen", ...Array.from({ length: ns }, (_, i) => (i === 5 || i === 9 ? 0 : 1))], ["wpeaks", ...peaks], ["key", 3], ["wregion", +opt("--rs", 0), 1, +opt("--re", 1), 44100],
             ["wnotes", ...notes], ["hit", 3, 7], ["fmutes", 0, 0, 0, 0, 1, ...Array(11).fill(0)], ["fsolos", ...Array(16).fill(0)],
             ["mixvol", 0, -3, -6, 2, -12, -1.5, 0, ...Array(9).fill(0)], ["mixwid", 100, 100, 160, 40, 200, 100, 100, ...Array(9).fill(100)],
             ["qfile", 100, 100, 40, 0, 70, 100, 100, ...Array(9).fill(100)], ["qswing", 0, 30, 0, 55, 10, 0, 20, ...Array(9).fill(0)],

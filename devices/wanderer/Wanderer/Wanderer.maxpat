@@ -2259,7 +2259,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-12-12c"
+					"text": "patch 2026-12-12d"
 				}
 			},
 			{
@@ -18911,7 +18911,7 @@
 					],
 					"varname": "Volume",
 					"parameter_enable": 1,
-					"annotation": "Output level.",
+					"annotation": "Output level, -inf to +24 dB (Limit catches the peaks).",
 					"annotation_name": "Volume",
 					"showname": 0,
 					"shownumber": 0,
@@ -18965,7 +18965,7 @@
 							"parameter_shortname": "Volume",
 							"parameter_type": 0,
 							"parameter_mmin": -70,
-							"parameter_mmax": 6,
+							"parameter_mmax": 24,
 							"parameter_initial_enable": 1,
 							"parameter_unitstyle": 4,
 							"parameter_initial": [
@@ -26725,18 +26725,6 @@
 						2
 					],
 					"destination": [
-						"obj-366",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
 						"obj-370",
 						0
 					]
@@ -26978,18 +26966,6 @@
 					],
 					"destination": [
 						"obj-434",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-444",
 						0
 					]
 				}
