@@ -244,6 +244,18 @@ public:
             ui("pecho", {0});
             return;
         }
+        // the Quant view: <file> <value>, and a reset of a whole row
+        if (m == "ffollow") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, FOLLOW, "b", clampd(n(1), 0, 100)); return; }
+        if (m == "fswing") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, SWING, "b", clampd(n(1), 0, 100)); return; }
+        if (m == "qreset") {
+            const int p = s(0) == "swing" ? SWING : FOLLOW;
+            for (int f = 0; f < NF; f++) if (files[f].state != F_EMPTY) {
+                files[f].ps.b[p] = (float)defaultStored(p); sendParam(f, p);
+                if (f == sel) sendPageValue(p);
+            }
+            sendMix(); dirty();
+            return;
+        }
         if (m == "fvol") { const int f = (int)n(0, -1); if (f >= 0 && f < NF && files[f].state != F_EMPTY) setValue(f, VOL, "b", clampd(n(1), -36, 6)); return; }
         if (m == "undo") { if (n(0, 1) != 0) undo(); return; }
         if (m == "slicetoggle") { sliceToggle((int)n(0)); return; }
@@ -284,7 +296,11 @@ public:
             {"glen", G_GLEN}, {"even", G_EVEN}, {"comp", G_COMP}, {"stereo", G_STEREO}, {"volume", G_VOLUME},
             {"limit", G_LIMIT}, {"playing", G_PLAYING}, {"gbuzz", G_BUZZ}, {"grepeat", G_REP}, {"gfilter", G_GFILT}, {"gattack", G_GATT}, {"gkey", G_GKEY}, {"gsteps", G_GSTEPS}, {"gfine", G_GFINE}, {"grelease", G_GREL}};
         if (m == "gkey") { global(G_GKEY, n(0)); ui("key", {gv[G_GKEY]}); return; }   // the waveform shows slice notes
-        for (auto& gl : GL) if (m == gl.first) { global(gl.second, n(0)); return; }
+        for (auto& gl : GL) if (m == gl.first) {
+            global(gl.second, n(0));
+            if (gl.second == G_QUANT || gl.second == G_QHIT) sendQuant();   // the Quant view's header
+            return;
+        }
     }
 
     // called by the host about every 15 ms: reports from the player, debounced work, saving
@@ -793,9 +809,9 @@ public:
         for (int f = 0; f < NF; f++) {
             FileModel& F = files[f];
             UndoFile& x = u->f[f];
-            const float keepVol = F.ps.b[VOL], keepSt = F.ps.b[MSTEREO];   // Undo leaves the mix alone too
+            const float keepVol = F.ps.b[VOL], keepSt = F.ps.b[MSTEREO], keepFol = F.ps.b[FOLLOW];   // Undo leaves the mix (and Follow) alone too
             F.ps = x.ps;
-            F.ps.b[VOL] = keepVol; F.ps.b[MSTEREO] = keepSt;
+            F.ps.b[VOL] = keepVol; F.ps.b[MSTEREO] = keepSt; F.ps.b[FOLLOW] = keepFol;
             sendParams(f, 3);
             if (F.state != F_READY) continue;
             if ((int)x.w.size() == F.tab.ns) {
@@ -826,7 +842,7 @@ public:
         if (!std::strcmp(q.tab, "detect")) scheduleReslice(f, 400);
         if (p == SMODE && f == sel) sendWave();
         if (f == sel) sendPageValue(p);
-        if (p == VOL || p == MSTEREO) sendMix();
+        if (p == VOL || p == MSTEREO || p == FOLLOW || p == SWING) sendMix();
         dirty();
     }
 
@@ -1273,7 +1289,7 @@ public:
             FileModel& F = files[f];
             for (int p = 0; p < NP; p++) {
                 if (!std::strcmp(PDEF[p].tab, "detect")) continue;
-                if (p == VOL || p == MSTEREO) continue;   // the mix is not part of slots (it is automatable on its own)
+                if (p == VOL || p == MSTEREO || p == FOLLOW) continue;   // the mix (and Follow) is not part of slots
                 F.ps.b[p] = S.ps[f].b[p];
                 if (p < NK) { F.ps.r[p] = S.ps[f].r[p]; F.ps.m[p] = S.ps[f].m[p]; }
             }
@@ -1457,9 +1473,14 @@ public:
         for (int f = 0; f < NF; f++) { v.push_back(denormOf(VOL, files[f].ps.b[VOL])); w.push_back(denormOf(MSTEREO, files[f].ps.b[MSTEREO])); }
         ui("mixvol", v);
         ui("mixwid", w);
+        std::vector<double> q, sw;   // the Quant view: every file's Follow and Swing (%)
+        for (int f = 0; f < NF; f++) { q.push_back(denormOf(FOLLOW, files[f].ps.b[FOLLOW])); sw.push_back(denormOf(SWING, files[f].ps.b[SWING])); }
+        ui("qfollow", q);
+        ui("qswing", sw);
     }
+    void sendQuant() { ui("qmaster", {gv[G_QUANT], gv[G_QHIT]}); }
     void sendAll() {
-        sendFiles(); sendWave(); sendPage(); sendSlots(); sendMix(); sendUndo(); sendRsel();
+        sendFiles(); sendWave(); sendPage(); sendSlots(); sendMix(); sendQuant(); sendUndo(); sendRsel();
         ui("misc", {(double)slideIdx, depth[0] * 100});
     }
 

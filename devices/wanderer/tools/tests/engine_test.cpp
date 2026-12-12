@@ -1582,6 +1582,90 @@ static void testOffset() {
     }
 }
 
+// ---- feel: per-file Follow and each hit's early / late push (11-26c) ----
+static void testFeel() {
+    std::printf("Feel (Quant looseness, per-file Follow)\n");
+    auto setup = [](Rig& a) {
+        a.tempo(120);
+        a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+        ParamSet& ps = a.m->files[0].ps;
+        ps.b[RCHANCE] = 0; ps.r[RCHANCE] = 0; ps.b[DENS] = 0.75f; ps.r[DENS] = 0; ps.b[SWING] = 0;
+        a.m->sendParams(0, 3);
+        a.msg("quant", {100}); a.msg("locklen", {0}); a.msg("glock", {1});   // a 1-bar locked loop, on the grid
+        a.play(true);
+        a.run(2 * 2.0);
+    };
+    auto frac = [](double x) { return x - std::floor(x); };
+    auto shifts = [&](const std::vector<double>& tight, const std::vector<double>& loose) {   // per hit, in whole notes
+        std::vector<double> d;
+        for (size_t i = 0; i < std::min(tight.size(), loose.size()); i++) {
+            double x = frac(loose[i]) - frac(tight[i]);
+            if (x > 0.5) x -= 1;
+            if (x < -0.5) x += 1;
+            d.push_back(x);
+        }
+        return d;
+    };
+    Rig a; setup(a);
+    std::vector<double> T = onsets(a, 2.0, 120);              // one bar, tight
+    a.msg("quant", {0}); a.run(2.0);
+    std::vector<double> L1 = onsets(a, 2.0, 120), L2 = onsets(a, 2.0, 120);   // two passes, fully loose
+    std::vector<double> d = shifts(T, L1), d2 = shifts(T, L2);
+    int early = 0, late = 0; double mx = 0, rep = 0;
+    for (size_t i = 0; i < d.size(); i++) {
+        if (d[i] < -0.001) early++;
+        if (d[i] > 0.001) late++;
+        mx = std::max(mx, std::fabs(d[i]));
+        if (i < d2.size()) rep = std::max(rep, std::fabs(d[i] - d2[i]));
+    }
+    std::printf("    Quant 0 %%, Follow 100 %%: %zu hits, %d early, %d late, largest push %.4f bar (max %.4f)\n", d.size(), early, late, mx, FEEL_MAX);
+    fails += expect(T.size() == L1.size() && T.size() > 6, "loosening keeps every hit (none dropped or doubled)");
+    fails += expect(early > 0 && late > 0, "loose: some hits early, some late");
+    fails += expect(mx <= FEEL_MAX + 0.002, "no push beyond half a 1/32");
+    fails += expect(rep < 0.001, "a locked loop plays the same feel every pass");
+    // Follow 0: this file stays on the grid whatever the master says; Follow 50: half the push
+    a.msg("ffollow", {0, 0}); a.run(2.0);
+    std::vector<double> F0 = onsets(a, 2.0, 120); double m0 = 0;
+    for (double x : shifts(T, F0)) m0 = std::max(m0, std::fabs(x));
+    a.msg("ffollow", {0, 50}); a.run(2.0);
+    std::vector<double> F5 = onsets(a, 2.0, 120); std::vector<double> d5 = shifts(T, F5); double ratio = 0; int nr = 0;
+    for (size_t i = 0; i < d5.size() && i < d.size(); i++) if (std::fabs(d[i]) > 0.003) { ratio += d5[i] / d[i]; nr++; }
+    std::printf("    Follow 0 %%: largest push %.4f; Follow 50 %%: pushes %.2f of Follow 100 %%\n", m0, nr ? ratio / nr : 0);
+    fails += expect(m0 < 0.001, "Follow 0 %: on the grid while the master is loose");
+    fails += expect(nr > 0 && std::fabs(ratio / nr - 0.5) < 0.08, "Follow 50 %: half the push");
+    // the master at 100 %: everything tight again, whatever Follow says
+    a.msg("ffollow", {0, 100}); a.msg("quant", {100}); a.run(2.0);
+    double mt = 0; for (double x : shifts(T, onsets(a, 2.0, 120))) mt = std::max(mt, std::fabs(x));
+    fails += expect(mt < 0.001, "master Quant 100 %: on the grid at any Follow");
+    // the Quant view's lists, and its row reset
+    size_t k = a.host.outs.size();
+    a.msg("ffollow", {0, 30}); a.msg("fswing", {0, 40});
+    double fol = -1, swg = -1;
+    for (size_t i = k; i < a.host.outs.size(); i++) {
+        if (a.host.outs[i].sel == "qfollow" && !a.host.outs[i].nums.empty()) fol = a.host.outs[i].nums[0];
+        if (a.host.outs[i].sel == "qswing" && !a.host.outs[i].nums.empty()) swg = a.host.outs[i].nums[0];
+    }
+    fails += expect(std::fabs(fol - 30) < 0.5 && std::fabs(swg - 40) < 0.5, "the Quant view gets every file's Follow and Swing");
+    Model::Atom w; w.num = false; w.s = "follow"; a.m->message("qreset", {w});
+    fails += expect(std::fabs(denormOf(FOLLOW, a.m->files[0].ps.b[FOLLOW]) - 100) < 0.5, "reset sets Follow back to 100 %");
+    w.s = "swing"; a.m->message("qreset", {w});
+    fails += expect(denormOf(SWING, a.m->files[0].ps.b[SWING]) < 0.5, "reset sets Swing back to 0 %");
+    // Random never touches Follow
+    a.msg("ffollow", {0, 20}); a.msg("frand", {1}); a.msg("grand", {1});
+    fails += expect(std::fabs(denormOf(FOLLOW, a.m->files[0].ps.b[FOLLOW]) - 20) < 0.5, "Random leaves Follow alone");
+    // Free mode: loose hits come early and late too
+    {
+        Rig c; c.tempo(120); c.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+        ParamSet& ps = c.m->files[0].ps; ps.b[SWING] = 0; ps.b[RCHANCE] = 0; ps.r[RCHANCE] = 0; c.m->sendParams(0, 3);
+        c.msg("glock", {0}); c.msg("quant", {0}); c.msg("qhit", {3}); c.play(true); c.run(2.0);
+        std::vector<double> o = onsets(c, 8.0, 120);
+        int e = 0, l = 0;
+        for (double x : o) { double g = x * 32 - std::floor(x * 32 + 0.5); if (g < -0.05) e++; if (g > 0.05) l++; }
+        std::printf("    Free, Quant 0 %%: %zu hits, %d ahead of their 1/32 line, %d behind\n", o.size(), e, l);
+        fails += expect(e > 0 && l > 0, "Free mode: loose hits come early and late");
+    }
+}
+
 // ---- the Drumgen bus ----
 static void busSend(Rig& r, const std::vector<std::string>& words) {
     std::vector<Model::Atom> a;
@@ -1726,6 +1810,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "mixparams") testMixParams();
     if (only.empty() || only == "reroll") testReroll();
     if (only.empty() || only == "offset") testOffset();
+    if (only.empty() || only == "feel") testFeel();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

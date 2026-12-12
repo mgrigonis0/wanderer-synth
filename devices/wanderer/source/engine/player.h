@@ -63,6 +63,8 @@ struct FilePlayer {
     Voice v[NVOICE];
     // free clock
     double nextgrid = 0, firetime = 0, lastlen = 0.0625;
+    double nseed = 0, nrep = 1;   // the next free hit's seed and repeat draw, drawn one hit early (its feel sets its time)
+    bool nready = false;
     int lastslice = -1;
     double lastsemis = 0;
     bool nudge = false;
@@ -421,12 +423,14 @@ private:
         }
         F.waslock = lockon;
 
-        const double qa = clampd(g[G_QUANT] / 100.0, 0, 1);
+        const double qam = clampd(g[G_QUANT] / 100.0, 0, 1);
         double qgh = 0.03125;
         if (g[G_QHIT] < 2.5) qgh = 0.0625;
         if (g[G_QHIT] < 1.5) qgh = 0.125;
         if (g[G_QHIT] < 0.5) qgh = 0.25;
         const bool qtr = g[G_TRIP] > 0.5;
+        // the file's own Quant: Follow says how much of the master's looseness it takes (100 % all, 0 % none)
+        const double qa = 1 - (1 - qam) * clampd(mixd(F.A.b[FOLLOW], F.B.b[FOLLOW], sl), 0, 1);
         const double swb = mixd(F.A.b[SWING], F.B.b[SWING], sl) * (1 - qa);   // Quant takes Swing out: 100 % = straight
 
         int hit = 0;          // 0 none, 1 free, 2 locked, 3 repeat
@@ -466,7 +470,9 @@ private:
                 const double lqprev = F.lptr == 0 ? -1 : F.lastlq;
                 const double lna = (std::floor(lqprev / qgh + 1e-6) + 1) * qgh, lnb = (std::floor(lqprev / qt3 + 1e-6) + 1) * qt3;
                 lqn = std::max(lqn, ltri ? lnb : lna);                       // two hits on one grid line: the later one moves on
-                const double lfr = leph + swingoff(leph, swb), lfq = lqn + swingoff(lqn, swb);
+                // its natural time: the beat, swing, and its feel (early / late, never past 45 % of the wait before it)
+                const double lfeel = hitFeel(h.seed) * std::min(FEEL_MAX, 0.45 * lwt);
+                const double lfr = leph + swingoff(leph, swb) + lfeel, lfq = lqn + swingoff(lqn, swb);
                 const double leoff = std::min(lkl2 - 1e-4, mixd(lfr, lfq, qa));
                 if (leoff <= lph) {
                     F.lastlq = lqn;
@@ -491,8 +497,8 @@ private:
         if (!lockon && playing && hit == 0 && pos >= F.firetime) {
             hit = 1;
             hgrid = F.nextgrid;
-            hurep = F.rng.u();
-            hseed = std::floor(F.rng.u() * 100000) / 100;
+            if (F.nready) { hurep = F.nrep; hseed = F.nseed; F.nready = false; }
+            else { hurep = F.rng.u(); hseed = std::floor(F.rng.u() * 100000) / 100; }
         }
         // ---- pending repeats ----
         if (hit == 0 && playing && F.ri < F.rn && pos >= F.rpt[F.ri]) {
@@ -660,7 +666,8 @@ private:
             F.lastlen = pick;
             F.nextgrid = (std::floor(hgrid / pick + 1e-6) + 1) * pick;
             if (F.nextgrid <= pos) F.nextgrid = (std::floor(pos / pick) + 1) * pick;
-            const double ftraw = F.nextgrid + swingoff(F.nextgrid, swb);
+            F.nrep = F.rng.u(); F.nseed = std::floor(F.rng.u() * 100000) / 100; F.nready = true;
+            const double ftraw = F.nextgrid + swingoff(F.nextgrid, swb) + hitFeel(F.nseed) * std::min(FEEL_MAX, 0.45 * pick);
             const double qt3 = qgh * 2 / 3;
             const double qs = std::floor(F.nextgrid / qgh + 0.5) * qgh, qt = std::floor(F.nextgrid / qt3 + 0.5) * qt3;
             const double l3 = std::log2(pick * 3);

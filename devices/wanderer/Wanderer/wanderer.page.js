@@ -64,25 +64,25 @@ var STEADY = {}; STEADY[P.swing] = 1;
 
 // page layouts: rows of cells. {d: param} a dial; {t: [params], n: [names], cols, span, label, multi} switches
 var PAGES = {
-    clock: [[{ d: P.dens }, { d: P.cont }, { d: P.swing }, { t: [P.derived], n: ["On"], cols: 1, span: 1, label: "Derived", multi: 1 }],
+    clock: [[{ d: P.dens }, { d: P.cont }, { t: [P.derived], n: ["On"], cols: 1, span: 1, label: "Derived", multi: 1 }],   // Swing: in the Quant view (11-26c)
             [{ t: [P.v1, P.v2, P.v4, P.v8, P.v16, P.v32, P.trip, P.dot], n: ["1", "1/2", "1/4", "1/8", "1/16", "1/32", "Trip", "Dot"], cols: 4, span: 4, label: "Note values", multi: 1 }]],
     slice: [[{ d: P.spread }, { d: P.wstr }],
             [{ e: P.smode, n: ["Random", "Walk", "Weighted", "Position"], cols: 4, span: 4, label: "Order" }]],
     play: [[{ d: P.start }, { d: P.length }, { d: P.rev }, { d: P.loop }], []],
     pitch: [[{ d: P.pitch }, { d: P.penv }, { d: P.pdec }, { d: P.glide }],
-            [{ e: P.engine, n: ["Tape", "Grain"], cols: 1, span: 1, label: "Engine" }]],
+            [{ e: P.engine, n: ["Tape", "Grain"], cols: 2, span: 2, label: "Engine" }]],
     env: [[{ d: P.att }, { d: P.dec }, { d: P.gate }], [{ d: P.vol }, { d: P.pan }, { d: P.width }]],
     filter: [[{ d: P.cut }, { d: P.res }, { d: P.fenv }, { d: P.fdec }],
-             [{ d: P.track }, { d: P.ftvar }, { e: P.ftype, n: ["LP", "HP", "BP"], cols: 1, span: 1, label: "Type" }]],
+             [{ d: P.track }, { d: P.ftvar }, { e: P.ftype, n: ["LP", "HP", "BP"], cols: 3, span: 2, label: "Type" }]],
     repeat: [[{ d: P.rchance }, { d: P.rcount }, { d: P.rshape }, { d: P.rfade }],
-             [{ d: P.rstep }, { e: P.rspace, n: ["1/32", "1/64", "1/32T"], cols: 1, span: 1, label: "Spacing" }]],
+             [{ d: P.rstep }, { e: P.rspace, n: ["1/32", "1/64", "1/32T"], cols: 3, span: 2, label: "Spacing" }]],
     grain: [[{ d: P.gsize }, { d: P.gdens }, { d: P.scan }, { d: P.gjit }], [{ d: P.gspread }]],
-    detect: [[{ d: P.sens }, { d: P.minlen }, { e: P.method, n: ["Hits", "Notes"], cols: 1, span: 1, label: "Method" }],
+    detect: [[{ d: P.sens }, { d: P.minlen }, { e: P.method, n: ["Hits", "Notes"], cols: 2, span: 2, label: "Method" }],
              [{ note: "Changes re-slice this file. Random never changes slicing.", span: 4 }]]
 };
 
 // geometry (1x): tabs column, then 4 cells
-var TABW = 50, GAP = 4, CELL = 40, CGAP = 3, HEAD = 14, ROWH = 56, STRIP = 15;
+var TABW = 51, GAP = 4, CELL = 40, CGAP = 3, HEAD = 14, ROWH = 56, STRIP = 15;
 var cur = 0, depth = 100;
 var B = [], R = [], M = [];
 for (var i = 0; i < NP; i++) { B[i] = 0; }
@@ -156,15 +156,26 @@ function paint() {
     var x0 = TABW + GAP;
     col(DIVIDER); mgraphics.rectangle(x0, 0, 1, h); mgraphics.fill();
     // header: an accent bar, the tab's name; on the right whether its section is on
-    var px = x0 + 6, pw = w - px;
+    var px = x0 + 1 + GAP, pw = w - px;      // the divider (1 px) with GAP on both sides
     col(ACCENT); mgraphics.rectangle(px, 0, 2, 10); mgraphics.fill();
     text(TABS[cur][1].toUpperCase(), px + 6, 8.5, 7.5, TEXT, 1, 0, 0, FONTB);
+    // whose settings these are: the selected file's number and name (the on / off state keeps its room on the right)
+    var tw0 = measure(TABS[cur][1].toUpperCase(), 7.5, FONTB) + 12, onw = SWITCH[TABS[cur][0]] !== undefined ? 64 : 0;
+    text(fitText((selFile + 1) + " \u00b7 " + (selName || "empty slot"), 7, pw - tw0 - onw), px + tw0, 8.5, 7, LABEL);
     var cursw = SWITCH[TABS[cur][0]], curoff = cursw !== undefined && B[cursw] < 0.5;
     if (cursw !== undefined) text(curoff ? "off · bypassed" : "on", px, 8.5, 7.5, curoff ? LABEL : TEXT, 1, "r", pw, MONO);
     // the two rows
-    var rows = PAGES[TABS[cur][0]];
+    // layout rules (Carbon): a row with fewer cells is centred on the four columns; a page with one row sits in the
+    // middle of the space between the header and the strip, so no page leaves an empty pocket
+    // rows take the height their contents need (dials 56, a line of buttons 25), 6 px apart; the block is centred
+    // between the header and the strip, so the space above and below it is equal and nothing else is left over
+    var rows = PAGES[TABS[cur][0]], FULL = 4 * CELL + 3 * CGAP, RG = 6;
+    var rh = [rowHeight(rows[0] || []), rowHeight(rows[1] || [])];
+    var blockH = rh[0] + (rh[1] ? RG + rh[1] : 0), top = HEAD + ((h - STRIP - 3) - HEAD - blockH) / 2;
     for (var r = 0; r < 2; r++) {
-        var row = rows[r], cx = px, cy = HEAD + 2 + r * (ROWH + 2);
+        var row = rows[r] || [], rw = -CGAP;
+        for (var q = 0; q < row.length; q++) { var sp = row[q].span || 1; rw += sp * CELL + (sp - 1) * CGAP + CGAP; }
+        var cx = px + Math.max(0, (FULL - rw) / 2), cy = top + (r ? rh[0] + RG : 0);
         for (var k = 0; k < row.length; k++) {
             var it = row[k], span = it.span || 1, cw = span * CELL + (span - 1) * CGAP;
             if (it.d !== undefined) drawDial(it.d, cx, cy);
@@ -193,6 +204,17 @@ function paint() {
     }
     // a switched-off section: its dials stay editable (set them up in advance) but are dimmed
     if (curoff) { col(BG, 0.62); mgraphics.rectangle(px - 2, HEAD, pw + 2, h - HEAD); mgraphics.fill(); }
+}
+
+function rowHeight(row) {
+    var hgt = 0;
+    for (var i = 0; i < row.length; i++) {
+        var it = row[i];
+        if (it.d !== undefined) hgt = Math.max(hgt, it.d < NK && !STEADY[it.d] ? 56 : 48);
+        else if (it.t || it.e !== undefined) hgt = Math.max(hgt, 13 + Math.ceil(it.n.length / it.cols) * 15 - 3);
+        else if (it.note) hgt = Math.max(hgt, 28);
+    }
+    return hgt;
 }
 
 // Carbon dial: label (upper case, label colour) at the top, the ring (track 2.8 px, accent value arc from the start or
@@ -322,5 +344,20 @@ function pb() {
 function pr() { var a = arrayfromargs(arguments); for (var i = 0; i < a.length && i < NK; i++) R[i] = a[i]; mgraphics.redraw(); }
 function pm() { var a = arrayfromargs(arguments); for (var i = 0; i < a.length && i < NK; i++) M[i] = a[i]; mgraphics.redraw(); }
 function pv(p, b, r, m) { p = Math.round(p); if (p < 0 || p >= NP) return; B[p] = b; if (p < NK) { R[p] = r; M[p] = m; } mgraphics.redraw(); }
+// the selected file (for the header): the waveform's message names it
+var selFile = 0, selName = "";
+function wave(f, st, fr, gen, n, wtd) {
+    var a = arrayfromargs(arguments);
+    selFile = Math.round(f); selName = a.length > 6 ? a.slice(6).join(" ") : "";
+    mgraphics.redraw();
+}
+function measure(s, size, font) { mgraphics.select_font_face(font || FONT); mgraphics.set_font_size(size); return mgraphics.text_measure(s)[0]; }
+function fitText(s, size, maxw) {
+    if (maxw <= 8) return "";
+    if (measure(s, size) <= maxw) return s;
+    var lo = 0, hi = s.length;
+    while (lo < hi) { var mid = Math.floor((lo + hi + 1) / 2); if (measure(s.slice(0, mid) + "\u2026", size) <= maxw) lo = mid; else hi = mid - 1; }
+    return s.slice(0, lo) + "\u2026";
+}
 function anything() { }
 function bang() { mgraphics.redraw(); }

@@ -12,9 +12,40 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-11-26b** (Max window: `wanderer~ 2026-11-26b (engine) ready`, `wanderer: patch 2026-11-26b`). Offline
-  tests all pass, 0 warnings; clean under AddressSanitizer + UBSan. Device 169 px tall, 1346 px wide (Groove 160).
-  103 Live parameters.
+- Build **2026-12-12a** (Max window: `wanderer~ 2026-12-12a (engine) ready`, `wanderer: patch 2026-12-12a`). Offline
+  tests all pass, 0 warnings. Device 169 px tall, 1339 px wide with the Random slots open, 1278 folded (the default).
+  103 Live parameters (Follow is an engine value per file, not a Live parameter).
+- 12-12a: **layout pass + Quant feel** (all approved by the user from mockups, `design/ui-layout-1212-mockup.png`,
+  `design/ui-quant-tab-mockup.png`; the user asked for exact, measured symmetry):
+  - **Layout rules:** in every panel the gap from its edge to the visible content is equal left and right (measured on
+    the rendered device: 6 / 6, Memory and Out 4 / 4, Files 4.5 everywhere incl. both sides of its divider); dividers
+    have equal gaps both sides (Groove | Shape 4.5, page tabs | content 4: tab list 51 px).
+  - **Groove + Shape on one grid:** big column 41.5, small columns 30, 7 px gaps in both sections; labels of a row on
+    one baseline. Groove: Density big, Length, Steps, Fine | Attack, Release, Filter, Quant on the same columns; strip
+    Free | Lock, Bars, Quant to. Shape: Macro big, Chaos, Mutate | Pitch medium under Macro (the user uses it a lot),
+    Key / Scale and Allow 3 x 2 beside it. Knob sizes in `KNOB` (big / mid / small / tiny), `knob()` places by centre.
+  - **Random:** 80 px (was 87), rows nearer the title, **Undo moved here** from Shape (full width, strip line). The
+    **slots fold tab now sits right of Random** (order Random | > | Slots), folded by default as before.
+  - **Out:** Volume big, Stereo beside | Even, Comp centred as a pair, the reduction bar under Comp, Limit, meters.
+  - **Files / Slicing:** Sens, Min len, Hits | Notes with equal vertical gaps; Notes font 6.4.
+  - **File settings page:** no big knobs there (the user: just neat). Rows take the height they need (dials 56,
+    buttons 25, 6 px apart) and the block is centred between header and strip; a row with fewer cells is centred on
+    the 4 columns; choice buttons side by side (Engine, Filter Type, Repeat Spacing, Detect Method). The header names
+    the file ("PITCH  4 · bass_upright"; from the `wave` message every view gets). **Swing left the Clock tab.**
+  - **Quant tab** in the waveform panel (Wave | Mix | Quant; Groove's Quant / Quant to stay where they are): header
+    "master 75 % · to 1/16" (`qmaster`), the numbers row, **Follow** and **Swing** rows of 16 sliders (Mix columns),
+    each with a reset (`qreset follow|swing`: Follow 100, Swing 0), double-click = default. The view takes its own
+    clicks (no overlays); from Mix the Quant tab is a new overlay `mxu` (Mix now has 82 overlays).
+  - **Feel (engine):** each hit's natural time = its beat + swing + a **feel push** derived from the hit's saved seed
+    (`hitFeel`: two hashes summed, -1..1, early and late equally likely) x min(1/64 whole note, 45 % of the wait before
+    it). Quant pulls toward the grid as before, but per file: `qa = 1 - (1 - master) x Follow`. So master 100 = tight;
+    looser = hits spread early and late; Follow 0 = this file stays tight; locked loops repeat their feel exactly (from
+    the seed: nothing new saved, old sets get a feel too); Mutate / Rhythm re-rolls re-draw it with the seed. Free mode
+    draws each hit's seed one hit early so its push sets its time (and Lock captures the same). **Follow** = new
+    per-file param `follow` (0-100, default 100, last in PDEF: old sets load at 100), never rolled by Random, kept out
+    of Undo and Memory slots like the mix. Messages `ffollow f v`, `fswing f v`; lists `qfollow`, `qswing`.
+  - Tests: `feel` (early and late both present, max push, same feel every pass, Follow 0 / 50 %, master 100, lists,
+    resets, Random leaves Follow, Free mode early + late).
 - 11-26b: **Mix view buttons fixed** (the user: stuck in Mix, Solo does nothing). The invisible plain buttons over the
   Mix view (numbers `mxn<f>`, Solo `mxs<f>`, the Wave tab `mxt`) are live.text in Button mode, which sends a **bang**
   (Max reference), not 1 / 0 as 11-18b assumed; their `[sel 1]` dropped every click. Now `[route bang]` -> the
@@ -133,7 +164,8 @@ and the Drumgen bus.
 - `tools/preview/`: `node tools/preview/render.mjs [out.png] [--ref <rev>] [--mix] [--tab <n>]` draws the generated
   patch's presentation view (Live objects approximated from their attributes; every jsui runs its real .js through
   an mgraphics shim, fed demo messages) with Playwright + Chrome. For colour / layout checks before a Live test.
-- `design/`: Carbon previews `ui-carbon-preview.png`, `-mix.png`, `ui-carbon-before.png`; approved mockups, newest `ui-groove-tight-mockup.html` (Groove tightened), `ui-release-mockup.html` (Groove with Release), `ui-notebar-mockup.html` (Key note bars), `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
+- `design/`: Carbon previews `ui-carbon-preview.png`, `-mix.png`, `-quant.png`, `ui-carbon-before.png`; approved mockups, newest
+  `ui-layout-1212-mockup.png` (12-12a layout), `ui-quant-tab-mockup.png` (Quant tab), `ui-groove-tight-mockup.html` (Groove tightened), `ui-release-mockup.html` (Groove with Release), `ui-notebar-mockup.html` (Key note bars), `ui-groove-tidy-mockup.html` (Groove tidied), `ui-groove-mockup.html` (Steps / Fine), `ui-slot-mockup.html` (Slot
   menu), `ui-key-mockup.html` (Key mode), `ui-29-mockup.html` (Attack). Fold tabs are not drawn (14 px strips, `<` /
   `>`).
 - Flow: `phasor~ 1n @lock 1` → `wanderer~ ---wnd` → `plugout~`. Controls → `prepend <name>` → wanderer~.
@@ -258,7 +290,12 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 11-26b: in Mix, click a number (selects it), an S (solos), Wave (back to the waveform); under the waveform, Solo and Free / Lock show the selected file's state (a 11-25 screenshot showed neither Free nor Lock lit: if still so, `fstate` -> `set` is not reaching them). Then the Carbon v2 look, against `design/ui-carbon-preview.png`: in Live check (1) Ableton Sans Bold /
+Live test 12-12a: the new layout against `design/ui-carbon-preview.png` (big Density / Macro / Volume knobs: does
+Live draw them as big as the preview? labels on one line per row; nothing clipped; Random slots folded at load, the >
+right of Random opens them); the Quant tab: Wave / Mix / Quant switch both ways (from Mix too: `wanderer: Mix controls
+82 / 82`), Follow / Swing drag, double-click, reset; the page header shows the file; feel: master Quant ~70 %, one
+file Follow 100 and another 0: the first loosens early and late, the second stays tight; a locked loop keeps its feel
+pass after pass. Then, still open, 11-26b: in Mix, click a number (selects it), an S (solos), Wave (back to the waveform); under the waveform, Solo and Free / Lock show the selected file's state (a 11-25 screenshot showed neither Free nor Lock lit: if still so, `fstate` -> `set` is not reaching them). Then the Carbon v2 look, against `design/ui-carbon-preview.png`: in Live check (1) Ableton Sans Bold /
 Medium and Menlo are found by name (live.comment, live.dial, jsui); (2) live.dial's `activefgdialcolor` really is the
 ring's unlit part (grey ring, violet value arc); (3) off buttons / tabs show a grey outline on the panel, On ones
 filled violet (the `active*` colours); (4) knob labels sit above their dials, nothing clipped; (5) the 6.5-6.8 px

@@ -29,6 +29,8 @@ enum P {
     MSTEREO,                    // the Mix view's Stereo: one value per file, on its whole output (last: old sets load at 100 %)
     SWPLAY, SWPITCH, SWENV, SWFILTER, SWREPEAT, SWGRAIN,   // per-file section switches: off = that section's sound
                                 // processing is bypassed (last: old sets load all on). Never rolled by Random.
+    FOLLOW,                     // the Quant view: how much this file loosens when the master Quant is below 100 %
+                                // (100 = all of it, 0 = stays on the grid). Last: old sets load at 100. Never rolled.
     NP
 };
 
@@ -107,6 +109,7 @@ inline const ParamDef PDEF[NP] = {
     {"swfilter","sw",    TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
     {"swrepeat","sw",    TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
     {"swgrain","sw",     TOGGLE, 0, 1, 1, 0,       0, 0, 0, 0, {0}, 0, 0, 0, false},
+    {"follow", "mix",    KNOB0, 0, 100, 1, 100,    -1, -1, 0, 0, {0}, 0, 0, 0, false},
 };
 // clang-format on
 
@@ -187,6 +190,12 @@ inline int noteOfDegree(int deg, int mask) {
 }
 
 // ---- small helpers -----------------------------------------------------------------------------
+// a hit's feel: how early (-1) or late (+1) it sits, from its seed (two hashes summed: small pushes are common, big
+// ones rare, early and late equally likely). Derived, never stored: a locked loop plays the same feel every pass, old
+// sets get one too, and a re-drawn hit (Mutate, Rhythm re-roll) gets a new seed and with it a new feel.
+inline double hash2(double a, double b);
+inline double hitFeel(double seed) { return hash2(seed, 71.3) + hash2(seed, 29.7) - 1; }
+constexpr double FEEL_MAX = 1.0 / 64;   // whole notes: half a 1/32 at full looseness
 inline double hash2(double a, double b) {
     double x = std::sin(a * 12.9898 + b * 78.233) * 43758.5453;
     return x - std::floor(x);

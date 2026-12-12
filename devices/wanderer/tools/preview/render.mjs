@@ -1,6 +1,6 @@
 // Renders the generated Wanderer device to a PNG for checking colours and layout before a Live test.
 //   node tools/preview/render.mjs [out.png] [--ref <git rev>] [--mix] [--tab <0-8>] [--scale <n>]
-// --ref draws that revision's Wanderer.maxpat and views (e.g. --ref HEAD for "before"); --mix shows the Mix view.
+// --ref draws that revision's Wanderer.maxpat and views (e.g. --ref HEAD for "before"); --mix / --quant show those views.
 // Needs Playwright (global npm) and Chrome; fonts: Inter stands in for Ableton Sans, DejaVu Sans Mono for Menlo.
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -13,7 +13,7 @@ const dev = path.resolve(here, "../..");
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const out = args[0] && !args[0].startsWith("--") ? args[0] : path.join(dev, "design/preview.png");
-const ref = opt("--ref", null), scale = +opt("--scale", 3), tab = +opt("--tab", 3), mix = args.includes("--mix");
+const ref = opt("--ref", null), scale = +opt("--scale", 3), tab = +opt("--tab", 3), mix = args.includes("--mix"), quant = args.includes("--quant");
 
 const read = (rel) => ref
     ? execFileSync("git", ["show", `${ref}:./${rel}`], { cwd: dev, maxBuffer: 64 << 20 }).toString()
@@ -58,8 +58,10 @@ const DEMO = {
             ["wen", ...Array.from({ length: ns }, (_, i) => (i === 5 || i === 9 ? 0 : 1))], ["wpeaks", ...peaks], ["key", 3],
             ["wnotes", ...notes], ["hit", 3, 7], ["fmutes", 0, 0, 0, 0, 1, ...Array(11).fill(0)], ["fsolos", ...Array(16).fill(0)],
             ["mixvol", 0, -3, -6, 2, -12, -1.5, 0, ...Array(9).fill(0)], ["mixwid", 100, 100, 160, 40, 200, 100, 100, ...Array(9).fill(100)],
-            ...(mix ? [["onclick", 240, 4]] : [])],
-        "wanderer.page.js": [["pb", ...pb], ["pr", ...pr], ["pm", ...pm], ["tab", tab, 60]],
+            ["qfollow", 100, 100, 40, 0, 70, 100, 100, ...Array(9).fill(100)], ["qswing", 0, 30, 0, 55, 10, 0, 20, ...Array(9).fill(0)],
+            ["qmaster", 75, 2],
+            ...(mix ? [["onclick", 210, 4]] : []), ...(quant ? [["onclick", 237, 4]] : [])],
+        "wanderer.page.js": [["wave", 3, 1, frames, 0, ns, 0, "bass_upright"], ["pb", ...pb], ["pr", ...pr], ["pm", ...pm], ["tab", tab, 60]],
         "wanderer.memory.js": [["slots", 1, 1, 1, 0, 1, 0, 0, 0, 1]],
         "wanderer.rsel.js": [["rsel", 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...loaded]],
         "wanderer.gr.js": [["meter", 4.5]],
