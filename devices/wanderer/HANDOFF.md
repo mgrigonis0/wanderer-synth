@@ -12,9 +12,13 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-12f** (Max window: `wanderer~ 2026-12-12f (engine) ready`, `wanderer: patch 2026-12-12f`). Offline
+- Build **2026-12-12g** (Max window: `wanderer~ 2026-12-12g (engine) ready`, `wanderer: patch 2026-12-12g`). Offline
   tests all pass, 0 warnings. Device 169 px tall: 1381 px wide with both folds open, 1074 with the file settings page
   and the Random slots folded (both folded by default). 111 Live parameters (per-file Quant / Drift are engine values).
+- 12-12g: **big knobs respond over their whole height** (user: the lower half of Density / Macro / Volume did not
+  respond; Live seems to answer only about the top 25 px of a number box). Each big knob has a second, hidden number
+  box (`<name> Lower`, `parameter_invisible` 2) on its lower half, wired into the real one, which sends it "set" back.
+  114 Live parameters (3 of them these hidden halves).
 - 12-12f: **every knob is a see-through `live.numbox`** (the 12-12e test: the user found double-click resets every time
   on them, rarely on the sliders). **Depth bars fixed:** the panel view only kept values for knobs, so the bars never
   redrew (they looked stuck at 100 %); it now keeps bars too. The bars stay horizontal see-through `live.slider`s.
@@ -360,7 +364,8 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 12-12f: double-click any knob resets it; the three depth bars (Random under Time, Sound, Variation) follow a
+Live test 12-12g: grab Density, Macro and Volume anywhere on the ring: drag and double-click work on the lower half
+too; automation of Density still draws its lane and moves the knob. Then 12-12f: double-click any knob resets it; the three depth bars (Random under Time, Sound, Variation) follow a
 click and a sideways drag; does clicking a knob and typing do anything odd (number boxes take typed values).
 Also open: drops failed for a while once (12-12d, cause unknown; check the Max window for "wanderer: dropped" if it
 happens again).

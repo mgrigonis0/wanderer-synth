@@ -368,9 +368,22 @@ def vknob(panel, name, longn, short, lo, hi, init, ustyle, cx, base, size="small
                         "u": UNITS.get(ustyle, "int"), "lab": (lab or short).upper() if show_label else ""})
     half = min(max(r + lw / 2, 9), 17)   # a big knob's slider stops 2.7 px inside its ring: 9 px from Out's Stereo
     kind, style = "live.numbox", NUMBOX   # every knob (12-12f: the 12-12e A / B test, user: the Time knobs reset reliably)
+    top, full = cy - r - lw / 2, vb + 2 - (cy - r - lw / 2)
+    # 12-12g (user: the lower half of the big knobs did not respond): Live answers only about the top 25 px of a number
+    # box, so a big knob (50 px) gets a second, hidden number box for its lower half that moves the same knob
+    two = size == "big"
+    h1 = full / 2 if two else full
     d = box(kind, (700 + at[0], 600 + at[1], 20, 44), ins=1, outs=2, outtypes=["", "float"],
-            pres=(cx - half, cy - r - lw / 2, 2 * half, vb + 2 - (cy - r - lw / 2)), varname=longn, parameter_enable=1,
+            pres=(cx - half, top, 2 * half, h1), varname=longn, parameter_enable=1,
             **info(name, longn), **style, saved_attribute_attributes=valueof(longn, short, 0, lo, hi, init, ustyle, expo, units))
+    if two:
+        lower = box(kind, (760 + at[0], 600 + at[1], 20, 44), ins=1, outs=2, outtypes=["", "float"],
+                    pres=(cx - half, top + h1, 2 * half, full - h1), varname=longn + " Lower", parameter_enable=1,
+                    **info(name, longn), **style,
+                    saved_attribute_attributes=valueof(longn + " Lower", short, 0, lo, hi, init, ustyle, expo, units, invisible=2))
+        follow = obj("prepend set", (760 + at[0], 630 + at[1], 70, 22))
+        wire(lower, 0, d, 0)                                 # the lower half moves the knob (and its double-click resets it)
+        wire(d, 0, follow, 0); wire(follow, 0, lower, 0)     # ... and follows it without sending anything back
     ctl[name] = d
     bang_at_init.append(d)
     to_engine(name, d, 700 + at[0], 655 + at[1])
