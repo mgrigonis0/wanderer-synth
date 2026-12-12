@@ -30,7 +30,8 @@ function pick() {             // this view's part of SPEC: the panel whose width
     var w = mgraphics.size[0];
     items = [];
     for (var k in SPEC) if (SPEC.hasOwnProperty(k) && Math.abs(SPEC[k].w - w) < 0.6) items = SPEC[k].items;
-    for (var i = 0; i < items.length; i++) if (items[i].k === "knob" && !vals.hasOwnProperty(items[i].n)) vals[items[i].n] = items[i].v;
+    for (var i = 0; i < items.length; i++)   // knobs and depth bars (12-12f: the bars were left out, so they never moved)
+        if ((items[i].k === "knob" || items[i].k === "bar") && !vals.hasOwnProperty(items[i].n)) vals[items[i].n] = items[i].v;
 }
 
 function col(c, a) { mgraphics.set_source_rgba(c[0], c[1], c[2], a === undefined ? 1 : a); }

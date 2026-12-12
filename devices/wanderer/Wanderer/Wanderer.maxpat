@@ -2259,7 +2259,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-12-12e"
+					"text": "patch 2026-12-12f"
 				}
 			},
 			{
@@ -15325,7 +15325,7 @@
 			{
 				"box": {
 					"id": "obj-394",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -15349,11 +15349,26 @@
 					"parameter_enable": 1,
 					"annotation": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits get longer and swell up (+50: about 250 ms, +100: about 1 s), playing on past their slice into the audio that follows; bursts stay short. Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
 					"annotation_name": "Attack",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -15371,25 +15386,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -15432,7 +15465,7 @@
 			{
 				"box": {
 					"id": "obj-396",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -15456,11 +15489,26 @@
 					"parameter_enable": 1,
 					"annotation": "A forced tail on every hit: hits play on past their end and fade out over the added time, up to 1.5 s at 100 % (about 0.4 s at 50 %), whatever Length and the file's own settings are. 0 = as before. For the next hits. A file plays at most 5 hits at once, so in dense patterns the oldest tail is cut. A file with Env switched off stays as it is. Not part of memory slots.",
 					"annotation_name": "Release",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -15478,25 +15526,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -15539,7 +15605,7 @@
 			{
 				"box": {
 					"id": "obj-398",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -15563,11 +15629,26 @@
 					"parameter_enable": 1,
 					"annotation": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
 					"annotation_name": "Filter",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -15585,25 +15666,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -15646,7 +15745,7 @@
 			{
 				"box": {
 					"id": "obj-400",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -15670,11 +15769,26 @@
 					"parameter_enable": 1,
 					"annotation": "Transposes every file.",
 					"annotation_name": "Pitch",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -15692,25 +15806,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -16268,7 +16400,7 @@
 			{
 				"box": {
 					"id": "obj-412",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -16292,11 +16424,26 @@
 					"parameter_enable": 1,
 					"annotation": "All files at once: 0 = clean (every knob toward neutral), 100 = as set, up to 175 = exaggerated.",
 					"annotation_name": "Macro",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -16314,25 +16461,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -16375,7 +16540,7 @@
 			{
 				"box": {
 					"id": "obj-414",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -16399,11 +16564,26 @@
 					"parameter_enable": 1,
 					"annotation": "How much the per-hit ranges vary every hit. 50 = as drawn, 0 = no variation, 100 = double.",
 					"annotation_name": "Chaos",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -16421,25 +16601,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -16482,7 +16680,7 @@
 			{
 				"box": {
 					"id": "obj-416",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -16506,11 +16704,26 @@
 					"parameter_enable": 1,
 					"annotation": "Locked loops slowly change: after each pass, this share of hits gets a new slice and new values.",
 					"annotation_name": "Mutate",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -16528,25 +16741,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -18740,7 +18971,7 @@
 			{
 				"box": {
 					"id": "obj-460",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -18764,11 +18995,26 @@
 					"parameter_enable": 1,
 					"annotation": "Detection sensitivity for every file, added to each file's own. Higher = more slices.",
 					"annotation_name": "Detect Sens",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -18786,25 +19032,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -18847,7 +19111,7 @@
 			{
 				"box": {
 					"id": "obj-462",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -18871,11 +19135,26 @@
 					"parameter_enable": 1,
 					"annotation": "Shortest slice for every file, as a multiple of each file's own.",
 					"annotation_name": "Detect Min Len",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -18893,25 +19172,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -19087,7 +19384,7 @@
 			{
 				"box": {
 					"id": "obj-466",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -19111,11 +19408,26 @@
 					"parameter_enable": 1,
 					"annotation": "Output level, -inf to +24 dB (Limit catches the peaks).",
 					"annotation_name": "Volume",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -19133,25 +19445,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -19194,7 +19524,7 @@
 			{
 				"box": {
 					"id": "obj-468",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -19218,11 +19548,26 @@
 					"parameter_enable": 1,
 					"annotation": "Stereo width of the whole output: 0 = mono, 100 % = as is, 200 % = extra wide.",
 					"annotation_name": "Stereo",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -19240,25 +19585,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -19301,7 +19664,7 @@
 			{
 				"box": {
 					"id": "obj-470",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -19325,11 +19688,26 @@
 					"parameter_enable": 1,
 					"annotation": "Evens out loudness between slices: 100 % = every slice starts at the same level.",
 					"annotation_name": "Even",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -19347,25 +19725,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -19408,7 +19804,7 @@
 			{
 				"box": {
 					"id": "obj-472",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -19432,11 +19828,26 @@
 					"parameter_enable": 1,
 					"annotation": "Glues the output: more = lower threshold, higher ratio, matching make-up. The bar shows the gain reduction.",
 					"annotation_name": "Comp",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -19454,25 +19865,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,

@@ -12,9 +12,12 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-12e** (Max window: `wanderer~ 2026-12-12e (engine) ready`, `wanderer: patch 2026-12-12e`). Offline
+- Build **2026-12-12f** (Max window: `wanderer~ 2026-12-12f (engine) ready`, `wanderer: patch 2026-12-12f`). Offline
   tests all pass, 0 warnings. Device 169 px tall: 1381 px wide with both folds open, 1074 with the file settings page
   and the Random slots folded (both folded by default). 111 Live parameters (per-file Quant / Drift are engine values).
+- 12-12f: **every knob is a see-through `live.numbox`** (the 12-12e test: the user found double-click resets every time
+  on them, rarely on the sliders). **Depth bars fixed:** the panel view only kept values for knobs, so the bars never
+  redrew (they looked stuck at 100 %); it now keeps bars too. The bars stay horizontal see-through `live.slider`s.
 - 12-12e: **A / B test of the knob controls** (user: double-click resets "only sometimes, mostly not"): the TIME
   knobs (Density, Length, Steps, Fine, Quant, Drift) have a see-through `live.numbox` under them (`NUMBOX_KNOBS`), every
   other knob the see-through `live.slider`. Why: a slider spreads the whole range over its ~30 px, so 1 px of wobble
@@ -357,8 +360,8 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 12-12e: double-click the TIME knobs (number boxes) vs the SOUND / VARIATION knobs (sliders): which reset
-reliably, which drag better; does clicking a Time knob and typing do anything odd. Then switch every knob to the winner.
+Live test 12-12f: double-click any knob resets it; the three depth bars (Random under Time, Sound, Variation) follow a
+click and a sideways drag; does clicking a knob and typing do anything odd (number boxes take typed values).
 Also open: drops failed for a while once (12-12d, cause unknown; check the Max window for "wanderer: dropped" if it
 happens again).
 Then 12-12d: a fresh Wanderer opens with both folds closed (Max window: "page folded, random slots folded");

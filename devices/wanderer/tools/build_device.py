@@ -356,7 +356,6 @@ UNITS = {0: "int", 4: "db", 5: "pct", 7: "st"}
 NUMBOX = dict(appearance=0, activebgcolor=CLEAR, activeslidercolor=CLEAR, bordercolor=CLEAR, focusbordercolor=CLEAR,
               textcolor=CLEAR, tricolor=CLEAR, tricolor2=CLEAR, activetricolor=CLEAR, activetricolor2=CLEAR,
               lcdcolor=CLEAR, lcdbgcolor=CLEAR, inactivelcdcolor=CLEAR, bgcolor=CLEAR)
-NUMBOX_KNOBS = {"gdensity", "glen", "gsteps", "gfine", "quant", "gdrift"}
 VKNOBS = []        # (panel, name)
 
 
@@ -368,7 +367,7 @@ def vknob(panel, name, longn, short, lo, hi, init, ustyle, cx, base, size="small
     SPEC[panel].append({"k": "knob", "n": name, "cx": cx, "base": base, "sz": size, "lo": lo, "hi": hi, "v": init,
                         "u": UNITS.get(ustyle, "int"), "lab": (lab or short).upper() if show_label else ""})
     half = min(max(r + lw / 2, 9), 17)   # a big knob's slider stops 2.7 px inside its ring: 9 px from Out's Stereo
-    kind, style = ("live.numbox", NUMBOX) if name in NUMBOX_KNOBS else ("live.slider", SLIDER)
+    kind, style = "live.numbox", NUMBOX   # every knob (12-12f: the 12-12e A / B test, user: the Time knobs reset reliably)
     d = box(kind, (700 + at[0], 600 + at[1], 20, 44), ins=1, outs=2, outtypes=["", "float"],
             pres=(cx - half, cy - r - lw / 2, 2 * half, vb + 2 - (cy - r - lw / 2)), varname=longn, parameter_enable=1,
             **info(name, longn), **style, saved_attribute_attributes=valueof(longn, short, 0, lo, hi, init, ustyle, expo, units))
