@@ -58,7 +58,7 @@ const DEMO = {
             ["wen", ...Array.from({ length: ns }, (_, i) => (i === 5 || i === 9 ? 0 : 1))], ["wpeaks", ...peaks], ["key", 3],
             ["wnotes", ...notes], ["hit", 3, 7], ["fmutes", 0, 0, 0, 0, 1, ...Array(11).fill(0)], ["fsolos", ...Array(16).fill(0)],
             ["mixvol", 0, -3, -6, 2, -12, -1.5, 0, ...Array(9).fill(0)], ["mixwid", 100, 100, 160, 40, 200, 100, 100, ...Array(9).fill(100)],
-            ["qfollow", 100, 100, 40, 0, 70, 100, 100, ...Array(9).fill(100)], ["qswing", 0, 30, 0, 55, 10, 0, 20, ...Array(9).fill(0)],
+            ["qfile", 100, 100, 40, 0, 70, 100, 100, ...Array(9).fill(100)], ["qswing", 0, 30, 0, 55, 10, 0, 20, ...Array(9).fill(0)],
             ["qmaster", 75, 2],
             ...(mix ? [["onclick", 210, 4]] : []), ...(quant ? [["onclick", 237, 4]] : [])],
         "wanderer.page.js": [["wave", 3, 1, frames, 0, ns, 0, "bass_upright"], ["pb", ...pb], ["pr", ...pr], ["pm", ...pm], ["tab", tab, 60]],

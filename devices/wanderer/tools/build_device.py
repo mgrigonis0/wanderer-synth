@@ -124,7 +124,7 @@ INFO = {
     "finit": "This file's settings back to their defaults (its slicing stays).",
     "fclear": "Empties this slot.",
     "frand": "New random settings for this file (Depth: Random All's). If it is locked, it also gets a fresh loop. Undo steps back.",
-    "quant": "How tightly hits are pulled onto the grid set by Quant to. 0 = loose (swing and feel as set), 100 = on the grid, straight.",
+    "quant": "Master Quant: loosens the files whose own Quant (Wave > Quant view) is below 100. At 100 they play at their own setting; lower pushes them further off the grid; at 0 they are fully loose. Files at 100 always stay on the grid set by Quant to.",
     "gdensity": "More or fewer hits for every file. Below 0 some hits become rests, so the rhythm keeps its shape.",
     "glen": "Every sound fuller (+) or shorter (-): Start, Length, Gate and release together.",
     "qhit": "The grid Quant pulls hits onto. Triplet waits use triplet lines when Trip is allowed.",
@@ -261,7 +261,7 @@ WGI, WGO = 2, 7               # the strip under the waveform: 7 cells in 4 group
 _g = [0, 0, 1, 1, 2, 2, 3]     # Free | Lock  Mute | Solo  Init | Clear  Random
 WC = (WAVE_W - 3 * WGI - 3 * WGO) / 7
 WX = [k * WC + sum(WGI if _g[j] == _g[j + 1] else WGO for j in range(k)) for k in range(7)]
-ROWA, ROWB, STRIP_Y = Y0 + 16, Y0 + 74, Y0 + 138
+STRIP_Y = Y0 + 138
 SH = 15                       # strip height
 IP = 6                        # panel inner padding
 RBW = 38                      # Random panel: button width (just wide enough for "Rhythm")
@@ -277,7 +277,7 @@ PT = 14                       # the Page fold tab (stays visible when the Page p
 PIP = {"out": OIP, "memory": OIP, "files": 4.5}   # panel padding where it is not IP
 SG = 4.5                      # Files: the gap each side of the divider and after the slicing column
 PANEL_W = {"files": SG + FLW + SG + 1 + SG + CELL + SG, "wave": 2 * IP + WAVE_W, "page": 2 * IP + PAGE_W, "master": 2 * IP + MG + MH + 3 + 1 + 3,
-           "ptab": PT, "rtab": PT, "rsel": 2 * IP + FC, "random": 2 * IP + RBW + RBG + 2 * RDV, "memory": 2 * OIP + 2 * OC + CG, "out": 2 * OIP + 2 * OC + CG}
+           "ptab": PT, "rtab": PT, "rsel": 2 * IP + FC, "random": 2 * IP + RBW + RBG + 2 * RDV, "memory": 2 * OIP + 2 * OC + CG, "out": 2 * OIP + 2 * OC + CG + OIP + 9}   # Out: + the meter (12-12b)
 ORDER = ["files", "wave", "ptab", "page", "master", "random", "rtab", "rsel", "memory", "out"]
 PX = {}
 x = 6
@@ -289,9 +289,33 @@ DEVICE_W = x - 5 + 6
 # the dark section panels: in the background layer (behind every control) and first in the file, as the old
 # device had its zones (that showed in Live). No full-size panel: Live's own device colour is the body, and a
 # full-size panel covered everything in 15b/15c.
+VIEWED = ["files", "master", "random", "memory", "out"]   # panels drawn by a background view (wanderer.panel.js)
 for k in ORDER:
+    if k in VIEWED:
+        continue
     box("panel", (970, 20, 40, 30), ins=1, outs=0, pres=(PX[k], PY, PANEL_W[k], PH), bgcolor=rgba(PANEL), border=0,
         rounded=RND, background=1, ignoreclick=1, mode=0)
+
+# What the panel views draw (12-12b, mockup 8, RULEBOOK "Lines and thin bars are drawn in a view"): titles, 0.8 px
+# lines, labels and knobs, in device coordinates here; written into wanderer.panel.js (SPEC) as each view's own.
+SPEC = {k: [] for k in VIEWED}
+TITLE_Y, TOP, BOTTOM = Y0, Y0 + 16, STRIP_Y + SH      # title bar 8..18 (baseline 16.5); content 24..161 in every panel
+RING = {"small": (9.5, 2.8), "mid": (13, 3.0), "big": (18, 3.4)}   # = RING in wanderer.panel.js
+
+
+def vline(panel, x0, y0, x1, y1, c="div"):
+    SPEC[panel].append({"k": "line", "x0": x0, "y0": y0, "x1": x1, "y1": y1, "c": c})
+
+
+def vlabel(panel, text, x, base, al="c"):
+    SPEC[panel].append({"k": "label", "s": text.upper(), "x": x, "y": base, "al": al})
+
+
+def ring_geom(size, base):
+    """(cy, radius, stroke, value baseline) of a view-drawn knob whose label baseline is `base` (mockup 8)."""
+    r, lw = RING[size]
+    cy = base + 4 + r + lw / 2
+    return cy, r, lw, cy + r + lw / 2 + 9
 
 
 def cellx(panel, i, offset=0, cell=CELL, ip=IP):
@@ -299,69 +323,50 @@ def cellx(panel, i, offset=0, cell=CELL, ip=IP):
 
 
 def header(panel, title, offset=0, width=None, textw=None):
-    """Carbon section title: an accent bar (2 x 10) then the title in text colour, bold, upper case; no rule under it.
-    (A foreground panel for the bar: background-layer extras never showed in Live, 11-17a.)"""
+    """Carbon section title: an accent bar (2 x 10) then the title in text colour, bold, upper case, letter-spaced;
+    drawn by the panel's view (12-12b: a 2 px Max panel showed ~4 px wide in Live)."""
     ip = PIP.get(panel, IP)
-    w = width if width is not None else PANEL_W[panel] - 2 * ip
-    x0 = PX[panel] + ip + offset
-    box("panel", (1100, 40 + len(boxes), 2, 10), ins=1, outs=0, pres=(x0, Y0 - 1, 2, 10),
-        bgcolor=rgba(ACCENT), border=0, rounded=0, ignoreclick=1)
-    box("live.comment", (1000, 40 + len(boxes), 80, 18), text=title, ins=1, outs=0,
-        pres=(x0 + 3, Y0 - 3, (textw if textw else w) - 3, 14), textcolor=rgba(TXT), fontname=SANS_B,
-        fontsize=7.5, fontface=1)
-
-
-def label(text, x, y, w, color=LABEL, size=6.8):
-    """Carbon control label: upper case, medium, label colour, centred."""
-    box("live.comment", (1200, 40 + len(boxes), 60, 18), text=text.upper(), ins=1, outs=0, pres=(x - 2, y - 2, w + 4, 12),
-        textcolor=rgba(color), fontname=SANS_M, fontsize=size, textjustification=1)
+    SPEC[panel].append({"k": "title", "x": PX[panel] + ip + offset, "y": TITLE_Y, "s": title.upper()})
 
 
 ctl = {}           # name -> object id
 bang_at_init = []  # dials, tabs, menus, numboxes: re-output at load
 
 
+PRE = {}           # name -> its [prepend name] (the panel views listen to the knobs' values there)
+
+
 def to_engine(name, src, x, y):
     pre = obj(f"prepend {name}", (x, y, 100, 22))
     wire(src, 0, pre, 0)
     wire(pre, 0, eng, 0)
+    PRE[name] = pre
+    return pre
 
 
-# live.dial (Max 8): "dialcolor" = the value arc, "fgdialcolor" = the rest of the ring; active* = used while the
-# object's active attribute is 1 (always here). Both sets get the same colours.
-DIALC = dict(activedialcolor=rgba(ACCENT), dialcolor=rgba(ACCENT), activefgdialcolor=rgba(TRACK), fgdialcolor=rgba(TRACK),
-             activeneedlecolor=rgba(TXT), needlecolor=rgba(TXT), textcolor=rgba(TXT), fontname=MONO, fontsize=7.5)
-LBLH = 9                      # a dial's label sits above it (Carbon: label quieter than the value)
+CLEAR = rgba((0, 0, 0), 0.0)
+# see-through live.slider (RULEBOOK: a see-through live.dial still draws in Live; proven on Sshaper since 08a)
+SLIDER = dict(showname=0, shownumber=0, relative=1, orientation=0, slidercolor=CLEAR, textcolor=CLEAR, tricolor=CLEAR,
+              trioncolor=CLEAR, tribordercolor=CLEAR, focusbordercolor=CLEAR, modulationcolor=CLEAR)
+UNITS = {0: "int", 4: "db", 5: "pct", 7: "st"}
+VKNOBS = []        # (panel, name)
 
 
-# knob sizes (11-26c layout): the ring of a live.dial is its box's smaller side less the number line, so a size is
-# (box width, live.dial height, value font): big = the one main knob of a section, mid = Pitch, small, tiny = Out
-KNOB = {"big": (41.5, 51.5, 8.5), "mid": (41.5, 43.5, 7.8), "small": (30, 37.5, 7.2), "tiny": (25, 35.5, 6.8)}
-
-
-def knob(name, longn, short, lo, hi, init, ustyle, cx, y, size="small", expo=1.0, units=None, at=(0, 0), text=None):
-    """A knob centred on cx, its label's top at y: the cell is the box width wide, the label LBLH above the dial."""
-    w, h, vs = KNOB[size]
-    return dial(name, longn, short, lo, hi, init, ustyle, (cx - w / 2, y, w, LBLH + h), expo, units, at, text,
-                big=size == "big", vsize=vs)
-
-
-def dial(name, longn, short, lo, hi, init, ustyle, pres, expo=1.0, units=None, at=(0, 0), text=None, big=False, vsize=None):
-    """Carbon knob cell: the label (upper case, label colour) as a comment on top, under it the live.dial without its
-    own name, its value in mono, text colour. The parameter names stay (automation and sets carry over)."""
-    x, y, w, h = pres
-    if big:
-        box("live.comment", (1200, 40 + len(boxes), 60, 18), text=(text or short).upper(), ins=1, outs=0,
-            pres=(x - 6, y - 1, w + 12, 12), textcolor=rgba(LABEL), fontname=SANS_B, fontsize=7.2, textjustification=1)
-    else:
-        label(text or short, x, y + 1, w)
-    d = box("live.dial", (700 + at[0], 600 + at[1], 44, 48), ins=1, outs=2, outtypes=["", "float"],
-            pres=(x, y + LBLH, w, h - LBLH), varname=longn, parameter_enable=1, **info(name, longn),
-            **dict(DIALC, fontsize=vsize or DIALC["fontsize"]), showname=0, shownumber=1,
-            saved_attribute_attributes=valueof(longn, short, 0, lo, hi, init, ustyle, expo, units))
+def vknob(panel, name, longn, short, lo, hi, init, ustyle, cx, base, size="small", expo=1.0, units=None, at=(0, 0),
+          lab=None, show_label=True):
+    """A knob drawn by the panel's view (label baseline `base`, ring and value under it, mockup 8) under a
+    see-through live.slider over the ring and value: the parameter (same names as the old live.dial)."""
+    cy, r, lw, vb = ring_geom(size, base)
+    SPEC[panel].append({"k": "knob", "n": name, "cx": cx, "base": base, "sz": size, "lo": lo, "hi": hi, "v": init,
+                        "u": UNITS.get(ustyle, "int"), "lab": (lab or short).upper() if show_label else ""})
+    half = min(max(r + lw / 2, 9), 17)   # a big knob's slider stops 2.7 px inside its ring: 9 px from Out's Stereo
+    d = box("live.slider", (700 + at[0], 600 + at[1], 20, 44), ins=1, outs=2, outtypes=["", "float"],
+            pres=(cx - half, cy - r - lw / 2, 2 * half, vb + 2 - (cy - r - lw / 2)), varname=longn, parameter_enable=1,
+            **info(name, longn), **SLIDER, saved_attribute_attributes=valueof(longn, short, 0, lo, hi, init, ustyle, expo, units))
     ctl[name] = d
     bang_at_init.append(d)
     to_engine(name, d, 700 + at[0], 655 + at[1])
+    VKNOBS.append((panel, name))
     return d
 
 
@@ -403,7 +408,7 @@ def button(name, text_, pres, toggle=False, param=True, init=0, longn=None, at=(
 # files). The jsui holds only the cells (its title is a header(), so nothing overlaps).
 fx = PX["files"] + SG          # Files: 4.5 px at every edge and either side of the divider
 DROP_Y = STRIP_Y - 3 - DROPH   # Drop sits above Clear all, which is on the strip line like every bottom button
-LIST_Y = Y0 + 14
+LIST_Y = TOP                   # the list starts on the shared content line (y 24)
 FILES_H = DROP_Y - 3 - LIST_Y
 # the slicing column sits with equal gaps between the divider and the panel's right edge
 _DIV_R = fx + FLW + SG + 1                             # the divider's right side: 1 px wide, SG after the list
@@ -411,8 +416,7 @@ _SG = (PX["files"] + PANEL_W["files"] - _DIV_R - CELL) / 2
 DX = _DIV_R + _SG
 header("files", "FILES", 0, FLW)
 header("files", "SLICING", DX - fx, CELL)
-box("panel", (1100, 915, 2, 40), ins=1, outs=0, pres=(_DIV_R - 1, ROWA, 1, PH - 8 - 16), bgcolor=rgba(DIVIDER),
-    border=0, rounded=0, ignoreclick=1, background=1, mode=0)  # behind the controls (a foreground panel covered Steps / Fine)
+vline("files", _DIV_R - 0.5, TOP, _DIV_R - 0.5, BOTTOM)
 files = box("jsui", (40, 500, FLW, 120), ins=1, outs=1, pres=(fx, LIST_Y, FLW, FILES_H), filename="wanderer.files.js",
             parameter_enable=0, border=0, **info("files", "Files"))
 # live.drop only takes drops as a parameter (type "file"); invisible = never stored, never re-sent at load
@@ -423,6 +427,10 @@ drop = box("live.drop", (40, 650, 44, 30), ins=1, outs=2, pres=(fx, DROP_Y, FLW,
 pdrop = obj("prepend drop", (40, 690, 80, 22))
 jdrop = obj("js wanderer.drop.js", (40, 720, 120, 22))
 wire(drop, 0, pdrop, 0); wire(pdrop, 0, jdrop, 0); wire(jdrop, 0, eng, 0)
+# after each drop, clear the strip so it shows only its legend, not the last file's name (user 12-12: "visual junk");
+# deferred so the path has gone out first. "clear" outputs nothing (live.drop reference).
+dlow = obj("deferlow", (130, 650, 55, 22)); dtb = obj("t b", (130, 675, 30, 22)); dclr = msg("clear", (130, 700, 40, 22))
+wire(drop, 0, dlow, 0); wire(dlow, 0, dtb, 0); wire(dtb, 0, dclr, 0); wire(dclr, 0, drop, 0)
 
 # ---- waveform + per-file buttons ----
 wx = PX["wave"] + IP
@@ -432,7 +440,6 @@ wave = box("jsui", (100, 500, WAVE_W, 134), ins=1, outs=1, pres=(wx, Y0, WAVE_W,
 # Mute of each file as Live parameters, so they can be automated, and clicking one shows its automation). The jsui
 # still draws everything; it shows these only in the Mix view (hidden in Wave) and sets them ("set") when the
 # engine's values change. Geometry = mixGeom() in wanderer.wave.js (area from y 16, 118 high; 16 columns, gap 2).
-CLEAR = rgba((0, 0, 0), 0.0)
 MSW = (WAVE_W - 15 * 2) / 16
 for f in range(16):
     xf = wx + f * (MSW + 2)
@@ -547,36 +554,31 @@ def gcols(x0, n):                 # centres: the big column, then n small ones
     return [x0 + G_BIG / 2] + [x0 + G_BIG + G_G + G_S / 2 + i * (G_G + G_S) for i in range(n)]
 
 
-TOPY, BOTY = Y0 + 13, Y0 + 78     # label tops of the two rows (baselines 28 and 93)
+B1, B2, ROWLINE = 30, 101, 88   # label baselines of the two rows (shared by both sections) and the line between them
 header("master", "GROOVE", 0, GR - GL)
 header("master", "SHAPE", SL - GL, SR - SL)
-box("panel", (1100, 900, 2, 40), ins=1, outs=0, pres=(DIVX - 0.5, ROWA, 1, PH - 8 - 16),
-    bgcolor=rgba(DIVIDER), border=0, rounded=0, ignoreclick=1)
+vline("master", DIVX, TITLE_Y, DIVX, BOTTOM)
 for x0, x1 in ((GL, GR), (SL, SR)):   # the line between the two rows
-    box("panel", (1100, 905, 2, 40), ins=1, outs=0, pres=(x0, Y0 + 76, x1 - x0, 1),
-        bgcolor=rgba(DIVIDER), border=0, rounded=0, ignoreclick=1)
-DH = 50
+    vline("master", x0, ROWLINE, x1, ROWLINE)
 gc = gcols(GL, 3)
-knob("gdensity", "Density", "Density", -100, 100, 0, 0, gc[0], TOPY, "big", at=(60, 0))
-knob("glen", "Length", "Length", -100, 100, 0, 0, gc[1], TOPY, at=(120, 0))
-knob("gsteps", "Steps", "Steps", -32, 32, 0, 0, gc[2], TOPY, at=(540, 60))
-knob("gfine", "Fine", "Fine", -50, 50, 0, 5, gc[3], TOPY, at=(600, 60))
-# the thin bar that marks Steps / Fine as a pair, in the gap before Steps (a foreground line: background-layer
-# panels did not show in Live)
-box("panel", (1100, 910, 2, 40), ins=1, outs=0, pres=(gc[2] - G_S / 2 - G_G / 2 - 0.5, TOPY + 2, 1, 46),
-    bgcolor=rgba(TRACK), border=0, rounded=0, ignoreclick=1)
-knob("gattack", "Attack", "Attack", -100, 100, 0, 5, gc[0], BOTY, at=(480, 60))
-knob("grelease", "Release", "Release", 0, 100, 0, 5, gc[1], BOTY, at=(660, 60))
-knob("gfilter", "Filter", "Filter", -100, 100, 0, 5, gc[2], BOTY, at=(420, 60))
-knob("quant", "Quant", "Quant", 0, 100, 100, 5, gc[3], BOTY, at=(0, 0))
+vknob("master", "gdensity", "Density", "Density", -100, 100, 0, 0, gc[0], B1, "big", at=(60, 0))
+vknob("master", "glen", "Length", "Length", -100, 100, 0, 0, gc[1], B1, at=(120, 0))
+vknob("master", "gsteps", "Steps", "Steps", -32, 32, 0, 0, gc[2], B1, at=(540, 60))
+vknob("master", "gfine", "Fine", "Fine", -50, 50, 0, 5, gc[3], B1, at=(600, 60))
+_bx = gc[2] - G_S / 2 - G_G / 2   # the thin line that marks Steps / Fine as a pair, in the gap before Steps
+vline("master", _bx, B1 - 5, _bx, B1 + 36, "track")
+vknob("master", "gattack", "Attack", "Attack", -100, 100, 0, 5, gc[0], B2, at=(480, 60))
+vknob("master", "grelease", "Release", "Release", 0, 100, 0, 5, gc[1], B2, at=(660, 60))
+vknob("master", "gfilter", "Filter", "Filter", -100, 100, 0, 5, gc[2], B2, at=(420, 60))
+vknob("master", "quant", "Quant", "Quant", 0, 100, 100, 5, gc[3], B2, at=(0, 0))
 sc = gcols(SL, 2)
-knob("macro", "Macro", "Macro", 0, 175, 100, 5, sc[0], TOPY, "big", at=(180, 0))
-knob("chaos", "Chaos", "Chaos", 0, 100, 50, 5, sc[1], TOPY, at=(240, 0))
-knob("mutate", "Mutate", "Mutate", 0, 100, 0, 5, sc[2], TOPY, at=(300, 0))
-knob("gpitch", "Pitch", "Pitch", -24, 24, 0, 7, sc[0], BOTY, "mid", at=(360, 0))
+vknob("master", "macro", "Macro", "Macro", 0, 175, 100, 5, sc[0], B1, "big", at=(180, 0))
+vknob("master", "chaos", "Chaos", "Chaos", 0, 100, 50, 5, sc[1], B1, at=(240, 0))
+vknob("master", "mutate", "Mutate", "Mutate", 0, 100, 0, 5, sc[2], B1, at=(300, 0))
+vknob("master", "gpitch", "Pitch", "Pitch", -24, 24, 0, 7, sc[0], B2, "mid", at=(360, 0))
 # the strip row: Free | Lock, Bars (label + 4 buttons), Quant to (a menu) to Groove's right edge, 4 px apart
 tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, (GL, STRIP_Y, 46, SH), 1, at=(80, 0))
-label("Bars", GL + 50, STRIP_Y + 3, 16)
+vlabel("master", "Bars", GL + 59, STRIP_Y + 10)
 QTW = 38
 tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, (GL + 70, STRIP_Y, GR - QTW - 4 - (GL + 70), SH), 1, at=(160, 0))
 qto = box("live.menu", (1300, 600, 60, 15), ins=1, outs=3, outtypes=["", "", "float"],
@@ -587,22 +589,22 @@ ctl["qhit"] = qto
 bang_at_init.append(qto)
 to_engine("qhit", qto, 1300, 640)
 # right of Pitch: Key and Scale on the bottom row's label line, the Allow switches 3 x 2 down to the strip line
-RX = sc[0] + 13 + 1.4 + G_G       # Pitch's ring (r 13, its stroke) + the gap
+RX = sc[0] + 13 + 1.5 + G_G       # Pitch's ring (r 13, its stroke) + the gap
 RW = SR - RX
 KW = 26
 SX, SW = RX + KW + 3, RW - KW - 3
-label("Key", RX, BOTY + 1, KW)
+vlabel("master", "Key", RX + KW / 2, B2)
 keym = box("live.menu", (1500, 900, 60, 15), ins=1, outs=3, outtypes=["", "", "float"],
-           pres=(RX, Y0 + 89, KW, 14), varname="Key", parameter_enable=1, **info("gkey", "Key"),
+           pres=(RX, B2 + 3, KW, 13), varname="Key", parameter_enable=1, **info("gkey", "Key"),
            fontsize=7.5, **MENU,
            saved_attribute_attributes=valueof("Key", "Key", 2, 0, 12, 0, 9, enum=[
                "-", "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]))
 ctl["gkey"] = keym
 bang_at_init.append(keym)
 to_engine("gkey", keym, 1500, 930)
-label("Scale", SX, BOTY + 1, SW)
+vlabel("master", "Scale", SX + SW / 2, B2)
 scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
-            pres=(SX, Y0 + 89, SW, 14), varname="Scale", parameter_enable=1, **info("gscale", "Scale"),
+            pres=(SX, B2 + 3, SW, 13), varname="Scale", parameter_enable=1, **info("gscale", "Scale"),
             fontsize=7.5, **MENU,
             saved_attribute_attributes=valueof("Scale", "Scale", 2, 0, 11, 0, 9, enum=[
                 "Chrom", "Major", "Minor", "Dorian", "Phryg", "Lydian", "Mixo", "HarMin",
@@ -610,8 +612,8 @@ scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "
 ctl["gscale"] = scale
 bang_at_init.append(scale)
 to_engine("gscale", scale, 1400, 930)
-label("Allow", RX, STRIP_Y - SH - 4 - 12, RW)
-AG = 2.5
+vlabel("master", "Allow", RX + RW / 2, STRIP_Y - SH - 4 - 3)
+AG = 2
 aw = (RW - 2 * AG) / 3
 for i, (n, t) in enumerate((("gtrip", "Trip"), ("gdot", "Dot"), ("gptch", "Pitch"), ("grev", "Rev"), ("gbuzz", "Buzz"), ("grepeat", "Rep"))):
     # a 3 x 2 block: Trip Dot Pitch / Rev Buzz Rep; every switch starts off
@@ -638,26 +640,19 @@ wire(rsel, 1, rtab, 0)   # tints the tab while any slot is left out
 
 # ---- random: three rows of [button | how far it moves]; Detect is never touched ----
 header("random", "RANDOM")
-RROW = 40
+# rows 39 apart from the content line; each button (16 high) centred on its knob's ring, the knob at the right edge
+RX0, RX1 = PX["random"] + IP, PX["random"] + PANEL_W["random"] - IP
 for i, (bn, bt, bl, dn, dl) in enumerate((("grand", "All", "Random all", "rdall", "Random Depth"),
                                           ("grsound", "Sound", "Random Sound", "rdsound", "Sound Depth"),
                                           ("grrhythm", "Rhythm", "Random Rhythm", "rdrhythm", "Rhythm Depth"))):
-    y = Y0 + 10 + i * RROW
-    button(bn, bt, (PX["random"] + IP, y + 12, RBW, 16), longn=bl, at=(i * 80, 360))
-    # depth: a dial beside its button (11-18b: back from the 11-16c slider bars, the user's choice: easier to read and
-    # to grab); same parameter names, so sets and automation carry over
-    dd = box("live.dial", (1700 + i * 60, 600, 44, 44), ins=1, outs=2, outtypes=["", "float"],
-             pres=(PX["random"] + IP + RBW + RBG + RDV - KNOB["small"][0] / 2, y + 4.5, KNOB["small"][0], KNOB["small"][1]),
-             varname=dl, parameter_enable=1, **info(dn, dl), **dict(DIALC, fontsize=7.2),
-             showname=0, shownumber=1,
-             saved_attribute_attributes=valueof(dl, "Depth", 0, 0, 100, 100, 5))
-    ctl[dn] = dd
-    bang_at_init.append(dd)
-    to_engine(dn, dd, 1700 + i * 60, 660)
+    top = TOP + i * 39
+    cy, r, lw, vb = ring_geom("small", top - 3)
+    button(bn, bt, (RX0, cy - 8, RBW, 16), longn=bl, at=(i * 80, 360))
+    # depth: a knob beside its button (11-18b: the user's choice); same parameter names, so sets carry over
+    vknob("random", dn, dl, "Depth", 0, 100, 100, 5, RX1 - 11.25, top - 3, at=(1700 - 700 + i * 60, 0), show_label=False)
 
 # Undo (moved here from Shape, 11-26c): it mostly takes back a Random; the full width on the strip line, under a line
-box("panel", (1100, 920, 2, 40), ins=1, outs=0, pres=(PX["random"] + IP, STRIP_Y - 5, PANEL_W["random"] - 2 * IP, 1),
-    bgcolor=rgba(DIVIDER), border=0, rounded=0, ignoreclick=1)
+vline("random", RX0, STRIP_Y - 4, RX1, STRIP_Y - 4)
 undob = button("undo", "Undo", (PX["random"] + IP, STRIP_Y, PANEL_W["random"] - 2 * IP, SH), at=(160, 300))
 
 # ---- memory ----
@@ -669,7 +664,7 @@ MEM_H = 106
 header("memory", "MEMORY", 0, MW, textw=MW - 27)   # one line under title + Slot
 mem = box("jsui", (700, 500, 75, 112), ins=1, outs=1, pres=(mx, Y0 + 14, MW, MEM_H - 14), filename="wanderer.memory.js",
           parameter_enable=0, border=0, **info("memory", "Memory"))
-label("Slide", mx, Y0 + MEM_H + 2, MW)
+vlabel("memory", "Slide", mx + MW / 2, Y0 + MEM_H + 11)
 slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
             pres=(mx, Y0 + MEM_H + 15, MW, 14), varname="Slide", parameter_enable=1, **info("slide", "Slide"),
             fontsize=7.5, **MENU,
@@ -683,7 +678,7 @@ to_engine("slide", slide, 1400, 1030)
 # it: "aslot" -> the engine recalls that slot without an Undo step. Cell clicks don't touch it (Live sent its earlier
 # value back and the selection jumped). Not in bang_at_init; ignored while the set loads. Above the jsui (made later).
 slotp = box("live.menu", (1500, 1000, 60, 15), ins=1, outs=3, outtypes=["", "", "float"], varname="Slot",
-            pres=(mx + MW - 24, Y0 - 2, 24, 11), parameter_enable=1, **info("slotp", "Slot"),   # above the title line (Y0 + 11)
+            pres=(mx + MW - 20, Y0 - 0.5, 20, 11), parameter_enable=1, **info("slotp", "Slot"),   # centred on the title bar
             fontsize=7.5, **MENU,
             saved_attribute_attributes=valueof("Slot", "Slot", 2, 0, 8, 0, 9, enum=["-", "1", "2", "3", "4", "5", "6", "7", "8"]))
 ctl["aslot"] = slotp
@@ -692,31 +687,33 @@ button("store", "Store", (mx, STRIP_Y, OC, SH), at=(160, 300))
 button("clearslot", "Clear", (mx + OC + CG, STRIP_Y, OC, SH), longn="Clear Slot", at=(240, 300))
 
 # ---- slicing (all files): the SOURCE panel's right column ----
-_free = (STRIP_Y + SH - (Y0 + 9)) - (2 * (DH - 1) + SH)    # title bottom .. strip bottom, minus the three blocks
-_g = _free / 3
-dial("msens", "Detect Sens", "Sens", -50, 50, 0, 0, (DX, Y0 + 9 + _g - 1, CELL, DH), at=(420, 0))
-dial("mlen", "Detect Min Len", "Min len", -100, 100, 0, 0, (DX, Y0 + 9 + 2 * _g + DH - 2, CELL, DH), at=(480, 0))
+# Sens on the shared first row (label baseline 30, as Groove / Shape), Min len centred between it and Hits | Notes
+vknob("files", "msens", "Detect Sens", "Sens", -50, 50, 0, 0, DX + CELL / 2, 30, at=(420, 0))
+vknob("files", "mlen", "Detect Min Len", "Min len", -100, 100, 0, 0, DX + CELL / 2, 90.5, at=(480, 0))
 tab("gmethod", "Detect Method", "Method", ["Hits", "Notes"], 0, (DX, STRIP_Y, CELL, SH), 1, at=(240, 0))
 for b in boxes:
     if b["box"]["id"] == ctl["gmethod"]:
         b["box"]["fontsize"] = 6.4
 
-# ---- out ----
+# ---- out (mockup 8): Volume big + Stereo | Even, Comp (gain reduction under it) | Limit; the level meter on the right ----
 header("out", "OUT")
 OL = PX["out"] + OIP
-knob("volume", "Volume", "Volume", -70, 6, 0, 4, OL + 18.7, Y0 + 12, "big", at=(720, 0))
-knob("stereo", "Stereo", "Stereo", 0, 200, 100, 5, OL + 58.37, Y0 + 15, "tiny", at=(660, 0))
-box("panel", (1100, 925, 2, 40), ins=1, outs=0, pres=(OL, Y0 + 74, 2 * OC + CG, 1),
-    bgcolor=rgba(DIVIDER), border=0, rounded=0, ignoreclick=1)
-knob("even", "Even", "Even", 0, 100, 0, 5, OL + 18.3, Y0 + 74, "tiny", at=(540, 0))
-knob("comp", "Comp", "Comp", 0, 100, 0, 5, OL + 52.7, Y0 + 74, "tiny", at=(600, 0))
-gr = box("jsui", (900, 500, 30, 5), ins=1, outs=0, pres=(OL + 52.7 - 10, Y0 + 118.5, 20, 2.5),
-         filename="wanderer.gr.js", parameter_enable=0, border=0)
+OR = OL + 2 * OC + CG              # the controls' right edge; the meter sits after it
+vknob("out", "volume", "Volume", "Volume", -70, 6, 0, 4, OL + 20, B1, "big", at=(720, 0))
+vknob("out", "stereo", "Stereo", "Stereo", 0, 200, 100, 5, OR - 13.5, B1, at=(660, 0))
+vline("out", OL, ROWLINE, OR, ROWLINE)
+_ecx, _ccx = (OL + OR) / 2 - 17, (OL + OR) / 2 + 17
+vknob("out", "even", "Even", "Even", 0, 100, 0, 5, _ecx, B2, at=(540, 0))
+vknob("out", "comp", "Comp", "Comp", 0, 100, 0, 5, _ccx, B2, at=(600, 0))
+# gain reduction (Comp and Limit) as a 2.5 px bar under Comp's value; the jsui is 8 px tall (RULEBOOK: a jsui a few
+# px tall showed as a black box in Live, 12-12a) and draws only the bar, at its top
+_vb = ring_geom("small", B2)[3]
+gr = box("jsui", (900, 500, 30, 8), ins=1, outs=0, pres=(_ccx - 10, _vb + 2.5, 20, 8),
+         filename="wanderer.gr.js", parameter_enable=0, border=0, ignoreclick=1)
 # Limit: a slider (0 off, 10 safety catch, up to 100 pushed hard). Its own parameter name, so sets saved with the old
 # on/off button open at the default instead of reading "on" (1) as 1 %.
-LIM_Y = Y0 + 122                 # the Limit box sits on top of the level meter, both the full width of the panel
 lim = box("live.numbox", (1760, 600, 44, 15), ins=1, outs=2, outtypes=["", "float"],
-          pres=(PX["out"] + OIP, LIM_Y, 2 * OC + CG, 13), varname="Limiter", parameter_enable=1,
+          pres=(OL, STRIP_Y, OR - OL, SH), varname="Limiter", parameter_enable=1,
           **info("limit", "Limiter"), fontname=MONO, fontsize=7.5, activeslidercolor=rgba(ACCENT, 0.55),
           activebgcolor=rgba(WELL), bgcolor=rgba(WELL), textcolor=rgba(TXT), activetextcolor=rgba(TXT),
           bordercolor=rgba(TRACK), focusbordercolor=rgba(TRACK), appearance=1,
@@ -724,11 +721,46 @@ lim = box("live.numbox", (1760, 600, 44, 15), ins=1, outs=2, outtypes=["", "floa
 ctl["limit"] = lim
 bang_at_init.append(lim)
 to_engine("limit", lim, 1760, 630)
+# the output level, L | R: Live's own meters (cheap, drawn by Live), vertical, 4 px each, 1 px apart, from the content
+# line to the panel's bottom line (user 12-12: "a vertical meter to check level left right")
 for k in range(2):
-    mt = box("live.meter~", (1000 + 40 * k, 360, 30, 6), ins=1, outs=1, outtypes=["list"],
-             pres=(PX["out"] + OIP, LIM_Y + 17 + k * 8, 2 * OC + CG, 5), orientation=1, parameter_enable=0,
+    mt = box("live.meter~", (1000 + 40 * k, 360, 6, 30), ins=1, outs=1, outtypes=["list"],
+             pres=(OR + OIP + k * 5, TOP, 4, BOTTOM - TOP), orientation=0, parameter_enable=0,
              coldcolor=rgba(ACCENT), warmcolor=rgba(SECOND), overloadcolor=rgba(ALERT), hotcolor=rgba(ALERT), offcolor=rgba(WELL))
     wire(eng, k, mt, 0)
+
+# ---- the panel views: one jsui per viewed panel, in the background layer under every control of the panel ----
+PVIEW = {}
+assert len({round(PANEL_W[k]) for k in VIEWED}) == len(VIEWED), "each viewed panel needs its own width (wanderer.panel.js picks its part by width)"
+for k in VIEWED:
+    PVIEW[k] = box("jsui", (2600 + 70 * VIEWED.index(k), 500, 60, 60), ins=1, outs=0, pres=(PX[k], PY, PANEL_W[k], PH),
+                   filename="wanderer.panel.js", parameter_enable=0, border=0, background=1,
+                   ignoreclick=1, varname=f"panel_{k}")
+for k, n in VKNOBS:
+    wire(PRE[n], 0, PVIEW[k], 0)
+
+
+def write_panel_spec():
+    """SPEC (device coordinates) -> each view's own coordinates, into wanderer.panel.js between its markers."""
+    out = {}
+    for k, items in SPEC.items():
+        ox, oy = PX[k], PY
+        loc = []
+        for it in items:
+            it = dict(it)
+            for key in ("x", "cx", "x0", "x1"):
+                if key in it:
+                    it[key] = round(it[key] - ox, 3)
+            for key in ("y", "base", "y0", "y1"):
+                if key in it:
+                    it[key] = round(it[key] - oy, 3)
+            loc.append(it)
+        out[k] = {"w": PANEL_W[k], "items": loc}
+    js = OUT / "wanderer.panel.js"
+    src = js.read_text()
+    a, b = src.index("/*SPEC*/"), src.index("/*END SPEC*/")
+    js.write_text(src[:a] + "/*SPEC*/var SPEC = " + json.dumps(out, separators=(",", ":")) + ";" + src[b:])
+
 
 # ---- wiring of the views ----
 for v in (files, wave, page, mem, gr, rsel):
@@ -778,7 +810,7 @@ patcher = {
         "boxes": boxes, "lines": lines,
         "dependency_cache": [
             {"name": n, "bootpath": ".", "patcherrelativepath": ".", "type": "TEXT", "implicit": 1}
-            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js", "wanderer.collapse.js", "wanderer.rsel.js")
+            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js", "wanderer.collapse.js", "wanderer.rsel.js", "wanderer.panel.js")
         ] + [{"name": "wanderer~.mxo", "type": "iLaX"}],
         "latency": 0, "is_mpe": 0, "minimum_live_version": "", "minimum_max_version": "",
         "platform_compatibility": 0,
@@ -807,6 +839,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     # background panels first in the list (drawn first = behind)
     boxes.sort(key=lambda b: 0 if b["box"].get("background") == 1 else 1)
+    write_panel_spec()
     text = json.dumps(patcher, indent="\t").encode("utf-8")
     (OUT / "Wanderer.maxpat").write_bytes(text)
     (OUT / "Wanderer.amxd").write_bytes(amxd(text))
@@ -831,6 +864,15 @@ def main():
         sb, db = byid[s[0]], byid[d[0]]
         if sb["maxclass"] == "live.text" and sb.get("mode", 0) == 0 and s[1] == 0:
             assert not db.get("text", "").startswith("sel"), ("button mode live.text into", db.get("text"), sb.get("varname"))
+    # the see-through knob sliders: at least 14 px each way, and 9 px apart from any other in the same row (RULEBOOK)
+    ks = [byid[ctl[n]]["presentation_rect"] for _, n in VKNOBS]
+    for r in ks:
+        assert r[2] >= 14 and r[3] >= 14, ("knob slider too small", r)
+    for i, a in enumerate(ks):
+        for b in ks[i + 1:]:
+            if a[1] < b[1] + b[3] and b[1] < a[1] + a[3]:
+                gap = max(b[0] - (a[0] + a[2]), a[0] - (b[0] + b[2]))
+                assert gap >= 9, ("knob sliders closer than 9 px", a, b)
     nparams = sum(1 for b in boxes if b["box"].get("parameter_enable") == 1)
     print(f"{len(boxes)} boxes, {len(lines)} connections, {nparams} Live parameters, device {DEVICE_W}x{DEV_H}")
 

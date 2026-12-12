@@ -429,8 +429,11 @@ private:
         if (g[G_QHIT] < 1.5) qgh = 0.125;
         if (g[G_QHIT] < 0.5) qgh = 0.25;
         const bool qtr = g[G_TRIP] > 0.5;
-        // the file's own Quant: Follow says how much of the master's looseness it takes (100 % all, 0 % none)
-        const double qa = 1 - (1 - qam) * clampd(mixd(F.A.b[FOLLOW], F.B.b[FOLLOW], sl), 0, 1);
+        // the file's own Quant leads (user 12-12): 100 % is always on the grid. The master only loosens the files that
+        // already drift: at 100 % they play at their own setting, lower pushes them further out, at 0 % they are fully
+        // loose. qa = fileQ ^ (1 / master): a file at 100 % never moves; the master never tightens anything.
+        const double fq = clampd(mixd(F.A.b[FQUANT], F.B.b[FQUANT], sl), 0, 1);
+        const double qa = fq >= 0.9995 ? 1.0 : qam <= 0.0005 ? 0.0 : std::pow(fq, 1.0 / qam);
         const double swb = mixd(F.A.b[SWING], F.B.b[SWING], sl) * (1 - qa);   // Quant takes Swing out: 100 % = straight
 
         int hit = 0;          // 0 none, 1 free, 2 locked, 3 repeat

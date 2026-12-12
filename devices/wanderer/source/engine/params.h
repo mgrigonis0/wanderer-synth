@@ -29,7 +29,7 @@ enum P {
     MSTEREO,                    // the Mix view's Stereo: one value per file, on its whole output (last: old sets load at 100 %)
     SWPLAY, SWPITCH, SWENV, SWFILTER, SWREPEAT, SWGRAIN,   // per-file section switches: off = that section's sound
                                 // processing is bypassed (last: old sets load all on). Never rolled by Random.
-    FOLLOW,                     // the Quant view: how much this file loosens when the master Quant is below 100 %
+    FQUANT,                     // the Quant view: this file's own Quant (100 = always on the grid); the master only loosens it further
                                 // (100 = all of it, 0 = stays on the grid). Last: old sets load at 100. Never rolled.
     NP
 };
@@ -109,7 +109,7 @@ inline const ParamDef PDEF[NP] = {
     {"swfilter","sw",    TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
     {"swrepeat","sw",    TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
     {"swgrain","sw",     TOGGLE, 0, 1, 1, 0,       0, 0, 0, 0, {0}, 0, 0, 0, false},
-    {"follow", "mix",    KNOB0, 0, 100, 1, 100,    -1, -1, 0, 0, {0}, 0, 0, 0, false},
+    {"fquant", "mix",    KNOB0, 0, 100, 1, 100,    -1, -1, 0, 0, {0}, 0, 0, 0, false},
 };
 // clang-format on
 

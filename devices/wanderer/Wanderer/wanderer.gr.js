@@ -10,7 +10,7 @@ mgraphics.autofill = 0;
 var gr = 0, shown = -1;
 
 function paint() {
-    var s = mgraphics.size, w = s[0], h = s[1];
+    var s = mgraphics.size, w = s[0], h = 2.5;   // the box is 8 px tall (Live drew a tinier jsui as a big black box); the bar is its top 2.5 px
     mgraphics.set_source_rgba(0.063, 0.059, 0.067, 1);          // Carbon: a display well ...
     mgraphics.rectangle_rounded(0, 0, w, h, 1, 1); mgraphics.fill();
     var f = Math.min(1, gr / 12);

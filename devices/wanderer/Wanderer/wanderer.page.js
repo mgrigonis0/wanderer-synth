@@ -119,6 +119,12 @@ function text(s, x, y, size, c, a, align, w, font) {
     mgraphics.move_to(tx, y);
     mgraphics.show_text(s);
 }
+// a section title (Carbon v2): bold 7.5, upper case, letter spacing 1.2 (as the panel views draw theirs)
+function titleText(s, x, y) {
+    mgraphics.select_font_face("Ableton Sans Bold"); mgraphics.set_font_size(7.5); col(TEXT);
+    for (var i = 0; i < s.length; i++) { mgraphics.move_to(x, y); mgraphics.show_text(s.charAt(i)); x += mgraphics.text_measure(s.charAt(i))[0] + 1.2; }
+    return x - 1.2;
+}
 function rrect(x, y, w, h, r) {
     mgraphics.rectangle_rounded(x, y, w, h, r, r);
 }
@@ -158,20 +164,19 @@ function paint() {
     // header: an accent bar, the tab's name; on the right whether its section is on
     var px = x0 + 1 + GAP, pw = w - px;      // the divider (1 px) with GAP on both sides
     col(ACCENT); mgraphics.rectangle(px, 0, 2, 10); mgraphics.fill();
-    text(TABS[cur][1].toUpperCase(), px + 6, 8.5, 7.5, TEXT, 1, 0, 0, FONTB);
+    var tend = titleText(TABS[cur][1].toUpperCase(), px + 6, 8.5);
     // whose settings these are: the selected file's number and name (the on / off state keeps its room on the right)
-    var tw0 = measure(TABS[cur][1].toUpperCase(), 7.5, FONTB) + 12, onw = SWITCH[TABS[cur][0]] !== undefined ? 64 : 0;
+    var tw0 = tend - px + 6, onw = SWITCH[TABS[cur][0]] !== undefined ? 64 : 0;
     text(fitText((selFile + 1) + " \u00b7 " + (selName || "empty slot"), 7, pw - tw0 - onw), px + tw0, 8.5, 7, LABEL);
     var cursw = SWITCH[TABS[cur][0]], curoff = cursw !== undefined && B[cursw] < 0.5;
     if (cursw !== undefined) text(curoff ? "off · bypassed" : "on", px, 8.5, 7.5, curoff ? LABEL : TEXT, 1, "r", pw, MONO);
     // the two rows
-    // layout rules (Carbon): a row with fewer cells is centred on the four columns; a page with one row sits in the
-    // middle of the space between the header and the strip, so no page leaves an empty pocket
-    // rows take the height their contents need (dials 56, a line of buttons 25), 6 px apart; the block is centred
-    // between the header and the strip, so the space above and below it is equal and nothing else is left over
+    // layout rules (Carbon): a row with fewer cells is centred on the four columns
+    // rows take the height their contents need (dials 56, a line of buttons 25), 6 px apart; the block starts on the
+    // shared top line (12-12b, user: knobs stay put when switching tabs, row 1 lines up with Groove / Shape)
     var rows = PAGES[TABS[cur][0]], FULL = 4 * CELL + 3 * CGAP, RG = 6;
     var rh = [rowHeight(rows[0] || []), rowHeight(rows[1] || [])];
-    var blockH = rh[0] + (rh[1] ? RG + rh[1] : 0), top = HEAD + ((h - STRIP - 3) - HEAD - blockH) / 2;
+    var blockH = rh[0] + (rh[1] ? RG + rh[1] : 0), top = HEAD + 1;   // row 1's label baseline on the shared line (device y 30)
     for (var r = 0; r < 2; r++) {
         var row = rows[r] || [], rw = -CGAP;
         for (var q = 0; q < row.length; q++) { var sp = row[q].span || 1; rw += sp * CELL + (sp - 1) * CGAP + CGAP; }

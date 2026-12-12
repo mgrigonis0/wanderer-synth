@@ -40,7 +40,7 @@ var flash = -1, flashT = 0, hover = -1;
 var drag = null;
 // Mix
 var view = 0;                       // 0 = Wave, 1 = Mix, 2 = Quant (this view only; not saved)
-var fol = [], swg = [], qm = 100, qto = 2;   // Quant view: every file's Follow and Swing (%), the master Quant and Quant to
+var fol = [], swg = [], qm = 100, qto = 2;   // Quant view: every file's own Quant and Swing (%), the master Quant and Quant to
 for (var q2 = 0; q2 < 16; q2++) { fol[q2] = 100; swg[q2] = 0; }
 var qdrag = null;
 var fst = [], fmu = [], fso = [], vol = [], wid = [], act = [];
@@ -138,6 +138,12 @@ function drawTabs() {
     }
 }
 // Carbon section title: an accent bar (2 x 10) before the text; no rule under it
+// a section title (Carbon v2): bold 7.5, upper case, letter spacing 1.2 (as the panel views draw theirs)
+function titleText(s, x, y) {
+    mgraphics.select_font_face("Ableton Sans Bold"); mgraphics.set_font_size(7.5); col(TEXT);
+    for (var i = 0; i < s.length; i++) { mgraphics.move_to(x, y); mgraphics.show_text(s.charAt(i)); x += mgraphics.text_measure(s.charAt(i))[0] + 1.2; }
+    return x - 1.2;
+}
 function titleBar() { col(ACCENT); mgraphics.rectangle(0, 0, 2, 10); mgraphics.fill(); }
 function dbText(v) { return (v > 0 ? "+" : "") + v.toFixed(1) + " dB"; }
 
@@ -149,7 +155,7 @@ function paint() {
     if (view === 2) { paintQuant(a, t); return; }
     if (view === 1) {
         titleBar();
-        text("MIX", 6, 8.5, 7.5, TEXT, 1, 0, 0, FONTB);
+        titleText("MIX", 6, 8.5);
         var right = fst[file] ? dbText(vol[file]) + " \u00b7 " + Math.round(wid[file]) + " %" : "", rw = right ? measure(right, 7.5, MONO) + 8 : 0;
         if (right) text(right, 0, 8.5, 7.5, TEXT, 1, "r", t.x - 6, MONO);
         text(fit((file + 1) + "  " + (fst[file] ? name : "empty slot"), 7.5, t.x - 6 - rw - 30), 30, 8.5, 7.5, LABEL);
@@ -287,18 +293,19 @@ function stereoTo(f, y) {
 }
 
 // ---------------------------------------------------------------------------------------------------- Quant
-// Two rows of 16 sliders on the Mix view's columns: Follow (how much the file loosens when the master Quant is below
-// 100 %; 100 = all, 0 = stays on the grid) and Swing (the file's offbeat 16ths later; moved here from the Clock page).
-// Each row has a reset (Follow 100, Swing 0). This view takes its own clicks (no overlays).
+// Two rows of 16 sliders on the Mix view's columns: Quant (the file's own tightness; 100 = always on the grid, lower =
+// hits drift early / late; the master Quant in Groove only loosens drifting files further) and Swing (the file's
+// offbeat 16ths later; moved here from the Clock page). Each row has a reset (Quant 100, Swing 0).
+// This view takes its own clicks (no overlays).
 var QTO = ["1/4", "1/8", "1/16", "1/32"];
-var QROWS = [{ k: "follow", lab: "FOLLOW", hint: "how much it loosens with Master", ry: 30, rh: 45, def: 100 },
+var QROWS = [{ k: "quant", lab: "QUANT", hint: "100 = on the grid; Master loosens the rest", ry: 30, rh: 45, def: 100 },
              { k: "swing", lab: "SWING", hint: "offbeat 16ths later", ry: 86, rh: 36, def: 0 }];
-function qvals(r) { return r.k === "follow" ? fol : swg; }
+function qvals(r) { return r.k === "quant" ? fol : swg; }
 function paintQuant(a, t) {
     var s = mgraphics.size, m = mixGeom(a);
     titleBar();
-    text("QUANT", 6, 8.5, 7.5, TEXT, 1, 0, 0, FONTB);
-    text("master " + Math.round(qm) + " % \u00b7 to " + QTO[Math.max(0, Math.min(3, Math.round(qto)))], 44, 8.5, 7, LABEL);
+    var qx = titleText("QUANT", 6, 8.5) + 8;
+    text("master " + Math.round(qm) + " % \u00b7 to " + QTO[Math.max(0, Math.min(3, Math.round(qto)))], qx, 8.5, 7, LABEL);
     for (var f = 0; f < 16; f++) {   // the numbers, as in Mix
         var x = a.x + f * (m.sw + m.gap), loaded = fst[f] !== 0;
         if (loaded) { col(CELLC); mgraphics.rectangle_rounded(x, m.numY, m.sw, m.numH, 1, 1); mgraphics.fill(); }
@@ -346,10 +353,10 @@ function quantTo(r, f, y) {
     var n = 1 - (y - (r.ry + 9)) / r.rh;
     n = n < 0 ? 0 : (n > 1 ? 1 : n);
     var v = Math.round(n * 100), vals = qvals(r);
-    if (v !== vals[f]) { vals[f] = v; outlet(0, r.k === "follow" ? "ffollow" : "fswing", f, v); mgraphics.redraw(); }
+    if (v !== vals[f]) { vals[f] = v; outlet(0, r.k === "quant" ? "fquant" : "fswing", f, v); mgraphics.redraw(); }
 }
 function qmaster(q, to) { qm = q; qto = to; if (view === 2) mgraphics.redraw(); }
-function qfollow() { var a = arrayfromargs(arguments); for (var i = 0; i < 16 && i < a.length; i++) fol[i] = a[i]; if (view === 2) mgraphics.redraw(); }
+function qfile() { var a = arrayfromargs(arguments); for (var i = 0; i < 16 && i < a.length; i++) fol[i] = a[i]; if (view === 2) mgraphics.redraw(); }
 function qswing() { var a = arrayfromargs(arguments); for (var i = 0; i < 16 && i < a.length; i++) swg[i] = a[i]; if (view === 2) mgraphics.redraw(); }
 
 function sliceAt(x) {
@@ -426,7 +433,7 @@ function ondrag(x, y, but) {
 function ondblclick(x, y) {
     if (view === 2) {
         var qh = quantAt(x, y);
-        if (qh && qh.part === "slider" && fst[qh.f] !== 0) { qvals(qh.r)[qh.f] = qh.r.def; outlet(0, qh.r.k === "follow" ? "ffollow" : "fswing", qh.f, qh.r.def); mgraphics.redraw(); }
+        if (qh && qh.part === "slider" && fst[qh.f] !== 0) { qvals(qh.r)[qh.f] = qh.r.def; outlet(0, qh.r.k === "quant" ? "fquant" : "fswing", qh.f, qh.r.def); mgraphics.redraw(); }
         return;
     }
     if (view !== 1) return;

@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-11-21_
+_Last updated: 2026-12-12_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection);
@@ -12,9 +12,31 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-12a** (Max window: `wanderer~ 2026-12-12a (engine) ready`, `wanderer: patch 2026-12-12a`). Offline
-  tests all pass, 0 warnings. Device 169 px tall, 1339 px wide with the Random slots open, 1278 folded (the default).
-  103 Live parameters (Follow is an engine value per file, not a Live parameter).
+- Build **2026-12-12b** (Max window: `wanderer~ 2026-12-12b (engine) ready`, `wanderer: patch 2026-12-12b`). Offline
+  tests all pass, 0 warnings. Device 169 px tall, 1352 px wide with the Random slots open, 1291 folded (the default).
+  103 Live parameters (the per-file Quant is an engine value per file, not a Live parameter).
+- 12-12b: **mockup 8 built** (`design/ui-mockup-8.png`, approved; the user's 12-12a screenshot showed Live drawing
+  live.dial rings a fixed ~24 px and 1-2 px Max panels ~4 px thick, so the 12-12a layout came out uneven):
+  - **Panel views** (`wanderer.panel.js`, RULEBOOK "Split the view"): Files, Groove / Shape, Random, Memory and Out each
+    have one background jsui (under every control, `ignoreclick`) that draws the panel, the titles (2 x 10 bar, bold
+    7.5, letter-spaced 1.2, bar y 8..18, baseline 16.5 everywhere), the 0.8 px dividers, the labels and every knob at
+    Carbon v2 sizes (small r 9.5, Pitch r 13, Density / Macro / Volume r 18). Each knob's parameter is now a
+    **see-through `live.slider`** (relative, vertical: drag up / down) over its ring and value, **same parameter names**
+    as the old live.dials. The views get the values from the sliders' `[prepend name]`; nothing goes back. The layout
+    is in the generator (`vknob`, `vline`, `vlabel`, `header`), written into `SPEC` in wanderer.panel.js at build; each
+    view finds its part by its panel's width (the widths must differ: the generator checks). The generator also checks
+    knob sliders are >= 14 px and >= 9 px apart in a row.
+  - **Shared lines:** titles 8..18, content from y 24, last rows end at 161, knob-row label baselines 30 and 101 (line
+    between at 88) in Groove, Shape, Out; the file page's first row starts on the top line too (no longer centred: it
+    stays put when switching tabs); Slots and page / wave titles use the same letter-spaced title.
+  - **Out:** + 13 px for a vertical L | R level meter (two `live.meter~`, 4 px each) right of the controls, 24..161;
+    Limit on the strip line; the gain-reduction jsui is 8 px tall (only its top 2.5 px drawn).
+  - **Quant reworked (user 12-12):** the per-file value (Quant view row, was "Follow") is now the file's **own Quant**
+    and leads: 100 % (default) = always on the grid. The master Quant (Groove) only loosens files below 100: effective
+    quant = `fileQ ^ (1 / master)` (master 100: the file's own setting; lower: further out; 0: fully loose; never
+    tighter). Quant still takes Swing out. Param `fquant`, messages `fquant f v`, list `qfile`, `qreset quant|swing`.
+  - **Swing / Quant sliders refresh after every Random** (file, tab, All / Sound / Rhythm: `sendMix()` added).
+  - **Drop strip** is cleared after each drop (`[deferlow] -> clear`), so only "Drop files here" shows.
 - 12-12a: **layout pass + Quant feel** (all approved by the user from mockups, `design/ui-layout-1212-mockup.png`,
   `design/ui-quant-tab-mockup.png`; the user asked for exact, measured symmetry):
   - **Layout rules:** in every panel the gap from its edge to the visible content is equal left and right (measured on
@@ -290,12 +312,13 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 12-12a: the new layout against `design/ui-carbon-preview.png` (big Density / Macro / Volume knobs: does
-Live draw them as big as the preview? labels on one line per row; nothing clipped; Random slots folded at load, the >
-right of Random opens them); the Quant tab: Wave / Mix / Quant switch both ways (from Mix too: `wanderer: Mix controls
-82 / 82`), Follow / Swing drag, double-click, reset; the page header shows the file; feel: master Quant ~70 %, one
-file Follow 100 and another 0: the first loosens early and late, the second stays tight; a locked loop keeps its feel
-pass after pass. Then, still open, 11-26b: in Mix, click a number (selects it), an S (solos), Wave (back to the waveform); under the waveform, Solo and Free / Lock show the selected file's state (a 11-25 screenshot showed neither Free nor Lock lit: if still so, `fstate` -> `set` is not reaching them). Then the Carbon v2 look, against `design/ui-carbon-preview.png`: in Live check (1) Ableton Sans Bold /
+Live test 12-12b: compare a screenshot at 100 % against `design/ui-mockup-8.png` (measure: titles, dividers 0.8 px, big
+knobs really big, nothing black or clipped under Comp; the meter moves L / R). Knobs: drag each up / down (is the
+drag speed usable on the small ones?), right-click -> Show Automation, automation moves the drawn knob, Clear all
+resets them. The Drop strip shows only its legend after a drop. Quant: one file at 100, another at 40 in the Quant
+view; master 100: only the second drifts; master 0: it drifts fully, the first stays on the grid. Random: the Quant
+view's Swing row follows. Then, still open from 12-12a: the Quant tab switching (from Mix too: `wanderer: Mix
+controls 82 / 82`), drag, double-click, reset; a locked loop keeps its feel pass after pass. Then, still open, 11-26b: in Mix, click a number (selects it), an S (solos), Wave (back to the waveform); under the waveform, Solo and Free / Lock show the selected file's state (a 11-25 screenshot showed neither Free nor Lock lit: if still so, `fstate` -> `set` is not reaching them). Then the Carbon v2 look, against `design/ui-carbon-preview.png`: in Live check (1) Ableton Sans Bold /
 Medium and Menlo are found by name (live.comment, live.dial, jsui); (2) live.dial's `activefgdialcolor` really is the
 ring's unlit part (grey ring, violet value arc); (3) off buttons / tabs show a grey outline on the panel, On ones
 filled violet (the `active*` colours); (4) knob labels sit above their dials, nothing clipped; (5) the 6.5-6.8 px

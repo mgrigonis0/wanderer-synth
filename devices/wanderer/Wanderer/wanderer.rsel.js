@@ -22,6 +22,12 @@ var on = [], loaded = [], tinted = -1;
 for (var i = 0; i < 16; i++) { on[i] = 1; loaded[i] = 0; }
 
 function col(c, a) { mgraphics.set_source_rgba(c[0], c[1], c[2], a === undefined ? 1 : a); }
+// a section title (Carbon v2): bold 7.5, upper case, letter spacing 1.2 (as the panel views draw theirs)
+function titleText(s, x, y) {
+    mgraphics.select_font_face("Ableton Sans Bold"); mgraphics.set_font_size(7.5); col(TEXT);
+    for (var i = 0; i < s.length; i++) { mgraphics.move_to(x, y); mgraphics.show_text(s.charAt(i)); x += mgraphics.text_measure(s.charAt(i))[0] + 1.2; }
+    return x - 1.2;
+}
 function text(s, x, y, size, c, a, w, font) {
     mgraphics.select_font_face(font || FONT);
     mgraphics.set_font_size(size);
@@ -39,8 +45,8 @@ function cell(i) {
 function paint() {
     var s = mgraphics.size;
     col(BG); mgraphics.rectangle(0, 0, s[0], s[1]); mgraphics.fill();
-    col(ACCENT); mgraphics.rectangle(0, -1, 2, 10); mgraphics.fill();     // Carbon title: accent bar, text, no rule
-    text("SLOTS", 6, 7.5, 7.5, TEXT);
+    col(ACCENT); mgraphics.rectangle(0, 0, 2, 10); mgraphics.fill();      // Carbon title on the shared line: bar 8..18, baseline 16.5
+    titleText("SLOTS", 6, 8.5);
     for (var i = 0; i < 16; i++) {
         var c = cell(i), has = loaded[i], fg;
         mgraphics.set_line_width(1);
