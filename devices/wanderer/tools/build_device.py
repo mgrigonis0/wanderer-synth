@@ -350,6 +350,13 @@ CLEAR = rgba((0, 0, 0), 0.0)
 SLIDER = dict(showname=0, shownumber=0, relative=1, orientation=0, slidercolor=CLEAR, textcolor=CLEAR, tricolor=CLEAR,
               trioncolor=CLEAR, tribordercolor=CLEAR, focusbordercolor=CLEAR, modulationcolor=CLEAR)
 UNITS = {0: "int", 4: "db", 5: "pct", 7: "st"}
+# A / B test (12-12e, user: double-click resets "only sometimes"): see-through live.numbox under the TIME knobs, the
+# sliders everywhere else. A live.slider spreads the whole range over its ~30 px, so a 1 px wobble between the two
+# clicks is a drag and Live drops the double-click; a number box drags at a fixed speed, whatever its size.
+NUMBOX = dict(appearance=0, activebgcolor=CLEAR, activeslidercolor=CLEAR, bordercolor=CLEAR, focusbordercolor=CLEAR,
+              textcolor=CLEAR, tricolor=CLEAR, tricolor2=CLEAR, activetricolor=CLEAR, activetricolor2=CLEAR,
+              lcdcolor=CLEAR, lcdbgcolor=CLEAR, inactivelcdcolor=CLEAR, bgcolor=CLEAR)
+NUMBOX_KNOBS = {"gdensity", "glen", "gsteps", "gfine", "quant", "gdrift"}
 VKNOBS = []        # (panel, name)
 
 
@@ -361,9 +368,10 @@ def vknob(panel, name, longn, short, lo, hi, init, ustyle, cx, base, size="small
     SPEC[panel].append({"k": "knob", "n": name, "cx": cx, "base": base, "sz": size, "lo": lo, "hi": hi, "v": init,
                         "u": UNITS.get(ustyle, "int"), "lab": (lab or short).upper() if show_label else ""})
     half = min(max(r + lw / 2, 9), 17)   # a big knob's slider stops 2.7 px inside its ring: 9 px from Out's Stereo
-    d = box("live.slider", (700 + at[0], 600 + at[1], 20, 44), ins=1, outs=2, outtypes=["", "float"],
+    kind, style = ("live.numbox", NUMBOX) if name in NUMBOX_KNOBS else ("live.slider", SLIDER)
+    d = box(kind, (700 + at[0], 600 + at[1], 20, 44), ins=1, outs=2, outtypes=["", "float"],
             pres=(cx - half, cy - r - lw / 2, 2 * half, vb + 2 - (cy - r - lw / 2)), varname=longn, parameter_enable=1,
-            **info(name, longn), **SLIDER, saved_attribute_attributes=valueof(longn, short, 0, lo, hi, init, ustyle, expo, units))
+            **info(name, longn), **style, saved_attribute_attributes=valueof(longn, short, 0, lo, hi, init, ustyle, expo, units))
     ctl[name] = d
     bang_at_init.append(d)
     to_engine(name, d, 700 + at[0], 655 + at[1])

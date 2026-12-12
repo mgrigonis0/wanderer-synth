@@ -2259,7 +2259,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-12-12d"
+					"text": "patch 2026-12-12e"
 				}
 			},
 			{
@@ -13831,7 +13831,7 @@
 			{
 				"box": {
 					"id": "obj-370",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -13855,11 +13855,26 @@
 					"parameter_enable": 1,
 					"annotation": "More or fewer hits for every file. Below 0 some hits become rests, so the rhythm keeps its shape.",
 					"annotation_name": "Density",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -13877,25 +13892,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -13938,7 +13971,7 @@
 			{
 				"box": {
 					"id": "obj-372",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -13962,11 +13995,26 @@
 					"parameter_enable": 1,
 					"annotation": "Every sound fuller (+) or shorter (-): Start, Length, Gate and release together.",
 					"annotation_name": "Length",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -13984,25 +14032,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -14045,7 +14111,7 @@
 			{
 				"box": {
 					"id": "obj-374",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -14069,11 +14135,26 @@
 					"parameter_enable": 1,
 					"annotation": "Steps: the whole groove later (+) or earlier (-), in 16ths (up to 2 bars). Locked loops rotate (they wrap at their length); Free mode's grid moves. A change lands on the next bar line, so nothing is doubled or skipped.",
 					"annotation_name": "Steps",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -14091,25 +14172,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -14152,7 +14251,7 @@
 			{
 				"box": {
 					"id": "obj-376",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -14176,11 +14275,26 @@
 					"parameter_enable": 1,
 					"annotation": "Fine: the whole groove a little later (+) or earlier (-), up to half a 16th, to push or drag the feel. Applies smoothly while you turn it. Earlier works too: only a hit pushed before the moment you press Play comes right at the start.",
 					"annotation_name": "Fine",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -14198,25 +14312,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -14527,7 +14659,7 @@
 			{
 				"box": {
 					"id": "obj-382",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -14551,11 +14683,26 @@
 					"parameter_enable": 1,
 					"annotation": "Master Quant: loosens the files whose own Quant (Wave > Feel view) is below 100. At 100 they play at their own setting; lower pushes them further off the grid; at 0 they are fully loose. Files at 100 always stay on the grid set by Quant to.",
 					"annotation_name": "Quant",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -14573,25 +14720,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
@@ -14634,7 +14799,7 @@
 			{
 				"box": {
 					"id": "obj-384",
-					"maxclass": "live.slider",
+					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
@@ -14658,11 +14823,26 @@
 					"parameter_enable": 1,
 					"annotation": "Drift for every file at once: 100 % = each file's Drift as set in the Feel view, 0 = no drift anywhere, 200 = double (never past 1/64 bar, or 45 % of the gap to the next hit). Drift moves locked hits a little early or late, differently every pass.",
 					"annotation_name": "Drift Amount",
-					"showname": 0,
-					"shownumber": 0,
-					"relative": 1,
-					"orientation": 0,
-					"slidercolor": [
+					"appearance": 0,
+					"activebgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"activeslidercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bordercolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"focusbordercolor": [
 						0,
 						0,
 						0,
@@ -14680,25 +14860,43 @@
 						0,
 						0.0
 					],
-					"trioncolor": [
+					"tricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"tribordercolor": [
+					"activetricolor": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"focusbordercolor": [
+					"activetricolor2": [
 						0,
 						0,
 						0,
 						0.0
 					],
-					"modulationcolor": [
+					"lcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"lcdbgcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"inactivelcdcolor": [
+						0,
+						0,
+						0,
+						0.0
+					],
+					"bgcolor": [
 						0,
 						0,
 						0,
