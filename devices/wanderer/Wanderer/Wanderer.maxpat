@@ -2259,7 +2259,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-12-13b"
+					"text": "patch 2026-12-13c"
 				}
 			},
 			{
@@ -12831,36 +12831,38 @@
 				"box": {
 					"id": "obj-347",
 					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
+					"numinlets": 2,
+					"numoutlets": 2,
 					"patching_rect": [
 						1500.0,
 						575.0,
-						24.0,
+						34.0,
 						22.0
 					],
 					"outlettype": [
-						"bang"
+						"bang",
+						""
 					],
-					"text": "t b"
+					"text": "sel 1"
 				}
 			},
 			{
 				"box": {
 					"id": "obj-348",
 					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
+					"numinlets": 2,
+					"numoutlets": 2,
 					"patching_rect": [
 						1570.0,
 						575.0,
-						24.0,
+						34.0,
 						22.0
 					],
 					"outlettype": [
-						"bang"
+						"bang",
+						""
 					],
-					"text": "t b"
+					"text": "sel 1"
 				}
 			},
 			{

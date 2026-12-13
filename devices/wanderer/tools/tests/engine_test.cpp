@@ -496,14 +496,14 @@ static void testSoloUndo() {
     a.run(0.2);
     fails += expect(a.pl->fp[0].mute && !a.pl->fp[1].mute && !a.pl->fp[2].mute, "no solo: Mute works as before");
     a.msg("mmute", {0, 0});
-    // the buttons under the waveform flip, whatever value the switch sends (a stuck switch sends 1 every time)
+    // the buttons under the waveform are on / off buttons (13c): 1 = on, 0 = off (a message with no value still flips)
     a.msg("select", {0});
     a.msg("fmuteflip", {1}); a.run(0.1);
     const bool m1 = a.pl->fp[0].mute;
-    a.msg("fmuteflip", {1}); a.run(0.1);
-    fails += expect(m1 && !a.pl->fp[0].mute && !a.m->files[0].mute, "Mute under the waveform: press, press again = unmuted");
-    a.msg("fsoloflip", {1}); a.msg("fsoloflip", {1}); a.run(0.1);
-    fails += expect(!a.m->files[0].solo && !a.pl->fp[1].mute, "Solo under the waveform flips the same way");
+    a.msg("fmuteflip", {0}); a.run(0.1);
+    fails += expect(m1 && !a.pl->fp[0].mute && !a.m->files[0].mute, "Mute under the waveform: on, off");
+    a.msg("fsoloflip", {1}); a.msg("fsoloflip", {0}); a.run(0.1);
+    fails += expect(!a.m->files[0].solo && !a.pl->fp[1].mute, "Solo under the waveform: on, off");
     a.msg("fvol", {1, -9});
     fails += expect(std::fabs(denormOf(VOL, a.m->files[1].ps.b[VOL]) + 9) < 0.01, "a mixer fader sets that file's Volume");
 
@@ -1625,6 +1625,23 @@ static void testRange() {
 }
 
 // ---- Length on a long slice (13b): a share of the shorter of the slice and the time to the next hit ----
+// ---- 13c: the Mute / Solo buttons send their state; the 0 Live sends when the device opens mutes nothing ----
+static void testMuteButtons() {
+    std::printf("Mute / Solo buttons (the value Live sends at load)\n");
+    Rig a; a.tempo(120);
+    a.msg("fmuteflip", {0}); a.msg("fsoloflip", {0});      // the device opens: every parameter sends its value
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr)); a.run(1.0);
+    fails += expect(!a.m->files[0].mute && !a.m->files[0].solo, "a 0 at load mutes and solos nothing");
+    a.msg("fmuteflip", {1});
+    fails += expect(a.m->files[0].mute, "Mute on");
+    a.msg("fmuteflip", {0});
+    fails += expect(!a.m->files[0].mute, "Mute off");
+    a.msg("fsoloflip", {1});
+    fails += expect(a.m->files[0].solo, "Solo on");
+    a.msg("fsoloflip", {0});
+    fails += expect(!a.m->files[0].solo, "Solo off");
+}
+
 static void testLongSliceLength() {
     std::printf("Length on a long slice (measured against the gap to the next hit)\n");
     Audio au; au.sr = 44100; au.chans = 1;
@@ -1960,6 +1977,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "feel") testFeel();
     if (only.empty() || only == "range") testRange();
     if (only.empty() || only == "longslice") testLongSliceLength();
+    if (only.empty() || only == "mutebtn") testMuteButtons();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);

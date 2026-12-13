@@ -12,9 +12,14 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-13b** (Max window: `wanderer~ 2026-12-13b (engine) ready`, `wanderer: patch 2026-12-13b`). Offline
+- Build **2026-12-13c** (Max window: `wanderer~ 2026-12-13c (engine) ready`, `wanderer: patch 2026-12-13c`). Offline
   tests all pass, 0 warnings. Device 169 px tall: 1381 px wide with both folds open, 1074 with the file settings page
   and the Random slots folded (both folded by default; 13a: + 16, 1397 / 1090). 111 Live parameters (per-file Quant / Drift are engine values).
+- 13c: **no sound at load fixed** (user 13b: file 1 came up muted). Live sends every parameter's value when a device
+  opens; since 12-12c the Mute / Solo buttons under the waveform are (hidden) parameters, and the engine flipped mute on
+  any `fmuteflip`, so the load value muted file 1. Now `fmuteflip v` / `fsoloflip v` set the state (no value = flip,
+  as before for other senders); Free / Lock under the waveform go through `[sel 1]` (only switching one on acts, so a
+  load 0 cannot unlock file 1). Test `mutebtn`.
 - 13b: **knobs follow the RULEBOOK's knob standard** (written 12-13 from the knob probe, v4: user confirmed look, drag,
   double-click): each knob is a front-layer jsui `wanderer.knob.js` (Carbon: track 2.8 / 3.4 px, butt ends, bipolar
   from 12 o'clock, pointer 0.25-0.95 r, value Menlo 7.5) under a `live.dial` with every colour transparent (no corner
@@ -383,7 +388,8 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 13b: screenshot at 100 % against `design/ui-native-knobs.png` layout with Carbon knobs (measure: each drawn
+Live test 13c: a fresh Wanderer and a saved set both play at once (Mute / Solo under the waveform unlit unless set);
+Mute / Solo / Free / Lock under the waveform follow clicks and the selected file. Then 13b: screenshot at 100 % against `design/ui-native-knobs.png` layout with Carbon knobs (measure: each drawn
 ring on its column, no Live ring or corner brackets visible); every knob drags from its ring and number and resets on
 double-click; a long slice with a low Length plays short. Then 13a's checks.
 Earlier: screenshot at 100 % against `design/ui-native-knobs.png` (measure); every knob drags from its ring and

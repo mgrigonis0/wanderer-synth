@@ -527,7 +527,9 @@ flockb = box("live.text", (1570, 560, 60, 17), ins=1, outs=2, outtypes=["", ""],
              parameter_enable=1, saved_attribute_attributes=valueof("File Lock", "Lock", 2, 0, 1, 0, 9, enum=["off", "on"], invisible=2),
              fontname=SANS_M, fontsize=7.5, **OFFON)
 mfree = msg("flock 0", (1500, 590, 50, 22)); mlock = msg("flock 1", (1570, 590, 50, 22))
-tfree = obj("t b", (1500, 575, 24, 22), outtypes=["bang"]); tlock = obj("t b", (1570, 575, 24, 22), outtypes=["bang"])
+# only a press that turns a button on acts (13c: Live sends each parameter's value when the device opens; a 0 from
+# Free must not unlock file 1, and pressing a lit button changes nothing: fstate sets them back)
+tfree = obj("sel 1", (1500, 575, 34, 22), ins=2, outs=2, outtypes=["bang", ""]); tlock = obj("sel 1", (1570, 575, 34, 22), ins=2, outs=2, outtypes=["bang", ""])
 wire(ffree, 0, tfree, 0); wire(tfree, 0, mfree, 0); wire(mfree, 0, eng, 0)
 wire(flockb, 0, tlock, 0); wire(tlock, 0, mlock, 0); wire(mlock, 0, eng, 0)
 # Mute / Solo: a press sends "flip" (the value the switch sends is ignored); the engine's state comes back through

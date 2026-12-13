@@ -242,8 +242,10 @@ public:
         if (m == "fsolo") { setSolo(sel, n(0) != 0); return; }
         // the buttons under the waveform: any press flips the selected file's state (the engine's state decides, and
         // "fstate" sets what the button shows), so the button's own on/off can never get out of step
-        if (m == "fmuteflip") { setMute(sel, !files[sel].mute); return; }
-        if (m == "fsoloflip") { setSolo(sel, !files[sel].solo); return; }
+        // the Mute / Solo buttons under the waveform are on / off buttons: their value is the state (13c). A flip made
+        // the load value (0, Live sends every parameter's value when a device opens) mute file 1: no sound.
+        if (m == "fmuteflip") { setMute(sel, a.empty() ? !files[sel].mute : n(0) != 0); return; }
+        if (m == "fsoloflip") { setSolo(sel, a.empty() ? !files[sel].solo : n(0) != 0); return; }
         // the mixer: <file> <value>
         if (m == "mmute") { const int f = (int)n(0, -1); if (f >= 0 && f < NF) setMute(f, n(1) != 0); return; }
         if (m == "msolo") { const int f = (int)n(0, -1); if (f >= 0 && f < NF) setSolo(f, n(1) != 0); return; }
