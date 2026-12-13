@@ -69,7 +69,7 @@ function tint() {
     // the tab shows its "on" colours while folded: filled accent when Random is selective, plain otherwise
     var bgc = any ? ACCENT : BG, tc = any ? INK : LABEL;
     outlet(1, "activebgoncolor", bgc[0], bgc[1], bgc[2], 1); outlet(1, "bgoncolor", bgc[0], bgc[1], bgc[2], 1);
-    outlet(1, "activetextoncolor", tc[0], tc[1], tc[2], 1); outlet(1, "textoncolor", tc[0], tc[1], tc[2], 1);
+    outlet(1, "activetextoncolor", tc[0], tc[1], tc[2], 1);   // (live.text has no "textoncolor": 13e, Max window error)
 }
 
 function onclick(x, y) {

@@ -207,7 +207,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-536",
+					"id": "obj-538",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -234,7 +234,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-537",
+					"id": "obj-539",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -261,7 +261,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-538",
+					"id": "obj-540",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -288,7 +288,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-539",
+					"id": "obj-541",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -2259,7 +2259,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-12-13d"
+					"text": "patch 2026-12-13e"
 				}
 			},
 			{
@@ -2689,12 +2689,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -3002,12 +2996,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -3325,12 +3313,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -3638,12 +3620,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -3961,12 +3937,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -4274,12 +4244,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -4597,12 +4561,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -4910,12 +4868,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -5233,12 +5185,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -5546,12 +5492,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -5869,12 +5809,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -6182,12 +6116,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -6505,12 +6433,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -6818,12 +6740,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -7141,12 +7057,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -7459,12 +7369,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -7624,12 +7528,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -7766,12 +7664,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -7918,12 +7810,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -8060,12 +7946,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -8212,12 +8092,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -8354,12 +8228,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -8506,12 +8374,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -8648,12 +8510,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -8800,12 +8656,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -8942,12 +8792,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -9094,12 +8938,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -9236,12 +9074,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -9388,12 +9220,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -9530,12 +9356,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -9682,12 +9502,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -9824,12 +9638,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -9976,12 +9784,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -10118,12 +9920,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -10270,12 +10066,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -10412,12 +10202,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -10564,12 +10348,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -10706,12 +10484,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -10858,12 +10630,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -11000,12 +10766,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -11152,12 +10912,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -11294,12 +11048,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -11446,12 +11194,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -11588,12 +11330,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -11740,12 +11476,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -11882,12 +11612,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -12034,12 +11758,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -12176,12 +11894,6 @@
 						0.0
 					],
 					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textoncolor": [
 						0,
 						0,
 						0,
@@ -12328,12 +12040,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -12475,12 +12181,6 @@
 						0,
 						0.0
 					],
-					"textoncolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
 					"activetextcolor": [
 						0,
 						0,
@@ -12566,6 +12266,50 @@
 			{
 				"box": {
 					"id": "obj-343",
+					"maxclass": "jsui",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1440.0,
+						520.0,
+						200.0,
+						17.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						184.0,
+						146.0,
+						138.42857142857142,
+						15.0
+					],
+					"filename": "wanderer.fstrip.js",
+					"parameter_enable": 0,
+					"border": 0,
+					"ignoreclick": 1,
+					"varname": "fstrip"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-344",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						1440.0,
+						490.0,
+						200.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "loadmess cells 0.00 31.86 33.86 31.86 72.71 31.86 106.57 31.86"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-345",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -12589,97 +12333,69 @@
 					],
 					"texton": "Free",
 					"mode": 1,
+					"parameter_enable": 0,
 					"varname": "File Free",
 					"annotation": "Free: this file keeps inventing new hits. Lock: it repeats the last bars it played as a loop (Bars sets the length).",
-					"annotation_name": "Free / Lock",
-					"parameter_enable": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "File Free",
-							"parameter_shortname": "Free",
-							"parameter_type": 2,
-							"parameter_mmin": 0,
-							"parameter_mmax": 1,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 9,
-							"parameter_initial": [
-								0
-							],
-							"parameter_enum": [
-								"off",
-								"on"
-							],
-							"parameter_invisible": 2
-						}
-					},
-					"fontname": "Ableton Sans Medium",
-					"fontsize": 7.5,
+					"annotation_name": "File Free",
 					"activebgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activebgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activetextcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"textcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activetextoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"rounded": 1
+						0,
+						0,
+						0,
+						0.0
+					]
 				}
 			},
 			{
 				"box": {
-					"id": "obj-344",
+					"id": "obj-346",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -12703,97 +12419,69 @@
 					],
 					"texton": "Lock",
 					"mode": 1,
+					"parameter_enable": 0,
 					"varname": "File Lock",
 					"annotation": "Free: this file keeps inventing new hits. Lock: it repeats the last bars it played as a loop (Bars sets the length).",
-					"annotation_name": "Free / Lock",
-					"parameter_enable": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "File Lock",
-							"parameter_shortname": "Lock",
-							"parameter_type": 2,
-							"parameter_mmin": 0,
-							"parameter_mmax": 1,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 9,
-							"parameter_initial": [
-								0
-							],
-							"parameter_enum": [
-								"off",
-								"on"
-							],
-							"parameter_invisible": 2
-						}
-					},
-					"fontname": "Ableton Sans Medium",
-					"fontsize": 7.5,
+					"annotation_name": "File Lock",
 					"activebgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activebgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activetextcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"textcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activetextoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"rounded": 1
+						0,
+						0,
+						0,
+						0.0
+					]
 				}
 			},
 			{
 				"box": {
-					"id": "obj-345",
+					"id": "obj-347",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -12811,7 +12499,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-346",
+					"id": "obj-348",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -12829,7 +12517,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-347",
+					"id": "obj-349",
 					"maxclass": "newobj",
 					"numinlets": 2,
 					"numoutlets": 2,
@@ -12848,7 +12536,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-348",
+					"id": "obj-350",
 					"maxclass": "newobj",
 					"numinlets": 2,
 					"numoutlets": 2,
@@ -12867,13 +12555,13 @@
 			},
 			{
 				"box": {
-					"id": "obj-349",
+					"id": "obj-351",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						1500.0,
-						640.0,
+						1640.0,
+						560.0,
 						60.0,
 						17.0
 					],
@@ -12891,103 +12579,75 @@
 					],
 					"texton": "Mute",
 					"mode": 1,
+					"parameter_enable": 0,
 					"varname": "File Mute",
 					"annotation": "Silences this file (it keeps its place in time).",
 					"annotation_name": "File Mute",
-					"fontname": "Ableton Sans Medium",
-					"fontsize": 7.5,
 					"activebgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activebgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activetextcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"textcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activetextoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"rounded": 1,
-					"parameter_enable": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "File Mute",
-							"parameter_shortname": "File Mute",
-							"parameter_type": 2,
-							"parameter_mmin": 0,
-							"parameter_mmax": 1,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 9,
-							"parameter_initial": [
-								0
-							],
-							"parameter_enum": [
-								"off",
-								"on"
-							],
-							"parameter_invisible": 2
-						}
-					}
+						0,
+						0,
+						0,
+						0.0
+					]
 				}
 			},
 			{
 				"box": {
-					"id": "obj-350",
+					"id": "obj-352",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						1500.0,
-						670.0,
+						1640.0,
+						590.0,
 						100.0,
 						22.0
 					],
@@ -12999,13 +12659,13 @@
 			},
 			{
 				"box": {
-					"id": "obj-351",
+					"id": "obj-353",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						1820.0,
-						640.0,
+						1710.0,
+						560.0,
 						60.0,
 						17.0
 					],
@@ -13023,103 +12683,75 @@
 					],
 					"texton": "Solo",
 					"mode": 1,
+					"parameter_enable": 0,
 					"varname": "File Solo",
 					"annotation": "Only soloed files play (several can be soloed). The others keep their place in time.",
 					"annotation_name": "File Solo",
-					"fontname": "Ableton Sans Medium",
-					"fontsize": 7.5,
 					"activebgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bgcolor": [
-						0.12156862745098039,
-						0.12156862745098039,
-						0.12549019607843137,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activebgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bgoncolor": [
-						0.5843137254901961,
-						0.5176470588235295,
-						0.8235294117647058,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activetextcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"textcolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"activetextoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"bordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
+						0,
+						0,
+						0,
+						0.0
 					],
 					"focusbordercolor": [
-						0.29411764705882354,
-						0.2980392156862745,
-						0.3058823529411765,
-						1.0
-					],
-					"rounded": 1,
-					"parameter_enable": 1,
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "File Solo",
-							"parameter_shortname": "File Solo",
-							"parameter_type": 2,
-							"parameter_mmin": 0,
-							"parameter_mmax": 1,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 9,
-							"parameter_initial": [
-								0
-							],
-							"parameter_enum": [
-								"off",
-								"on"
-							],
-							"parameter_invisible": 2
-						}
-					}
+						0,
+						0,
+						0,
+						0.0
+					]
 				}
 			},
 			{
 				"box": {
-					"id": "obj-352",
+					"id": "obj-354",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						1820.0,
-						670.0,
+						1710.0,
+						590.0,
 						100.0,
 						22.0
 					],
@@ -13131,7 +12763,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-353",
+					"id": "obj-355",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -13202,12 +12834,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -13245,7 +12871,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-354",
+					"id": "obj-356",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13263,7 +12889,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-355",
+					"id": "obj-357",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13281,7 +12907,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-356",
+					"id": "obj-358",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -13299,7 +12925,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-357",
+					"id": "obj-359",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -13370,12 +12996,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -13413,7 +13033,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-358",
+					"id": "obj-360",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13431,7 +13051,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-359",
+					"id": "obj-361",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13449,7 +13069,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-360",
+					"id": "obj-362",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -13467,7 +13087,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-361",
+					"id": "obj-363",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -13538,12 +13158,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -13581,7 +13195,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-362",
+					"id": "obj-364",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13599,7 +13213,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-363",
+					"id": "obj-365",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13617,7 +13231,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-364",
+					"id": "obj-366",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -13635,7 +13249,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-365",
+					"id": "obj-367",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13664,7 +13278,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-366",
+					"id": "obj-368",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -13736,12 +13350,6 @@
 						0.7215686274509804,
 						1.0
 					],
-					"textoncolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -13778,7 +13386,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-367",
+					"id": "obj-369",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13796,7 +13404,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-368",
+					"id": "obj-370",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -13814,7 +13422,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-369",
+					"id": "obj-371",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13832,7 +13440,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-370",
+					"id": "obj-372",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -13858,7 +13466,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-371",
+					"id": "obj-373",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -13876,7 +13484,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-372",
+					"id": "obj-374",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -13997,7 +13605,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-373",
+					"id": "obj-375",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14015,7 +13623,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-374",
+					"id": "obj-376",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14033,7 +13641,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-375",
+					"id": "obj-377",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -14059,7 +13667,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-376",
+					"id": "obj-378",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14077,7 +13685,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-377",
+					"id": "obj-379",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -14198,7 +13806,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-378",
+					"id": "obj-380",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14216,7 +13824,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-379",
+					"id": "obj-381",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14234,7 +13842,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-380",
+					"id": "obj-382",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -14260,7 +13868,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-381",
+					"id": "obj-383",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14278,7 +13886,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-382",
+					"id": "obj-384",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -14399,7 +14007,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-383",
+					"id": "obj-385",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14417,7 +14025,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-384",
+					"id": "obj-386",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14435,7 +14043,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-385",
+					"id": "obj-387",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -14461,7 +14069,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-386",
+					"id": "obj-388",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14479,7 +14087,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-387",
+					"id": "obj-389",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -14600,7 +14208,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-388",
+					"id": "obj-390",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14618,7 +14226,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-389",
+					"id": "obj-391",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14636,7 +14244,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-390",
+					"id": "obj-392",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -14705,12 +14313,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -14751,7 +14353,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-391",
+					"id": "obj-393",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14769,7 +14371,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-392",
+					"id": "obj-394",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -14838,12 +14440,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -14886,7 +14482,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-393",
+					"id": "obj-395",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14904,7 +14500,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-394",
+					"id": "obj-396",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -14930,7 +14526,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-395",
+					"id": "obj-397",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14948,7 +14544,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-396",
+					"id": "obj-398",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -15069,7 +14665,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-397",
+					"id": "obj-399",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15087,7 +14683,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-398",
+					"id": "obj-400",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15105,7 +14701,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-399",
+					"id": "obj-401",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -15131,7 +14727,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-400",
+					"id": "obj-402",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15149,7 +14745,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-401",
+					"id": "obj-403",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -15270,7 +14866,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-402",
+					"id": "obj-404",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15288,7 +14884,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-403",
+					"id": "obj-405",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15306,7 +14902,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-404",
+					"id": "obj-406",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -15377,12 +14973,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -15419,7 +15009,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-405",
+					"id": "obj-407",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15437,7 +15027,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-406",
+					"id": "obj-408",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15455,7 +15045,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-407",
+					"id": "obj-409",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -15473,7 +15063,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-408",
+					"id": "obj-410",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -15562,7 +15152,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-409",
+					"id": "obj-411",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15580,7 +15170,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-410",
+					"id": "obj-412",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -15674,7 +15264,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-411",
+					"id": "obj-413",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15692,7 +15282,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-412",
+					"id": "obj-414",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -15718,7 +15308,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-413",
+					"id": "obj-415",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15736,7 +15326,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-414",
+					"id": "obj-416",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -15857,7 +15447,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-415",
+					"id": "obj-417",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15875,7 +15465,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-416",
+					"id": "obj-418",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15893,7 +15483,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-417",
+					"id": "obj-419",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -15919,7 +15509,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-418",
+					"id": "obj-420",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15937,7 +15527,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-419",
+					"id": "obj-421",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16058,7 +15648,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-420",
+					"id": "obj-422",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16076,7 +15666,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-421",
+					"id": "obj-423",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16094,7 +15684,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-422",
+					"id": "obj-424",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -16120,7 +15710,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-423",
+					"id": "obj-425",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16138,7 +15728,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-424",
+					"id": "obj-426",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16259,7 +15849,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-425",
+					"id": "obj-427",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16277,7 +15867,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-426",
+					"id": "obj-428",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16295,7 +15885,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-427",
+					"id": "obj-429",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -16321,7 +15911,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-428",
+					"id": "obj-430",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16339,7 +15929,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-429",
+					"id": "obj-431",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16460,7 +16050,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-430",
+					"id": "obj-432",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16478,7 +16068,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-431",
+					"id": "obj-433",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16496,7 +16086,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-432",
+					"id": "obj-434",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -16599,7 +16189,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-433",
+					"id": "obj-435",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16617,7 +16207,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-434",
+					"id": "obj-436",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -16719,7 +16309,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-435",
+					"id": "obj-437",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16737,7 +16327,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-436",
+					"id": "obj-438",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16808,12 +16398,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -16850,7 +16434,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-437",
+					"id": "obj-439",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16868,7 +16452,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-438",
+					"id": "obj-440",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16886,7 +16470,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-439",
+					"id": "obj-441",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -16904,7 +16488,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-440",
+					"id": "obj-442",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16993,7 +16577,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-441",
+					"id": "obj-443",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17011,7 +16595,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-442",
+					"id": "obj-444",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -17037,7 +16621,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-443",
+					"id": "obj-445",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17055,7 +16639,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-444",
+					"id": "obj-446",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17176,7 +16760,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-445",
+					"id": "obj-447",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17194,7 +16778,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-446",
+					"id": "obj-448",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17212,7 +16796,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-447",
+					"id": "obj-449",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -17238,7 +16822,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-448",
+					"id": "obj-450",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17256,7 +16840,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-449",
+					"id": "obj-451",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17377,7 +16961,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-450",
+					"id": "obj-452",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17395,7 +16979,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-451",
+					"id": "obj-453",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17413,7 +16997,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-452",
+					"id": "obj-454",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -17439,7 +17023,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-453",
+					"id": "obj-455",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17457,7 +17041,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-454",
+					"id": "obj-456",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17578,7 +17162,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-455",
+					"id": "obj-457",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17596,7 +17180,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-456",
+					"id": "obj-458",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17614,7 +17198,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-457",
+					"id": "obj-459",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17685,12 +17269,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -17727,7 +17305,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-458",
+					"id": "obj-460",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17745,7 +17323,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-459",
+					"id": "obj-461",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17816,12 +17394,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -17858,7 +17430,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-460",
+					"id": "obj-462",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17876,7 +17448,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-461",
+					"id": "obj-463",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17947,12 +17519,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -17989,7 +17555,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-462",
+					"id": "obj-464",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18007,7 +17573,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-463",
+					"id": "obj-465",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18078,12 +17644,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -18120,7 +17680,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-464",
+					"id": "obj-466",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18138,7 +17698,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-465",
+					"id": "obj-467",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18209,12 +17769,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -18251,7 +17805,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-466",
+					"id": "obj-468",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18269,7 +17823,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-467",
+					"id": "obj-469",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18340,12 +17894,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -18382,7 +17930,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-468",
+					"id": "obj-470",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18400,7 +17948,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-469",
+					"id": "obj-471",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18471,12 +18019,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -18513,7 +18055,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-470",
+					"id": "obj-472",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18531,7 +18073,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-471",
+					"id": "obj-473",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18549,7 +18091,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-472",
+					"id": "obj-474",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -18567,7 +18109,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-473",
+					"id": "obj-475",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18656,7 +18198,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-474",
+					"id": "obj-476",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18674,7 +18216,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-475",
+					"id": "obj-477",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18745,12 +18287,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -18787,7 +18323,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-476",
+					"id": "obj-478",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18805,7 +18341,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-477",
+					"id": "obj-479",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18823,7 +18359,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-478",
+					"id": "obj-480",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -18841,7 +18377,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-479",
+					"id": "obj-481",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18912,12 +18448,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -18954,7 +18484,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-480",
+					"id": "obj-482",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18972,7 +18502,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-481",
+					"id": "obj-483",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18990,7 +18520,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-482",
+					"id": "obj-484",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -19008,7 +18538,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-483",
+					"id": "obj-485",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -19080,12 +18610,6 @@
 						0.7215686274509804,
 						1.0
 					],
-					"textoncolor": [
-						0.7176470588235294,
-						0.7176470588235294,
-						0.7215686274509804,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -19122,7 +18646,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-484",
+					"id": "obj-486",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19140,7 +18664,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-485",
+					"id": "obj-487",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -19170,7 +18694,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-486",
+					"id": "obj-488",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19199,7 +18723,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-487",
+					"id": "obj-489",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -19296,7 +18820,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-488",
+					"id": "obj-490",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19314,7 +18838,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-489",
+					"id": "obj-491",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -19413,7 +18937,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-490",
+					"id": "obj-492",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19431,7 +18955,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-491",
+					"id": "obj-493",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -19502,12 +19026,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -19544,7 +19062,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-492",
+					"id": "obj-494",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19562,7 +19080,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-493",
+					"id": "obj-495",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19580,7 +19098,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-494",
+					"id": "obj-496",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -19598,7 +19116,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-495",
+					"id": "obj-497",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -19669,12 +19187,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -19711,7 +19223,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-496",
+					"id": "obj-498",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19729,7 +19241,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-497",
+					"id": "obj-499",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19747,7 +19259,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-498",
+					"id": "obj-500",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -19765,7 +19277,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-499",
+					"id": "obj-501",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -19791,7 +19303,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-500",
+					"id": "obj-502",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19809,7 +19321,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-501",
+					"id": "obj-503",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -19930,7 +19442,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-502",
+					"id": "obj-504",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19948,7 +19460,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-503",
+					"id": "obj-505",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19966,7 +19478,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-504",
+					"id": "obj-506",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -19992,7 +19504,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-505",
+					"id": "obj-507",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20010,7 +19522,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-506",
+					"id": "obj-508",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -20131,7 +19643,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-507",
+					"id": "obj-509",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20149,7 +19661,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-508",
+					"id": "obj-510",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20167,7 +19679,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-509",
+					"id": "obj-511",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -20236,12 +19748,6 @@
 						0.10196078431372549,
 						1.0
 					],
-					"textoncolor": [
-						0.09803921568627451,
-						0.09411764705882353,
-						0.10196078431372549,
-						1.0
-					],
 					"bordercolor": [
 						0.29411764705882354,
 						0.2980392156862745,
@@ -20282,7 +19788,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-510",
+					"id": "obj-512",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20300,7 +19806,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-511",
+					"id": "obj-513",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -20326,7 +19832,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-512",
+					"id": "obj-514",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20344,7 +19850,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-513",
+					"id": "obj-515",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -20465,7 +19971,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-514",
+					"id": "obj-516",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20483,7 +19989,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-515",
+					"id": "obj-517",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20501,7 +20007,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-516",
+					"id": "obj-518",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -20527,7 +20033,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-517",
+					"id": "obj-519",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20545,7 +20051,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-518",
+					"id": "obj-520",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -20666,7 +20172,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-519",
+					"id": "obj-521",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20684,7 +20190,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-520",
+					"id": "obj-522",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20702,7 +20208,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-521",
+					"id": "obj-523",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -20728,7 +20234,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-522",
+					"id": "obj-524",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20746,7 +20252,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-523",
+					"id": "obj-525",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -20867,7 +20373,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-524",
+					"id": "obj-526",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20885,7 +20391,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-525",
+					"id": "obj-527",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20903,7 +20409,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-526",
+					"id": "obj-528",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -20929,7 +20435,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-527",
+					"id": "obj-529",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20947,7 +20453,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-528",
+					"id": "obj-530",
 					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -21068,7 +20574,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-529",
+					"id": "obj-531",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -21086,7 +20592,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-530",
+					"id": "obj-532",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -21104,7 +20610,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-531",
+					"id": "obj-533",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -21129,7 +20635,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-532",
+					"id": "obj-534",
 					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -21242,7 +20748,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-533",
+					"id": "obj-535",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -21260,7 +20766,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-534",
+					"id": "obj-536",
 					"maxclass": "live.meter~",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -21316,7 +20822,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-535",
+					"id": "obj-537",
 					"maxclass": "live.meter~",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -21372,7 +20878,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-540",
+					"id": "obj-542",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -21392,7 +20898,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-541",
+					"id": "obj-543",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -21410,7 +20916,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-542",
+					"id": "obj-544",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -21428,7 +20934,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-543",
+					"id": "obj-545",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -21446,7 +20952,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-544",
+					"id": "obj-546",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -21464,7 +20970,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-545",
+					"id": "obj-547",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -21482,7 +20988,25 @@
 			},
 			{
 				"box": {
-					"id": "obj-546",
+					"id": "obj-548",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						200.0,
+						500.0,
+						90.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "prepend state"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-549",
 					"maxclass": "newobj",
 					"numinlets": 2,
 					"numoutlets": 2,
@@ -21501,7 +21025,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-547",
+					"id": "obj-550",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -21519,7 +21043,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-548",
+					"id": "obj-551",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -21537,7 +21061,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-549",
+					"id": "obj-552",
 					"maxclass": "newobj",
 					"numinlets": 3,
 					"numoutlets": 3,
@@ -21557,7 +21081,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-550",
+					"id": "obj-553",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -21575,7 +21099,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-551",
+					"id": "obj-554",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -21593,7 +21117,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-552",
+					"id": "obj-555",
 					"maxclass": "newobj",
 					"numinlets": 2,
 					"numoutlets": 32,
@@ -26385,47 +25909,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-343",
-						0
-					],
-					"destination": [
-						"obj-347",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-347",
-						0
-					],
-					"destination": [
-						"obj-345",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-345",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-344",
 						0
 					],
 					"destination": [
-						"obj-348",
+						"obj-343",
 						0
 					]
 				}
@@ -26433,23 +25921,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-348",
+						"obj-345",
 						0
 					],
 					"destination": [
-						"obj-346",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-346",
-						0
-					],
-					"destination": [
-						"obj-1",
+						"obj-349",
 						0
 					]
 				}
@@ -26461,6 +25937,30 @@
 						0
 					],
 					"destination": [
+						"obj-347",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-347",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-346",
+						0
+					],
+					"destination": [
 						"obj-350",
 						0
 					]
@@ -26470,6 +25970,18 @@
 				"patchline": {
 					"source": [
 						"obj-350",
+						0
+					],
+					"destination": [
+						"obj-348",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-348",
 						0
 					],
 					"destination": [
@@ -26529,18 +26041,6 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-353",
-						0
-					],
-					"destination": [
-						"obj-355",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-355",
 						0
 					],
@@ -26557,7 +26057,19 @@
 						0
 					],
 					"destination": [
-						"obj-353",
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-355",
+						0
+					],
+					"destination": [
+						"obj-357",
 						0
 					]
 				}
@@ -26581,19 +26093,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-357",
-						0
-					],
-					"destination": [
-						"obj-359",
+						"obj-355",
 						0
 					]
 				}
@@ -26617,7 +26117,19 @@
 						0
 					],
 					"destination": [
-						"obj-357",
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-359",
+						0
+					],
+					"destination": [
+						"obj-361",
 						0
 					]
 				}
@@ -26638,6 +26150,30 @@
 				"patchline": {
 					"source": [
 						"obj-362",
+						0
+					],
+					"destination": [
+						"obj-359",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-363",
+						0
+					],
+					"destination": [
+						"obj-364",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-364",
 						0
 					],
 					"destination": [
@@ -26649,11 +26185,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-361",
+						"obj-363",
 						0
 					],
 					"destination": [
-						"obj-363",
+						"obj-365",
 						0
 					]
 				}
@@ -26661,23 +26197,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-363",
+						"obj-365",
 						0
 					],
 					"destination": [
-						"obj-364",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-364",
-						0
-					],
-					"destination": [
-						"obj-361",
+						"obj-366",
 						0
 					]
 				}
@@ -26689,31 +26213,7 @@
 						0
 					],
 					"destination": [
-						"obj-369",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-369",
-						0
-					],
-					"destination": [
-						"obj-367",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-4",
-						0
-					],
-					"destination": [
-						"obj-368",
+						"obj-363",
 						0
 					]
 				}
@@ -26725,19 +26225,7 @@
 						0
 					],
 					"destination": [
-						"obj-367",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-367",
-						0
-					],
-					"destination": [
-						"obj-4",
+						"obj-371",
 						0
 					]
 				}
@@ -26749,7 +26237,7 @@
 						0
 					],
 					"destination": [
-						"obj-370",
+						"obj-369",
 						0
 					]
 				}
@@ -26757,19 +26245,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-372",
-						0
-					],
-					"destination": [
-						"obj-373",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-373",
+						"obj-4",
 						0
 					],
 					"destination": [
@@ -26781,11 +26257,35 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-372",
+						"obj-370",
 						0
 					],
 					"destination": [
-						"obj-374",
+						"obj-369",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-369",
+						0
+					],
+					"destination": [
+						"obj-4",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-373",
+						0
+					],
+					"destination": [
+						"obj-372",
 						0
 					]
 				}
@@ -26797,7 +26297,31 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-375",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-375",
+						0
+					],
+					"destination": [
+						"obj-372",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-374",
+						0
+					],
+					"destination": [
+						"obj-376",
 						0
 					]
 				}
@@ -26809,55 +26333,55 @@
 						0
 					],
 					"destination": [
-						"obj-375",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-377",
-						0
-					],
-					"destination": [
-						"obj-378",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-378",
-						0
-					],
-					"destination": [
-						"obj-375",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-377",
-						0
-					],
-					"destination": [
-						"obj-379",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-379",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-378",
+						0
+					],
+					"destination": [
+						"obj-377",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-379",
+						0
+					],
+					"destination": [
+						"obj-380",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-380",
+						0
+					],
+					"destination": [
+						"obj-377",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-379",
+						0
+					],
+					"destination": [
+						"obj-381",
 						0
 					]
 				}
@@ -26869,55 +26393,55 @@
 						0
 					],
 					"destination": [
-						"obj-380",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-382",
-						0
-					],
-					"destination": [
-						"obj-383",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-383",
-						0
-					],
-					"destination": [
-						"obj-380",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-382",
-						0
-					],
-					"destination": [
-						"obj-384",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-384",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-383",
+						0
+					],
+					"destination": [
+						"obj-382",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-384",
+						0
+					],
+					"destination": [
+						"obj-385",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-385",
+						0
+					],
+					"destination": [
+						"obj-382",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-384",
+						0
+					],
+					"destination": [
+						"obj-386",
 						0
 					]
 				}
@@ -26929,54 +26453,6 @@
 						0
 					],
 					"destination": [
-						"obj-385",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-387",
-						0
-					],
-					"destination": [
-						"obj-388",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-388",
-						0
-					],
-					"destination": [
-						"obj-385",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-387",
-						0
-					],
-					"destination": [
-						"obj-389",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-389",
-						0
-					],
-					"destination": [
 						"obj-1",
 						0
 					]
@@ -26985,7 +26461,43 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-388",
+						0
+					],
+					"destination": [
+						"obj-387",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-389",
+						0
+					],
+					"destination": [
 						"obj-390",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-390",
+						0
+					],
+					"destination": [
+						"obj-387",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-389",
 						0
 					],
 					"destination": [
@@ -27033,59 +26545,71 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-394",
+						0
+					],
+					"destination": [
+						"obj-395",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-395",
 						0
 					],
 					"destination": [
-						"obj-394",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-396",
-						0
-					],
-					"destination": [
-						"obj-397",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-397",
-						0
-					],
-					"destination": [
-						"obj-394",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-396",
-						0
-					],
-					"destination": [
-						"obj-398",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-398",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-397",
+						0
+					],
+					"destination": [
+						"obj-396",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-398",
+						0
+					],
+					"destination": [
+						"obj-399",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-399",
+						0
+					],
+					"destination": [
+						"obj-396",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-398",
+						0
+					],
+					"destination": [
+						"obj-400",
 						0
 					]
 				}
@@ -27097,54 +26621,6 @@
 						0
 					],
 					"destination": [
-						"obj-399",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-401",
-						0
-					],
-					"destination": [
-						"obj-402",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-402",
-						0
-					],
-					"destination": [
-						"obj-399",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-401",
-						0
-					],
-					"destination": [
-						"obj-403",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-403",
-						0
-					],
-					"destination": [
 						"obj-1",
 						0
 					]
@@ -27153,7 +26629,43 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-402",
+						0
+					],
+					"destination": [
+						"obj-401",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-403",
+						0
+					],
+					"destination": [
 						"obj-404",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-404",
+						0
+					],
+					"destination": [
+						"obj-401",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-403",
 						0
 					],
 					"destination": [
@@ -27177,18 +26689,6 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-404",
-						0
-					],
-					"destination": [
-						"obj-406",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-406",
 						0
 					],
@@ -27205,7 +26705,19 @@
 						0
 					],
 					"destination": [
-						"obj-404",
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-406",
+						0
+					],
+					"destination": [
+						"obj-408",
 						0
 					]
 				}
@@ -27229,7 +26741,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-406",
 						0
 					]
 				}
@@ -27261,59 +26773,71 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-412",
+						0
+					],
+					"destination": [
+						"obj-413",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-413",
 						0
 					],
 					"destination": [
-						"obj-412",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-414",
-						0
-					],
-					"destination": [
-						"obj-415",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-415",
-						0
-					],
-					"destination": [
-						"obj-412",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-414",
-						0
-					],
-					"destination": [
-						"obj-416",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-416",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-415",
+						0
+					],
+					"destination": [
+						"obj-414",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-416",
+						0
+					],
+					"destination": [
+						"obj-417",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-417",
+						0
+					],
+					"destination": [
+						"obj-414",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-416",
+						0
+					],
+					"destination": [
+						"obj-418",
 						0
 					]
 				}
@@ -27325,55 +26849,55 @@
 						0
 					],
 					"destination": [
-						"obj-417",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-419",
-						0
-					],
-					"destination": [
-						"obj-420",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-420",
-						0
-					],
-					"destination": [
-						"obj-417",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-419",
-						0
-					],
-					"destination": [
-						"obj-421",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-421",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-420",
+						0
+					],
+					"destination": [
+						"obj-419",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-421",
+						0
+					],
+					"destination": [
+						"obj-422",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-422",
+						0
+					],
+					"destination": [
+						"obj-419",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-421",
+						0
+					],
+					"destination": [
+						"obj-423",
 						0
 					]
 				}
@@ -27385,55 +26909,55 @@
 						0
 					],
 					"destination": [
-						"obj-422",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-424",
-						0
-					],
-					"destination": [
-						"obj-425",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-425",
-						0
-					],
-					"destination": [
-						"obj-422",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-424",
-						0
-					],
-					"destination": [
-						"obj-426",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-426",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-425",
+						0
+					],
+					"destination": [
+						"obj-424",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-426",
+						0
+					],
+					"destination": [
+						"obj-427",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-427",
+						0
+					],
+					"destination": [
+						"obj-424",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-426",
+						0
+					],
+					"destination": [
+						"obj-428",
 						0
 					]
 				}
@@ -27445,54 +26969,6 @@
 						0
 					],
 					"destination": [
-						"obj-427",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-429",
-						0
-					],
-					"destination": [
-						"obj-430",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-430",
-						0
-					],
-					"destination": [
-						"obj-427",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-429",
-						0
-					],
-					"destination": [
-						"obj-431",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-431",
-						0
-					],
-					"destination": [
 						"obj-1",
 						0
 					]
@@ -27501,7 +26977,43 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-430",
+						0
+					],
+					"destination": [
+						"obj-429",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-431",
+						0
+					],
+					"destination": [
 						"obj-432",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-432",
+						0
+					],
+					"destination": [
+						"obj-429",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-431",
 						0
 					],
 					"destination": [
@@ -27573,18 +27085,6 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-436",
-						0
-					],
-					"destination": [
-						"obj-438",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-438",
 						0
 					],
@@ -27601,7 +27101,19 @@
 						0
 					],
 					"destination": [
-						"obj-436",
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-438",
+						0
+					],
+					"destination": [
+						"obj-440",
 						0
 					]
 				}
@@ -27625,7 +27137,19 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-438",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-442",
+						0
+					],
+					"destination": [
+						"obj-443",
 						0
 					]
 				}
@@ -27637,55 +27161,55 @@
 						0
 					],
 					"destination": [
-						"obj-442",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-444",
-						0
-					],
-					"destination": [
-						"obj-445",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-445",
-						0
-					],
-					"destination": [
-						"obj-442",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-444",
-						0
-					],
-					"destination": [
-						"obj-446",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-446",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-445",
+						0
+					],
+					"destination": [
+						"obj-444",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-446",
+						0
+					],
+					"destination": [
+						"obj-447",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-447",
+						0
+					],
+					"destination": [
+						"obj-444",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-446",
+						0
+					],
+					"destination": [
+						"obj-448",
 						0
 					]
 				}
@@ -27697,55 +27221,55 @@
 						0
 					],
 					"destination": [
-						"obj-447",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-449",
-						0
-					],
-					"destination": [
-						"obj-450",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-450",
-						0
-					],
-					"destination": [
-						"obj-447",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-449",
-						0
-					],
-					"destination": [
-						"obj-451",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-451",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-450",
+						0
+					],
+					"destination": [
+						"obj-449",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-451",
+						0
+					],
+					"destination": [
+						"obj-452",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-452",
+						0
+					],
+					"destination": [
+						"obj-449",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-451",
+						0
+					],
+					"destination": [
+						"obj-453",
 						0
 					]
 				}
@@ -27757,54 +27281,6 @@
 						0
 					],
 					"destination": [
-						"obj-452",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-454",
-						0
-					],
-					"destination": [
-						"obj-455",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-455",
-						0
-					],
-					"destination": [
-						"obj-452",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-454",
-						0
-					],
-					"destination": [
-						"obj-456",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-456",
-						0
-					],
-					"destination": [
 						"obj-1",
 						0
 					]
@@ -27813,7 +27289,43 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-455",
+						0
+					],
+					"destination": [
+						"obj-454",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-456",
+						0
+					],
+					"destination": [
 						"obj-457",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-457",
+						0
+					],
+					"destination": [
+						"obj-454",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-456",
 						0
 					],
 					"destination": [
@@ -27981,18 +27493,6 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-469",
-						0
-					],
-					"destination": [
-						"obj-471",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-471",
 						0
 					],
@@ -28009,7 +27509,19 @@
 						0
 					],
 					"destination": [
-						"obj-469",
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-471",
+						0
+					],
+					"destination": [
+						"obj-473",
 						0
 					]
 				}
@@ -28033,7 +27545,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-471",
 						0
 					]
 				}
@@ -28065,18 +27577,6 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-475",
-						0
-					],
-					"destination": [
-						"obj-477",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-477",
 						0
 					],
@@ -28090,30 +27590,6 @@
 				"patchline": {
 					"source": [
 						"obj-478",
-						0
-					],
-					"destination": [
-						"obj-475",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-479",
-						0
-					],
-					"destination": [
-						"obj-480",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-480",
 						0
 					],
 					"destination": [
@@ -28125,11 +27601,35 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-477",
+						0
+					],
+					"destination": [
+						"obj-479",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-479",
 						0
 					],
 					"destination": [
-						"obj-481",
+						"obj-480",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-480",
+						0
+					],
+					"destination": [
+						"obj-477",
 						0
 					]
 				}
@@ -28153,7 +27653,19 @@
 						0
 					],
 					"destination": [
-						"obj-479",
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-481",
+						0
+					],
+					"destination": [
+						"obj-483",
 						0
 					]
 				}
@@ -28177,7 +27689,7 @@
 						0
 					],
 					"destination": [
-						"obj-367",
+						"obj-481",
 						0
 					]
 				}
@@ -28186,10 +27698,22 @@
 				"patchline": {
 					"source": [
 						"obj-485",
-						1
+						0
 					],
 					"destination": [
-						"obj-483",
+						"obj-486",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-486",
+						0
+					],
+					"destination": [
+						"obj-369",
 						0
 					]
 				}
@@ -28198,22 +27722,10 @@
 				"patchline": {
 					"source": [
 						"obj-487",
-						0
+						1
 					],
 					"destination": [
-						"obj-488",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-488",
-						0
-					],
-					"destination": [
-						"obj-1",
+						"obj-485",
 						0
 					]
 				}
@@ -28269,18 +27781,6 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-491",
-						0
-					],
-					"destination": [
-						"obj-493",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-493",
 						0
 					],
@@ -28294,30 +27794,6 @@
 				"patchline": {
 					"source": [
 						"obj-494",
-						0
-					],
-					"destination": [
-						"obj-491",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-495",
-						0
-					],
-					"destination": [
-						"obj-496",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-496",
 						0
 					],
 					"destination": [
@@ -28329,11 +27805,35 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-493",
+						0
+					],
+					"destination": [
+						"obj-495",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-495",
 						0
 					],
 					"destination": [
-						"obj-497",
+						"obj-496",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-496",
+						0
+					],
+					"destination": [
+						"obj-493",
 						0
 					]
 				}
@@ -28357,7 +27857,31 @@
 						0
 					],
 					"destination": [
-						"obj-495",
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-497",
+						0
+					],
+					"destination": [
+						"obj-499",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-499",
+						0
+					],
+					"destination": [
+						"obj-500",
 						0
 					]
 				}
@@ -28369,19 +27893,7 @@
 						0
 					],
 					"destination": [
-						"obj-499",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
-						0
-					],
-					"destination": [
-						"obj-502",
+						"obj-497",
 						0
 					]
 				}
@@ -28393,19 +27905,31 @@
 						0
 					],
 					"destination": [
-						"obj-499",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-501",
 						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-503",
+						0
 					],
 					"destination": [
-						"obj-503",
+						"obj-504",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-504",
+						0
+					],
+					"destination": [
+						"obj-501",
 						0
 					]
 				}
@@ -28417,7 +27941,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-505",
 						0
 					]
 				}
@@ -28429,55 +27953,31 @@
 						0
 					],
 					"destination": [
-						"obj-504",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-506",
-						0
-					],
-					"destination": [
-						"obj-507",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-507",
-						0
-					],
-					"destination": [
-						"obj-504",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-506",
-						0
-					],
-					"destination": [
-						"obj-508",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-508",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-507",
+						0
+					],
+					"destination": [
+						"obj-506",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-508",
+						0
+					],
+					"destination": [
+						"obj-509",
 						0
 					]
 				}
@@ -28489,6 +27989,18 @@
 						0
 					],
 					"destination": [
+						"obj-506",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-508",
+						0
+					],
+					"destination": [
 						"obj-510",
 						0
 					]
@@ -28502,6 +28014,18 @@
 					],
 					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-511",
+						0
+					],
+					"destination": [
+						"obj-512",
 						0
 					]
 				}
@@ -28513,55 +28037,55 @@
 						0
 					],
 					"destination": [
-						"obj-511",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-513",
-						0
-					],
-					"destination": [
-						"obj-514",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-514",
-						0
-					],
-					"destination": [
-						"obj-511",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-513",
-						0
-					],
-					"destination": [
-						"obj-515",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-515",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-514",
+						0
+					],
+					"destination": [
+						"obj-513",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-515",
+						0
+					],
+					"destination": [
+						"obj-516",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-516",
+						0
+					],
+					"destination": [
+						"obj-513",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-515",
+						0
+					],
+					"destination": [
+						"obj-517",
 						0
 					]
 				}
@@ -28573,55 +28097,55 @@
 						0
 					],
 					"destination": [
-						"obj-516",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-518",
-						0
-					],
-					"destination": [
-						"obj-519",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-519",
-						0
-					],
-					"destination": [
-						"obj-516",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-518",
-						0
-					],
-					"destination": [
-						"obj-520",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-520",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-519",
+						0
+					],
+					"destination": [
+						"obj-518",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-520",
+						0
+					],
+					"destination": [
+						"obj-521",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-521",
+						0
+					],
+					"destination": [
+						"obj-518",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-520",
+						0
+					],
+					"destination": [
+						"obj-522",
 						0
 					]
 				}
@@ -28633,55 +28157,55 @@
 						0
 					],
 					"destination": [
-						"obj-521",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-523",
-						0
-					],
-					"destination": [
-						"obj-524",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-524",
-						0
-					],
-					"destination": [
-						"obj-521",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-523",
-						0
-					],
-					"destination": [
-						"obj-525",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-525",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-524",
+						0
+					],
+					"destination": [
+						"obj-523",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-525",
+						0
+					],
+					"destination": [
+						"obj-526",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-526",
+						0
+					],
+					"destination": [
+						"obj-523",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-525",
+						0
+					],
+					"destination": [
+						"obj-527",
 						0
 					]
 				}
@@ -28693,55 +28217,55 @@
 						0
 					],
 					"destination": [
-						"obj-526",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-528",
-						0
-					],
-					"destination": [
-						"obj-529",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-529",
-						0
-					],
-					"destination": [
-						"obj-526",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-528",
-						0
-					],
-					"destination": [
-						"obj-530",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-530",
-						0
-					],
-					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-529",
+						0
+					],
+					"destination": [
+						"obj-528",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-530",
+						0
+					],
+					"destination": [
+						"obj-531",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-531",
+						0
+					],
+					"destination": [
+						"obj-528",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-530",
+						0
+					],
+					"destination": [
+						"obj-532",
 						0
 					]
 				}
@@ -28753,18 +28277,6 @@
 						0
 					],
 					"destination": [
-						"obj-533",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-533",
-						0
-					],
-					"destination": [
 						"obj-1",
 						0
 					]
@@ -28773,11 +28285,35 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-1",
-						0
-					],
-					"destination": [
 						"obj-534",
+						0
+					],
+					"destination": [
+						"obj-535",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-535",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						0
+					],
+					"destination": [
+						"obj-536",
 						0
 					]
 				}
@@ -28789,18 +28325,6 @@
 						1
 					],
 					"destination": [
-						"obj-535",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-409",
-						0
-					],
-					"destination": [
 						"obj-537",
 						0
 					]
@@ -28809,11 +28333,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-441",
+						"obj-411",
 						0
 					],
 					"destination": [
-						"obj-537",
+						"obj-539",
 						0
 					]
 				}
@@ -28821,11 +28345,23 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
+						"obj-443",
 						0
 					],
 					"destination": [
-						"obj-537",
+						"obj-539",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-476",
+						0
+					],
+					"destination": [
+						"obj-539",
 						0
 					]
 				}
@@ -28861,7 +28397,7 @@
 						2
 					],
 					"destination": [
-						"obj-365",
+						"obj-367",
 						0
 					]
 				}
@@ -28873,7 +28409,7 @@
 						2
 					],
 					"destination": [
-						"obj-486",
+						"obj-488",
 						0
 					]
 				}
@@ -28885,7 +28421,7 @@
 						2
 					],
 					"destination": [
-						"obj-531",
+						"obj-533",
 						0
 					]
 				}
@@ -28897,7 +28433,7 @@
 						2
 					],
 					"destination": [
-						"obj-485",
+						"obj-487",
 						0
 					]
 				}
@@ -28929,7 +28465,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-365",
+						"obj-367",
 						0
 					],
 					"destination": [
@@ -28941,7 +28477,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-486",
+						"obj-488",
 						0
 					],
 					"destination": [
@@ -28953,7 +28489,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-485",
+						"obj-487",
 						0
 					],
 					"destination": [
@@ -28969,7 +28505,7 @@
 						2
 					],
 					"destination": [
-						"obj-372",
+						"obj-374",
 						0
 					]
 				}
@@ -28981,7 +28517,7 @@
 						2
 					],
 					"destination": [
-						"obj-377",
+						"obj-379",
 						0
 					]
 				}
@@ -28993,7 +28529,7 @@
 						2
 					],
 					"destination": [
-						"obj-382",
+						"obj-384",
 						0
 					]
 				}
@@ -29005,19 +28541,7 @@
 						2
 					],
 					"destination": [
-						"obj-387",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-390",
+						"obj-389",
 						0
 					]
 				}
@@ -29041,7 +28565,7 @@
 						2
 					],
 					"destination": [
-						"obj-396",
+						"obj-394",
 						0
 					]
 				}
@@ -29053,7 +28577,7 @@
 						2
 					],
 					"destination": [
-						"obj-401",
+						"obj-398",
 						0
 					]
 				}
@@ -29065,7 +28589,7 @@
 						2
 					],
 					"destination": [
-						"obj-408",
+						"obj-403",
 						0
 					]
 				}
@@ -29089,7 +28613,7 @@
 						2
 					],
 					"destination": [
-						"obj-414",
+						"obj-412",
 						0
 					]
 				}
@@ -29101,7 +28625,7 @@
 						2
 					],
 					"destination": [
-						"obj-419",
+						"obj-416",
 						0
 					]
 				}
@@ -29113,7 +28637,7 @@
 						2
 					],
 					"destination": [
-						"obj-424",
+						"obj-421",
 						0
 					]
 				}
@@ -29125,7 +28649,7 @@
 						2
 					],
 					"destination": [
-						"obj-429",
+						"obj-426",
 						0
 					]
 				}
@@ -29137,7 +28661,7 @@
 						2
 					],
 					"destination": [
-						"obj-432",
+						"obj-431",
 						0
 					]
 				}
@@ -29161,7 +28685,7 @@
 						2
 					],
 					"destination": [
-						"obj-440",
+						"obj-436",
 						0
 					]
 				}
@@ -29173,7 +28697,7 @@
 						2
 					],
 					"destination": [
-						"obj-444",
+						"obj-442",
 						0
 					]
 				}
@@ -29185,7 +28709,7 @@
 						2
 					],
 					"destination": [
-						"obj-449",
+						"obj-446",
 						0
 					]
 				}
@@ -29197,7 +28721,7 @@
 						2
 					],
 					"destination": [
-						"obj-454",
+						"obj-451",
 						0
 					]
 				}
@@ -29209,7 +28733,7 @@
 						2
 					],
 					"destination": [
-						"obj-473",
+						"obj-456",
 						0
 					]
 				}
@@ -29221,7 +28745,7 @@
 						2
 					],
 					"destination": [
-						"obj-487",
+						"obj-475",
 						0
 					]
 				}
@@ -29233,7 +28757,7 @@
 						2
 					],
 					"destination": [
-						"obj-501",
+						"obj-489",
 						0
 					]
 				}
@@ -29245,7 +28769,7 @@
 						2
 					],
 					"destination": [
-						"obj-506",
+						"obj-503",
 						0
 					]
 				}
@@ -29257,7 +28781,7 @@
 						2
 					],
 					"destination": [
-						"obj-509",
+						"obj-508",
 						0
 					]
 				}
@@ -29269,7 +28793,7 @@
 						2
 					],
 					"destination": [
-						"obj-513",
+						"obj-511",
 						0
 					]
 				}
@@ -29281,7 +28805,7 @@
 						2
 					],
 					"destination": [
-						"obj-518",
+						"obj-515",
 						0
 					]
 				}
@@ -29293,7 +28817,7 @@
 						2
 					],
 					"destination": [
-						"obj-523",
+						"obj-520",
 						0
 					]
 				}
@@ -29305,7 +28829,7 @@
 						2
 					],
 					"destination": [
-						"obj-528",
+						"obj-525",
 						0
 					]
 				}
@@ -29317,7 +28841,19 @@
 						2
 					],
 					"destination": [
-						"obj-532",
+						"obj-530",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-534",
 						0
 					]
 				}
@@ -29329,7 +28865,7 @@
 						0
 					],
 					"destination": [
-						"obj-540",
+						"obj-542",
 						0
 					]
 				}
@@ -29337,11 +28873,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-540",
+						"obj-542",
 						0
 					],
 					"destination": [
-						"obj-541",
+						"obj-543",
 						0
 					]
 				}
@@ -29349,11 +28885,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-540",
+						"obj-542",
 						1
 					],
 					"destination": [
-						"obj-542",
+						"obj-544",
 						0
 					]
 				}
@@ -29361,59 +28897,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-540",
+						"obj-542",
 						2
 					],
 					"destination": [
-						"obj-543",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-540",
-						0
-					],
-					"destination": [
-						"obj-544",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-544",
-						0
-					],
-					"destination": [
 						"obj-545",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-541",
-						0
-					],
-					"destination": [
-						"obj-344",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-545",
-						0
-					],
-					"destination": [
-						"obj-343",
 						0
 					]
 				}
@@ -29425,7 +28913,19 @@
 						0
 					],
 					"destination": [
-						"obj-349",
+						"obj-546",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-546",
+						0
+					],
+					"destination": [
+						"obj-547",
 						0
 					]
 				}
@@ -29434,6 +28934,30 @@
 				"patchline": {
 					"source": [
 						"obj-543",
+						0
+					],
+					"destination": [
+						"obj-346",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-547",
+						0
+					],
+					"destination": [
+						"obj-345",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-544",
 						0
 					],
 					"destination": [
@@ -29445,70 +28969,46 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-545",
+						0
+					],
+					"destination": [
+						"obj-353",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-92",
+						0
+					],
+					"destination": [
+						"obj-548",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-548",
+						0
+					],
+					"destination": [
+						"obj-343",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-92",
 						4
 					],
 					"destination": [
-						"obj-546",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-546",
-						0
-					],
-					"destination": [
-						"obj-547",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-546",
-						1
-					],
-					"destination": [
-						"obj-548",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-547",
-						0
-					],
-					"destination": [
-						"obj-475",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-548",
-						0
-					],
-					"destination": [
-						"obj-475",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-92",
-						1
-					],
-					"destination": [
 						"obj-549",
 						0
 					]
@@ -29545,7 +29045,7 @@
 						0
 					],
 					"destination": [
-						"obj-479",
+						"obj-477",
 						0
 					]
 				}
@@ -29557,7 +29057,7 @@
 						0
 					],
 					"destination": [
-						"obj-479",
+						"obj-477",
 						0
 					]
 				}
@@ -29566,7 +29066,7 @@
 				"patchline": {
 					"source": [
 						"obj-92",
-						2
+						1
 					],
 					"destination": [
 						"obj-552",
@@ -29581,7 +29081,7 @@
 						0
 					],
 					"destination": [
-						"obj-444",
+						"obj-553",
 						0
 					]
 				}
@@ -29593,7 +29093,7 @@
 						1
 					],
 					"destination": [
-						"obj-396",
+						"obj-554",
 						0
 					]
 				}
@@ -29601,11 +29101,35 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-553",
+						0
+					],
+					"destination": [
+						"obj-481",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-554",
+						0
+					],
+					"destination": [
+						"obj-481",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-92",
 						2
 					],
 					"destination": [
-						"obj-377",
+						"obj-555",
 						0
 					]
 				}
@@ -29613,11 +29137,47 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
+						0
+					],
+					"destination": [
+						"obj-446",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-555",
+						1
+					],
+					"destination": [
+						"obj-398",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-555",
+						2
+					],
+					"destination": [
+						"obj-379",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-555",
 						3
 					],
 					"destination": [
-						"obj-410",
+						"obj-412",
 						0
 					]
 				}
@@ -29625,11 +29185,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						4
 					],
 					"destination": [
-						"obj-509",
+						"obj-511",
 						0
 					]
 				}
@@ -29637,11 +29197,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						5
 					],
 					"destination": [
-						"obj-449",
+						"obj-451",
 						0
 					]
 				}
@@ -29649,11 +29209,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						6
 					],
 					"destination": [
-						"obj-372",
+						"obj-374",
 						0
 					]
 				}
@@ -29661,11 +29221,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						7
 					],
 					"destination": [
-						"obj-429",
+						"obj-431",
 						0
 					]
 				}
@@ -29673,11 +29233,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						8
 					],
 					"destination": [
-						"obj-424",
+						"obj-426",
 						0
 					]
 				}
@@ -29685,11 +29245,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						9
 					],
 					"destination": [
-						"obj-414",
+						"obj-416",
 						0
 					]
 				}
@@ -29697,11 +29257,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						10
 					],
 					"destination": [
-						"obj-419",
+						"obj-421",
 						0
 					]
 				}
@@ -29709,56 +29269,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						11
-					],
-					"destination": [
-						"obj-432",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-552",
-						12
-					],
-					"destination": [
-						"obj-382",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-552",
-						13
-					],
-					"destination": [
-						"obj-387",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-552",
-						14
-					],
-					"destination": [
-						"obj-454",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-552",
-						15
 					],
 					"destination": [
 						"obj-434",
@@ -29769,11 +29281,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
-						16
+						"obj-555",
+						12
 					],
 					"destination": [
-						"obj-457",
+						"obj-384",
 						0
 					]
 				}
@@ -29781,8 +29293,44 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
-						17
+						"obj-555",
+						13
+					],
+					"destination": [
+						"obj-389",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-555",
+						14
+					],
+					"destination": [
+						"obj-456",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-555",
+						15
+					],
+					"destination": [
+						"obj-436",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-555",
+						16
 					],
 					"destination": [
 						"obj-459",
@@ -29793,8 +29341,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
-						18
+						"obj-555",
+						17
 					],
 					"destination": [
 						"obj-461",
@@ -29805,8 +29353,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
-						19
+						"obj-555",
+						18
 					],
 					"destination": [
 						"obj-463",
@@ -29817,8 +29365,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
-						20
+						"obj-555",
+						19
 					],
 					"destination": [
 						"obj-465",
@@ -29829,8 +29377,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
-						21
+						"obj-555",
+						20
 					],
 					"destination": [
 						"obj-467",
@@ -29841,11 +29389,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
-						22
+						"obj-555",
+						21
 					],
 					"destination": [
-						"obj-390",
+						"obj-469",
 						0
 					]
 				}
@@ -29853,8 +29401,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
-						23
+						"obj-555",
+						22
 					],
 					"destination": [
 						"obj-392",
@@ -29865,11 +29413,23 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
+						23
+					],
+					"destination": [
+						"obj-394",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-555",
 						24
 					],
 					"destination": [
-						"obj-487",
+						"obj-489",
 						0
 					]
 				}
@@ -29877,11 +29437,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						25
 					],
 					"destination": [
-						"obj-501",
+						"obj-503",
 						0
 					]
 				}
@@ -29889,11 +29449,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						26
 					],
 					"destination": [
-						"obj-506",
+						"obj-508",
 						0
 					]
 				}
@@ -29901,11 +29461,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						27
 					],
 					"destination": [
-						"obj-473",
+						"obj-475",
 						0
 					]
 				}
@@ -29913,11 +29473,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						28
 					],
 					"destination": [
-						"obj-440",
+						"obj-442",
 						0
 					]
 				}
@@ -29925,11 +29485,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						29
 					],
 					"destination": [
-						"obj-408",
+						"obj-410",
 						0
 					]
 				}
@@ -29937,11 +29497,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-552",
+						"obj-555",
 						30
 					],
 					"destination": [
-						"obj-401",
+						"obj-403",
 						0
 					]
 				}
@@ -30013,6 +29573,13 @@
 			},
 			{
 				"name": "wanderer.knob.js",
+				"bootpath": ".",
+				"patcherrelativepath": ".",
+				"type": "TEXT",
+				"implicit": 1
+			},
+			{
+				"name": "wanderer.fstrip.js",
 				"bootpath": ".",
 				"patcherrelativepath": ".",
 				"type": "TEXT",

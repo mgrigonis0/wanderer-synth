@@ -185,6 +185,11 @@
                 var un = us === 4 ? "db" : us === 7 ? "st" : us === 5 ? "pct" : "int";
                 runJsui(ctx, b, r, JSFILES[b.filename], dv ? [["cfg", dv.parameter_mmin, dv.parameter_mmax, un], ["v", initial(dial)]] : []);
             }
+            else if (b.maxclass === "jsui" && b.filename === "wanderer.fstrip.js") {   // its loadmess cells + a demo state
+                var cm = null;
+                P.boxes.forEach(function (o) { var t = o.box.text || ""; if (t.indexOf("loadmess cells ") === 0) cm = t.split(" ").slice(1); });
+                runJsui(ctx, b, r, JSFILES[b.filename], (cm ? [[cm[0]].concat(cm.slice(1).map(Number))] : []).concat([["state", 1, 1, 0]]));
+            }
             else if (b.maxclass === "jsui") runJsui(ctx, b, r, JSFILES[b.filename], DEMO.jsui[b.filename] || []);
             else if (draw[b.maxclass]) draw[b.maxclass](ctx, b, r);
             else unknown[b.maxclass] = 1;

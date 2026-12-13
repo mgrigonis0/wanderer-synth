@@ -12,9 +12,19 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-13d** (Max window: `wanderer~ 2026-12-13d (engine) ready`, `wanderer: patch 2026-12-13d`). Offline
+- Build **2026-12-13e** (Max window: `wanderer~ 2026-12-13e (engine) ready`, `wanderer: patch 2026-12-13e`). Offline
   tests all pass, 0 warnings. Device 169 px tall: 1381 px wide with both folds open, 1074 with the file settings page
   and the Random slots folded (both folded by default; 13a: + 16, 1397 / 1090). 111 Live parameters (per-file Quant / Drift are engine values).
+- 13e (user: "after saving, Live still asks to save"; removing Wanderer stops it):
+  - **Mutate no longer saves by itself** (it saved every 30 s while a mutating loop played); the evolved loop goes into
+    the set with the next real save. Test `selfsave`: 90 s of a mutating loop, no save; a file edit still saves.
+  - **Free / Lock / Mute / Solo under the waveform** are no longer Live parameters (as hidden parameters since 12-12c
+    the device set them itself whenever the file changed): `wanderer.fstrip.js` draws them (lit from `fstate`),
+    transparent non-parameter live.text buttons over it take the clicks (`clearbutton`). 107 Live parameters.
+  - The Slots panel no longer sends "textoncolor" (live.text has none: a Max window error since 11-25a); the generator
+    no longer writes that attribute.
+  - Open: arrow keys / Delete / typing do nothing on Wanderer's knobs, while the same knob in the probe (A) takes them
+    (settings compared one by one: identical); not the computer MIDI keyboard (user). Cause unknown.
 - 13d (user: 12-12c capped Random's Drift without asking): Random rolls each file's Drift across the full 0-100 %
   (no forced zeros; PDEF rhi 1.0); the global Drift (Time) starts at 25 % (dial init, Clear all, player default).
 - 13c: **no sound at load fixed** (user 13b: file 1 came up muted). Live sends every parameter's value when a device
@@ -390,7 +400,8 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 13c: a fresh Wanderer and a saved set both play at once (Mute / Solo under the waveform unlit unless set);
+Live test 13e: save, play a while, quit: no "save changes?"; the four buttons under the waveform light with the file
+and toggle; no "textoncolor" in the Max window. Then the knob keys question (Open above). Earlier: 13c: a fresh Wanderer and a saved set both play at once (Mute / Solo under the waveform unlit unless set);
 Mute / Solo / Free / Lock under the waveform follow clicks and the selected file. Then 13b: screenshot at 100 % against `design/ui-native-knobs.png` layout with Carbon knobs (measure: each drawn
 ring on its column, no Live ring or corner brackets visible); every knob drags from its ring and number and resets on
 double-click; a long slice with a low Length plays short. Then 13a's checks.

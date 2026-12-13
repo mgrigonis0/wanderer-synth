@@ -397,7 +397,7 @@ def vknob(panel, name, longn, short, lo, hi, init, ustyle, cx, base, size="small
 # live.text / live.tab draw from the active* colours (the active attribute is 1); the plain ones are for active 0.
 # The old device set mostly the plain ones, so Live's defaults showed through: now both sets are given.
 OFFON = dict(activebgcolor=rgba(PANEL), bgcolor=rgba(PANEL), activebgoncolor=rgba(ACCENT), bgoncolor=rgba(ACCENT),
-             activetextcolor=rgba(LABEL), textcolor=rgba(LABEL), activetextoncolor=rgba(BG), textoncolor=rgba(BG),
+             activetextcolor=rgba(LABEL), textcolor=rgba(LABEL), activetextoncolor=rgba(BG),
              bordercolor=rgba(TRACK), focusbordercolor=rgba(TRACK), rounded=RND)
 
 
@@ -488,7 +488,7 @@ for f in range(16):
     m = box("live.text", (1900 + f * 30, 490, 20, 15), ins=1, outs=2, outtypes=["", ""], pres=(xf, Y0 + 109, MSW, 11),
             text="", texton="", mode=1, varname=f"mxm{f}", parameter_enable=1, hidden=1,
             bgcolor=CLEAR, bgoncolor=CLEAR, activebgcolor=CLEAR, activebgoncolor=CLEAR, textcolor=CLEAR,
-            textoncolor=CLEAR, activetextcolor=CLEAR, activetextoncolor=CLEAR, bordercolor=CLEAR, focusbordercolor=CLEAR,
+            activetextcolor=CLEAR, activetextoncolor=CLEAR, bordercolor=CLEAR, focusbordercolor=CLEAR,
             **info("mixmute", f"{f + 1} Mute"),
             saved_attribute_attributes=valueof(f"{f + 1} Mute", f"{f + 1} Mute", 2, 0, 1, 0, 9, enum=["off", "on"]))
     for src, kind, yy in ((v, "pvol", 520), (w, "pstereo", 545), (m, "pmute", 570)):
@@ -501,7 +501,7 @@ for f in range(16):
 def mixbutton(vn, pres, msgtext, x, y):
     bt = box("live.text", (x, y, 20, 15), ins=1, outs=2, outtypes=["", ""], pres=pres, text="", texton="", mode=0,
              varname=vn, parameter_enable=0, hidden=1, bgcolor=CLEAR, bgoncolor=CLEAR, activebgcolor=CLEAR,
-             activebgoncolor=CLEAR, textcolor=CLEAR, textoncolor=CLEAR, activetextcolor=CLEAR, activetextoncolor=CLEAR,
+             activebgoncolor=CLEAR, textcolor=CLEAR, activetextcolor=CLEAR, activetextoncolor=CLEAR,
              bordercolor=CLEAR, focusbordercolor=CLEAR)
     # a live.text in Button mode sends a bang on click (Max reference; 11-18b assumed 1 / 0 and put [sel 1] here, which
     # dropped every click: Mix numbers, Solo and the Wave tab did nothing, 11-26b). A bang goes straight on; should
@@ -517,25 +517,36 @@ for f in range(16):
 # the header's tabs (= tabs() in the jsui: Wave | Mix | Quant, 25 px, 2 apart): Wave and Quant from Mix
 mixbutton("mxt", (wx + WAVE_W - 3 * 25 - 4, Y0, 25, 11), "mixclick wave", 2400, 620)
 mixbutton("mxu", (wx + WAVE_W - 25, Y0, 25, 11), "mixclick quant", 2460, 620)
-# Free / Lock of the selected file: two buttons that show the file's state ("fstate" from the engine sets them)
-ffree = box("live.text", (1500, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + WX[0]), STRIP_Y, WC, SH),
-            text="Free", texton="Free", mode=1, varname="File Free", **info("flock", "Free / Lock"),
-            parameter_enable=1, saved_attribute_attributes=valueof("File Free", "Free", 2, 0, 1, 0, 9, enum=["off", "on"], invisible=2),
-            fontname=SANS_M, fontsize=7.5, **OFFON)
-flockb = box("live.text", (1570, 560, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=((wx + WX[1]), STRIP_Y, WC, SH),
-             text="Lock", texton="Lock", mode=1, varname="File Lock", **info("flock", "Free / Lock"),
-             parameter_enable=1, saved_attribute_attributes=valueof("File Lock", "Lock", 2, 0, 1, 0, 9, enum=["off", "on"], invisible=2),
-             fontname=SANS_M, fontsize=7.5, **OFFON)
+# Free / Lock / Mute / Solo of the selected file (13e): drawn by wanderer.fstrip.js (lit from "fstate"), with
+# transparent NON-parameter live.text buttons over it for the clicks. Not parameters: the device sets them itself
+# whenever the file changes, and Live counted a set with such changes as unsaved (user 12-13). Their own values are
+# kept in step by "set" from fstate.
+fstrip = box("jsui", (1440, 520, 200, 17), ins=1, outs=0, pres=(wx + WX[0], STRIP_Y, WX[3] + WC - WX[0], SH),
+             filename="wanderer.fstrip.js", parameter_enable=0, border=0, ignoreclick=1, varname="fstrip")
+_cells = " ".join(f"{WX[i] - WX[0]:.2f} {WC:.2f}" for i in range(4))
+wire(obj(f"loadmess cells {_cells}", (1440, 490, 200, 22)), 0, fstrip, 0)
+CLEARBTN = dict(activebgcolor=CLEAR, bgcolor=CLEAR, activebgoncolor=CLEAR, bgoncolor=CLEAR, activetextcolor=CLEAR,
+                textcolor=CLEAR, activetextoncolor=CLEAR, bordercolor=CLEAR, focusbordercolor=CLEAR)
+
+
+def clearbutton(name, text_, i, longn, x, y, help_=None):
+    b = box("live.text", (x, y, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=(wx + WX[i], STRIP_Y, WC, SH),
+            text=text_, texton=text_, mode=1, parameter_enable=0, varname=longn, **info(help_ or name, longn), **CLEARBTN)
+    ctl[name] = b
+    return b
+
+
+ffree = clearbutton("flock", "Free", 0, "File Free", 1500, 560)
+flockb = clearbutton("flockb", "Lock", 1, "File Lock", 1570, 560, help_="flock")
 mfree = msg("flock 0", (1500, 590, 50, 22)); mlock = msg("flock 1", (1570, 590, 50, 22))
-# only a press that turns a button on acts (13c: Live sends each parameter's value when the device opens; a 0 from
-# Free must not unlock file 1, and pressing a lit button changes nothing: fstate sets them back)
+# only switching one on acts (pressing a lit one changes nothing; fstate sets them back)
 tfree = obj("sel 1", (1500, 575, 34, 22), ins=2, outs=2, outtypes=["bang", ""]); tlock = obj("sel 1", (1570, 575, 34, 22), ins=2, outs=2, outtypes=["bang", ""])
 wire(ffree, 0, tfree, 0); wire(tfree, 0, mfree, 0); wire(mfree, 0, eng, 0)
 wire(flockb, 0, tlock, 0); wire(tlock, 0, mlock, 0); wire(mlock, 0, eng, 0)
-# Mute / Solo: a press sends "flip" (the value the switch sends is ignored); the engine's state comes back through
-# "fstate" -> "set". A switch that sent its own on/off could not unmute in Live (16b): its value fell out of step.
-button("fmuteflip", "Mute", ((wx + WX[2]), STRIP_Y, WC, SH), toggle=True, param=False, longn="File Mute", at=(0, 40))
-button("fsoloflip", "Solo", ((wx + WX[3]), STRIP_Y, WC, SH), toggle=True, param=False, longn="File Solo", at=(320, 40))
+# Mute / Solo send their value (1 on, 0 off: the engine sets that, 13c)
+for nm, tx, i, ln, xx in (("fmuteflip", "Mute", 2, "File Mute", 1640), ("fsoloflip", "Solo", 3, "File Solo", 1710)):
+    bb = clearbutton(nm, tx, i, ln, xx, 560)
+    to_engine(nm, bb, xx, 590)
 button("finit", "Init", ((wx + WX[4]), STRIP_Y, WC, SH), param=False, at=(80, 40))
 button("fclear", "Clear", ((wx + WX[5]), STRIP_Y, WC, SH), param=False, at=(160, 40))
 button("frand", "Random", ((wx + WX[6]), STRIP_Y, WC, SH), param=False, longn="Random file", at=(240, 40))
@@ -548,7 +559,7 @@ page = box("jsui", (400, 500, PAGE_W, 153), ins=1, outs=1, pres=(pgx, Y0, PAGE_W
 MENU = dict(fontname=MONO, bgcolor=rgba(WELL), activebgcolor=rgba(WELL), textcolor=rgba(TXT), activetextcolor=rgba(TXT),
             arrowcolor=rgba(LABEL), bordercolor=rgba(WELL), focusbordercolor=rgba(WELL))   # no outline (12-12c)
 # a fold tab looks the same open or folded (its "<" / ">" says which); rsel.js fills the Random one while selective
-FOLD = dict(OFFON, activebgoncolor=rgba(PANEL), bgoncolor=rgba(PANEL), activetextoncolor=rgba(LABEL), textoncolor=rgba(LABEL))
+FOLD = dict(OFFON, activebgoncolor=rgba(PANEL), bgoncolor=rgba(PANEL), activetextoncolor=rgba(LABEL))
 
 # ---- fold tab: hides the Page panel, slides everything to its right to the left, narrows the device ----
 # the tab stays put; wanderer.collapse.js finds the boxes by position (no renaming, so Live's parameter names stay).
@@ -824,6 +835,7 @@ s1 = obj("prepend set", (200, 470, 80, 22)); s2 = obj("prepend set", (290, 470, 
 inv = obj("expr 1 - $i1", (110, 470, 70, 22)); s0 = obj("prepend set", (110, 500, 80, 22))
 wire(route, 0, unp, 0); wire(unp, 0, s1, 0); wire(unp, 1, s2, 0); wire(unp, 2, s3, 0); wire(unp, 0, inv, 0); wire(inv, 0, s0, 0)
 wire(s1, 0, flockb, 0); wire(s0, 0, ffree, 0); wire(s2, 0, ctl["fmuteflip"], 0); wire(s3, 0, ctl["fsoloflip"], 0)
+pst = obj("prepend state", (200, 500, 90, 22)); wire(route, 0, pst, 0); wire(pst, 0, fstrip, 0)   # the drawing
 # Undo is greyed out when there is nothing to undo ("undo <steps>")
 usel = obj("sel 0", (480, 440, 40, 22), ins=2, outs=2, outtypes=["bang", ""])
 _c = lambda name, c, a=1.0: f"{name} {c[0]:.3f} {c[1]:.3f} {c[2]:.3f} {a}"
@@ -858,7 +870,7 @@ patcher = {
         "boxes": boxes, "lines": lines,
         "dependency_cache": [
             {"name": n, "bootpath": ".", "patcherrelativepath": ".", "type": "TEXT", "implicit": 1}
-            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js", "wanderer.collapse.js", "wanderer.rsel.js", "wanderer.panel.js", "wanderer.knob.js")
+            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js", "wanderer.collapse.js", "wanderer.rsel.js", "wanderer.panel.js", "wanderer.knob.js", "wanderer.fstrip.js")
         ] + [{"name": "wanderer~.mxo", "type": "iLaX"}],
         "latency": 0, "is_mpe": 0, "minimum_live_version": "", "minimum_max_version": "",
         "platform_compatibility": 0,
@@ -918,7 +930,8 @@ def main():
     # every visible button is a parameter in Toggle mode (12-12c: Live drew the others round or never lit them)
     for b in boxes:
         bb = b["box"]
-        if bb["maxclass"] in ("live.text", "live.tab") and not bb.get("hidden") and bb.get("presentation_rect"):
+        if bb["maxclass"] in ("live.text", "live.tab") and not bb.get("hidden") and bb.get("presentation_rect") \
+                and bb.get("bgcolor", [0, 0, 0, 1])[3] > 0:   # (transparent buttons over a drawing are not drawn by Live)
             assert bb.get("parameter_enable") == 1, ("visible button that is not a parameter", bb.get("text"), bb.get("varname"))
             if bb["maxclass"] == "live.text":
                 assert bb.get("mode") == 1, ("visible Button-mode live.text", bb.get("text"))

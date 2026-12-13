@@ -1642,6 +1642,20 @@ static void testMuteButtons() {
     fails += expect(!a.m->files[0].solo, "Solo off");
 }
 
+// ---- 13e: playing never marks the set as changed (Mutate does not save by itself) ----
+static void testNoSelfSave() {
+    std::printf("Playing does not save by itself (Live would ask to save again)\n");
+    Rig a; a.tempo(120);
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr)); a.run(1.0);
+    a.msg("glock", {1}); a.msg("mutate", {80}); a.play(true); a.run(8.0);   // everything settles and saves once
+    const int s0 = a.host.saves;
+    a.run(90.0);                                                           // 90 s of a mutating locked loop
+    std::printf("    saves during 90 s of playback: %d\n", a.host.saves - s0);
+    fails += expect(a.host.saves == s0, "a mutating loop plays without saving");
+    a.msg("fvol", {0, -6}); a.run(4.0);   // a file's own setting (Live keeps the globals itself)
+    fails += expect(a.host.saves > s0, "a real edit still saves");
+}
+
 static void testLongSliceLength() {
     std::printf("Length on a long slice (measured against the gap to the next hit)\n");
     Audio au; au.sr = 44100; au.chans = 1;
@@ -1981,6 +1995,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "range") testRange();
     if (only.empty() || only == "longslice") testLongSliceLength();
     if (only.empty() || only == "mutebtn") testMuteButtons();
+    if (only.empty() || only == "selfsave") testNoSelfSave();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);
