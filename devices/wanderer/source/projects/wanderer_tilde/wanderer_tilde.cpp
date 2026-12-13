@@ -59,7 +59,7 @@ public:
     t_wanderer* x;
     explicit Glue(t_wanderer* o) : x(o) {}
     void ui(const Out& o) override;
-    void loadBuffer(int f, const std::string& path) override;
+    void loadBuffer(int f, const std::string& path, bool now) override;
     void clearBuffer(int f) override;
     void analyze(int f, int gen, const SliceJob& job) override;
     void askRelink(int f) override;
@@ -140,10 +140,14 @@ void Glue::ui(const Out& o) {
     outlet_anything(x->infoOut, gensym(o.sel.c_str()), (short)a.size(), a.data());
 }
 
-void Glue::loadBuffer(int f, const std::string& path) {
-    // the player fades the slot's voices first (C_SILENCE); the buffer is replaced 30 ms later
+static void start_load(t_wanderer* x, int f, double ms);
+
+void Glue::loadBuffer(int f, const std::string& path, bool now) {
+    // the player fades the slot's voices first (C_SILENCE); the buffer is replaced 30 ms later. A file Live hands over
+    // by name only (a TEMP-... copy) is read at once: Live keeps only its latest copy (13h, three files dropped together)
     x->pendingPath[f] = path;
     x->pendingAt[f] = now_ms() + 30;
+    if (now) start_load(x, f, now_ms());
 }
 
 void Glue::clearBuffer(int f) {
@@ -267,6 +271,17 @@ bool Glue::fileExists(const std::string& path) {
     return false;
 }
 
+// the slot's buffer~ reads its file ("replace"); it reports through "loaded <slot>" (or the 8 s deadline)
+static void start_load(t_wanderer* x, int f, double ms) {
+    x->pendingAt[f] = -1;
+    t_object* r = (t_object*)x->loadName[f]->s_thing;
+    if (r) {
+        t_atom a; atom_setsym(&a, gensym(x->pendingPath[f].c_str()));
+        typedmess(r, gensym("replace"), 1, &a);
+        x->loadDeadline[f] = ms + 8000;
+    } else { object_error((t_object*)x, "buffer for slot %d is missing", f + 1); x->model->bufferLoaded(f, false, 0, 0); }
+}
+
 // ---------------------------------------------------------------------------------------------------
 static void wnd_tick(t_wanderer* x) {
     const double ms = now_ms();
@@ -274,15 +289,7 @@ static void wnd_tick(t_wanderer* x) {
         std::lock_guard<std::recursive_mutex> g(*x->mx);
         // buffer loads waiting for the voices to fade
         for (int f = 0; f < NF; f++) {
-            if (x->pendingAt[f] >= 0 && ms >= x->pendingAt[f]) {
-                x->pendingAt[f] = -1;
-                t_object* r = (t_object*)x->loadName[f]->s_thing;
-                if (r) {
-                    t_atom a; atom_setsym(&a, gensym(x->pendingPath[f].c_str()));
-                    typedmess(r, gensym("replace"), 1, &a);
-                    x->loadDeadline[f] = ms + 8000;
-                } else { object_error((t_object*)x, "buffer for slot %d is missing", f + 1); x->model->bufferLoaded(f, false, 0, 0); }
-            }
+            if (x->pendingAt[f] >= 0 && ms >= x->pendingAt[f]) start_load(x, f, ms);
             if (x->loadDeadline[f] >= 0 && ms >= x->loadDeadline[f]) {   // the buffer never answered
                 x->loadDeadline[f] = -1;
                 x->model->bufferLoaded(f, false, 0, 0);

@@ -930,6 +930,23 @@ static void testNoAudioAlloc() {
 
 // RULEBOOK: long worker jobs are stoppable (13f). A set stop flag ends the slicing job at its next step and marks the
 // result incomplete (the worker drops it), so deleting the device never waits for a long file.
+// 13h (user: three files dropped together, only the last loaded): Live hands its TEMP-... copies over by name only and
+// keeps just the latest, so such a file is read at once; a file with a folder still waits for the slot's fade
+static void testNameOnlyDrop() {
+    std::printf("dropped files given by name only load at once\n");
+    Rig a;
+    Audio d = drumLoop(120, 1, nullptr);
+    a.disk["TEMP-1384_3870941970_Loop 09.aif"] = d; a.disk["/Users/x/Loop 02.wav"] = d;
+    a.m->drop("TEMP-1384_3870941970_Loop 09.aif");
+    const bool now1 = a.host.lastLoadNow;
+    a.m->drop("/Users/x/Loop 02.wav");
+    const bool now2 = a.host.lastLoadNow;
+    a.run(0.3);
+    fails += expect(now1, "a name-only file (Live's TEMP copy) is read at once");
+    fails += expect(!now2, "a file with a folder waits for the slot's fade as before");
+    fails += expect(a.m->files[0].state != F_MISSING && a.m->files[1].state != F_MISSING, "both load");
+}
+
 static void testStopJob() {
     std::printf("slicing stops when asked\n");
     Audio d = drumLoop(120, 16, nullptr);
@@ -1858,7 +1875,7 @@ static void testFeel() {
         std::printf("    Drift 100 %% (file Quant 100): largest push %.4f bar, %d early / %d late over 6 passes, pass-to-pass change %.4f\n", mx, early, late, moved);
         fails += expect(same, "Drift keeps every hit");
         fails += expect(early > 0 && late > 0 && moved > 0.0005, "Drift: hits wander early and late, differently each pass");
-        fails += expect(mx <= FEEL_MAX + 0.002, "Drift 100 % stays within 1/64 bar");
+        fails += expect(mx <= DRIFT_MAX + 0.002, "Drift 100 % stays within 1/32 bar (13h: twice 12-12d's 1/64)");
         {   // global 200 %: the same walk (same seeds) pushed about twice as far, where the 45 % limit allows
             auto sparse = [&](Rig& a) {   // a sparse loop (long waits): the 45 % limit stays out of the way
                 a.tempo(120); a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
@@ -1877,13 +1894,18 @@ static void testFeel() {
                 }
                 return n ? sum / n : 0.0;
             };
-            d.msg("gdrift", {100}); d.msg("fdrift", {0, 100}); d.run(4.0);
+            // (13h: Drift reaches twice as far, so 200 % pushes hits up to 1/16 bar, past this measure's nearest-home
+            // window and into the 45 % limit: the doubling is checked one step lower, 50 % -> 100 %)
+            d.msg("gdrift", {50}); d.msg("fdrift", {0, 100}); d.run(4.0);
+            const double m50 = meanAbs(24);
+            d.msg("gdrift", {100}); d.run(4.0);
             const double m100 = meanAbs(24);
             d.msg("gdrift", {200}); d.run(4.0);
             const double m200 = meanAbs(24);
-            const double r = m100 > 0 ? m200 / m100 : 0; const int nr = 1;
-            std::printf("    Drift 200 %% vs 100 %% (sparse loop): average push %.4f vs %.4f bar, %.2f x\n", m200, m100, r);
-            fails += expect(nr > 0 && r > 1.6 && r < 2.5, "global Drift 200 %: about twice as far as 100 %");
+            const double r = m50 > 0 ? m100 / m50 : 0;
+            std::printf("    Drift 50 / 100 / 200 %% (sparse loop): average push %.4f / %.4f / %.4f bar; 100 vs 50: %.2f x\n", m50, m100, m200, r);
+            fails += expect(r > 1.6 && r < 2.5, "global Drift 100 %: about twice as far as 50 %");
+            fails += expect(m200 > m100 * 1.15, "global Drift 200 %: further still (the nearest-home measure under-reads big pushes)");
         }
         c.msg("gdrift", {0}); c.run(2.0);
         double m0 = 0; for (double v : shifts(T0, onsets(c, 2.0, 120))) m0 = std::max(m0, std::fabs(v));
@@ -2070,6 +2092,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "cpu") testCpu();
     if (only.empty() || only == "alloc") testNoAudioAlloc();
     if (only.empty() || only == "stopjob") testStopJob();
+    if (only.empty() || only == "nameonly") testNameOnlyDrop();
     if (only.empty()) {   // and none in any test of the whole suite
         std::printf("allocations in process() across every test: %ld\n", g_audioAllocs);
         fails += expect(g_audioAllocs == 0, "no test made the audio side allocate");

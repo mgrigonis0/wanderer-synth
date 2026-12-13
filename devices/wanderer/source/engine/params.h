@@ -203,6 +203,8 @@ inline int noteOfDegree(int deg, int mask) {
 inline double hash2(double a, double b);
 inline double hitFeel(double seed) { return hash2(seed, 71.3) + hash2(seed, 29.7) - 1; }
 constexpr double FEEL_MAX = 1.0 / 64;   // whole notes: half a 1/32 at full looseness
+// Drift's reach per 100 % (13h, user 12-13: "double it again"): 1/32 bar at 100 %, 1/16 at 200 % (was 1/64, 1/32)
+constexpr double DRIFT_MAX = 2.0 / 64;
 inline double hash2(double a, double b) {
     double x = std::sin(a * 12.9898 + b * 78.233) * 43758.5453;
     return x - std::floor(x);

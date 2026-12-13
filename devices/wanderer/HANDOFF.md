@@ -12,18 +12,28 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-13g** (Max window: `wanderer~ 2026-12-13g (engine) ready`, `wanderer: patch 2026-12-13g`). Offline
+- Build **2026-12-13h** (Max window: `wanderer~ 2026-12-13h (engine) ready`, `wanderer: patch 2026-12-13h`). Offline
   tests all pass, 0 warnings. Device 169 px tall: 1381 px wide with both folds open, 1074 with the file settings page
   and the Random slots folded (both folded by default; 13a: + 16, 1397 / 1090). 111 Live parameters (per-file Quant / Drift are engine values).
+- 13h:
+  - **Three files dropped together all load** (user 13g: only the last one did, the first two red; Max window: buffer~
+    "can't open" the first two `TEMP-...` names). Live hands its copies over by name only and keeps just the latest,
+    so a name-only file is read at once (`Host::loadBuffer(f, path, now)`, `start_load`) instead of after the slot's
+    30 ms fade; a file with a folder still waits for the fade. Test `nameonly`. A name-only drop onto a sounding slot
+    may click (no fade): rare (drops go to the selected empty slot, else the first empty one).
+  - **Drift reaches twice as far** (user: "double it again"): `DRIFT_MAX` 1/32 bar per 100 % (1/16 at 200 %; was 1/64
+    and 1/32); still never past 45 % of the wait before the hit. Feel (per-file Quant looseness) unchanged.
+  - **Stereo starts at 25 %** (user): dial initial value and the player's default; saved sets keep theirs.
+  - **The gain-reduction bar is the jsui again** (user: Live's meter in 13g looked worse): `wanderer.gr.js`, redrawn
+    per quarter dB; a user-chosen exception to the RULEBOOK's "moving parts out of jsui".
+  - 13g's drop-strip change fixed the knob keys (user 13g: arrow keys and the other actions work).
 - 13g:
-  - **Knob keys, second try.** 13f's removal of the load bang did not help (user 12-13: still no arrow keys). The other
+  - **Knob keys, second try (confirmed).** 13f's removal of the load bang did not help (user 12-13: still no arrow keys). The other
     patch link that only W1-W3 of the cut-down copies had: after each drop the strip's output went through
     deferlow -> [t b] -> "clear" back into the strip. That loop is gone; the live.drop is see-through (every colour
     alpha 0) and the files panel view draws the strip's outline and "Drop files here" under it (SPEC kind "drop"), so
-    the file name Live writes into it is never seen. Deduced by elimination, not measured: check in Live.
-  - **Gain-reduction bar is Live's own meter** (RULEBOOK "moving parts"; `wanderer.gr.js` removed): "meter" ->
-    [route meter] -> [expr] (0..12 dB of reduction -> -60..0 dB, 0 = empty) -> [sig~] -> a horizontal live.meter~,
-    22 x 3, all accent, in the old bar's place. It fills from the left (the jsui bar grew from the right).
+    the file name Live writes into it is never seen. Confirmed in Live (13g).
+  - The gain-reduction bar was Live's own meter here (live.meter~ via [sig~]); back to the jsui in 13h.
 - 13f:
   - The load bang to the controls is gone (Live already sends every parameter's value as the device opens); the
     generator refuses one. It was not the knob-keys cause (see 13g).
@@ -94,7 +104,7 @@ and the Drumgen bus.
     is "start to the last full slice" and moving the start moves that window. The engine sends
     `wregion <start> <len> <end> <sr>`; the header shows "N slices · m:ss–m:ss" when the range is not the whole file.
     Test `range`.
-  - **Drift at 200 % doubles** (`min(amount x 1/64 bar, 45 % of the wait)`, amount 0..2); test: average push 1.9 x.
+  - **Drift at 200 % doubles** (`min(amount x DRIFT_MAX, 45 % of the wait)`, amount 0..2; DRIFT_MAX 1/32 bar since 13h); test: average push 1.9 x.
   - **Folds closed at load:** the fold tabs no longer get the load bang (a bang flips a Toggle-mode live.text, which
     opened both); `wanderer.collapse.js` reads their values itself (`getvalueof`, default folded). The generator
     refuses a Toggle-mode live.text in the load bang.
@@ -113,7 +123,7 @@ and the Drumgen bus.
   - **Drift (engine):** per-file `drift` (0-100, PDEF last, tab "clock": rolled by Random Rhythm / All / Random clock,
     about half the rolls 0) and global `gdrift` (0-200 %, default 100; Clear all resets it). Only locked hits: each
     hit index keeps `drift[i]` (-1..1), one walk step per pass (`0.8 d + 0.5 u`), reset when the hit's seed changes
-    (Mutate, re-roll). Push = d x min(1, fileDrift x global) x min(1/64 bar, 45 % of the wait), added after Quant
+    (Mutate, re-roll). Push = d x min(1, fileDrift x global) x min(1/32 bar (13h), 45 % of the wait), added after Quant
     (works at file Quant 100). Messages `fdrift f v`, list `qdrift`, `qreset drift`; `qmaster` gets the global as its
     3rd number. Tests in `feel`.
   - **Buttons:** every visible button is now a Live parameter in Toggle mode (Live drew Button-mode ones with round
@@ -409,8 +419,9 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
 - Random depth slider bars (11-16c): the user found dials beside the buttons easier to read and grab.
 - A full-size background panel (drawn over every control). Random buttons inside Groove/Shape (no room at 169 px).
 - Collapsing by `devicewidth` (Live ignores it); renaming boxes to script them (risks parameter names).
-- "clear" sent back into the live.drop after each drop (to hide the file name): suspected of taking the knobs'
-  keyboard (13g); the strip is see-through instead.
+- "clear" sent back into the live.drop after each drop (to hide the file name): it took every knob's keyboard (arrow
+  keys, Delete, typing; 13g removed it and the keys came back). The strip is see-through instead.
+- Live's meter (live.meter~) for the gain-reduction bar (13g): the user preferred the jsui bar.
 - A load bang to the controls (until 13e, so the engine got their values): Live sends them anyway (13f removed it;
   it was not the knob-keys cause).
 - Non-parameter Toggle-mode live.text as a visible or invisible on / off button (13e): its state never left "on".
@@ -425,10 +436,9 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 13g: click a knob, arrow keys / Delete / typed number + Enter work (Sens, Density, Volume, a Large one);
-drop a file: it loads, the strip shows only "Drop files here" (no file name), and the knobs still take keys after it;
-the gain-reduction meter under Comp moves with Comp / Limit and is empty at rest; a saved set comes back with its
-menus, tabs and Limit. Random's lowest Length stays 15 % (user 12-13: 55 % would match pre-13b averages, declined).
+Live test 13h: drop three files from Live's browser together: all three load (Max window: three "samples read",
+three kept copies); a single drop still loads; Stereo on a fresh device reads 25 %; the old gain-reduction bar is back;
+Drift at 100 % on a locked loop wanders about as far as 200 % did before. Random's lowest Length stays 15 % (user 12-13: 55 % would match pre-13b averages, declined).
 Earlier: Live test 13e: save, play a while, quit: no "save changes?"; the four buttons under the waveform light with the file
 and toggle; no "textoncolor" in the Max window. Then the knob keys question (Open above). Earlier: 13c: a fresh Wanderer and a saved set both play at once (Mute / Solo under the waveform unlit unless set);
 Mute / Solo / Free / Lock under the waveform follow clicks and the selected file. Then 13b: screenshot at 100 % against `design/ui-native-knobs.png` layout with Carbon knobs (measure: each drawn

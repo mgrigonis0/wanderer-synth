@@ -65,6 +65,7 @@ const DEMO = {
         "wanderer.page.js": [["wave", 3, 1, frames, 0, ns, 0, "bass_upright"], ["pb", ...pb], ["pr", ...pr], ["pm", ...pm], ["tab", tab, 60]],
         "wanderer.memory.js": [["slots", 1, 1, 1, 0, 1, 0, 0, 0, 1]],
         "wanderer.rsel.js": [["rsel", 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...loaded]],
+        "wanderer.gr.js": [["meter", 4.5]],
     },
 };
 

@@ -752,23 +752,19 @@ OR = OL + 2 * OC + CG              # the controls' right edge; the meter sits af
 # two columns (user 13a: Stereo and Comp were not in one column): Volume / Even on the left, Stereo / Comp on the right
 OC1, OC2 = OL + 20, OR - 14
 vknob("out", "volume", "Volume", "Volume", -70, 24, 0, 4, OC1, B1, "big", at=(720, 0))
-vknob("out", "stereo", "Stereo", "Stereo", 0, 200, 100, 5, OC2, B1, at=(660, 0))
+vknob("out", "stereo", "Stereo", "Stereo", 0, 200, 25, 5, OC2, B1, at=(660, 0))
 vline("out", OL, ROWLINE, OR, ROWLINE)
 _ecx, _ccx = OC1, OC2
 vknob("out", "even", "Even", "Even", 0, 100, 0, 5, _ecx, B2, at=(540, 0))
 vknob("out", "comp", "Comp", "Comp", 0, 100, 0, 5, _ccx, B2, at=(600, 0))
-# gain reduction (Comp and Limit) as a 3 px bar under Comp's value, as wide as its ring: Live's own meter (13g,
-# RULEBOOK "moving parts": the jsui bar redrew up to 25 times a second). The engine sends "meter <gr dB> ..." only when
-# the bar would change; [expr] maps 0..12 dB of reduction onto -60..0 dB of level (0 = empty) and [sig~] holds it.
+# gain reduction (Comp and Limit) as a 3 px bar under Comp's value, as wide as its ring; the jsui is 8 px tall (RULEBOOK: a jsui a few
+# px tall showed as a black box in Live, 12-12a) and draws only the bar, at its top. A jsui though the RULEBOOK wants
+# moving parts out of jsui: user 12-13 (13g tried Live's meter) "bring back the previous meter, it looked better". It
+# redraws only per quarter dB, and the engine sends "meter" only when that changes (13f).
 _vb = ring_geom("small", B2)[3]
 _gy = (_vb + 1.5 + STRIP_Y) / 2 - 1.5       # the 3 px bar midway between the value's foot and Limit's top
-grt = obj("route meter", (900, 440, 80, 22), ins=2, outs=2)
-grx = obj("expr if($f1 <= 0.05\\, 0.\\, pow(10.\\, (min($f1\\, 12.) * 5. - 60.) / 20.))", (900, 470, 330, 22))
-grs = obj("sig~", (900, 500, 40, 22), ins=1, outs=1, outtypes=["signal"])
-gr = box("live.meter~", (900, 530, 30, 6), ins=1, outs=1, outtypes=["list"], pres=(_ccx - 11, _gy, 22, 3),
-         orientation=1, parameter_enable=0, ignoreclick=1,
-         coldcolor=rgba(ACCENT), warmcolor=rgba(ACCENT), hotcolor=rgba(ACCENT), overloadcolor=rgba(ACCENT), offcolor=rgba(WELL))
-wire(eng, 2, grt, 0); wire(grt, 0, grx, 0); wire(grx, 0, grs, 0); wire(grs, 0, gr, 0)
+gr = box("jsui", (900, 500, 30, 8), ins=1, outs=0, pres=(_ccx - 11, _gy, 22, 8),
+         filename="wanderer.gr.js", parameter_enable=0, border=0, ignoreclick=1)
 # Limit: a slider (0 off, 10 safety catch, up to 100 pushed hard). Its own parameter name, so sets saved with the old
 # on/off button open at the default instead of reading "on" (1) as 1 %.
 lim = box("live.numbox", (1760, 600, 44, 15), ins=1, outs=2, outtypes=["", "float"],
@@ -822,7 +818,7 @@ def write_panel_spec():
 
 
 # ---- wiring of the views ----
-for v in (files, wave, page, mem, rsel):
+for v in (files, wave, page, mem, gr, rsel):
     wire(eng, 2, v, 0)
 for v in (files, wave, page, mem, rsel):
     wire(v, 0, eng, 0)
@@ -866,7 +862,7 @@ patcher = {
         "boxes": boxes, "lines": lines,
         "dependency_cache": [
             {"name": n, "bootpath": ".", "patcherrelativepath": ".", "type": "TEXT", "implicit": 1}
-            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.drop.js", "wanderer.collapse.js", "wanderer.rsel.js", "wanderer.panel.js", "wanderer.knob.js", "wanderer.fstrip.js")
+            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js", "wanderer.collapse.js", "wanderer.rsel.js", "wanderer.panel.js", "wanderer.knob.js", "wanderer.fstrip.js")
         ] + [{"name": "wanderer~.mxo", "type": "iLaX"}],
         "latency": 0, "is_mpe": 0, "minimum_live_version": "", "minimum_max_version": "",
         "platform_compatibility": 0,

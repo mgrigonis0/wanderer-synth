@@ -89,10 +89,11 @@ struct TestHost : Host {
     int saves = 0, storeWrites[NSTORE] = {};
     bool answers = true;                   // the stores answer requests (off: Live restoring late)
     bool float32 = false;                  // Live keeps 32-bit numbers
+    bool lastLoadNow = false;              // the last load was asked for at once (a name-only file, 13h)
     std::vector<std::string> logs;
     void answer(int k);
     void ui(const Out& o) override { outs.push_back(o); if (outs.size() > 20000) outs.erase(outs.begin(), outs.begin() + 10000); }
-    void loadBuffer(int f, const std::string& path) override;
+    void loadBuffer(int f, const std::string& path, bool now) override;
     void clearBuffer(int f) override;
     void analyze(int f, int gen, const SliceJob& job) override;
     void askRelink(int) override {}
@@ -177,7 +178,8 @@ struct Rig {
     }
 };
 
-inline void TestHost::loadBuffer(int f, const std::string& path) {
+inline void TestHost::loadBuffer(int f, const std::string& path, bool now) {
+    lastLoadNow = now;
     auto it = rig->disk.find(path);
     if (it == rig->disk.end()) { rig->m->bufferLoaded(f, false, 0, 0); return; }
     rig->buf[f] = it->second;

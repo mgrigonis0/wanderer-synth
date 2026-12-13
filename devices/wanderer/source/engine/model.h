@@ -59,7 +59,9 @@ constexpr int NPEAK = 400;
 struct Host {
     virtual ~Host() {}
     virtual void ui(const Out& o) = 0;
-    virtual void loadBuffer(int f, const std::string& path) = 0;   // then model.bufferLoaded()
+    // then model.bufferLoaded(). now: read it at once, without waiting for the slot's voices to fade (13h: Live's TEMP-...
+    // copies, handed over by name only, last until the next drop: three files dropped together lost the first two)
+    virtual void loadBuffer(int f, const std::string& path, bool now) = 0;
     virtual void clearBuffer(int f) = 0;
     virtual void analyze(int f, int gen, const SliceJob& job) = 0;  // then model.analysisDone()
     virtual void askRelink(int f) = 0;
@@ -778,7 +780,7 @@ public:
         status(f, "loading");
         sendFiles();
         if (f == sel) sendWave();
-        host->loadBuffer(f, path);
+        host->loadBuffer(f, path, path.find_first_of("/:\\") == std::string::npos);
         dirty();
     }
 
