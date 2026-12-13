@@ -348,6 +348,7 @@ public:
         nowMs = ms;
         flushBacklog();
         drainReports();
+        followSlide();
         for (int f = 0; f < NF; f++)
             if (files[f].resliceAt >= 0 && ms >= files[f].resliceAt) { files[f].resliceAt = -1; reslice(f); }
         if (clearArmUntil >= 0 && ms >= clearArmUntil) { clearArmUntil = -1; ui("cleararm", {0}); }
@@ -1321,6 +1322,112 @@ public:
         dirty();
     }
 
+    // ---- Slide for locked loops (13i, user: "the slide doesn't feel like a slide"). A loop is a list of hits, so it
+    // can't be blended like a knob: where the playing loop and the stored one differ (on the 1/32 grid: hits added or
+    // gone, another slice, another onset), those steps switch over one at a time, in an order drawn at the recall,
+    // as the slide runs; steps both share never change. At the end the stored loop plays exactly. Loops of different
+    // lengths are compared over the longer one (the shorter repeated). A Free / Lock change happens halfway.
+    struct Morph {
+        int id = 0;                        // the recall's slide (C_SLIDE id); 0 = nothing pending
+        int lk = -1;                       // the slot's Free (0) / Lock (1)
+        bool hasPat = false, lockPending = false, morphing = false;
+        std::unique_ptr<Pattern> target;   // the slot's loop, exactly
+        Pattern from, to;                  // both over the common length (the shorter repeated)
+        std::vector<int> rank;             // per 1/32 step: its turn to switch (-1 = the same in both)
+        int ndiff = 0, shown = 0;
+    };
+    Morph morph[NF];
+    int slideSeq = 0;
+
+    static void tileTo(const Pattern& src, double len, Pattern& out) {
+        out.len = len; out.cnt = 0;
+        if (src.len <= 0) return;
+        for (double base = 0; base < len - 1e-9; base += src.len)
+            for (int i = 0; i < src.cnt && out.cnt < PAT_MAX; i++) {
+                const double ph = base + src.hits[i].ph;
+                if (ph >= len - 1e-9) continue;
+                out.hits[out.cnt] = src.hits[i]; out.hits[out.cnt].ph = (float)ph; out.cnt++;
+            }
+    }
+    static constexpr double MORPH_ST = 1.0 / 32;
+    void startMorph(int f) {
+        Morph& M = morph[f];
+        const Pattern& A = files[f].pat;
+        const double L = std::max(A.len, M.target->len);
+        tileTo(A, L, M.from); tileTo(*M.target, L, M.to);
+        const int ns = std::max(1, (int)std::lround(L / MORPH_ST));
+        std::vector<std::vector<int>> sa((size_t)ns), sb((size_t)ns);
+        auto stepOf = [&](const Hit& h) { return std::min(ns - 1, std::max(0, (int)std::floor(h.ph / MORPH_ST + 1e-6))); };
+        for (int i = 0; i < M.from.cnt; i++) sa[(size_t)stepOf(M.from.hits[i])].push_back(i);
+        for (int i = 0; i < M.to.cnt; i++) sb[(size_t)stepOf(M.to.hits[i])].push_back(i);
+        std::vector<int> cand;
+        for (int st = 0; st < ns; st++) {
+            const auto &x = sa[(size_t)st], &y = sb[(size_t)st];
+            bool d = x.size() != y.size();
+            for (size_t k = 0; !d && k < x.size(); k++)
+                d = M.from.hits[x[k]].slice != M.to.hits[y[k]].slice || std::fabs(M.from.hits[x[k]].ph - M.to.hits[y[k]].ph) > 1e-6;
+            if (d) cand.push_back(st);
+        }
+        for (size_t i = 0; i + 1 < cand.size(); i++) {   // the order the steps switch in
+            const size_t j = i + (size_t)std::floor(rng.u() * (double)(cand.size() - i));
+            std::swap(cand[i], cand[std::min(j, cand.size() - 1)]);
+        }
+        M.rank.assign((size_t)ns, -1);
+        for (size_t i = 0; i < cand.size(); i++) M.rank[(size_t)cand[i]] = (int)i;
+        M.ndiff = (int)cand.size(); M.shown = 0; M.morphing = M.ndiff > 0;
+    }
+    // the loop with the first k differing steps taken from the stored one
+    void morphTo(int f, int k) {
+        Morph& M = morph[f];
+        Pattern R; R.len = M.from.len; R.cnt = 0;
+        const int ns = (int)M.rank.size();
+        auto stepOf = [&](const Hit& h) { return std::min(ns - 1, std::max(0, (int)std::floor(h.ph / MORPH_ST + 1e-6))); };
+        auto useTo = [&](int st) { const int r = M.rank[(size_t)st]; return r >= 0 && r < k; };
+        int ia = 0, ib = 0;   // merge both in time order
+        while ((ia < M.from.cnt || ib < M.to.cnt) && R.cnt < PAT_MAX) {
+            const bool takeA = ib >= M.to.cnt || (ia < M.from.cnt && M.from.hits[ia].ph <= M.to.hits[ib].ph);
+            const Hit& h = takeA ? M.from.hits[ia++] : M.to.hits[ib++];
+            const bool fromTo = useTo(stepOf(h));
+            if (fromTo != !takeA) continue;
+            R.hits[R.cnt++] = h;
+        }
+        files[f].pat = R;
+        M.shown = k;
+        sendPattern(f, 0);
+    }
+    // the slot's Free / Lock and loop, exactly (a recall without a Slide, or a Slide's halfway / end)
+    void applySlotLock(int f) {
+        Morph& M = morph[f];
+        FileModel& F = files[f];
+        M.lockPending = false;
+        if (M.lk < 0 || F.state != F_READY) return;
+        if (M.lk && M.hasPat && M.target) { F.pat = *M.target; sendPattern(f, 0); F.lock = true; cmd(C_LOCK, f, 1); }
+        else if (M.lk) lockFile(f, true);
+        else if (F.lock) { F.lock = false; cmd(C_LOCK, f, 0); }
+    }
+    // each tick: follow the player's slide
+    void followSlide() {
+        const int idNow = pl->slideIdNow.load();
+        const double p = pl->slideNow.load();
+        bool changed = false;
+        for (int f = 0; f < NF; f++) {
+            Morph& M = morph[f];
+            if (!M.id || M.id != idNow) continue;            // not this recall's slide (yet)
+            if (files[f].state != F_READY) { M = Morph(); continue; }
+            if (M.morphing) {
+                const int k = p >= 1 ? M.ndiff : std::min(M.ndiff, (int)std::floor(p * M.ndiff + 1e-9));
+                if (k > M.shown) morphTo(f, k);
+            }
+            if (M.lockPending && p >= 0.5) { applySlotLock(f); changed = true; }
+            if (p >= 1) {                                      // done: exactly the stored loop (its own length)
+                if (M.morphing && M.target) { files[f].pat = *M.target; sendPattern(f, 0); }
+                else if (M.lockPending) { applySlotLock(f); changed = true; }
+                M = Morph();
+            }
+        }
+        if (changed) sendFiles();
+    }
+
     static constexpr double SLIDES[7] = {0, 0.25, 1, 2, 4, 8, 16};
 
     // fromAuto: the Slot parameter (automation). An empty slot is then ignored (the selection stays), and no Undo
@@ -1344,14 +1451,19 @@ public:
                 if (p < NK) { F.ps.r[p] = S.ps[f].r[p]; F.ps.m[p] = S.ps[f].m[p]; }
             }
             sendParams(f, dur > 0 ? 2 : 3);
-            // Free/Lock and the loop change with the settings, so what plays is exactly what was stored
-            if (S.lk[f] >= 0 && F.state == F_READY) {
-                if (S.lk[f] && S.hasPat[f]) { F.pat = S.pats[(size_t)f]; sendPattern(f, 0); F.lock = true; cmd(C_LOCK, f, 1); }
-                else if (S.lk[f]) { lockFile(f, true); }
-                else if (F.lock) { F.lock = false; cmd(C_LOCK, f, 0); }
-            }
+            // Free/Lock and the loop: what plays ends up exactly as stored. With a Slide (13i) a locked loop morphs
+            // into the stored one step by step and a Free/Lock change happens halfway; without one, at once.
+            Morph& M = morph[f];
+            M = Morph();
+            if (S.lk[f] < 0 || F.state != F_READY) continue;
+            M.lk = S.lk[f]; M.hasPat = S.hasPat[f];
+            if (M.hasPat) M.target.reset(new Pattern(S.pats[(size_t)f]));
+            if (dur <= 0) { applySlotLock(f); continue; }
+            M.id = slideSeq + 1;
+            if (F.lock && F.pat.cnt > 0 && M.lk && M.hasPat) startMorph(f);
+            else M.lockPending = true;
         }
-        Cmd c; c.type = C_SLIDE; c.a = (float)dur; push(c);
+        Cmd c; c.type = C_SLIDE; c.i = ++slideSeq; c.a = (float)dur; push(c);
         sendFiles();
         sendWave();   // the slot's slice order may differ (weight bars on / off)
         sendPage();

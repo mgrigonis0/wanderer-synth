@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-12-13 (build 2026-12-13h)_
+_Last updated: 2026-12-13 (build 2026-12-13i)_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection,
@@ -13,8 +13,9 @@ switches, Solo / Mute, a Mix view (per-file Vol / Stereo / Mute as Live paramete
 Filter / Pitch / Steps / Fine, an output chain (Even, Comp, Stereo, Volume, Limit), two fold tabs, and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-13h** (Max window: `wanderer~ 2026-12-13h (engine) ready`, `wanderer: patch 2026-12-13h`). The user
-  reported 13h working in Live (12-13: knob keys, three-file drops, Stereo 25 %, the bar, Drift). Offline tests all
+- Build **2026-12-13i** (Max window: `wanderer~ 2026-12-13i (engine) ready`, `wanderer: patch 2026-12-13i`). The user
+  reported 13h working in Live (12-13: knob keys, three-file drops, Stereo 25 %, the bar, Drift). 13i: Slide morphs
+  locked loops (approved from offline renders; not yet tried in Live). Offline tests all
   pass, 0 warnings, 0 allocations in `process()` across the suite.
 - Device 169 px tall, 1397 px wide with both folds open, 1090 with both folded (the default): the file settings page
   folds 246 px, the RND panel 61 px.
@@ -32,6 +33,8 @@ Filter / Pitch / Steps / Fine, an output chain (Even, Comp, Stereo, Volume, Limi
   - Length on a long slice is a share of the time to the next hit (13b); Drift reaches 1/32 bar per 100 % (13h);
     Stereo starts at 25 %; the global Drift starts at 25 %; Random rolls each file's Drift over 0-100 %.
   - RULEBOOK adherence pass (13f): "meter" sent only on change, stoppable slicing, allocation test.
+  - **Slide morphs locked loops (13i;** user: "the slide doesn't feel like a slide"; approved from rendered
+    auditions): see Decisions "Slide".
 
 ## Layout (left to right; `ORDER` in the generator)
 - **Files + Slicing** (`files`): FILES list (`wanderer.files.js`: cells 1-8 left, 9-16 right, number + name, a 2 px
@@ -71,7 +74,7 @@ Filter / Pitch / Steps / Fine, an output chain (Even, Comp, Stereo, Volume, Limi
   -lpthread`; `./engine_test` runs all, `./engine_test <group>` one: detect start lock save clicks buttons buzz
   loopshare rep kept stores solo randgroups stereo switches lockfix gfilter bus slotauto gattack grelease lenfloor
   backlog key slotglobals mixparams reroll offset feel range longslice mutebtn selfsave limit cpu alloc stopjob
-  nameonly); `render_hash.cpp` (sound unchanged by refactors); `pitch_eval.cpp` (note detector, in CI);
+  nameonly slidemorph); `render_hash.cpp` (sound unchanged by refactors); `pitch_eval.cpp` (note detector, in CI);
   `pitch_proto.cpp` (its bench). Sanitizers: `-O1 -g -fsanitize=address,undefined`. The wrapper can be
   syntax-checked against max-sdk-base with stub `MacTypes.h` / `libkern/OSAtomic.h` (RULEBOOK).
 - `tools/preview/render.mjs`: draws the generated device (every jsui runs its real .js through an mgraphics shim;
@@ -128,6 +131,15 @@ the hidden ones above. Clear all resets the globals in `GSET`.
   plain buttons `mxn/mxs<f>`, `mxt`, `mxu`). `wanderer.wave.js` shows them only in Mix and writes a value only when
   that file's value changed elsewhere (`pecho` wraps a parameter's own change): a device writing its own parameter
   switches its automation off. Volume / Stereo are not in memory slots or Undo for the same reason.
+- **Slide** (recall over Off / 1/4 / 1 / 2 / 4 / 8 / 16 bars, by song position while playing): number settings
+  blend per hit (A -> B by the slide's progress `sl`), choices switch per hit with chance `sl`, section switches at
+  halfway. A locked loop can't be blended, so it **morphs** (`Model::Morph`, `startMorph`, `morphTo`,
+  `followSlide`): both loops over the longer length (the shorter repeated), compared on the 1/32 grid; the steps
+  that differ switch to the stored loop one at a time in an order drawn at the recall, as the player's progress
+  (`slideNow`, `slideIdNow` atomics, C_SLIDE id) moves; shared steps never change; at the end the stored loop plays
+  exactly (its own length). A Free / Lock change happens halfway. A recall during a slide restarts from the current
+  blend (`blendInto` on the recall's C_PARAMS), not from the unfinished slide's end (that jumped). Slide Off = all at
+  once. Test `slidemorph`. Triplets with 32nds can put hits very close (flams): the user's musical choice, left as is.
 - **Memory slots** hold the files only (settings, Free / Lock, loops), never global controls or the mix: a recall
   moving an automated control turns its automation off. Slot (the menu) recalls without an Undo step and ignores
   empty slots; cell clicks never touch the Slot parameter (11-06a: Live sent an older value back).
@@ -189,5 +201,7 @@ the hidden ones above. Clear all resets the globals in `GSET`.
 - A name-only drop onto a sounding slot skips the fade and can click.
 
 ## Next step
-Nothing pending from the user. Open choices to raise when work resumes: the Random file depth (Known issues); whether
+Live test 13i: two memory slots with different locked loops, Slide 4 bars: the new loop arrives step by step and
+plays exactly at the end; Slide Off is instant; recalling again mid-slide continues smoothly. Otherwise nothing
+pending from the user. Open choices to raise when work resumes: the Random file depth (Known issues); whether
 the hit glow / flash should ever leave jsui (would need a mockup).

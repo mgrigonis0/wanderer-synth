@@ -932,6 +932,62 @@ static void testNoAudioAlloc() {
 // result incomplete (the worker drops it), so deleting the device never waits for a long file.
 // 13h (user: three files dropped together, only the last loaded): Live hands its TEMP-... copies over by name only and
 // keeps just the latest, so such a file is read at once; a file with a folder still waits for the slot's fade
+// 13i (user: "the slide doesn't feel like a slide"): a locked loop morphs into the recalled slot's loop step by step
+// over the Slide time; Free / Lock changes halfway; a recall during a slide starts from where the sound is.
+static void testSlideMorph() {
+    std::printf("Slide morphs locked loops\n");
+    Rig a; a.tempo(120);
+    a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    a.msg("glock", {1}); a.play(true); a.run(1.0);
+    FileModel& F = a.m->files[0];
+    a.m->rng.reseed(11); a.m->freshPattern(0); a.run(0.2);
+    a.m->curSlot = 0; a.m->store();
+    const Pattern P0 = F.pat;
+    a.m->rng.reseed(12); a.m->freshPattern(0); a.run(0.2);
+    a.m->curSlot = 1; a.m->store();
+    const Pattern P1 = F.pat;
+    auto same = [](const Pattern& x, const Pattern& y) {
+        if (x.cnt != y.cnt || std::fabs(x.len - y.len) > 1e-9) return false;
+        for (int i = 0; i < x.cnt; i++) if (x.hits[i].slice != y.hits[i].slice || std::fabs(x.hits[i].ph - y.hits[i].ph) > 1e-6) return false;
+        return true;
+    };
+    a.msg("slide", {0}); a.m->recall(0); a.run(0.5);
+    fails += expect(same(F.pat, P0), "Slide Off: the slot's loop at once");
+    a.msg("slide", {4});                       // 4 bars = 8 s at 120
+    a.m->recall(1);
+    a.run(4.0);                                // halfway
+    const Model::Morph& M = a.m->morph[0];
+    const double half = M.ndiff ? (double)M.shown / M.ndiff : 0;
+    std::printf("    4-bar slide, halfway: %d of %d differing steps switched (%.0f %%)\n", M.shown, M.ndiff, half * 100);
+    fails += expect(M.ndiff > 4 && half > 0.35 && half < 0.65, "halfway, about half the differing steps play the new loop");
+    fails += expect(!same(F.pat, P0) && !same(F.pat, P1), "halfway the loop is neither the old nor the new one");
+    a.run(4.5);
+    fails += expect(same(F.pat, P1) && F.lock, "at the end the stored loop plays exactly");
+    // Free -> Lock happens halfway
+    a.msg("slide", {0}); a.m->lockFile(0, false); a.run(0.3);
+    a.m->curSlot = 2; a.m->store();            // slot 3: Free
+    a.m->recall(1); a.run(0.3);                // locked again, loop P1
+    a.msg("slide", {4}); a.m->recall(2);
+    a.run(2.0); const bool lockedEarly = F.lock;
+    a.run(3.0); const bool freeLate = !F.lock;
+    fails += expect(lockedEarly && freeLate, "Lock -> Free switches halfway through the slide, not at the start");
+    // a recall during a slide: no jump to the new slot (the settings start from the blend)
+    Rig b; b.tempo(120); b.load(0, "/d.wav", drumLoop(120, 2, nullptr)); b.play(true); b.run(0.5);
+    ParamSet& ps = b.m->files[0].ps;
+    ps.b[CUT] = (float)normOf(CUT, 20000); ps.r[CUT] = 0; b.m->sendParams(0, 3); b.run(0.2);
+    b.m->curSlot = 0; b.m->store();
+    ps.b[CUT] = (float)normOf(CUT, 300); b.m->sendParams(0, 3); b.run(0.2);
+    b.m->curSlot = 1; b.m->store();
+    b.msg("slide", {0}); b.m->recall(0); b.run(0.3);
+    b.msg("slide", {4}); b.m->recall(1); b.run(4.0);   // halfway to 300 Hz
+    const double before = denormOf(CUT, mixd(b.pl->fp[0].A.b[CUT], b.pl->fp[0].B.b[CUT], b.pl->sl));
+    b.m->recall(0);                                      // back toward 20 kHz, from where it is
+    b.run(64 / b.sr);
+    const double after = denormOf(CUT, mixd(b.pl->fp[0].A.b[CUT], b.pl->fp[0].B.b[CUT], b.pl->sl));
+    std::printf("    recall during a slide: cutoff %.0f Hz just before, %.0f Hz just after\n", before, after);
+    fails += expect(std::fabs(std::log(after / before)) < 0.1, "a recall during a slide continues from the current sound");
+}
+
 static void testNameOnlyDrop() {
     std::printf("dropped files given by name only load at once\n");
     Rig a;
@@ -2093,6 +2149,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "alloc") testNoAudioAlloc();
     if (only.empty() || only == "stopjob") testStopJob();
     if (only.empty() || only == "nameonly") testNameOnlyDrop();
+    if (only.empty() || only == "slidemorph") testSlideMorph();
     if (only.empty()) {   // and none in any test of the whole suite
         std::printf("allocations in process() across every test: %ld\n", g_audioAllocs);
         fails += expect(g_audioAllocs == 0, "no test made the audio side allocate");

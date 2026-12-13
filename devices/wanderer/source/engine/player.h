@@ -115,6 +115,9 @@ public:
     std::atomic<double> posNow{0}, tempoNow{120};
     std::atomic<float> grNow{0}, lvlL{0}, lvlR{0};
     std::atomic<int> playingNow{0};
+    // the slide (13i): which recall's slide runs (C_SLIDE's id) and how far it is, 0..1 (1 = done or none)
+    std::atomic<int> slideIdNow{0};
+    std::atomic<float> slideNow{1};
 
     Player() {
         for (int f = 0; f < NF; f++) {
@@ -206,6 +209,8 @@ public:
         lvlL.store((float)std::max<double>(peakL, lvlL.load() * 0.85));
         lvlR.store((float)std::max<double>(peakR, lvlR.load() * 0.85));
         playingNow.store(playing ? 1 : 0);
+        slideIdNow.store(slideId);
+        slideNow.store(sliding ? (float)sl : 1.0f);
     }
 
     double sr = 44100;
@@ -214,6 +219,7 @@ public:
     double offSteps = 0, offFine = 0, lastRawPos = 0;   // Steps / Fine offset now (whole notes)
     bool offJump = false;                               // Steps switched on this sample
     double sl = 0, sldur = 0;
+    int slideId = 0;
     double minRepGapMs = 1e9, minLoopMs = 1e9;   // measured by the tests
     bool sliding = false;
 
@@ -277,6 +283,9 @@ private:
             switch (c.type) {
                 case C_PARAMS: {
                     ParamSet* ps = (ParamSet*)c.ptr;
+                    // a recall's new settings arriving while a slide runs (13i): the slide restarts from where the
+                    // sound is now, not from the end of the unfinished one (that made the new slot jump in at once)
+                    if (c.i == 2 && sliding) blendInto(F.A, F.B, sl);
                     if (c.i & 1) F.A = *ps;
                     if (c.i & 2) F.B = *ps;
                     garbage(R_GARBAGE_PARAMS, ps);
@@ -317,8 +326,8 @@ private:
                 case C_GLOBAL:
                     if (c.i >= 0 && c.i < NGLOBAL) g[c.i] = c.a;
                     break;
-                case C_SLIDE:
-                    if (sliding) commitSlide();
+                case C_SLIDE:   // after the recall's C_PARAMS (which already moved A to where the sound is)
+                    slideId = c.i;
                     sldur = c.a;
                     if (c.a > 0) { sliding = true; sl = 1e-6; }
                     else { sl = 0; sliding = false; for (int f = 0; f < NF; f++) fp[f].A = fp[f].B; }
@@ -331,6 +340,15 @@ private:
                     break;
             }
         }
+    }
+
+    // A <- A blended toward B at t (what a hit would play now): values mixed, per-hit modes and choices by halves
+    static void blendInto(ParamSet& A, const ParamSet& B, double t) {
+        for (int p = 0; p < NP; p++) {
+            if (p < NK) A.b[p] = (float)mixd(A.b[p], B.b[p], t);
+            else if (t >= 0.5) A.b[p] = B.b[p];
+        }
+        for (int p = 0; p < NK; p++) { A.r[p] = (float)mixd(A.r[p], B.r[p], t); if (t >= 0.5) A.m[p] = B.m[p]; }
     }
 
     void commitSlide() {
