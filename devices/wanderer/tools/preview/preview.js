@@ -54,19 +54,20 @@
         textAt(ctx, b.text, r[0] + 2, r[1] + 2 + fs * 0.85, r[2] - 4, FONTMAP(b.fontname, fs, b.fontface), css(b.textcolor, [0.9, 0.9, 0.9, 1]), a(b, "textjustification", 0));
     };
     draw["live.dial"] = function (ctx, b, r) {
-        var v = valueOf(b), val = initial(b), lo = v.parameter_mmin, hi = v.parameter_mmax;
-        var fs = a(b, "fontsize", 9), nameH = b.showname ? fs + 3 : 0, numH = b.shownumber === 0 ? 0 : fs + 3;
-        var dh = r[3] - nameH - numH, rad = Math.max(4, Math.min(r[2], dh) / 2 - 3.5);
-        var cx = r[0] + r[2] / 2, cy = r[1] + nameH + dh / 2;
-        if (b.showname) textAt(ctx, v.parameter_shortname, r[0], r[1] + fs, r[2], FONTMAP(b.fontname, fs), css(b.textcolor), 1);
+        // Live's dial as measured in Live (knob probe, 12-13a): a fixed ring at the top of the box, centred, whatever
+        // the box size: Vertical (appearance 0) r 12.2, the value 17.3 under the centre; Large (3) and Free (4) r 17.25,
+        // the value 25.5 under. A thin 1.6 px line, the arc from the minimum, a thick round-ended pointer from the centre.
+        var v = valueOf(b), val = initial(b), lo = v.parameter_mmin, hi = v.parameter_mmax, app = a(b, "appearance", 0);
+        var big = app === 3 || app === 4, rad = big ? 17.25 : 12.2, top2c = big ? 18 : 12.8, c2v = big ? 25.5 : 17.3;
+        var fs = a(b, "fontsize", 9), cx = r[0] + r[2] / 2, cy = r[1] + 0.5 + top2c;
         var t0 = 0.75 * Math.PI, t1 = 2.25 * Math.PI, n = (val - lo) / (hi - lo), tv = t0 + (t1 - t0) * n;
-        var tz = lo < 0 && hi > 0 ? t0 + (t1 - t0) * (-lo / (hi - lo)) : t0;
-        ctx.lineWidth = 2.8; ctx.lineCap = "butt";
+        ctx.lineWidth = 1.6; ctx.lineCap = "butt";
         ctx.strokeStyle = css(b.activefgdialcolor, [0.3, 0.3, 0.3, 1]); ctx.beginPath(); ctx.arc(cx, cy, rad, t0, t1); ctx.stroke();
-        if (Math.abs(tv - tz) > 0.01) { ctx.strokeStyle = css(b.activedialcolor); ctx.beginPath(); ctx.arc(cx, cy, rad, Math.min(tz, tv), Math.max(tz, tv)); ctx.stroke(); }
-        ctx.lineWidth = 1.5; ctx.strokeStyle = css(b.activeneedlecolor, [0.9, 0.9, 0.9, 1]);
-        ctx.beginPath(); ctx.moveTo(cx + Math.cos(tv) * rad * 0.25, cy + Math.sin(tv) * rad * 0.25); ctx.lineTo(cx + Math.cos(tv) * rad * 0.95, cy + Math.sin(tv) * rad * 0.95); ctx.stroke();
-        if (numH) textAt(ctx, fmtParam(b, val), r[0] - 4, r[1] + r[3] - 3, r[2] + 8, FONTMAP(b.fontname, fs), css(b.textcolor), 1);
+        if (tv - t0 > 0.01) { ctx.strokeStyle = css(b.activedialcolor); ctx.beginPath(); ctx.arc(cx, cy, rad, t0, tv); ctx.stroke(); }
+        ctx.lineWidth = 1.8; ctx.lineCap = "round"; ctx.strokeStyle = css(b.activeneedlecolor, [0.9, 0.9, 0.9, 1]);
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(tv) * rad * 0.08, cy + Math.sin(tv) * rad * 0.08); ctx.lineTo(cx + Math.cos(tv) * rad * 0.98, cy + Math.sin(tv) * rad * 0.98); ctx.stroke();
+        ctx.lineCap = "butt";
+        if (b.shownumber !== 0) textAt(ctx, fmtParam(b, val), r[0] - 6, cy + c2v, r[2] + 12, FONTMAP(b.fontname, fs), css(b.textcolor), 1);
     };
     function buttonCell(ctx, b, x, y, w, h, on, label) {
         rr(ctx, x, y, w, h, a(b, "rounded", 0));

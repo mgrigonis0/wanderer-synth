@@ -226,30 +226,33 @@ function rowHeight(row) {
 // from 12 o'clock when bipolar, square ends), a pointer in text colour, the value in mono under it. Its per-hit range is
 // a thin accent arc just outside; under the value, fixed / rnd / walk.
 function drawDial(p, x, y) {
+    // 12-13a: drawn like Live's own knob (Vertical), which every other knob in the device now is (measured in Live:
+    // ring r 12.2, a thin 1.6 px line, a thick round-ended white pointer from the centre, the value 17.3 under the centre)
     var hasRange = p < NK && !STEADY[p];
-    var cx = x + CELL / 2, cy = y + 23, r = 9.5;
+    var cx = x + CELL / 2, cy = y + 25, r = 12.2;
     text(K[p][4].toUpperCase(), x - 4, y + 7, 6.8, LABEL, 1, "c", CELL + 8);
     var n = norm(p, B[p]), a = -135 + 270 * n, a0 = BIP[p] ? 0 : -135;
     mgraphics.set_line_cap("butt");
-    mgraphics.set_line_width(2.8);
+    mgraphics.set_line_width(1.6);
     col(TRACK); arc(cx, cy, r, -135, 135); mgraphics.stroke();
     if (hasRange && R[p] > 0.004) {        // the per-hit range: a thin outer arc around the value
         var rr = R[p] / 100 * 270;
-        col(ACCENT, 0.6); mgraphics.set_line_width(1.5);
-        arc(cx, cy, r + 3.2, Math.max(-135, a - rr), Math.min(135, a + rr)); mgraphics.stroke();
+        col(ACCENT, 0.6); mgraphics.set_line_width(1.2);
+        arc(cx, cy, r + 2.8, Math.max(-135, a - rr), Math.min(135, a + rr)); mgraphics.stroke();
     } else if (hasRange) {                 // a faint guide: where the range ring lives
         col(TRACK, 0.45); mgraphics.set_line_width(0.8);
-        arc(cx, cy, r + 3.2, -135, 135); mgraphics.stroke();
+        arc(cx, cy, r + 2.8, -135, 135); mgraphics.stroke();
     }
-    mgraphics.set_line_width(2.8);
+    mgraphics.set_line_width(1.6);
     if (Math.abs(a - a0) > 0.5) { col(ACCENT); arc(cx, cy, r, a0, a); mgraphics.stroke(); }
     var t = (a - 90) * Math.PI / 180;
-    mgraphics.set_line_width(1.5);
+    mgraphics.set_line_width(1.8); mgraphics.set_line_cap("round");
     col(TEXT);
-    mgraphics.move_to(cx + Math.cos(t) * r * 0.25, cy + Math.sin(t) * r * 0.25);
-    mgraphics.line_to(cx + Math.cos(t) * r * 0.95, cy + Math.sin(t) * r * 0.95); mgraphics.stroke();
-    text(fmt(p, B[p]), x - 4, y + 45, 7.5, TEXT, 1, "c", CELL + 8, MONO);
-    hot.push({ x: x, y: y + 10, w: CELL, h: 30, kind: "dial", p: p, cx: cx, cy: cy, r: r });
+    mgraphics.move_to(cx + Math.cos(t) * r * 0.08, cy + Math.sin(t) * r * 0.08);
+    mgraphics.line_to(cx + Math.cos(t) * r * 0.98, cy + Math.sin(t) * r * 0.98); mgraphics.stroke();
+    mgraphics.set_line_cap("butt");
+    text(fmt(p, B[p]), x - 4, cy + 17.3, 7.5, TEXT, 1, "c", CELL + 8, MONO);
+    hot.push({ x: x, y: y + 10, w: CELL, h: 35, kind: "dial", p: p, cx: cx, cy: cy, r: r });
     if (hasRange) {
         var mtxt = R[p] > 0.004 ? "±" + Math.round(R[p]) + (M[p] === 2 ? " walk" : (M[p] === 1 ? " rnd" : " fixed")) : (M[p] === 2 ? "walk" : (M[p] === 1 ? "rnd" : "fixed"));
         text(mtxt, x - 4, y + 54, 6.5, LABEL, R[p] > 0.004 ? 1 : 0.55, "c", CELL + 8);

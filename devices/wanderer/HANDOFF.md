@@ -12,9 +12,19 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-12g** (Max window: `wanderer~ 2026-12-12g (engine) ready`, `wanderer: patch 2026-12-12g`). Offline
+- Build **2026-12-13a** (Max window: `wanderer~ 2026-12-13a (engine) ready`, `wanderer: patch 2026-12-13a`). Offline
   tests all pass, 0 warnings. Device 169 px tall: 1381 px wide with both folds open, 1074 with the file settings page
-  and the Random slots folded (both folded by default). 111 Live parameters (per-file Quant / Drift are engine values).
+  and the Random slots folded (both folded by default; 13a: + 16, 1397 / 1090). 111 Live parameters (per-file Quant / Drift are engine values).
+- 13a: **every knob is Live's own `live.dial`** (approved mockup `design/ui-native-knobs*.png`; measured in Live with
+  the knob probe `probes/KnobProbe.amxd`, `tools/probes/knob_probe.py`): Vertical (appearance 0: ring ~25.6 px, value
+  17.3 under its centre) for the normal knobs, Large (3: ~36 px, value 25.5 under) for Density, Macro, Volume and
+  Pitch. Live draws ring, arc, pointer and value; the whole ring and the number take the mouse; double-click resets
+  every time (user, probe). Free (4) draws the same as Large whatever the box size. Labels stay in the panel views;
+  the views no longer draw knobs (`vknob` -> live.dial; `ring_geom` = the measured geometry). Whole-number knobs are
+  Int parameters ("30 %"). The 12-12f/g number boxes and lower halves are gone. Sound is 120 wide (3 x 40) so the
+  Large Pitch fits beside Key / Scale; Sound's Random + depth moved under Key / Scale. The file page draws its knobs
+  like Live's (r 12.2, 1.6 px line, round 1.8 px pointer from the centre). The preview draws live.dial as measured.
+  Unknown: whether Live draws a range around 0 (Density -100..100) from the centre or from the left.
 - 12-12g: **big knobs respond over their whole height** (user: the lower half of Density / Macro / Volume did not
   respond; Live seems to answer only about the top 25 px of a number box). Each big knob has a second, hidden number
   box (`<name> Lower`, `parameter_invisible` 2) on its lower half, wired into the real one, which sends it "set" back.
@@ -364,7 +374,10 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 12-12g: grab Density, Macro and Volume anywhere on the ring: drag and double-click work on the lower half
+Live test 13a: screenshot at 100 % against `design/ui-native-knobs.png` (measure); every knob drags from its ring and
+number and resets on double-click; how Live draws Density / Steps / Pitch at 0 (centre or left); then, if it matches,
+add the knob rule to RULEBOOK (user 12-13: "so no more mismatches happen").
+Then 12-12g: grab Density, Macro and Volume anywhere on the ring: drag and double-click work on the lower half
 too; automation of Density still draws its lane and moves the knob. Then 12-12f: double-click any knob resets it; the three depth bars (Random under Time, Sound, Variation) follow a
 click and a sideways drag; does clicking a knob and typing do anything odd (number boxes take typed values).
 Also open: drops failed for a while once (12-12d, cause unknown; check the Max window for "wanderer: dropped" if it

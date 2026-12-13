@@ -269,7 +269,7 @@ IP = 6                        # panel inner padding
 # Sound has three equal columns; the dividers have 5 px each side
 G_BIG, G_S, G_G = 41.5, 30, 7
 TIME_W = G_BIG + 3 * (G_G + G_S)          # 152.5
-SOUND_W = 104
+SOUND_W = 120                             # three equal columns of 40: the Large Pitch knob fits beside Key / Scale
 VAR_W = G_BIG + 2 * (G_G + G_S)           # 115.5
 GAP = 2                                   # between sibling boxes in every block (RULEBOOK: shared vertical edges)
 OC = 34                       # Out and Memory cell (the Random dials are 34 and show their names fine)
@@ -301,7 +301,6 @@ for k in ORDER:
 # lines, labels and knobs, in device coordinates here; written into wanderer.panel.js (SPEC) as each view's own.
 SPEC = {k: [] for k in VIEWED}
 TITLE_Y, TOP, BOTTOM = Y0, Y0 + 16, STRIP_Y + SH      # title bar 8..18 (baseline 16.5); content 24..161 in every panel
-RING = {"small": (9.5, 2.8), "mid": (13, 3.0), "big": (18, 3.4)}   # = RING in wanderer.panel.js
 
 
 def vline(panel, x0, y0, x1, y1, c="div"):
@@ -310,13 +309,6 @@ def vline(panel, x0, y0, x1, y1, c="div"):
 
 def vlabel(panel, text, x, base, al="c"):
     SPEC[panel].append({"k": "label", "s": text.upper(), "x": x, "y": base, "al": al})
-
-
-def ring_geom(size, base):
-    """(cy, radius, stroke, value baseline) of a view-drawn knob whose label baseline is `base` (mockup 8)."""
-    r, lw = RING[size]
-    cy = base + 4 + r + lw / 2
-    return cy, r, lw, cy + r + lw / 2 + 9
 
 
 def cellx(panel, i, offset=0, cell=CELL, ip=IP):
@@ -346,48 +338,46 @@ def to_engine(name, src, x, y):
 
 
 CLEAR = rgba((0, 0, 0), 0.0)
-# see-through live.slider (RULEBOOK: a see-through live.dial still draws in Live; proven on Sshaper since 08a)
+# see-through live.slider: only the depth bars now (a click sets the value where you click)
 SLIDER = dict(showname=0, shownumber=0, relative=1, orientation=0, slidercolor=CLEAR, textcolor=CLEAR, tricolor=CLEAR,
               trioncolor=CLEAR, tribordercolor=CLEAR, focusbordercolor=CLEAR, modulationcolor=CLEAR)
 UNITS = {0: "int", 4: "db", 5: "pct", 7: "st"}
-# A / B test (12-12e, user: double-click resets "only sometimes"): see-through live.numbox under the TIME knobs, the
-# sliders everywhere else. A live.slider spreads the whole range over its ~30 px, so a 1 px wobble between the two
-# clicks is a drag and Live drops the double-click; a number box drags at a fixed speed, whatever its size.
-NUMBOX = dict(appearance=0, activebgcolor=CLEAR, activeslidercolor=CLEAR, bordercolor=CLEAR, focusbordercolor=CLEAR,
-              textcolor=CLEAR, tricolor=CLEAR, tricolor2=CLEAR, activetricolor=CLEAR, activetricolor2=CLEAR,
-              lcdcolor=CLEAR, lcdbgcolor=CLEAR, inactivelcdcolor=CLEAR, bgcolor=CLEAR)
-VKNOBS = []        # (panel, name)
+VKNOBS = []        # (panel, name): the depth bars the panel views draw (fed their values)
+
+# Every knob is Live's own live.dial (12-13a; probe devices/wanderer/probes/KnobProbe.amxd, measured in Live): Live draws
+# it, its whole ring and its number take the mouse, double-click resets it, it automates. Two sizes exist: Vertical
+# (ring ~25.6 px, the value 17.3 under its centre) and Large (~36 px, the value 25.5 under). Both draw their ring at the
+# top of the box, centred; the box only has to hold ring and value. Labels are drawn by the panel views.
+NATIVE = {"vertical": dict(app=0, top2c=12.8, c2v=17.3, w=30, h=36), "large": dict(app=3, top2c=18.0, c2v=25.5, w=40, h=48)}
+DIAL = dict(showname=0, shownumber=1, triangle=0, activedialcolor=rgba(ACCENT), dialcolor=rgba(ACCENT),
+            activefgdialcolor=rgba(TRACK), fgdialcolor=rgba(TRACK), activeneedlecolor=rgba(TXT), needlecolor=rgba(TXT),
+            textcolor=rgba(TXT), bordercolor=CLEAR, focusbordercolor=rgba(TRACK), panelcolor=rgba(PANEL),
+            tricolor=CLEAR, fontname=MONO, fontsize=7.5)
+
+
+def ring_geom(size, base):
+    """(cy, radius, stroke, value baseline) of a knob whose label baseline is `base` (Live's dial, measured)."""
+    nk = NATIVE["large" if size in ("big", "mid") else "vertical"]
+    cy = base + 4 + nk["top2c"]
+    return cy, nk["top2c"] - 0.8, 1.6, cy + nk["c2v"]
 
 
 def vknob(panel, name, longn, short, lo, hi, init, ustyle, cx, base, size="small", expo=1.0, units=None, at=(0, 0),
           lab=None, show_label=True):
-    """A knob drawn by the panel's view (label baseline `base`, ring and value under it, mockup 8) under a
-    see-through live.slider over the ring and value: the parameter (same names as the old live.dial)."""
-    cy, r, lw, vb = ring_geom(size, base)
-    SPEC[panel].append({"k": "knob", "n": name, "cx": cx, "base": base, "sz": size, "lo": lo, "hi": hi, "v": init,
-                        "u": UNITS.get(ustyle, "int"), "lab": (lab or short).upper() if show_label else ""})
-    half = min(max(r + lw / 2, 9), 17)   # a big knob's slider stops 2.7 px inside its ring: 9 px from Out's Stereo
-    kind, style = "live.numbox", NUMBOX   # every knob (12-12f: the 12-12e A / B test, user: the Time knobs reset reliably)
-    top, full = cy - r - lw / 2, vb + 2 - (cy - r - lw / 2)
-    # 12-12g (user: the lower half of the big knobs did not respond): Live answers only about the top 25 px of a number
-    # box, so a big knob (50 px) gets a second, hidden number box for its lower half that moves the same knob
-    two = size == "big"
-    h1 = full / 2 if two else full
-    d = box(kind, (700 + at[0], 600 + at[1], 20, 44), ins=1, outs=2, outtypes=["", "float"],
-            pres=(cx - half, top, 2 * half, h1), varname=longn, parameter_enable=1,
-            **info(name, longn), **style, saved_attribute_attributes=valueof(longn, short, 0, lo, hi, init, ustyle, expo, units))
-    if two:
-        lower = box(kind, (760 + at[0], 600 + at[1], 20, 44), ins=1, outs=2, outtypes=["", "float"],
-                    pres=(cx - half, top + h1, 2 * half, full - h1), varname=longn + " Lower", parameter_enable=1,
-                    **info(name, longn), **style,
-                    saved_attribute_attributes=valueof(longn + " Lower", short, 0, lo, hi, init, ustyle, expo, units, invisible=2))
-        follow = obj("prepend set", (760 + at[0], 630 + at[1], 70, 22))
-        wire(lower, 0, d, 0)                                 # the lower half moves the knob (and its double-click resets it)
-        wire(d, 0, follow, 0); wire(follow, 0, lower, 0)     # ... and follows it without sending anything back
+    """A knob: Live's live.dial (Large for big and mid, Vertical for the rest), ring top 4 under the label's baseline;
+    the label (if any) drawn by the panel view. Same parameter names as before. Whole-number ranges are Int
+    parameters, so values read "30 %", not "30.0 %"."""
+    nk = NATIVE["large" if size in ("big", "mid") else "vertical"]
+    if show_label:
+        SPEC[panel].append({"k": "label", "s": (lab or short).upper(), "x": cx, "y": base, "al": "c"})
+    ptype = 0 if ustyle == 4 else 1
+    d = box("live.dial", (700 + at[0], 600 + at[1], nk["w"], nk["h"]), ins=1, outs=2, outtypes=["", "float"],
+            pres=(cx - nk["w"] / 2, base + 3.5, nk["w"], nk["h"]), varname=longn, parameter_enable=1,
+            appearance=nk["app"], **info(name, longn), **DIAL,
+            saved_attribute_attributes=valueof(longn, short, ptype, lo, hi, init, ustyle, expo, units))
     ctl[name] = d
     bang_at_init.append(d)
     to_engine(name, d, 700 + at[0], 655 + at[1])
-    VKNOBS.append((panel, name))
     return d
 
 
@@ -626,7 +616,7 @@ ctl["qhit"] = qto
 bang_at_init.append(qto)
 to_engine("qhit", qto, 1300, 640)
 
-# SOUND: three equal columns; Attack / Pitch / Random share the left one, Key / Scale / depth the block right of it
+# SOUND: three equal columns; Attack / Pitch share the left one, Key / Scale / Random + depth the block right of it
 header("master", "SOUND", SL - TL)
 C3 = SOUND_W / 3
 sc = [SL + C3 / 2 + i * C3 for i in range(3)]
@@ -655,8 +645,10 @@ scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "
 ctl["gscale"] = scale
 bang_at_init.append(scale)
 to_engine("gscale", scale, 1400, 930)
-button("grsound", "Random", (SL, STRIP_Y, LC, SH), longn="Random Sound", at=(80, 360))
-vbar("master", "rdsound", "Sound Depth", "Depth", 0, 100, 100, 5, (KX, STRIP_Y, KW, SH), at=(1760, 0))
+# Pitch is Large: its value sits low in the left column, so Random + depth share the block right of it
+SHW = (KW - GAP) / 2
+button("grsound", "Random", (KX, STRIP_Y, SHW, SH), longn="Random Sound", at=(80, 360))
+vbar("master", "rdsound", "Sound Depth", "Depth", 0, 100, 100, 5, (KX + SHW + GAP, STRIP_Y, SHW, SH), at=(1760, 0))
 
 # VARIATION: Macro big, Chaos, Mutate; Allow 3 x 2; strip: Random all over two Allow columns, its depth the third;
 # Undo on the title line in the third column
@@ -918,15 +910,15 @@ def main():
              if b["box"].get("parameter_enable") == 1 and "saved_attribute_attributes" in b["box"]]
     dup = {n for n in longs if longs.count(n) > 1}
     assert not dup, ("parameter names used twice", dup)
-    # the see-through knob sliders: at least 14 px each way, and 9 px apart from any other in the same row (RULEBOOK)
-    ks = [byid[ctl[n]]["presentation_rect"] for _, n in VKNOBS]
+    # the see-through depth-bar sliders: at least 14 px each way, and 9 px apart from any other in the same row (RULEBOOK)
+    ks = [byid[ctl[n]]["presentation_rect"] for _, n in VKNOBS]   # the depth bars (see-through sliders)
     for r in ks:
         assert r[2] >= 14 and r[3] >= 14, ("knob slider too small", r)
     for i, a in enumerate(ks):
         for b in ks[i + 1:]:
             if a[1] < b[1] + b[3] and b[1] < a[1] + a[3]:
                 gap = max(b[0] - (a[0] + a[2]), a[0] - (b[0] + b[2]))
-                assert gap >= 9, ("knob sliders closer than 9 px", a, b)
+                assert gap >= 9, ("sliders closer than 9 px", a, b)
     nparams = sum(1 for b in boxes if b["box"].get("parameter_enable") == 1)
     print(f"{len(boxes)} boxes, {len(lines)} connections, {nparams} Live parameters, device {DEVICE_W}x{DEV_H}")
 

@@ -18,7 +18,7 @@
 		"openrect": [
 			0.0,
 			0.0,
-			1381.0,
+			1397.0,
 			169.0
 		],
 		"bglocked": 0,
@@ -38,7 +38,7 @@
 		"boxanimatetime": 200,
 		"enablehscroll": 1,
 		"enablevscroll": 1,
-		"devicewidth": 1381.0,
+		"devicewidth": 1397.0,
 		"description": "Wanderer",
 		"digest": "",
 		"tags": "",
@@ -155,7 +155,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1119.0,
+						1135.0,
 						4.0,
 						14.0,
 						161.0
@@ -187,7 +187,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1138.0,
+						1154.0,
 						4.0,
 						56.0,
 						161.0
@@ -207,7 +207,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-485",
+					"id": "obj-479",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -234,7 +234,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-486",
+					"id": "obj-480",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -248,7 +248,7 @@
 					"presentation_rect": [
 						710.0,
 						4.0,
-						404.0,
+						420.0,
 						161.0
 					],
 					"filename": "wanderer.panel.js",
@@ -261,7 +261,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-487",
+					"id": "obj-481",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -273,7 +273,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1199.0,
+						1215.0,
 						4.0,
 						79.0,
 						161.0
@@ -288,7 +288,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-488",
+					"id": "obj-482",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -300,7 +300,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1283.0,
+						1299.0,
 						4.0,
 						92.0,
 						161.0
@@ -2259,7 +2259,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-12-12g"
+					"text": "patch 2026-12-13a"
 				}
 			},
 			{
@@ -13807,7 +13807,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "config 1381.0 464.0 241 710.0 246 1138.0 56 1199.0 61"
+					"text": "config 1397.0 464.0 241 710.0 246 1154.0 56 1215.0 61"
 				}
 			},
 			{
@@ -13831,14 +13831,14 @@
 			{
 				"box": {
 					"id": "obj-370",
-					"maxclass": "live.numbox",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						760.0,
 						600.0,
-						20.0,
-						44.0
+						40.0,
+						48.0
 					],
 					"outlettype": [
 						"",
@@ -13846,27 +13846,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						719.75,
-						34.0,
-						34.0,
-						25.200000000000003
+						716.75,
+						33.5,
+						40.0,
+						48.0
 					],
 					"varname": "Density",
 					"parameter_enable": 1,
+					"appearance": 3,
 					"annotation": "More or fewer hits for every file. Below 0 some hits become rests, so the rhythm keeps its shape.",
 					"annotation_name": "Density",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -13875,16 +13908,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -13892,53 +13925,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Density",
 							"parameter_shortname": "Density",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": -100,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
@@ -13953,147 +13946,6 @@
 			{
 				"box": {
 					"id": "obj-371",
-					"maxclass": "live.numbox",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						820.0,
-						600.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						719.75,
-						59.2,
-						34.0,
-						25.200000000000003
-					],
-					"varname": "Density Lower",
-					"parameter_enable": 1,
-					"annotation": "More or fewer hits for every file. Below 0 some hits become rests, so the rhythm keeps its shape.",
-					"annotation_name": "Density",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Density Lower",
-							"parameter_shortname": "Density",
-							"parameter_type": 0,
-							"parameter_mmin": -100,
-							"parameter_mmax": 100,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 0,
-							"parameter_initial": [
-								0
-							],
-							"parameter_invisible": 2
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-372",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						820.0,
-						630.0,
-						70.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend set"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-373",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14111,15 +13963,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-374",
-					"maxclass": "live.numbox",
+					"id": "obj-372",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						820.0,
 						600.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -14127,27 +13979,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						768.6,
-						34.0,
-						21.8,
-						32.8
+						764.5,
+						33.5,
+						30.0,
+						36.0
 					],
 					"varname": "Length",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Every sound fuller (+) or shorter (-): Start, Length, Gate and release together.",
 					"annotation_name": "Length",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -14156,16 +14041,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -14173,53 +14058,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Length",
 							"parameter_shortname": "Length",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": -100,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
@@ -14233,7 +14078,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-375",
+					"id": "obj-373",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14251,15 +14096,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-376",
-					"maxclass": "live.numbox",
+					"id": "obj-374",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1240.0,
 						660.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -14267,27 +14112,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						805.6,
-						34.0,
-						21.8,
-						32.8
+						801.5,
+						33.5,
+						30.0,
+						36.0
 					],
 					"varname": "Steps",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Steps: the whole groove later (+) or earlier (-), in 16ths (up to 2 bars). Locked loops rotate (they wrap at their length); Free mode's grid moves. A change lands on the next bar line, so nothing is doubled or skipped.",
 					"annotation_name": "Steps",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -14296,16 +14174,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -14313,53 +14191,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Steps",
 							"parameter_shortname": "Steps",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": -32,
 							"parameter_mmax": 32,
 							"parameter_initial_enable": 1,
@@ -14373,7 +14211,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-377",
+					"id": "obj-375",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14391,15 +14229,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-378",
-					"maxclass": "live.numbox",
+					"id": "obj-376",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1300.0,
 						660.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -14407,27 +14245,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						842.6,
-						34.0,
-						21.8,
-						32.8
+						838.5,
+						33.5,
+						30.0,
+						36.0
 					],
 					"varname": "Fine",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Fine: the whole groove a little later (+) or earlier (-), up to half a 16th, to push or drag the feel. Applies smoothly while you turn it. Earlier works too: only a hit pushed before the moment you press Play comes right at the start.",
 					"annotation_name": "Fine",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -14436,16 +14307,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -14453,53 +14324,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Fine",
 							"parameter_shortname": "Fine",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": -50,
 							"parameter_mmax": 50,
 							"parameter_initial_enable": 1,
@@ -14513,7 +14344,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-379",
+					"id": "obj-377",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14531,7 +14362,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-380",
+					"id": "obj-378",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -14646,7 +14477,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-381",
+					"id": "obj-379",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14664,7 +14495,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-382",
+					"id": "obj-380",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -14781,7 +14612,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-383",
+					"id": "obj-381",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14799,15 +14630,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-384",
-					"maxclass": "live.numbox",
+					"id": "obj-382",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						700.0,
 						600.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -14815,27 +14646,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						805.6,
-						105.0,
-						21.8,
-						32.80000000000001
+						801.5,
+						104.5,
+						30.0,
+						36.0
 					],
 					"varname": "Quant",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Master Quant: loosens the files whose own Quant (Wave > Feel view) is below 100. At 100 they play at their own setting; lower pushes them further off the grid; at 0 they are fully loose. Files at 100 always stay on the grid set by Quant to.",
 					"annotation_name": "Quant",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -14844,16 +14708,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -14861,53 +14725,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Quant",
 							"parameter_shortname": "Quant",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": 0,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
@@ -14921,7 +14745,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-385",
+					"id": "obj-383",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -14939,15 +14763,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-386",
-					"maxclass": "live.numbox",
+					"id": "obj-384",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1480.0,
 						660.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -14955,27 +14779,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						842.6,
-						105.0,
-						21.8,
-						32.80000000000001
+						838.5,
+						104.5,
+						30.0,
+						36.0
 					],
 					"varname": "Drift Amount",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Drift for every file at once: 100 % = each file's Drift as set in the Feel view, 0 = no drift anywhere, 200 = double (never past 1/64 bar, or 45 % of the gap to the next hit). Drift moves locked hits a little early or late, differently every pass.",
 					"annotation_name": "Drift Amount",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -14984,16 +14841,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -15001,53 +14858,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Drift Amount",
 							"parameter_shortname": "Drift",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": 0,
 							"parameter_mmax": 200,
 							"parameter_initial_enable": 1,
@@ -15061,7 +14878,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-387",
+					"id": "obj-385",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15079,7 +14896,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-388",
+					"id": "obj-386",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -15192,7 +15009,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-389",
+					"id": "obj-387",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15210,7 +15027,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-390",
+					"id": "obj-388",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15228,7 +15045,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-391",
+					"id": "obj-389",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -15246,7 +15063,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-392",
+					"id": "obj-390",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -15335,7 +15152,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-393",
+					"id": "obj-391",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15353,7 +15170,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-394",
+					"id": "obj-392",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -15447,7 +15264,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-395",
+					"id": "obj-393",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15465,15 +15282,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-396",
-					"maxclass": "live.numbox",
+					"id": "obj-394",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1180.0,
 						660.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -15481,27 +15298,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						884.9333333333334,
-						34.0,
-						21.8,
-						32.8
+						883.5,
+						33.5,
+						30.0,
+						36.0
 					],
 					"varname": "Attack",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits get longer and swell up (+50: about 250 ms, +100: about 1 s), playing on past their slice into the audio that follows; bursts stay short. Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
 					"annotation_name": "Attack",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -15510,16 +15360,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -15527,53 +15377,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Attack",
 							"parameter_shortname": "Attack",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": -100,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
@@ -15587,7 +15397,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-397",
+					"id": "obj-395",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15605,15 +15415,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-398",
-					"maxclass": "live.numbox",
+					"id": "obj-396",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1360.0,
 						660.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -15621,27 +15431,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						919.6,
-						34.0,
-						21.8,
-						32.8
+						923.5,
+						33.5,
+						30.0,
+						36.0
 					],
 					"varname": "Release",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "A forced tail on every hit: hits play on past their end and fade out over the added time, up to 1.5 s at 100 % (about 0.4 s at 50 %), whatever Length and the file's own settings are. 0 = as before. For the next hits. A file plays at most 5 hits at once, so in dense patterns the oldest tail is cut. A file with Env switched off stays as it is. Not part of memory slots.",
 					"annotation_name": "Release",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -15650,16 +15493,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -15667,53 +15510,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Release",
 							"parameter_shortname": "Release",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": 0,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
@@ -15727,7 +15530,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-399",
+					"id": "obj-397",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15745,15 +15548,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-400",
-					"maxclass": "live.numbox",
+					"id": "obj-398",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1120.0,
 						660.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -15761,27 +15564,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						954.2666666666668,
-						34.0,
-						21.8,
-						32.8
+						963.5,
+						33.5,
+						30.0,
+						36.0
 					],
 					"varname": "Filter",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
 					"annotation_name": "Filter",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -15790,16 +15626,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -15807,53 +15643,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Filter",
 							"parameter_shortname": "Filter",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": -100,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
@@ -15867,7 +15663,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-401",
+					"id": "obj-399",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -15885,15 +15681,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-402",
-					"maxclass": "live.numbox",
+					"id": "obj-400",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1060.0,
 						600.0,
-						20.0,
-						44.0
+						40.0,
+						48.0
 					],
 					"outlettype": [
 						"",
@@ -15901,27 +15697,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						881.3333333333334,
-						105.0,
-						29.0,
-						40.0
+						878.5,
+						104.5,
+						40.0,
+						48.0
 					],
 					"varname": "Pitch",
 					"parameter_enable": 1,
+					"appearance": 3,
 					"annotation": "Transposes every file.",
 					"annotation_name": "Pitch",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -15930,16 +15759,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -15947,53 +15776,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Pitch",
 							"parameter_shortname": "Pitch",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": -24,
 							"parameter_mmax": 24,
 							"parameter_initial_enable": 1,
@@ -16007,7 +15796,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-403",
+					"id": "obj-401",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16025,7 +15814,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-404",
+					"id": "obj-402",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -16042,9 +15831,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						914.1666666666666,
+						919.5,
 						104.0,
-						68.33333333333337,
+						79.0,
 						13.0
 					],
 					"varname": "Key",
@@ -16128,7 +15917,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-405",
+					"id": "obj-403",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16146,7 +15935,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-406",
+					"id": "obj-404",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -16163,9 +15952,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						914.1666666666666,
+						919.5,
 						127.0,
-						68.33333333333337,
+						79.0,
 						13.0
 					],
 					"varname": "Scale",
@@ -16248,7 +16037,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-407",
+					"id": "obj-405",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16266,7 +16055,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-408",
+					"id": "obj-406",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16283,9 +16072,9 @@
 					"text": "Random",
 					"presentation": 1,
 					"presentation_rect": [
-						878.5,
+						919.5,
 						146.0,
-						33.666666666666664,
+						38.5,
 						15.0
 					],
 					"texton": "Random",
@@ -16379,7 +16168,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-409",
+					"id": "obj-407",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16397,7 +16186,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-410",
+					"id": "obj-408",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16415,7 +16204,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-411",
+					"id": "obj-409",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -16433,7 +16222,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-412",
+					"id": "obj-410",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -16449,9 +16238,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						914.1666666666666,
+						960.0,
 						146.0,
-						68.33333333333337,
+						38.5,
 						15.0
 					],
 					"varname": "Sound Depth",
@@ -16522,7 +16311,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-413",
+					"id": "obj-411",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16540,15 +16329,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-414",
-					"maxclass": "live.numbox",
+					"id": "obj-412",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						880.0,
 						600.0,
-						20.0,
-						44.0
+						40.0,
+						48.0
 					],
 					"outlettype": [
 						"",
@@ -16556,27 +16345,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						996.25,
-						34.0,
-						34.0,
-						25.200000000000003
+						1009.25,
+						33.5,
+						40.0,
+						48.0
 					],
 					"varname": "Macro",
 					"parameter_enable": 1,
+					"appearance": 3,
 					"annotation": "All files at once: 0 = clean (every knob toward neutral), 100 = as set, up to 175 = exaggerated.",
 					"annotation_name": "Macro",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -16585,16 +16407,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -16602,53 +16424,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Macro",
 							"parameter_shortname": "Macro",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": 0,
 							"parameter_mmax": 175,
 							"parameter_initial_enable": 1,
@@ -16662,148 +16444,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-415",
-					"maxclass": "live.numbox",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						940.0,
-						600.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						996.25,
-						59.2,
-						34.0,
-						25.200000000000003
-					],
-					"varname": "Macro Lower",
-					"parameter_enable": 1,
-					"annotation": "All files at once: 0 = clean (every knob toward neutral), 100 = as set, up to 175 = exaggerated.",
-					"annotation_name": "Macro",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Macro Lower",
-							"parameter_shortname": "Macro",
-							"parameter_type": 0,
-							"parameter_mmin": 0,
-							"parameter_mmax": 175,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 5,
-							"parameter_initial": [
-								100
-							],
-							"parameter_invisible": 2
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-416",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						940.0,
-						630.0,
-						70.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend set"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-417",
+					"id": "obj-413",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16821,15 +16462,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-418",
-					"maxclass": "live.numbox",
+					"id": "obj-414",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						940.0,
 						600.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -16837,27 +16478,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1045.1,
-						34.0,
-						21.8,
-						32.8
+						1057.0,
+						33.5,
+						30.0,
+						36.0
 					],
 					"varname": "Chaos",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "How much the per-hit ranges vary every hit. 50 = as drawn, 0 = no variation, 100 = double.",
 					"annotation_name": "Chaos",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -16866,16 +16540,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -16883,53 +16557,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Chaos",
 							"parameter_shortname": "Chaos",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": 0,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
@@ -16943,7 +16577,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-419",
+					"id": "obj-415",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -16961,15 +16595,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-420",
-					"maxclass": "live.numbox",
+					"id": "obj-416",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1000.0,
 						600.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -16977,27 +16611,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1082.1,
-						34.0,
-						21.8,
-						32.8
+						1094.0,
+						33.5,
+						30.0,
+						36.0
 					],
 					"varname": "Mutate",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Locked loops slowly change: after each pass, this share of hits gets a new slice and new values.",
 					"annotation_name": "Mutate",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -17006,16 +16673,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -17023,53 +16690,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Mutate",
 							"parameter_shortname": "Mutate",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": 0,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
@@ -17083,7 +16710,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-421",
+					"id": "obj-417",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17101,7 +16728,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-422",
+					"id": "obj-418",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17118,7 +16745,7 @@
 					"text": "Trip",
 					"presentation": 1,
 					"presentation_rect": [
-						992.5,
+						1008.5,
 						104.0,
 						37.166666666666664,
 						15.0
@@ -17214,7 +16841,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-423",
+					"id": "obj-419",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17232,7 +16859,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-424",
+					"id": "obj-420",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17249,7 +16876,7 @@
 					"text": "Dot",
 					"presentation": 1,
 					"presentation_rect": [
-						1031.6666666666667,
+						1047.6666666666667,
 						104.0,
 						37.166666666666664,
 						15.0
@@ -17345,7 +16972,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-425",
+					"id": "obj-421",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17363,7 +16990,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-426",
+					"id": "obj-422",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17380,7 +17007,7 @@
 					"text": "Pitch",
 					"presentation": 1,
 					"presentation_rect": [
-						1070.8333333333333,
+						1086.8333333333333,
 						104.0,
 						37.166666666666664,
 						15.0
@@ -17476,7 +17103,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-427",
+					"id": "obj-423",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17494,7 +17121,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-428",
+					"id": "obj-424",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17511,7 +17138,7 @@
 					"text": "Rev",
 					"presentation": 1,
 					"presentation_rect": [
-						992.5,
+						1008.5,
 						123.0,
 						37.166666666666664,
 						15.0
@@ -17607,7 +17234,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-429",
+					"id": "obj-425",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17625,7 +17252,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-430",
+					"id": "obj-426",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17642,7 +17269,7 @@
 					"text": "Buzz",
 					"presentation": 1,
 					"presentation_rect": [
-						1031.6666666666667,
+						1047.6666666666667,
 						123.0,
 						37.166666666666664,
 						15.0
@@ -17738,7 +17365,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-431",
+					"id": "obj-427",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17756,7 +17383,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-432",
+					"id": "obj-428",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17773,7 +17400,7 @@
 					"text": "Rep",
 					"presentation": 1,
 					"presentation_rect": [
-						1070.8333333333333,
+						1086.8333333333333,
 						123.0,
 						37.166666666666664,
 						15.0
@@ -17869,7 +17496,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-433",
+					"id": "obj-429",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -17887,7 +17514,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-434",
+					"id": "obj-430",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -17904,7 +17531,7 @@
 					"text": "Random all",
 					"presentation": 1,
 					"presentation_rect": [
-						992.5,
+						1008.5,
 						146.0,
 						76.33333333333333,
 						15.0
@@ -18000,7 +17627,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-435",
+					"id": "obj-431",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18018,7 +17645,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-436",
+					"id": "obj-432",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18036,7 +17663,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-437",
+					"id": "obj-433",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -18054,7 +17681,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-438",
+					"id": "obj-434",
 					"maxclass": "live.slider",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18070,7 +17697,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1070.8333333333333,
+						1086.8333333333333,
 						146.0,
 						37.166666666666664,
 						15.0
@@ -18143,7 +17770,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-439",
+					"id": "obj-435",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18161,7 +17788,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-440",
+					"id": "obj-436",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18178,7 +17805,7 @@
 					"text": "Undo",
 					"presentation": 1,
 					"presentation_rect": [
-						1070.8333333333333,
+						1086.8333333333333,
 						6.5,
 						37.166666666666664,
 						13.0
@@ -18274,7 +17901,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-441",
+					"id": "obj-437",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18292,7 +17919,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-442",
+					"id": "obj-438",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18310,7 +17937,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-443",
+					"id": "obj-439",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -18328,7 +17955,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-444",
+					"id": "obj-440",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18441,7 +18068,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-445",
+					"id": "obj-441",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18459,7 +18086,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-446",
+					"id": "obj-442",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18477,7 +18104,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-447",
+					"id": "obj-443",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -18495,7 +18122,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-448",
+					"id": "obj-444",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18512,7 +18139,7 @@
 					"text": "<",
 					"presentation": 1,
 					"presentation_rect": [
-						1120.0,
+						1136.0,
 						6.0,
 						12.0,
 						157.0
@@ -18609,7 +18236,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-449",
+					"id": "obj-445",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18627,7 +18254,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-450",
+					"id": "obj-446",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18643,7 +18270,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1144.0,
+						1160.0,
 						8.0,
 						44.0,
 						153.0
@@ -18657,7 +18284,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-451",
+					"id": "obj-447",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18672,7 +18299,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1203.0,
+						1219.0,
 						22.0,
 						71.0,
 						92.0
@@ -18686,7 +18313,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-452",
+					"id": "obj-448",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -18703,7 +18330,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1203.0,
+						1219.0,
 						129.0,
 						71.0,
 						14.0
@@ -18783,7 +18410,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-453",
+					"id": "obj-449",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18801,7 +18428,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-454",
+					"id": "obj-450",
 					"maxclass": "live.menu",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -18818,7 +18445,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1254.0,
+						1270.0,
 						6.0,
 						20.0,
 						14.0
@@ -18900,7 +18527,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-455",
+					"id": "obj-451",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -18918,7 +18545,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-456",
+					"id": "obj-452",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -18935,7 +18562,7 @@
 					"text": "Store",
 					"presentation": 1,
 					"presentation_rect": [
-						1203.0,
+						1219.0,
 						146.0,
 						34.0,
 						15.0
@@ -19031,7 +18658,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-457",
+					"id": "obj-453",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19049,7 +18676,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-458",
+					"id": "obj-454",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19067,7 +18694,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-459",
+					"id": "obj-455",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -19085,7 +18712,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-460",
+					"id": "obj-456",
 					"maxclass": "live.text",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -19102,7 +18729,7 @@
 					"text": "Clear",
 					"presentation": 1,
 					"presentation_rect": [
-						1240.0,
+						1256.0,
 						146.0,
 						34.0,
 						15.0
@@ -19198,7 +18825,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-461",
+					"id": "obj-457",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19216,7 +18843,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-462",
+					"id": "obj-458",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19234,7 +18861,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-463",
+					"id": "obj-459",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -19252,15 +18879,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-464",
-					"maxclass": "live.numbox",
+					"id": "obj-460",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1120.0,
 						600.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -19268,27 +18895,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						135.6,
-						34.0,
-						21.8,
-						32.8
+						131.5,
+						33.5,
+						30.0,
+						36.0
 					],
 					"varname": "Detect Sens",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Detection sensitivity for every file, added to each file's own. Higher = more slices.",
 					"annotation_name": "Detect Sens",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -19297,16 +18957,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -19314,53 +18974,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Detect Sens",
 							"parameter_shortname": "Sens",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": -50,
 							"parameter_mmax": 50,
 							"parameter_initial_enable": 1,
@@ -19374,7 +18994,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-465",
+					"id": "obj-461",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19392,15 +19012,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-466",
-					"maxclass": "live.numbox",
+					"id": "obj-462",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1180.0,
 						600.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -19408,27 +19028,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						135.6,
-						94.5,
-						21.8,
-						32.80000000000001
+						131.5,
+						94.0,
+						30.0,
+						36.0
 					],
 					"varname": "Detect Min Len",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Shortest slice for every file, as a multiple of each file's own.",
 					"annotation_name": "Detect Min Len",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -19437,16 +19090,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -19454,53 +19107,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Detect Min Len",
 							"parameter_shortname": "Min len",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": -100,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
@@ -19514,7 +19127,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-467",
+					"id": "obj-463",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19532,7 +19145,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-468",
+					"id": "obj-464",
 					"maxclass": "live.tab",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -19647,7 +19260,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-469",
+					"id": "obj-465",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19665,15 +19278,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-470",
-					"maxclass": "live.numbox",
+					"id": "obj-466",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1420.0,
 						600.0,
-						20.0,
-						44.0
+						40.0,
+						48.0
 					],
 					"outlettype": [
 						"",
@@ -19681,27 +19294,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1290.0,
-						34.0,
-						34.0,
-						25.200000000000003
+						1303.0,
+						33.5,
+						40.0,
+						48.0
 					],
 					"varname": "Volume",
 					"parameter_enable": 1,
+					"appearance": 3,
 					"annotation": "Output level, -inf to +24 dB (Limit catches the peaks).",
 					"annotation_name": "Volume",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -19710,16 +19356,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -19727,48 +19373,8 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Volume",
@@ -19787,148 +19393,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-471",
-					"maxclass": "live.numbox",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						1480.0,
-						600.0,
-						20.0,
-						44.0
-					],
-					"outlettype": [
-						"",
-						"float"
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						1290.0,
-						59.2,
-						34.0,
-						25.200000000000003
-					],
-					"varname": "Volume Lower",
-					"parameter_enable": 1,
-					"annotation": "Output level, -inf to +24 dB (Limit catches the peaks).",
-					"annotation_name": "Volume",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"saved_attribute_attributes": {
-						"valueof": {
-							"parameter_longname": "Volume Lower",
-							"parameter_shortname": "Volume",
-							"parameter_type": 0,
-							"parameter_mmin": -70,
-							"parameter_mmax": 24,
-							"parameter_initial_enable": 1,
-							"parameter_unitstyle": 4,
-							"parameter_initial": [
-								0
-							],
-							"parameter_invisible": 2
-						}
-					}
-				}
-			},
-			{
-				"box": {
-					"id": "obj-472",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						1480.0,
-						630.0,
-						70.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend set"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-473",
+					"id": "obj-467",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -19946,15 +19411,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-474",
-					"maxclass": "live.numbox",
+					"id": "obj-468",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1360.0,
 						600.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -19962,27 +19427,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1333.6,
-						34.0,
-						21.8,
-						32.8
+						1345.5,
+						33.5,
+						30.0,
+						36.0
 					],
 					"varname": "Stereo",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Stereo width of the whole output: 0 = mono, 100 % = as is, 200 % = extra wide.",
 					"annotation_name": "Stereo",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -19991,16 +19489,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -20008,53 +19506,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Stereo",
 							"parameter_shortname": "Stereo",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": 0,
 							"parameter_mmax": 200,
 							"parameter_initial_enable": 1,
@@ -20068,7 +19526,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-475",
+					"id": "obj-469",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20086,15 +19544,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-476",
-					"maxclass": "live.numbox",
+					"id": "obj-470",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1240.0,
 						600.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -20102,27 +19560,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1294.6,
-						105.0,
-						21.8,
-						32.80000000000001
+						1306.5,
+						104.5,
+						30.0,
+						36.0
 					],
 					"varname": "Even",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Evens out loudness between slices: 100 % = every slice starts at the same level.",
 					"annotation_name": "Even",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -20131,16 +19622,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -20148,53 +19639,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Even",
 							"parameter_shortname": "Even",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": 0,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
@@ -20208,7 +19659,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-477",
+					"id": "obj-471",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20226,15 +19677,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-478",
-					"maxclass": "live.numbox",
+					"id": "obj-472",
+					"maxclass": "live.dial",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
 						1300.0,
 						600.0,
-						20.0,
-						44.0
+						30.0,
+						36.0
 					],
 					"outlettype": [
 						"",
@@ -20242,27 +19693,60 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1328.6,
-						105.0,
-						21.8,
-						32.80000000000001
+						1340.5,
+						104.5,
+						30.0,
+						36.0
 					],
 					"varname": "Comp",
 					"parameter_enable": 1,
+					"appearance": 0,
 					"annotation": "Glues the output: more = lower threshold, higher ratio, matching make-up. The bar shows the gain reduction.",
 					"annotation_name": "Comp",
-					"appearance": 0,
-					"activebgcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"showname": 0,
+					"shownumber": 1,
+					"triangle": 0,
+					"activedialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
 					],
-					"activeslidercolor": [
-						0,
-						0,
-						0,
-						0.0
+					"dialcolor": [
+						0.5843137254901961,
+						0.5176470588235295,
+						0.8235294117647058,
+						1.0
+					],
+					"activefgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"fgdialcolor": [
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
+					],
+					"activeneedlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"needlecolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
+					],
+					"textcolor": [
+						0.9372549019607843,
+						0.9333333333333333,
+						0.9372549019607843,
+						1.0
 					],
 					"bordercolor": [
 						0,
@@ -20271,16 +19755,16 @@
 						0.0
 					],
 					"focusbordercolor": [
-						0,
-						0,
-						0,
-						0.0
+						0.29411764705882354,
+						0.2980392156862745,
+						0.3058823529411765,
+						1.0
 					],
-					"textcolor": [
-						0,
-						0,
-						0,
-						0.0
+					"panelcolor": [
+						0.12156862745098039,
+						0.12156862745098039,
+						0.12549019607843137,
+						1.0
 					],
 					"tricolor": [
 						0,
@@ -20288,53 +19772,13 @@
 						0,
 						0.0
 					],
-					"tricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"activetricolor2": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"lcdbgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"inactivelcdcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
-					"bgcolor": [
-						0,
-						0,
-						0,
-						0.0
-					],
+					"fontname": "Menlo",
+					"fontsize": 7.5,
 					"saved_attribute_attributes": {
 						"valueof": {
 							"parameter_longname": "Comp",
 							"parameter_shortname": "Comp",
-							"parameter_type": 0,
+							"parameter_type": 1,
 							"parameter_mmin": 0,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
@@ -20348,7 +19792,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-479",
+					"id": "obj-473",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20366,7 +19810,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-480",
+					"id": "obj-474",
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -20378,8 +19822,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1328.5,
-						140.15,
+						1344.5,
+						139.8,
 						22.0,
 						8.0
 					],
@@ -20391,7 +19835,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-481",
+					"id": "obj-475",
 					"maxclass": "live.numbox",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -20407,7 +19851,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1287.0,
+						1303.0,
 						146.0,
 						71.0,
 						15.0
@@ -20504,7 +19948,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-482",
+					"id": "obj-476",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20522,7 +19966,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-483",
+					"id": "obj-477",
 					"maxclass": "live.meter~",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20537,7 +19981,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1362.0,
+						1378.0,
 						24.0,
 						4.0,
 						137.0
@@ -20578,7 +20022,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-484",
+					"id": "obj-478",
 					"maxclass": "live.meter~",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20593,7 +20037,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1367.0,
+						1383.0,
 						24.0,
 						4.0,
 						137.0
@@ -20634,7 +20078,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-489",
+					"id": "obj-483",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 3,
@@ -20654,7 +20098,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-490",
+					"id": "obj-484",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20672,7 +20116,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-491",
+					"id": "obj-485",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20690,7 +20134,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-492",
+					"id": "obj-486",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20708,7 +20152,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-493",
+					"id": "obj-487",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20726,7 +20170,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-494",
+					"id": "obj-488",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -20744,7 +20188,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-495",
+					"id": "obj-489",
 					"maxclass": "newobj",
 					"numinlets": 2,
 					"numoutlets": 2,
@@ -20763,7 +20207,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-496",
+					"id": "obj-490",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -20781,7 +20225,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-497",
+					"id": "obj-491",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -20799,7 +20243,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-498",
+					"id": "obj-492",
 					"maxclass": "newobj",
 					"numinlets": 3,
 					"numoutlets": 3,
@@ -20819,7 +20263,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-499",
+					"id": "obj-493",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -20837,7 +20281,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-500",
+					"id": "obj-494",
 					"maxclass": "message",
 					"numinlets": 2,
 					"numoutlets": 1,
@@ -20855,7 +20299,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-501",
+					"id": "obj-495",
 					"maxclass": "newobj",
 					"numinlets": 2,
 					"numoutlets": 32,
@@ -26007,31 +25451,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-371",
-						0
-					],
-					"destination": [
 						"obj-370",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-370",
-						0
-					],
-					"destination": [
-						"obj-372",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-372",
 						0
 					],
 					"destination": [
@@ -26043,7 +25463,19 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-370",
+						"obj-371",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-372",
 						0
 					],
 					"destination": [
@@ -26235,6 +25667,18 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-386",
+						0
+					],
+					"destination": [
+						"obj-388",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-388",
 						0
 					],
@@ -26248,46 +25692,34 @@
 				"patchline": {
 					"source": [
 						"obj-389",
+						0
+					],
+					"destination": [
+						"obj-386",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-390",
+						0
+					],
+					"destination": [
+						"obj-391",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-391",
 						0
 					],
 					"destination": [
 						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-388",
-						0
-					],
-					"destination": [
-						"obj-390",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-390",
-						0
-					],
-					"destination": [
-						"obj-391",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-391",
-						0
-					],
-					"destination": [
-						"obj-388",
 						0
 					]
 				}
@@ -26487,6 +25919,18 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-406",
+						0
+					],
+					"destination": [
+						"obj-408",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-408",
 						0
 					],
@@ -26500,46 +25944,34 @@
 				"patchline": {
 					"source": [
 						"obj-409",
+						0
+					],
+					"destination": [
+						"obj-406",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-410",
+						0
+					],
+					"destination": [
+						"obj-411",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-411",
 						0
 					],
 					"destination": [
 						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-408",
-						0
-					],
-					"destination": [
-						"obj-410",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-410",
-						0
-					],
-					"destination": [
-						"obj-411",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-411",
-						0
-					],
-					"destination": [
-						"obj-408",
 						0
 					]
 				}
@@ -26571,31 +26003,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-415",
-						0
-					],
-					"destination": [
 						"obj-414",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-414",
-						0
-					],
-					"destination": [
-						"obj-416",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-416",
 						0
 					],
 					"destination": [
@@ -26607,7 +26015,19 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-414",
+						"obj-415",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-416",
 						0
 					],
 					"destination": [
@@ -26799,6 +26219,18 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-430",
+						0
+					],
+					"destination": [
+						"obj-432",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-432",
 						0
 					],
@@ -26815,7 +26247,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-430",
 						0
 					]
 				}
@@ -26847,18 +26279,6 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-434",
-						0
-					],
-					"destination": [
-						"obj-436",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-436",
 						0
 					],
@@ -26875,7 +26295,19 @@
 						0
 					],
 					"destination": [
-						"obj-434",
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-436",
+						0
+					],
+					"destination": [
+						"obj-438",
 						0
 					]
 				}
@@ -26899,7 +26331,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-436",
 						0
 					]
 				}
@@ -26980,66 +26412,6 @@
 				"patchline": {
 					"source": [
 						"obj-445",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-444",
-						0
-					],
-					"destination": [
-						"obj-446",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-446",
-						0
-					],
-					"destination": [
-						"obj-447",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-447",
-						0
-					],
-					"destination": [
-						"obj-444",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-448",
-						0
-					],
-					"destination": [
-						"obj-449",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-449",
 						0
 					],
 					"destination": [
@@ -27051,11 +26423,59 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-450",
+						"obj-446",
 						1
 					],
 					"destination": [
+						"obj-444",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-448",
+						0
+					],
+					"destination": [
+						"obj-449",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-449",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-450",
+						0
+					],
+					"destination": [
+						"obj-451",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-451",
+						0
+					],
+					"destination": [
+						"obj-1",
 						0
 					]
 				}
@@ -27080,6 +26500,18 @@
 					],
 					"destination": [
 						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-452",
+						0
+					],
+					"destination": [
+						"obj-454",
 						0
 					]
 				}
@@ -27103,7 +26535,7 @@
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-452",
 						0
 					]
 				}
@@ -27195,18 +26627,6 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-460",
-						0
-					],
-					"destination": [
-						"obj-462",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-462",
 						0
 					],
@@ -27223,7 +26643,7 @@
 						0
 					],
 					"destination": [
-						"obj-460",
+						"obj-1",
 						0
 					]
 				}
@@ -27303,31 +26723,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-471",
-						0
-					],
-					"destination": [
 						"obj-470",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-470",
-						0
-					],
-					"destination": [
-						"obj-472",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-472",
 						0
 					],
 					"destination": [
@@ -27339,7 +26735,19 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-470",
+						"obj-471",
+						0
+					],
+					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-472",
 						0
 					],
 					"destination": [
@@ -27363,23 +26771,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-474",
-						0
-					],
-					"destination": [
-						"obj-475",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"obj-475",
 						0
 					],
 					"destination": [
-						"obj-1",
+						"obj-476",
 						0
 					]
 				}
@@ -27391,79 +26787,19 @@
 						0
 					],
 					"destination": [
+						"obj-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						0
+					],
+					"destination": [
 						"obj-477",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-477",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-478",
-						0
-					],
-					"destination": [
-						"obj-479",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-479",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-481",
-						0
-					],
-					"destination": [
-						"obj-482",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-482",
-						0
-					],
-					"destination": [
-						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						0
-					],
-					"destination": [
-						"obj-483",
 						0
 					]
 				}
@@ -27475,7 +26811,7 @@
 						1
 					],
 					"destination": [
-						"obj-484",
+						"obj-478",
 						0
 					]
 				}
@@ -27483,11 +26819,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-373",
+						"obj-391",
 						0
 					],
 					"destination": [
-						"obj-486",
+						"obj-480",
 						0
 					]
 				}
@@ -27495,11 +26831,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-375",
+						"obj-411",
 						0
 					],
 					"destination": [
-						"obj-486",
+						"obj-480",
 						0
 					]
 				}
@@ -27507,296 +26843,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-377",
+						"obj-435",
 						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-379",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-385",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-387",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-393",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-397",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-399",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-401",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-403",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-413",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-417",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-419",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-421",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-439",
-						0
-					],
-					"destination": [
-						"obj-486",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-465",
-						0
-					],
-					"destination": [
-						"obj-485",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-467",
-						0
-					],
-					"destination": [
-						"obj-485",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-473",
-						0
-					],
-					"destination": [
-						"obj-488",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-475",
-						0
-					],
-					"destination": [
-						"obj-488",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-477",
-						0
-					],
-					"destination": [
-						"obj-488",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-479",
-						0
-					],
-					"destination": [
-						"obj-488",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-103",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-110",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-365",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
-					],
-					"destination": [
-						"obj-451",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-1",
-						2
 					],
 					"destination": [
 						"obj-480",
@@ -27811,7 +26859,67 @@
 						2
 					],
 					"destination": [
-						"obj-450",
+						"obj-103",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-110",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-365",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-447",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-474",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1",
+						2
+					],
+					"destination": [
+						"obj-446",
 						0
 					]
 				}
@@ -27855,7 +26963,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-451",
+						"obj-447",
 						0
 					],
 					"destination": [
@@ -27867,7 +26975,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-450",
+						"obj-446",
 						0
 					],
 					"destination": [
@@ -27884,6 +26992,18 @@
 					],
 					"destination": [
 						"obj-370",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-372",
 						0
 					]
 				}
@@ -27967,7 +27087,7 @@
 						2
 					],
 					"destination": [
-						"obj-386",
+						"obj-390",
 						0
 					]
 				}
@@ -28063,7 +27183,7 @@
 						2
 					],
 					"destination": [
-						"obj-406",
+						"obj-410",
 						0
 					]
 				}
@@ -28099,7 +27219,7 @@
 						2
 					],
 					"destination": [
-						"obj-418",
+						"obj-416",
 						0
 					]
 				}
@@ -28111,7 +27231,7 @@
 						2
 					],
 					"destination": [
-						"obj-420",
+						"obj-434",
 						0
 					]
 				}
@@ -28123,7 +27243,7 @@
 						2
 					],
 					"destination": [
-						"obj-438",
+						"obj-448",
 						0
 					]
 				}
@@ -28135,7 +27255,19 @@
 						2
 					],
 					"destination": [
-						"obj-452",
+						"obj-460",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						2
+					],
+					"destination": [
+						"obj-462",
 						0
 					]
 				}
@@ -28195,7 +27327,7 @@
 						2
 					],
 					"destination": [
-						"obj-474",
+						"obj-472",
 						0
 					]
 				}
@@ -28207,31 +27339,7 @@
 						2
 					],
 					"destination": [
-						"obj-476",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-478",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						2
-					],
-					"destination": [
-						"obj-481",
+						"obj-475",
 						0
 					]
 				}
@@ -28243,7 +27351,7 @@
 						0
 					],
 					"destination": [
-						"obj-489",
+						"obj-483",
 						0
 					]
 				}
@@ -28251,11 +27359,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-489",
+						"obj-483",
 						0
 					],
 					"destination": [
-						"obj-490",
+						"obj-484",
 						0
 					]
 				}
@@ -28263,11 +27371,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-489",
+						"obj-483",
 						1
 					],
 					"destination": [
-						"obj-491",
+						"obj-485",
 						0
 					]
 				}
@@ -28275,11 +27383,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-489",
+						"obj-483",
 						2
 					],
 					"destination": [
-						"obj-492",
+						"obj-486",
 						0
 					]
 				}
@@ -28287,11 +27395,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-489",
+						"obj-483",
 						0
 					],
 					"destination": [
-						"obj-493",
+						"obj-487",
 						0
 					]
 				}
@@ -28299,11 +27407,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-493",
+						"obj-487",
 						0
 					],
 					"destination": [
-						"obj-494",
+						"obj-488",
 						0
 					]
 				}
@@ -28311,7 +27419,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-490",
+						"obj-484",
 						0
 					],
 					"destination": [
@@ -28323,7 +27431,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-494",
+						"obj-488",
 						0
 					],
 					"destination": [
@@ -28335,7 +27443,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-491",
+						"obj-485",
 						0
 					],
 					"destination": [
@@ -28347,7 +27455,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-492",
+						"obj-486",
 						0
 					],
 					"destination": [
@@ -28363,7 +27471,7 @@
 						4
 					],
 					"destination": [
-						"obj-495",
+						"obj-489",
 						0
 					]
 				}
@@ -28371,11 +27479,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-495",
+						"obj-489",
 						0
 					],
 					"destination": [
-						"obj-496",
+						"obj-490",
 						0
 					]
 				}
@@ -28383,11 +27491,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-495",
+						"obj-489",
 						1
 					],
 					"destination": [
-						"obj-497",
+						"obj-491",
 						0
 					]
 				}
@@ -28395,11 +27503,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-496",
+						"obj-490",
 						0
 					],
 					"destination": [
-						"obj-440",
+						"obj-436",
 						0
 					]
 				}
@@ -28407,11 +27515,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-497",
+						"obj-491",
 						0
 					],
 					"destination": [
-						"obj-440",
+						"obj-436",
 						0
 					]
 				}
@@ -28423,7 +27531,7 @@
 						1
 					],
 					"destination": [
-						"obj-498",
+						"obj-492",
 						0
 					]
 				}
@@ -28431,11 +27539,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-498",
+						"obj-492",
 						0
 					],
 					"destination": [
-						"obj-499",
+						"obj-493",
 						0
 					]
 				}
@@ -28443,11 +27551,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-498",
+						"obj-492",
 						1
 					],
 					"destination": [
-						"obj-500",
+						"obj-494",
 						0
 					]
 				}
@@ -28455,11 +27563,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-499",
+						"obj-493",
 						0
 					],
 					"destination": [
-						"obj-444",
+						"obj-440",
 						0
 					]
 				}
@@ -28467,11 +27575,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-500",
+						"obj-494",
 						0
 					],
 					"destination": [
-						"obj-444",
+						"obj-440",
 						0
 					]
 				}
@@ -28483,7 +27591,7 @@
 						2
 					],
 					"destination": [
-						"obj-501",
+						"obj-495",
 						0
 					]
 				}
@@ -28491,8 +27599,68 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
+						"obj-495",
 						0
+					],
+					"destination": [
+						"obj-412",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						1
+					],
+					"destination": [
+						"obj-382",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						2
+					],
+					"destination": [
+						"obj-372",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						3
+					],
+					"destination": [
+						"obj-392",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						4
+					],
+					"destination": [
+						"obj-464",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						5
 					],
 					"destination": [
 						"obj-414",
@@ -28503,67 +27671,7 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
-						1
-					],
-					"destination": [
-						"obj-384",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
-						2
-					],
-					"destination": [
-						"obj-374",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
-						3
-					],
-					"destination": [
-						"obj-394",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
-						4
-					],
-					"destination": [
-						"obj-468",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
-						5
-					],
-					"destination": [
-						"obj-418",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
+						"obj-495",
 						6
 					],
 					"destination": [
@@ -28575,20 +27683,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
+						"obj-495",
 						7
-					],
-					"destination": [
-						"obj-402",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
-						8
 					],
 					"destination": [
 						"obj-400",
@@ -28599,20 +27695,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
-						9
-					],
-					"destination": [
-						"obj-396",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
-						10
+						"obj-495",
+						8
 					],
 					"destination": [
 						"obj-398",
@@ -28623,11 +27707,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
-						11
+						"obj-495",
+						9
 					],
 					"destination": [
-						"obj-404",
+						"obj-394",
 						0
 					]
 				}
@@ -28635,8 +27719,44 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
+						"obj-495",
+						10
+					],
+					"destination": [
+						"obj-396",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						11
+					],
+					"destination": [
+						"obj-402",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
 						12
+					],
+					"destination": [
+						"obj-374",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						13
 					],
 					"destination": [
 						"obj-376",
@@ -28647,11 +27767,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
-						13
+						"obj-495",
+						14
 					],
 					"destination": [
-						"obj-378",
+						"obj-416",
 						0
 					]
 				}
@@ -28659,8 +27779,32 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
-						14
+						"obj-495",
+						15
+					],
+					"destination": [
+						"obj-404",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						16
+					],
+					"destination": [
+						"obj-418",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						17
 					],
 					"destination": [
 						"obj-420",
@@ -28671,20 +27815,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
-						15
-					],
-					"destination": [
-						"obj-406",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
-						16
+						"obj-495",
+						18
 					],
 					"destination": [
 						"obj-422",
@@ -28695,8 +27827,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
-						17
+						"obj-495",
+						19
 					],
 					"destination": [
 						"obj-424",
@@ -28707,8 +27839,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
-						18
+						"obj-495",
+						20
 					],
 					"destination": [
 						"obj-426",
@@ -28719,8 +27851,8 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
-						19
+						"obj-495",
+						21
 					],
 					"destination": [
 						"obj-428",
@@ -28731,32 +27863,20 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
-						20
-					],
-					"destination": [
-						"obj-430",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
-						21
-					],
-					"destination": [
-						"obj-432",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
+						"obj-495",
 						22
+					],
+					"destination": [
+						"obj-378",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-495",
+						23
 					],
 					"destination": [
 						"obj-380",
@@ -28767,23 +27887,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
-						23
-					],
-					"destination": [
-						"obj-382",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-501",
+						"obj-495",
 						24
 					],
 					"destination": [
-						"obj-452",
+						"obj-448",
 						0
 					]
 				}
@@ -28791,11 +27899,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
+						"obj-495",
 						25
 					],
 					"destination": [
-						"obj-464",
+						"obj-460",
 						0
 					]
 				}
@@ -28803,11 +27911,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
+						"obj-495",
 						26
 					],
 					"destination": [
-						"obj-466",
+						"obj-462",
 						0
 					]
 				}
@@ -28815,11 +27923,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
+						"obj-495",
 						27
 					],
 					"destination": [
-						"obj-438",
+						"obj-434",
 						0
 					]
 				}
@@ -28827,11 +27935,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
+						"obj-495",
 						28
 					],
 					"destination": [
-						"obj-412",
+						"obj-410",
 						0
 					]
 				}
@@ -28839,11 +27947,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
+						"obj-495",
 						29
 					],
 					"destination": [
-						"obj-392",
+						"obj-390",
 						0
 					]
 				}
@@ -28851,11 +27959,11 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-501",
+						"obj-495",
 						30
 					],
 					"destination": [
-						"obj-386",
+						"obj-384",
 						0
 					]
 				}
