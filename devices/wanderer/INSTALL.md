@@ -9,7 +9,7 @@ You get a folder `Wanderer` with:
 
 - `wanderer~.mxo`: the engine
 - `Wanderer.amxd`: the Live device
-- `wanderer.page.js`, `wanderer.wave.js`, `wanderer.files.js`, `wanderer.memory.js`, `wanderer.gr.js`: the views
+- `wanderer.page.js`, `wanderer.wave.js`, `wanderer.files.js`, `wanderer.memory.js`: the views
 
 If you're updating, **quit Live completely first** (Live keeps a loaded engine in memory), replace the whole old
 `Wanderer` folder, and load a fresh `Wanderer.amxd` from it.

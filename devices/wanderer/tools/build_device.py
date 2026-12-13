@@ -450,15 +450,17 @@ files = box("jsui", (40, 500, FLW, 120), ins=1, outs=1, pres=(fx, LIST_Y, FLW, F
 # live.drop only takes drops as a parameter (type "file"); invisible = never stored, never re-sent at load
 drop = box("live.drop", (40, 650, 44, 30), ins=1, outs=2, pres=(fx, DROP_Y, FLW, DROPH), legend="Drop files here", varname="drop",
            parameter_enable=1, saved_attribute_attributes={"valueof": {"parameter_invisible": 2, "parameter_longname": "Drop",
-                                                                      "parameter_shortname": "Drop", "parameter_type": 4}}, **info("drop", "Drop"), fontname=SANS_M, fontsize=7.5, textcolor=rgba(LABEL), bordercolor=rgba(TRACK))
+                                                                      "parameter_shortname": "Drop", "parameter_type": 4}}, **info("drop", "Drop"), fontname=SANS_M, fontsize=7.5,
+           textcolor=CLEAR, bordercolor=CLEAR, focusbordercolor=CLEAR, bgcolor=CLEAR)
+# see-through (13g): the files panel view draws the strip and its legend under it, so Live never shows a file name
+SPEC["files"].append({"k": "drop", "x": fx, "y": DROP_Y, "w": FLW, "h": DROPH, "s": "Drop files here"})
 # the name Live hands over -> a full path (Max's File object finds Live's copies), then the engine
 pdrop = obj("prepend drop", (40, 690, 80, 22))
 jdrop = obj("js wanderer.drop.js", (40, 720, 120, 22))
 wire(drop, 0, pdrop, 0); wire(pdrop, 0, jdrop, 0); wire(jdrop, 0, eng, 0)
-# after each drop, clear the strip so it shows only its legend, not the last file's name (user 12-12: "visual junk");
-# deferred so the path has gone out first. "clear" outputs nothing (live.drop reference).
-dlow = obj("deferlow", (130, 650, 55, 22)); dtb = obj("t b", (130, 675, 30, 22)); dclr = msg("clear", (130, 700, 40, 22))
-wire(drop, 0, dlow, 0); wire(dlow, 0, dtb, 0); wire(dtb, 0, dclr, 0); wire(dclr, 0, drop, 0)
+# No "clear" back into the strip after a drop (13g): that loop (drop -> deferlow -> clear -> drop) took the keyboard
+# from every knob in Live (found by cutting Wanderer down, user 12-13). The strip is see-through instead, so the file
+# name Live writes into it is never seen (user 12-12: "visual junk").
 
 # ---- waveform + per-file buttons ----
 wx = PX["wave"] + IP
@@ -755,12 +757,18 @@ vline("out", OL, ROWLINE, OR, ROWLINE)
 _ecx, _ccx = OC1, OC2
 vknob("out", "even", "Even", "Even", 0, 100, 0, 5, _ecx, B2, at=(540, 0))
 vknob("out", "comp", "Comp", "Comp", 0, 100, 0, 5, _ccx, B2, at=(600, 0))
-# gain reduction (Comp and Limit) as a 3 px bar under Comp's value, as wide as its ring; the jsui is 8 px tall (RULEBOOK: a jsui a few
-# px tall showed as a black box in Live, 12-12a) and draws only the bar, at its top
+# gain reduction (Comp and Limit) as a 3 px bar under Comp's value, as wide as its ring: Live's own meter (13g,
+# RULEBOOK "moving parts": the jsui bar redrew up to 25 times a second). The engine sends "meter <gr dB> ..." only when
+# the bar would change; [expr] maps 0..12 dB of reduction onto -60..0 dB of level (0 = empty) and [sig~] holds it.
 _vb = ring_geom("small", B2)[3]
 _gy = (_vb + 1.5 + STRIP_Y) / 2 - 1.5       # the 3 px bar midway between the value's foot and Limit's top
-gr = box("jsui", (900, 500, 30, 8), ins=1, outs=0, pres=(_ccx - 11, _gy, 22, 8),
-         filename="wanderer.gr.js", parameter_enable=0, border=0, ignoreclick=1)
+grt = obj("route meter", (900, 440, 80, 22), ins=2, outs=2)
+grx = obj("expr if($f1 <= 0.05\\, 0.\\, pow(10.\\, (min($f1\\, 12.) * 5. - 60.) / 20.))", (900, 470, 330, 22))
+grs = obj("sig~", (900, 500, 40, 22), ins=1, outs=1, outtypes=["signal"])
+gr = box("live.meter~", (900, 530, 30, 6), ins=1, outs=1, outtypes=["list"], pres=(_ccx - 11, _gy, 22, 3),
+         orientation=1, parameter_enable=0, ignoreclick=1,
+         coldcolor=rgba(ACCENT), warmcolor=rgba(ACCENT), hotcolor=rgba(ACCENT), overloadcolor=rgba(ACCENT), offcolor=rgba(WELL))
+wire(eng, 2, grt, 0); wire(grt, 0, grx, 0); wire(grx, 0, grs, 0); wire(grs, 0, gr, 0)
 # Limit: a slider (0 off, 10 safety catch, up to 100 pushed hard). Its own parameter name, so sets saved with the old
 # on/off button open at the default instead of reading "on" (1) as 1 %.
 lim = box("live.numbox", (1760, 600, 44, 15), ins=1, outs=2, outtypes=["", "float"],
@@ -814,7 +822,7 @@ def write_panel_spec():
 
 
 # ---- wiring of the views ----
-for v in (files, wave, page, mem, gr, rsel):
+for v in (files, wave, page, mem, rsel):
     wire(eng, 2, v, 0)
 for v in (files, wave, page, mem, rsel):
     wire(v, 0, eng, 0)
@@ -858,7 +866,7 @@ patcher = {
         "boxes": boxes, "lines": lines,
         "dependency_cache": [
             {"name": n, "bootpath": ".", "patcherrelativepath": ".", "type": "TEXT", "implicit": 1}
-            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js", "wanderer.collapse.js", "wanderer.rsel.js", "wanderer.panel.js", "wanderer.knob.js", "wanderer.fstrip.js")
+            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.drop.js", "wanderer.collapse.js", "wanderer.rsel.js", "wanderer.panel.js", "wanderer.knob.js", "wanderer.fstrip.js")
         ] + [{"name": "wanderer~.mxo", "type": "iLaX"}],
         "latency": 0, "is_mpe": 0, "minimum_live_version": "", "minimum_max_version": "",
         "platform_compatibility": 0,
