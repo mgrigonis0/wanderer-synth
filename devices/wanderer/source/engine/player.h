@@ -489,6 +489,7 @@ private:
                 if (leoff <= lph) {
                     F.lastlq = lqn;
                     hit = 2; lh = &h;
+                    gapWn = lwt;                                   // Length's measure (13b): the wait after this hit
                     hslice = h.slice;
                     hgrid = leph + std::floor(pos / lkl2) * lkl2;
                     hurep = h.rep; hseed = h.seed;
@@ -680,6 +681,7 @@ private:
             F.lastlen = pick;
             F.nextgrid = (std::floor(hgrid / pick + 1e-6) + 1) * pick;
             if (F.nextgrid <= pos) F.nextgrid = (std::floor(pos / pick) + 1) * pick;
+            gapWn = std::max(1e-6, F.nextgrid - pos);              // Length's measure (13b): the time to the next hit
             F.nrep = F.rng.u(); F.nseed = std::floor(F.rng.u() * 100000) / 100; F.nready = true;
             const double ftraw = F.nextgrid + swingoff(F.nextgrid, swb) + hitFeel(F.nseed) * std::min(FEEL_MAX, 0.45 * pick);
             const double qt3 = qgh * 2 / 3;
@@ -720,6 +722,7 @@ private:
     }
 
     bool swPitchNow = true;
+    double gapWn = 0;           // whole notes from this hit to the next (0 = unknown: repeats); set before startVoice
     bool keyOnNow = false;      // Key mode decided this hit's move (trigger -> startVoice)
     double keySemisNow = 0;
     double gAttNow = 0;         // global Attack for the hit being started (-1..1)
@@ -748,11 +751,15 @@ private:
         if (sad <= rsnap) ra0 = sab;
         // at least 10 ms of the file (or the rest of the slice): a shorter part is only a blip between its 2 ms edge
         // fades, which clicks (29a: Random's Length now reaches 15 %, and its per-hit range down to 1 %)
-        double rb0 = std::min<double>(s1, ra0 + std::max(std::max(64.0, 0.010 * bsr), hvLen * (s1 - ra0)));
-        const int ndr = hash2(hseed, 1.37) < hvRev ? -1 : 1;
         const double semis = !swPitchNow ? 0 : keyOnNow ? keySemisNow : g[G_GPITCH] + (g[G_PTCH] > 0.5 ? pfile + rq : 0);
         const double spd = hvEngine == 1 ? hvScan : std::pow(2.0, semis / 12);
         const double spdur = hvEngine == 1 ? 1 : spd;
+        // Length is a share of the shorter of the slice and the time to the next hit (13b, user: on a long slice even a
+        // small Length played a long stretch): slices shorter than the gap play as before
+        double lspan = s1 - ra0;
+        if (hit != 3 && gapWn > 0 && wnps > 0) lspan = std::min(lspan, gapWn / wnps * spdur * bsrr);
+        double rb0 = std::min<double>(s1, ra0 + std::max(std::max(64.0, 0.010 * bsr), hvLen * lspan));
+        const int ndr = hash2(hseed, 1.37) < hvRev ? -1 : 1;
         const double durs = (rb0 - ra0) / std::max(1e-4, spdur * bsrr);
         double ngl = clampd(hvGate * durs, 0.03 * sr, sr * 60);                 // at least 30 ms: never just a click
         // global Attack, right: the fade-in is added in front of the hit, so the hit gets longer (up to +1 s at +100,

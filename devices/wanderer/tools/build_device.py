@@ -344,15 +344,18 @@ SLIDER = dict(showname=0, shownumber=0, relative=1, orientation=0, slidercolor=C
 UNITS = {0: "int", 4: "db", 5: "pct", 7: "st"}
 VKNOBS = []        # (panel, name): the depth bars the panel views draw (fed their values)
 
-# Every knob is Live's own live.dial (12-13a; probe devices/wanderer/probes/KnobProbe.amxd, measured in Live): Live draws
-# it, its whole ring and its number take the mouse, double-click resets it, it automates. Two sizes exist: Vertical
-# (ring ~25.6 px, the value 17.3 under its centre) and Large (~36 px, the value 25.5 under). Both draw their ring at the
-# top of the box, centred; the box only has to hold ring and value. Labels are drawn by the panel views.
-NATIVE = {"vertical": dict(app=0, top2c=12.8, c2v=17.3, w=30, h=36), "large": dict(app=3, top2c=18.0, c2v=25.5, w=40, h=48)}
-DIAL = dict(showname=0, shownumber=1, triangle=0, activedialcolor=rgba(ACCENT), dialcolor=rgba(ACCENT),
-            activefgdialcolor=rgba(TRACK), fgdialcolor=rgba(TRACK), activeneedlecolor=rgba(TXT), needlecolor=rgba(TXT),
-            textcolor=rgba(TXT), bordercolor=CLEAR, focusbordercolor=rgba(TRACK), panelcolor=rgba(PANEL),
-            tricolor=CLEAR, fontname=MONO, fontsize=7.5)
+# Knobs: the RULEBOOK's knob standard (13b; knob probe, user 12-13): each knob is drawn by its own front-layer jsui
+# (wanderer.knob.js, ignoreclick) with a live.dial exactly over it whose every colour is transparent. Live draws its
+# controls above a front jsui, so the dial is on top but invisible and takes the mouse on its ring and number (double-
+# click resets, automation, right-click); the jsui draws the Carbon knob on the dial's ring. Two sizes, measured:
+# Vertical (ring r 12.2, centred, 0.75 under the box top, the number 17.3 under the centre; box 30 x 36) and Large
+# (r 17.25, 7 px in from the box's left edge, 2.25 under the top, the number 25.5 under; box 50 x 48, ring centred).
+NATIVE = {"vertical": dict(app=0, top2c=12.8, c2v=17.3, w=30, h=36, dy=0.75),
+          "large": dict(app=3, top2c=18.0, c2v=25.5, w=50, h=48, dy=2.25)}
+DIAL = dict(showname=0, shownumber=1, triangle=0, activedialcolor=CLEAR, dialcolor=CLEAR, activefgdialcolor=CLEAR,
+            fgdialcolor=CLEAR, activeneedlecolor=CLEAR, needlecolor=CLEAR, textcolor=CLEAR, bordercolor=CLEAR,
+            focusbordercolor=CLEAR, panelcolor=CLEAR, tricolor=CLEAR, color=CLEAR, fontname=MONO, fontsize=7.5)
+KNOBS = []         # (dial, jsui) pairs: the generator checks each pair shares its rectangle
 
 
 def ring_geom(size, base):
@@ -364,17 +367,26 @@ def ring_geom(size, base):
 
 def vknob(panel, name, longn, short, lo, hi, init, ustyle, cx, base, size="small", expo=1.0, units=None, at=(0, 0),
           lab=None, show_label=True):
-    """A knob: Live's live.dial (Large for big and mid, Vertical for the rest), ring top 4 under the label's baseline;
-    the label (if any) drawn by the panel view. Same parameter names as before. Whole-number ranges are Int
-    parameters, so values read "30 %", not "30.0 %"."""
+    """A knob (the RULEBOOK's standard): a Carbon drawing (wanderer.knob.js) under a transparent live.dial (Large for
+    big and mid, Vertical for the rest), the ring's top 4 under the label's baseline; the label drawn by the panel view.
+    Same parameter names as before. Whole-number ranges are Int parameters."""
     nk = NATIVE["large" if size in ("big", "mid") else "vertical"]
     if show_label:
         SPEC[panel].append({"k": "label", "s": (lab or short).upper(), "x": cx, "y": base, "al": "c"})
     ptype = 0 if ustyle == 4 else 1
+    pres = (cx - nk["w"] / 2, base + 4 - nk["dy"], nk["w"], nk["h"])
+    # the drawing first (front layer, under the dial in patch order), then the transparent dial exactly over it
+    view = box("jsui", (640 + at[0], 600 + at[1], nk["w"], nk["h"]), ins=1, outs=0, pres=pres, filename="wanderer.knob.js",
+               parameter_enable=0, border=0, ignoreclick=1, varname=f"knob_{name}")
+    cfgm = obj(f"loadmess cfg {lo} {hi} {UNITS.get(ustyle, 'int')}", (640 + at[0], 560 + at[1], 140, 22))
+    wire(cfgm, 0, view, 0)
     d = box("live.dial", (700 + at[0], 600 + at[1], nk["w"], nk["h"]), ins=1, outs=2, outtypes=["", "float"],
-            pres=(cx - nk["w"] / 2, base + 3.5, nk["w"], nk["h"]), varname=longn, parameter_enable=1,
+            pres=pres, varname=longn, parameter_enable=1,
             appearance=nk["app"], **info(name, longn), **DIAL,
             saved_attribute_attributes=valueof(longn, short, ptype, lo, hi, init, ustyle, expo, units))
+    pv = obj("prepend v", (700 + at[0], 690 + at[1], 60, 22))
+    wire(d, 0, pv, 0); wire(pv, 0, view, 0)
+    KNOBS.append((d, view))
     ctl[name] = d
     bang_at_init.append(d)
     to_engine(name, d, 700 + at[0], 655 + at[1])
@@ -729,10 +741,12 @@ for b in boxes:
 header("out", "OUT")
 OL = PX["out"] + OIP
 OR = OL + 2 * OC + CG              # the controls' right edge; the meter sits after it
-vknob("out", "volume", "Volume", "Volume", -70, 24, 0, 4, OL + 20, B1, "big", at=(720, 0))
-vknob("out", "stereo", "Stereo", "Stereo", 0, 200, 100, 5, OR - 13.5, B1, at=(660, 0))
+# two columns (user 13a: Stereo and Comp were not in one column): Volume / Even on the left, Stereo / Comp on the right
+OC1, OC2 = OL + 20, OR - 14
+vknob("out", "volume", "Volume", "Volume", -70, 24, 0, 4, OC1, B1, "big", at=(720, 0))
+vknob("out", "stereo", "Stereo", "Stereo", 0, 200, 100, 5, OC2, B1, at=(660, 0))
 vline("out", OL, ROWLINE, OR, ROWLINE)
-_ecx, _ccx = (OL + OR) / 2 - 17, (OL + OR) / 2 + 17
+_ecx, _ccx = OC1, OC2
 vknob("out", "even", "Even", "Even", 0, 100, 0, 5, _ecx, B2, at=(540, 0))
 vknob("out", "comp", "Comp", "Comp", 0, 100, 0, 5, _ccx, B2, at=(600, 0))
 # gain reduction (Comp and Limit) as a 3 px bar under Comp's value, as wide as its ring; the jsui is 8 px tall (RULEBOOK: a jsui a few
@@ -842,7 +856,7 @@ patcher = {
         "boxes": boxes, "lines": lines,
         "dependency_cache": [
             {"name": n, "bootpath": ".", "patcherrelativepath": ".", "type": "TEXT", "implicit": 1}
-            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js", "wanderer.collapse.js", "wanderer.rsel.js", "wanderer.panel.js")
+            for n in ("wanderer.page.js", "wanderer.wave.js", "wanderer.files.js", "wanderer.memory.js", "wanderer.gr.js", "wanderer.drop.js", "wanderer.collapse.js", "wanderer.rsel.js", "wanderer.panel.js", "wanderer.knob.js")
         ] + [{"name": "wanderer~.mxo", "type": "iLaX"}],
         "latency": 0, "is_mpe": 0, "minimum_live_version": "", "minimum_max_version": "",
         "platform_compatibility": 0,
@@ -910,6 +924,15 @@ def main():
              if b["box"].get("parameter_enable") == 1 and "saved_attribute_attributes" in b["box"]]
     dup = {n for n in longs if longs.count(n) > 1}
     assert not dup, ("parameter names used twice", dup)
+    # every knob: its drawing and its transparent dial share one rectangle; the drawing comes first; no dial colour shows
+    order = {b["box"]["id"]: i for i, b in enumerate(boxes)}
+    for dd, vv in KNOBS:
+        assert byid[dd]["presentation_rect"] == byid[vv]["presentation_rect"], ("knob drawing off its dial", byid[dd].get("varname"))
+        assert order[vv] < order[dd], ("knob drawing after its dial", byid[dd].get("varname"))
+        assert byid[vv].get("background", 0) == 0, "a knob drawing in the back layer does not show in Live (probe)"
+        for k, c in DIAL.items():
+            if k.endswith("color"):
+                assert byid[dd][k][3] == 0, ("a dial colour shows", byid[dd].get("varname"), k)
     # the see-through depth-bar sliders: at least 14 px each way, and 9 px apart from any other in the same row (RULEBOOK)
     ks = [byid[ctl[n]]["presentation_rect"] for _, n in VKNOBS]   # the depth bars (see-through sliders)
     for r in ks:

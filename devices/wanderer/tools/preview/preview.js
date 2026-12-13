@@ -59,7 +59,9 @@
         // the value 25.5 under. A thin 1.6 px line, the arc from the minimum, a thick round-ended pointer from the centre.
         var v = valueOf(b), val = initial(b), lo = v.parameter_mmin, hi = v.parameter_mmax, app = a(b, "appearance", 0);
         var big = app === 3 || app === 4, rad = big ? 17.25 : 12.2, top2c = big ? 18 : 12.8, c2v = big ? 25.5 : 17.3;
-        var fs = a(b, "fontsize", 9), cx = r[0] + r[2] / 2, cy = r[1] + 0.5 + top2c;
+        // measured (13a screenshot): Vertical's ring is centred, 0.75 under the box top; Large's starts 7 in from the
+        // box's left edge and 2.25 under its top
+        var fs = a(b, "fontsize", 9), cx = big ? r[0] + 7 + rad + 0.75 : r[0] + r[2] / 2, cy = r[1] + (big ? 2.25 : 0.75) + top2c;
         var t0 = 0.75 * Math.PI, t1 = 2.25 * Math.PI, n = (val - lo) / (hi - lo), tv = t0 + (t1 - t0) * n;
         ctx.lineWidth = 1.6; ctx.lineCap = "butt";
         ctx.strokeStyle = css(b.activefgdialcolor, [0.3, 0.3, 0.3, 1]); ctx.beginPath(); ctx.arc(cx, cy, rad, t0, t1); ctx.stroke();
@@ -176,7 +178,14 @@
         if (!b.presentation || !r || b.hidden) return;
         ctx.save();
         try {
-            if (b.maxclass === "jsui") runJsui(ctx, b, r, JSFILES[b.filename], DEMO.jsui[b.filename] || []);
+            if (b.maxclass === "jsui" && b.filename === "wanderer.knob.js") {   // a knob drawing: fed like the patch feeds it
+                var dial = null;                                                 // (its dial's range, unit and value)
+                P.boxes.forEach(function (o) { if (o.box.maxclass === "live.dial" && String(o.box.presentation_rect) === String(r)) dial = o.box; });
+                var dv = dial ? valueOf(dial) : null, us = dv ? dv.parameter_unitstyle : 5;
+                var un = us === 4 ? "db" : us === 7 ? "st" : us === 5 ? "pct" : "int";
+                runJsui(ctx, b, r, JSFILES[b.filename], dv ? [["cfg", dv.parameter_mmin, dv.parameter_mmax, un], ["v", initial(dial)]] : []);
+            }
+            else if (b.maxclass === "jsui") runJsui(ctx, b, r, JSFILES[b.filename], DEMO.jsui[b.filename] || []);
             else if (draw[b.maxclass]) draw[b.maxclass](ctx, b, r);
             else unknown[b.maxclass] = 1;
         } catch (e) { document.getElementById("err").textContent += b.maxclass + " " + (b.filename || b.varname || "") + ": " + e + "\n"; }

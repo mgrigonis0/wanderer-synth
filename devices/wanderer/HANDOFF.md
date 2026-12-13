@@ -12,9 +12,18 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-13a** (Max window: `wanderer~ 2026-12-13a (engine) ready`, `wanderer: patch 2026-12-13a`). Offline
+- Build **2026-12-13b** (Max window: `wanderer~ 2026-12-13b (engine) ready`, `wanderer: patch 2026-12-13b`). Offline
   tests all pass, 0 warnings. Device 169 px tall: 1381 px wide with both folds open, 1074 with the file settings page
   and the Random slots folded (both folded by default; 13a: + 16, 1397 / 1090). 111 Live parameters (per-file Quant / Drift are engine values).
+- 13b: **knobs follow the RULEBOOK's knob standard** (written 12-13 from the knob probe, v4: user confirmed look, drag,
+  double-click): each knob is a front-layer jsui `wanderer.knob.js` (Carbon: track 2.8 / 3.4 px, butt ends, bipolar
+  from 12 o'clock, pointer 0.25-0.95 r, value Menlo 7.5) under a `live.dial` with every colour transparent (no corner
+  brackets), both on the same rectangle (Vertical 30 x 36, Large 50 x 48, measured offsets in `NATIVE`). The dial
+  feeds the drawing ("prepend v"); `loadmess cfg lo hi unit` sets its range. The generator checks pairs, order, front
+  layer and every dial colour transparent. Layout as 13a (13a's Out two columns and offsets kept).
+  - **Length on long slices:** Length is now a share of the shorter of the slice and the time to the next hit
+    (`gapWn`: locked = the hit's wait, free = to the next grid; repeats keep the slice). Test `longslice`: an 8 s
+    slice at Length 10 % plays 12 ms, not 0.8 s.
 - 13a: **every knob is Live's own `live.dial`** (approved mockup `design/ui-native-knobs*.png`; measured in Live with
   the knob probe `probes/KnobProbe.amxd`, `tools/probes/knob_probe.py`): Vertical (appearance 0: ring ~25.6 px, value
   17.3 under its centre) for the normal knobs, Large (3: ~36 px, value 25.5 under) for Density, Macro, Volume and
@@ -374,7 +383,10 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 13a: screenshot at 100 % against `design/ui-native-knobs.png` (measure); every knob drags from its ring and
+Live test 13b: screenshot at 100 % against `design/ui-native-knobs.png` layout with Carbon knobs (measure: each drawn
+ring on its column, no Live ring or corner brackets visible); every knob drags from its ring and number and resets on
+double-click; a long slice with a low Length plays short. Then 13a's checks.
+Earlier: screenshot at 100 % against `design/ui-native-knobs.png` (measure); every knob drags from its ring and
 number and resets on double-click; how Live draws Density / Steps / Pitch at 0 (centre or left); then, if it matches,
 add the knob rule to RULEBOOK (user 12-13: "so no more mismatches happen").
 Then 12-12g: grab Density, Macro and Volume anywhere on the ring: drag and double-click work on the lower half

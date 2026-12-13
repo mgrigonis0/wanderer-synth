@@ -1624,6 +1624,31 @@ static void testRange() {
     fails += expect(b.m->files[0].ps.b[RSTART] == s0 && b.m->files[0].ps.b[RLEN] == l0, "Random, Init and Undo leave the range alone");
 }
 
+// ---- Length on a long slice (13b): a share of the shorter of the slice and the time to the next hit ----
+static void testLongSliceLength() {
+    std::printf("Length on a long slice (measured against the gap to the next hit)\n");
+    Audio au; au.sr = 44100; au.chans = 1;
+    const long N = (long)(8 * au.sr);                     // one 8 s tone: a single long slice
+    au.data.resize((size_t)N);
+    for (long i = 0; i < N; i++) au.data[(size_t)i] = (float)(0.5 * std::sin(2 * M_PI * 220 * i / au.sr));
+    Rig a; a.tempo(120); a.load(0, "/tone.wav", au); a.run(1.0);
+    ParamSet& ps = a.m->files[0].ps;
+    ps.b[LENGTH] = (float)normOf(LENGTH, 10); ps.r[LENGTH] = 0;
+    ps.b[RCHANCE] = 0; ps.r[RCHANCE] = 0;
+    a.m->sendParams(0, 3);
+    a.play(true); a.run(0.5);
+    double longest = 0; int n = 0;
+    for (int b = 0; b < 400; b++) {
+        a.run(64 / a.sr);
+        for (int k = 0; k < NVOICE; k++) {
+            const Voice& v = a.pl->fp[0].v[k];
+            if (v.act && v.age < 64 && !v.isg) { longest = std::max(longest, (v.b - v.a) / au.sr); n++; }
+        }
+    }
+    std::printf("    8 s slice, Length 10 %%: %d hits, longest part played %.3f s (10 %% of the slice would be 0.8 s)\n", n, longest);
+    fails += expect(n > 0 && longest < 0.2, "a small Length stays short on a long slice");
+}
+
 static void testFeel() {
     std::printf("Feel (per-file Quant, master loosens)\n");
     auto setup = [](Rig& a) {
@@ -1934,6 +1959,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "offset") testOffset();
     if (only.empty() || only == "feel") testFeel();
     if (only.empty() || only == "range") testRange();
+    if (only.empty() || only == "longslice") testLongSliceLength();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);
