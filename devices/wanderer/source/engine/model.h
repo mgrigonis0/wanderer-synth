@@ -3,6 +3,7 @@
 // through commands and learns what it played from its reports.
 #pragma once
 #include <array>
+#include <atomic>
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
@@ -50,6 +51,7 @@ struct SliceResult {
     std::vector<float> peaks;   // waveform overview: NPEAK columns of (max, min)
     long end = 0;               // where the last slice ends: the range's end, or the first cut past the 256th slice
     bool capped = false;        // more cuts than MAXS in the range: the end was pulled in to the last full slice
+    bool stopped = false;       // stopped part-way (13f): the result is incomplete and is dropped
 };
 
 constexpr int NPEAK = 400;
@@ -81,11 +83,15 @@ constexpr double LATE_RESTORE_MS = 10000;   // a valid state arriving this long 
 constexpr double NEW_DEVICE_MS = 1500;      // nothing valid by then: a new device
 
 // The slicing pass with its retry ladder: under 4 slices, try again with more sensitivity, then the other method.
-inline SliceResult runSliceJob(Analysis& an, const SliceJob& job) {
+// stop (13f, RULEBOOK "long worker jobs are stoppable"): checked between the expensive steps; the wrapper sets it when
+// the device is deleted or a newer job for the same slot arrives, so Live never waits for a long file's slicing.
+inline SliceResult runSliceJob(Analysis& an, const SliceJob& job, const std::atomic<bool>* stop = nullptr) {
     SliceResult res;
     res.frames = (long)an.mono.size();
     res.sr = an.sr;
+    auto halt = [&]() { if (stop && stop->load(std::memory_order_relaxed)) res.stopped = true; return res.stopped; };
     an.findAttacks();
+    if (halt()) return res;
     // the range (12-12d): slices start at the range's start; cuts outside it are dropped; past MAXS slices the end is
     // pulled in to the first cut that did not fit, so no unsliced stretch plays as one long slice
     const long ra = (long)clampd(std::floor(job.rstart * res.frames), 0, std::max(0L, res.frames - 1));
@@ -103,6 +109,7 @@ inline SliceResult runSliceJob(Analysis& an, const SliceJob& job) {
         res.starts = ranged(an.slice(job.method, job.sens, job.minSamps));
         const double steps[3][2] = {{0.25, -1}, {0.5, -1}, {0.5, (double)(1 - job.method)}};
         for (int k = 0; k < 3 && res.starts.size() < 4; k++) {
+            if (halt()) return res;
             int m = steps[k][1] < 0 ? job.method : (int)steps[k][1];
             std::vector<long> s2 = ranged(an.slice(m, std::min(1.0, job.sens + steps[k][0]), job.minSamps));
             if (s2.size() > res.starts.size()) res.starts = s2;
@@ -123,6 +130,7 @@ inline SliceResult runSliceJob(Analysis& an, const SliceJob& job) {
     }
     const size_t ns = res.starts.size();
     for (size_t i = 0; i < ns; i++) {
+        if (halt()) return res;
         const long a = res.starts[i], b = i + 1 < ns ? res.starts[i + 1] : res.end;
         const double rms = an.openingRms(a, b);
         res.gain.push_back(rms > 0 ? (float)clampd(0.1 / rms, 0.063, 7.94) : 1.0f);   // Even: -20 dBFS, -24..+18 dB

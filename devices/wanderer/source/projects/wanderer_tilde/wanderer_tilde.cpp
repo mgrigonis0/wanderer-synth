@@ -29,6 +29,8 @@
 #include <cstdio>
 #include <deque>
 #include <fstream>
+#include <atomic>
+#include <cmath>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -48,6 +50,8 @@ struct Worker {
     std::deque<Job> jobs;
     std::deque<Done> done;
     bool quit = false;
+    int busyF = -1;                     // the slot being sliced now (-1: none)
+    std::atomic<bool> stop{false};      // stops the running job (13f): device deleted, or a newer job for its slot
 };
 
 class Glue : public Host {
@@ -86,6 +90,7 @@ struct t_wanderer {
     double* pendingAt;
     double* loadDeadline;
     double meterAt;
+    long meterShown;   // the gain reduction last sent, in quarter dB (-1: none yet)
 };
 
 static const long BLK = 4096;   // perform works in blocks of at most this many samples (never allocates)
@@ -105,14 +110,18 @@ static void worker_run(t_wanderer* x) {
             if (w->quit) return;
             j = std::move(w->jobs.front());
             w->jobs.pop_front();
+            w->busyF = j.f;
+            w->stop.store(false);
         }
         Analysis an;
         an.mono.swap(j.mono);
         an.sr = j.sr;
         Done d;
         d.f = j.f; d.gen = j.gen;
-        d.res = runSliceJob(an, j.job);
+        d.res = runSliceJob(an, j.job, &w->stop);
         std::lock_guard<std::mutex> lk(w->m);
+        w->busyF = -1;
+        if (d.res.stopped) continue;   // a newer job for this slot follows, or the device is going
         // a newer job for the same slot makes this result stale; the model checks the generation too
         w->done.push_back(std::move(d));
     }
@@ -167,6 +176,7 @@ void Glue::analyze(int f, int gen, const SliceJob& job) {
         std::lock_guard<std::mutex> lk(x->wk->m);
         for (auto it = x->wk->jobs.begin(); it != x->wk->jobs.end();)   // an older job for this slot is obsolete
             it = it->f == f ? x->wk->jobs.erase(it) : it + 1;
+        if (x->wk->busyF == f) x->wk->stop.store(true);   // and so is the one running now
         x->wk->jobs.push_back(std::move(j));
     }
     x->wk->cv.notify_one();
@@ -287,14 +297,19 @@ static void wnd_tick(t_wanderer* x) {
         for (Done& d : done) x->model->analysisDone(d.f, d.gen, d.res);
         x->model->tick(ms);   // also: asking the stores again, "new device" after 1.5 s, saving
     }
-    if (ms >= x->meterAt) {
+    if (ms >= x->meterAt) {   // sent only when the bar would change (13f, RULEBOOK "send only what is visible")
         x->meterAt = ms + 40;
-        t_atom a[4];
-        atom_setfloat(a, x->pl->grNow.load());
-        atom_setfloat(a + 1, x->pl->lvlL.load());
-        atom_setfloat(a + 2, x->pl->lvlR.load());
-        atom_setfloat(a + 3, x->pl->tempoNow.load());
-        outlet_anything(x->infoOut, gensym("meter"), 4, a);
+        const float g = x->pl->grNow.load();
+        const long q = (long)std::lround((g > 0 ? g : 0) * 4.0);   // wanderer.gr.js redraws per quarter dB
+        if (q != x->meterShown) {
+            x->meterShown = q;
+            t_atom m[4];
+            atom_setfloat(m, g);
+            atom_setfloat(m + 1, x->pl->lvlL.load());
+            atom_setfloat(m + 2, x->pl->lvlR.load());
+            atom_setfloat(m + 3, x->pl->tempoNow.load());
+            outlet_anything(x->infoOut, gensym("meter"), 4, m);
+        }
     }
     clock_fdelay(x->tickClock, 15.);
 }
@@ -453,6 +468,7 @@ static void* wnd_new(t_symbol*, long argc, t_atom* argv) {
     x->wk = new Worker();
     x->wk->th = std::thread(worker_run, x);
     x->meterAt = 0;
+    x->meterShown = -1;
     x->blk = new float[3 * BLK]();
     x->tickClock = clock_new(x, (method)wnd_tick);
     clock_fdelay(x->tickClock, 50.);
@@ -475,6 +491,7 @@ static void wnd_free(t_wanderer* x) {
     {
         std::lock_guard<std::mutex> lk(x->wk->m);
         x->wk->quit = true;
+        x->wk->stop.store(true);   // a long slicing job ends at its next step: deleting the device never waits for it
     }
     x->wk->cv.notify_one();
     if (x->wk->th.joinable()) x->wk->th.join();

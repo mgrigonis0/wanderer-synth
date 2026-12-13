@@ -106,7 +106,7 @@ INFO = {
     "drop": "Drop audio files here. A file goes into the selected slot if it is empty, otherwise into the next empty one.",
     "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader; under it the file's Stereo: drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide; then Mute (M) and Solo (S); click a number to select the file. Volume, Stereo and Mute are Live parameters (3 Vol ...): automatable, and clicking one shows its automation; to reset one, select it and press Delete.",
     "rtab": "Opens the Random slot panel: which file slots Random All, Sound and Rhythm may change. Filled while any slot is left out.",
-    "rsel": "Which file slots Random All, Sound and Rhythm change. Click a slot: filled = Random changes it, outlined = Random leaves it alone. Random file and the tab Randoms still work on any slot. Saved with the set.",
+    "rsel": "RND: which files the Random buttons in Time, Sound and Variation change. Click a file: filled = Random changes it, outlined = Random leaves it alone. Random file and the tab Randoms still work on any file. Saved with the set.",
     "gsteps": "Steps: the whole groove later (+) or earlier (-), in 16ths (up to 2 bars). Locked loops rotate (they wrap at their length); Free mode's grid moves. A change lands on the next bar line, so nothing is doubled or skipped.",
     "gfine": "Fine: the whole groove a little later (+) or earlier (-), up to half a 16th, to push or drag the feel. Applies smoothly while you turn it. Earlier works too: only a hit pushed before the moment you press Play comes right at the start.",
     "mixvol": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
@@ -323,7 +323,6 @@ def header(panel, title, offset=0, width=None, textw=None):
 
 
 ctl = {}           # name -> object id
-bang_at_init = []  # dials, tabs, menus, numboxes: re-output at load
 
 
 PRE = {}           # name -> its [prepend name] (the panel views listen to the knobs' values there)
@@ -388,7 +387,6 @@ def vknob(panel, name, longn, short, lo, hi, init, ustyle, cx, base, size="small
     wire(d, 0, pv, 0); wire(pv, 0, view, 0)
     KNOBS.append((d, view))
     ctl[name] = d
-    bang_at_init.append(d)
     to_engine(name, d, 700 + at[0], 655 + at[1])
     return d
 
@@ -408,8 +406,6 @@ def tab(name, longn, short, items, init, pres, lines_, param=True, at=(0, 0)):
             num_lines_patching=lines_, num_lines_presentation=lines_, varname=longn, **info(name, longn),
             **OFFON, fontname=SANS_M, fontsize=7.5, spacing_x=2, spacing_y=2, **extra)
     ctl[name] = t
-    if param:
-        bang_at_init.append(t)
     to_engine(name, t, 1300 + at[0], 640 + at[1])
     return t
 
@@ -530,23 +526,25 @@ CLEARBTN = dict(activebgcolor=CLEAR, bgcolor=CLEAR, activebgoncolor=CLEAR, bgonc
 
 
 def clearbutton(name, text_, i, longn, x, y, help_=None):
+    # Button mode (13f): a non-parameter Toggle-mode live.text keeps its own on / off that "set" does not reach in Live
+    # (user 13e: Mute / Solo would not switch off; 11-16b saw the same). A button has no state: every press is a press.
     b = box("live.text", (x, y, 60, 17), ins=1, outs=2, outtypes=["", ""], pres=(wx + WX[i], STRIP_Y, WC, SH),
-            text=text_, texton=text_, mode=1, parameter_enable=0, varname=longn, **info(help_ or name, longn), **CLEARBTN)
+            text=text_, texton=text_, mode=0, parameter_enable=0, varname=longn, **info(help_ or name, longn), **CLEARBTN)
     ctl[name] = b
     return b
 
 
 ffree = clearbutton("flock", "Free", 0, "File Free", 1500, 560)
 flockb = clearbutton("flockb", "Lock", 1, "File Lock", 1570, 560, help_="flock")
-mfree = msg("flock 0", (1500, 590, 50, 22)); mlock = msg("flock 1", (1570, 590, 50, 22))
-# only switching one on acts (pressing a lit one changes nothing; fstate sets them back)
-tfree = obj("sel 1", (1500, 575, 34, 22), ins=2, outs=2, outtypes=["bang", ""]); tlock = obj("sel 1", (1570, 575, 34, 22), ins=2, outs=2, outtypes=["bang", ""])
-wire(ffree, 0, tfree, 0); wire(tfree, 0, mfree, 0); wire(mfree, 0, eng, 0)
-wire(flockb, 0, tlock, 0); wire(tlock, 0, mlock, 0); wire(mlock, 0, eng, 0)
-# Mute / Solo send their value (1 on, 0 off: the engine sets that, 13c)
+# every press: Free = "flock 0", Lock = "flock 1", Mute / Solo = a flip (no value: the engine flips; nothing is sent
+# when the device opens, as these are not parameters). [t b]: a Button-mode live.text sends a bang.
+for bb, text_, xx in ((ffree, "flock 0", 1500), (flockb, "flock 1", 1570)):
+    tb = obj("t b", (xx, 575, 30, 22), outtypes=["bang"]); mm = msg(text_, (xx, 600, 50, 22))
+    wire(bb, 0, tb, 0); wire(tb, 0, mm, 0); wire(mm, 0, eng, 0)
 for nm, tx, i, ln, xx in (("fmuteflip", "Mute", 2, "File Mute", 1640), ("fsoloflip", "Solo", 3, "File Solo", 1710)):
     bb = clearbutton(nm, tx, i, ln, xx, 560)
-    to_engine(nm, bb, xx, 590)
+    tb = obj("t b", (xx, 575, 30, 22), outtypes=["bang"]); mm = msg(nm, (xx, 600, 60, 22))
+    wire(bb, 0, tb, 0); wire(tb, 0, mm, 0); wire(mm, 0, eng, 0)
 button("finit", "Init", ((wx + WX[4]), STRIP_Y, WC, SH), param=False, at=(80, 40))
 button("fclear", "Clear", ((wx + WX[5]), STRIP_Y, WC, SH), param=False, at=(160, 40))
 button("frand", "Random", ((wx + WX[6]), STRIP_Y, WC, SH), param=False, longn="Random file", at=(240, 40))
@@ -606,7 +604,6 @@ def vbar(panel, name, longn, short, lo, hi, init, ustyle, pres, at=(0, 0)):
             varname=longn, parameter_enable=1, **info(name, longn), **dict(SLIDER, orientation=1, relative=0),
             saved_attribute_attributes=valueof(longn, short, 0, lo, hi, init, ustyle))
     ctl[name] = d
-    bang_at_init.append(d)
     to_engine(name, d, 700 + at[0], 655 + at[1])
     VKNOBS.append((panel, name))
     return d
@@ -638,7 +635,6 @@ qto = box("live.menu", (1300, 600, 60, 15), ins=1, outs=3, outtypes=["", "", "fl
           fontsize=7.5, **MENU,
           saved_attribute_attributes=valueof("Quant To", "Quant to", 2, 0, 3, 2, 9, enum=["to 1/4", "to 1/8", "to 1/16", "to 1/32"]))
 ctl["qhit"] = qto
-bang_at_init.append(qto)
 to_engine("qhit", qto, 1300, 640)
 
 # SOUND: three equal columns; Attack / Pitch share the left one, Key / Scale / Random + depth the block right of it
@@ -658,7 +654,6 @@ keym = box("live.menu", (1500, 900, 60, 15), ins=1, outs=3, outtypes=["", "", "f
            saved_attribute_attributes=valueof("Key", "Key", 2, 0, 12, 0, 9, enum=[
                "-", "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]))
 ctl["gkey"] = keym
-bang_at_init.append(keym)
 to_engine("gkey", keym, 1500, 930)
 vlabel("master", "Scale", KX + KW / 2, B2 + 23)
 scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "float"],
@@ -668,7 +663,6 @@ scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "
                 "Chrom", "Major", "Minor", "Dorian", "Phryg", "Lydian", "Mixo", "HarMin",
                 "MajPen", "MinPen", "Fifths", "Octave"]))
 ctl["gscale"] = scale
-bang_at_init.append(scale)
 to_engine("gscale", scale, 1400, 930)
 # Pitch is Large: its value sits low in the left column, so Random + depth share the block right of it
 SHW = (KW - GAP) / 2
@@ -726,12 +720,11 @@ slide = box("live.menu", (1400, 1000, 80, 15), ins=1, outs=3, outtypes=["", "", 
             saved_attribute_attributes=valueof("Slide", "Slide", 2, 0, 6, 0, 9,
                                                enum=["Off", "1/4", "1 bar", "2 bar", "4 bar", "8 bar", "16 bar"]))
 ctl["slide"] = slide
-bang_at_init.append(slide)
 to_engine("slide", slide, 1400, 1030)
 # Slot: the automatable memory slot (- / 1..8), a small menu right of "MEMORY" (approved mockup ui-slot-mockup.html):
 # clicking it shows its automation in Live (the cells are a jsui, which Live can't point to). Live or the menu moves
 # it: "aslot" -> the engine recalls that slot without an Undo step. Cell clicks don't touch it (Live sent its earlier
-# value back and the selection jumped). Not in bang_at_init; ignored while the set loads. Above the jsui (made later).
+# value back and the selection jumped). Ignored while the set loads. Above the jsui (made later).
 slotp = box("live.menu", (1500, 1000, 60, 15), ins=1, outs=3, outtypes=["", "", "float"], varname="Slot",
             pres=(mx + MW - 20, TITLE_Y - 2, 20, 14), parameter_enable=1, **info("slotp", "Slot"),   # 14 = Live's least; centred on the title bar
             fontsize=7.5, **MENU,
@@ -778,7 +771,6 @@ lim = box("live.numbox", (1760, 600, 44, 15), ins=1, outs=2, outtypes=["", "floa
           tricolor=CLEAR, tricolor2=CLEAR, activetricolor=CLEAR, activetricolor2=CLEAR,   # no triangle (12-12c)
           saved_attribute_attributes=valueof("Limiter", "Limit", 1, 0, 100, 10, 9, units="Limit %d"))
 ctl["limit"] = lim
-bang_at_init.append(lim)
 to_engine("limit", lim, 1760, 630)
 # the output level, L | R: Live's own meters (cheap, drawn by Live), vertical, 4 px each, 1 px apart, from the content
 # line to the panel's bottom line (user 12-12: "a vertical meter to check level left right")
@@ -826,15 +818,11 @@ for v in (files, wave, page, mem, gr, rsel):
     wire(eng, 2, v, 0)
 for v in (files, wave, page, mem, rsel):
     wire(v, 0, eng, 0)
-for d in bang_at_init:
-    wire(tinit, 2, d, 0)
+# No load bang to the controls (13f): Live already sends every parameter's value as the device opens (before
+# live.thisdevice), and the bang to the menus / tabs / Limit box took the keyboard from every knob in Live (arrow keys,
+# Delete and typed numbers did nothing; found by cutting Wanderer down, user 12-13: W7 / W8).
 
 # per-file buttons follow the selected file: "fstate <lock> <mute>"
-unp = obj("unpack 0 0 0", (200, 440, 70, 22), ins=1, outs=3)
-s1 = obj("prepend set", (200, 470, 80, 22)); s2 = obj("prepend set", (290, 470, 80, 22)); s3 = obj("prepend set", (380, 470, 80, 22))
-inv = obj("expr 1 - $i1", (110, 470, 70, 22)); s0 = obj("prepend set", (110, 500, 80, 22))
-wire(route, 0, unp, 0); wire(unp, 0, s1, 0); wire(unp, 1, s2, 0); wire(unp, 2, s3, 0); wire(unp, 0, inv, 0); wire(inv, 0, s0, 0)
-wire(s1, 0, flockb, 0); wire(s0, 0, ffree, 0); wire(s2, 0, ctl["fmuteflip"], 0); wire(s3, 0, ctl["fsoloflip"], 0)
 pst = obj("prepend state", (200, 500, 90, 22)); wire(route, 0, pst, 0); wire(pst, 0, fstrip, 0)   # the drawing
 # Undo is greyed out when there is nothing to undo ("undo <steps>")
 usel = obj("sel 0", (480, 440, 40, 22), ins=2, outs=2, outtypes=["bang", ""])
@@ -924,9 +912,11 @@ def main():
         sb, db = byid[s[0]], byid[d[0]]
         if sb["maxclass"] == "live.text" and sb.get("mode", 0) == 0 and s[1] == 0:
             assert not db.get("text", "").startswith("sel"), ("button mode live.text into", db.get("text"), sb.get("varname"))
-    # no Toggle-mode live.text gets the load bang (a bang flips it: both folds opened in 12-12c)
-    for d in bang_at_init:
-        assert not (byid[d]["maxclass"] == "live.text" and byid[d].get("mode") == 1), ("load bang flips a toggle", byid[d].get("varname"))
+    # no Live control gets a load bang (13f: it took the knobs' keyboard; 12-12c: it flipped Toggle buttons)
+    for l in lines:
+        s, d = l["patchline"]["source"], l["patchline"]["destination"]
+        if byid[s[0]].get("text", "").startswith(("t b", "live.thisdevice", "loadbang")) and byid[d[0]]["maxclass"].startswith("live."):
+            assert False, ("load bang into a Live control", byid[d[0]].get("varname"))
     # every visible button is a parameter in Toggle mode (12-12c: Live drew the others round or never lit them)
     for b in boxes:
         bb = b["box"]

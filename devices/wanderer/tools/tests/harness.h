@@ -14,6 +14,11 @@
 namespace test {
 using namespace wnd;
 
+// Allocations during the audio thread's work (RULEBOOK: must be 0). engine_test.cpp replaces operator new and counts
+// the ones made while g_inAudio is set; the Rig sets it around every process() call.
+inline bool g_inAudio = false;
+inline long g_audioAllocs = 0;
+
 struct Audio { std::vector<float> data; int chans = 1; double sr = 44100; long frames() const { return (long)data.size() / chans; } };
 
 // ---- synthetic files ------------------------------------------------------------------------------
@@ -155,7 +160,9 @@ struct Rig {
                 s = Source();
                 if (buf[f].frames() > 1) { s.data = buf[f].data.data(); s.frames = buf[f].frames(); s.chans = buf[f].chans; s.sr = buf[f].sr; }
             }
+            g_inAudio = true;
             pl->process(ph.data(), l.data(), r.data(), B, sr);
+            g_inAudio = false;
             if (keep) { L.insert(L.end(), l.begin(), l.end()); R.insert(R.end(), r.begin(), r.end()); }
             sample += B;
             const double nms = sample / sr * 1000;

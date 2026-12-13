@@ -46,7 +46,7 @@ function paint() {
     var s = mgraphics.size;
     col(BG); mgraphics.rectangle(0, 0, s[0], s[1]); mgraphics.fill();
     col(ACCENT); mgraphics.rectangle(0, 0, 2, 10); mgraphics.fill();      // Carbon title on the shared line: bar 8..18, baseline 16.5
-    titleText("SLOTS", 6, 8.5);
+    titleText("RND", 6, 8.5);   // 13f (user): was SLOTS; it picks which files Random may change
     for (var i = 0; i < 16; i++) {
         var c = cell(i), has = loaded[i], fg;
         mgraphics.set_line_width(1);

@@ -12,9 +12,25 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-13e** (Max window: `wanderer~ 2026-12-13e (engine) ready`, `wanderer: patch 2026-12-13e`). Offline
+- Build **2026-12-13f** (Max window: `wanderer~ 2026-12-13f (engine) ready`, `wanderer: patch 2026-12-13f`). Offline
   tests all pass, 0 warnings. Device 169 px tall: 1381 px wide with both folds open, 1074 with the file settings page
   and the Random slots folded (both folded by default; 13a: + 16, 1397 / 1090). 111 Live parameters (per-file Quant / Drift are engine values).
+- 13f:
+  - **Arrow keys / Delete / typing work on the knobs again.** Cause (found by cutting Wanderer down, user 12-13: only
+    "knobs only", "no menus / tabs / Limit / meters / drop" and "no logic" took the keys): the load bang from
+    [live.thisdevice] to the menus, tabs and Limit box took the keyboard from every knob. No control gets a load bang
+    now (Live already sends every parameter's value as the device opens); the generator refuses one.
+  - **Mute / Solo under the waveform switch off again** (13e: a non-parameter Toggle live.text never left "on"): the
+    four strip buttons are Button-mode presses, `[t b]` -> "flock 0 / 1", "fmuteflip", "fsoloflip"; the engine flips.
+  - The Random slots panel is called **RND** (user: "Slots" no longer said what it is for).
+  - RULEBOOK adherence (user 12-13 asked for a check): the engine sends "meter" only when the gain-reduction bar would
+    change (was 25 a second, idle too); a slicing job stops at its next step when the device is deleted or a newer job
+    for its slot arrives (`runSliceJob(..., stop)`, test `stopjob`); test `alloc` and the whole suite count
+    allocations inside `process()`: 0.
+  - Still against the RULEBOOK: the gain-reduction bar, the file list's hit glow and the waveform's hit flash move in
+    jsui (timers / 25 Hz); the rule wants a C++ display. Not a code swap: no Live control may touch a C++ box (the bar
+    touches Comp and Limit), and the glow / flash live inside views with clickable cells and the Mix controls on top.
+    Needs a layout decision and a mockup first (next step).
 - 13e (user: "after saving, Live still asks to save"; removing Wanderer stops it):
   - **Mutate no longer saves by itself** (it saved every 30 s while a mutating loop played); the evolved loop goes into
     the set with the next real save. Test `selfsave`: 90 s of a mutating loop, no save; a file edit still saves.
@@ -23,8 +39,6 @@ and the Drumgen bus.
     transparent non-parameter live.text buttons over it take the clicks (`clearbutton`). 107 Live parameters.
   - The Slots panel no longer sends "textoncolor" (live.text has none: a Max window error since 11-25a); the generator
     no longer writes that attribute.
-  - Open: arrow keys / Delete / typing do nothing on Wanderer's knobs, while the same knob in the probe (A) takes them
-    (settings compared one by one: identical); not the computer MIDI keyboard (user). Cause unknown.
 - 13d (user: 12-12c capped Random's Drift without asking): Random rolls each file's Drift across the full 0-100 %
   (no forced zeros; PDEF rhi 1.0); the global Drift (Time) starts at 25 % (dial init, Clear all, player default).
 - 13c: **no sound at load fixed** (user 13b: file 1 came up muted). Live sends every parameter's value when a device
@@ -389,6 +403,9 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
 - Random depth slider bars (11-16c): the user found dials beside the buttons easier to read and grab.
 - A full-size background panel (drawn over every control). Random buttons inside Groove/Shape (no room at 169 px).
 - Collapsing by `devicewidth` (Live ignores it); renaming boxes to script them (risks parameter names).
+- A load bang to the controls (until 13e, so the engine got their values): Live sends them anyway, and the bang to
+  the menus / tabs / Limit box took the keyboard from every knob.
+- Non-parameter Toggle-mode live.text as a visible or invisible on / off button (13e): its state never left "on".
 - Lowering only Random's Length floor inside the shared Start/Length/Gate budget: Length stayed long (2 in 400 rolls
   under 40 %).
 
@@ -400,7 +417,12 @@ Page Folded, Random Slots Folded, State and Mem 1–8 (hidden blobs); per file "
   which no control sets (always 100 %). Fix the text or wire it to All's depth (ask first).
 
 ## Next step
-Live test 13e: save, play a while, quit: no "save changes?"; the four buttons under the waveform light with the file
+Live test 13f: click a knob, arrow keys / Delete / typed number + Enter work (Sens, Density, Volume, a Large one);
+Mute and Solo under the waveform switch on and off; the panel title reads RND; a fresh device and a saved set still
+play at once with the saved menus, tabs and Limit (they now come only from Live's own load output); the gain-reduction
+bar still moves. Then a mockup: where the gain-reduction bar goes as a C++ display (clear of Comp and Limit) and how
+hits show in the file list and waveform without jsui timers.
+Earlier: Live test 13e: save, play a while, quit: no "save changes?"; the four buttons under the waveform light with the file
 and toggle; no "textoncolor" in the Max window. Then the knob keys question (Open above). Earlier: 13c: a fresh Wanderer and a saved set both play at once (Mute / Solo under the waveform unlit unless set);
 Mute / Solo / Free / Lock under the waveform follow clicks and the selected file. Then 13b: screenshot at 100 % against `design/ui-native-knobs.png` layout with Carbon knobs (measure: each drawn
 ring on its column, no Live ring or corner brackets visible); every knob drags from its ring and number and resets on

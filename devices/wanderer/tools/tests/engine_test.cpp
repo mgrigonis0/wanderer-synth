@@ -5,6 +5,20 @@
 #include <set>
 #include <map>
 #include "harness.h"
+#include <new>
+#pragma GCC diagnostic ignored "-Wmismatched-new-delete"   // malloc / free pairs, as above (GCC warns wrongly)
+
+// count allocations made on the audio side (test::g_inAudio, set by the Rig around process())
+void* operator new(std::size_t n) {
+    if (test::g_inAudio) test::g_audioAllocs++;
+    if (void* p = std::malloc(n ? n : 1)) return p;
+    throw std::bad_alloc();
+}
+void* operator new[](std::size_t n) { return operator new(n); }
+void operator delete(void* p) noexcept { std::free(p); }
+void operator delete[](void* p) noexcept { std::free(p); }
+void operator delete(void* p, std::size_t) noexcept { std::free(p); }
+void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
 
 using namespace test;
 using namespace wnd;
@@ -886,6 +900,58 @@ static void testRandomGroups() {
 }
 
 // The Limit slider: 0 = off, 10 = a safety catch, higher = louder and denser; never over -0.3 dB
+// RULEBOOK: the audio thread never allocates (13f). Everything a player can do while it plays: 16 busy files, every
+// engine, Lock, Key, Reverse, Buzz, Repeat, Drift, Slide, Mutate, Random, Undo, re-slicing and a new file mid-play.
+static void testNoAudioAlloc() {
+    std::printf("no allocation on the audio side\n");
+    const long before = g_audioAllocs;
+    Rig rig;
+    rig.keep = false;
+    rig.tempo(128);
+    Audio d = drumLoop(128, 2, nullptr);
+    for (int f = 0; f < NF; f++) rig.load(f, "/a" + std::to_string(f) + ".wav", d);
+    for (int f = 0; f < NF; f++) { rig.m->files[f].ps.b[DENS] = 0.9f; rig.m->files[f].ps.b[V32] = 1; rig.m->files[f].ps.b[ENGINE] = f % 2; rig.m->files[f].ps.b[CUT] = 0.5f; rig.m->sendParams(f, 3); }
+    rig.play(true);
+    rig.run(2);
+    const std::vector<std::pair<const char*, double>> turns = {
+        {"glock", 1}, {"gkey", 1}, {"grev", 1}, {"gbuzz", 1}, {"grepeat", 1}, {"gdrift", 80}, {"slide", 2}, {"chaos", 70},
+        {"gpitch", 5}, {"gfilter", -40}, {"gattack", 20}, {"grelease", 60}, {"gdensity", 90}, {"glock", 0}, {"gmethod", 1}};
+    for (auto& t : turns) { rig.msg(t.first, {t.second}); rig.run(0.5); }
+    for (int k = 0; k < 6; k++) { rig.m->rng.reseed(300 + k); rig.m->diceTab(k % 3); rig.run(0.4); }
+    rig.msg("mutate", {100}); rig.run(2);
+    rig.msg("undo", {}); rig.run(0.5);
+    rig.msg("msens", {80}); rig.run(1);                          // re-slicing every file while it plays
+    rig.load(3, "/b.wav", drumLoop(97, 1, nullptr)); rig.run(1); // a new file mid-play
+    rig.play(false); rig.run(1); rig.play(true); rig.run(1);
+    const long n = g_audioAllocs - before;
+    std::printf("    %ld allocations in process()\n", n);
+    fails += expect(n == 0, "the audio side allocates nothing while everything plays and changes");
+}
+
+// RULEBOOK: long worker jobs are stoppable (13f). A set stop flag ends the slicing job at its next step and marks the
+// result incomplete (the worker drops it), so deleting the device never waits for a long file.
+static void testStopJob() {
+    std::printf("slicing stops when asked\n");
+    Audio d = drumLoop(120, 16, nullptr);
+    auto job = [&](const std::atomic<bool>* stop, double& secs) {
+        Analysis an;
+        an.mono.resize((size_t)d.frames());
+        for (long i = 0; i < d.frames(); i++) an.mono[(size_t)i] = 0.5f * (d.data[(size_t)i * 2] + d.data[(size_t)i * 2 + 1]);
+        an.sr = d.sr;
+        SliceJob j;
+        auto t0 = std::chrono::steady_clock::now();
+        SliceResult r = runSliceJob(an, j, stop);
+        secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+        return r;
+    };
+    double full = 0, cut = 0;
+    std::atomic<bool> go{false}, halt{true};
+    SliceResult a = job(&go, full), b = job(&halt, cut);
+    std::printf("    32 s loop: full job %.0f ms (%zu slices), stopped job %.1f ms\n", full * 1000, a.starts.size(), cut * 1000);
+    fails += expect(!a.stopped && a.starts.size() > 16 && a.notes.size() == a.starts.size(), "without a stop the job finishes");
+    fails += expect(b.stopped && cut < full / 4, "with a stop the job ends at once and says so");
+}
+
 static void testLimit() {
     std::printf("limit\n");
     long clicks10 = 0, clicks60 = 0;
@@ -1640,6 +1706,10 @@ static void testMuteButtons() {
     fails += expect(a.m->files[0].solo, "Solo on");
     a.msg("fsoloflip", {0});
     fails += expect(!a.m->files[0].solo, "Solo off");
+    a.msg("fmuteflip", {}); bool on1 = a.m->files[0].mute; a.msg("fmuteflip", {});
+    fails += expect(on1 && !a.m->files[0].mute, "the strip's Mute (a press, no value): on, then off");
+    a.msg("fsoloflip", {}); bool so1 = a.m->files[0].solo; a.msg("fsoloflip", {});
+    fails += expect(so1 && !a.m->files[0].solo, "the strip's Solo: on, then off");
 }
 
 // ---- 13e: playing never marks the set as changed (Mutate does not save by itself) ----
@@ -1998,6 +2068,12 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "selfsave") testNoSelfSave();
     if (only.empty() || only == "limit") testLimit();
     if (only.empty() || only == "cpu") testCpu();
+    if (only.empty() || only == "alloc") testNoAudioAlloc();
+    if (only.empty() || only == "stopjob") testStopJob();
+    if (only.empty()) {   // and none in any test of the whole suite
+        std::printf("allocations in process() across every test: %ld\n", g_audioAllocs);
+        fails += expect(g_audioAllocs == 0, "no test made the audio side allocate");
+    }
     std::printf(fails ? "\n%d FAILED\n" : "\nall passed\n", fails);
     return fails ? 1 : 0;
 }
