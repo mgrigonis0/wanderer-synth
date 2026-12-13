@@ -1237,8 +1237,8 @@ public:
                 ps.r[p] += (float)((tr - ps.r[p]) * amt);
                 rollMode(p);
                 if (q.steady) { ps.r[p] = 0; ps.m[p] = 0; }
-            } else if (q.kind == KNOB0 && p == DRIFT) {   // Drift: none in about half the rolls, otherwise a little to some
-                const double tb = rng.u() < 0.5 ? 0 : q.rlo + rng.u() * (q.rhi - q.rlo);
+            } else if (q.kind == KNOB0 && p == DRIFT) {   // Drift: anywhere in 0..100 % (13d, user: no cap, no forced zeros)
+                const double tb = q.rlo + rng.u() * (q.rhi - q.rlo);
                 ps.b[p] += (float)((tb - ps.b[p]) * amt);
             } else if (q.kind == TOGGLE) {
                 if (rng.u() < amt) ps.b[p] = rng.u() < q.odds ? 1.f : 0.f;
@@ -1370,7 +1370,7 @@ public:
         static const std::pair<const char*, double> D[] = {
             {"macro", 100}, {"quant", 100}, {"glen", 0}, {"qhit", 2}, {"gmethod", 0}, {"chaos", 50}, {"gdensity", 0},
             {"gpitch", 0}, {"gfilter", 0}, {"gattack", 0}, {"gkey", 0}, {"gsteps", 0}, {"gfine", 0}, {"grelease", 0}, {"mutate", 0}, {"gscale", 0}, {"gtrip", 0}, {"gdot", 0}, {"gptch", 0}, {"grev", 0}, {"gbuzz", 0}, {"grepeat", 0},
-            {"glock", 1}, {"locklen", 0}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}, {"gdrift", 100}};
+            {"glock", 1}, {"locklen", 0}, {"slide", 0}, {"msens", 0}, {"mlen", 0}, {"rdall", 100}, {"rdsound", 100}, {"rdrhythm", 100}, {"gdrift", 25}};
         for (auto& d : D) { Out o; o.sel = "gset"; o.str = d.first; o.nums = {d.second}; host->ui(o); }
         sendAll();
         dirty(500);

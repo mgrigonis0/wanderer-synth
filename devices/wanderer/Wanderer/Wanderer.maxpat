@@ -2259,7 +2259,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-12-13c"
+					"text": "patch 2026-12-13d"
 				}
 			},
 			{
@@ -15173,7 +15173,7 @@
 					"varname": "Drift Amount",
 					"parameter_enable": 1,
 					"appearance": 0,
-					"annotation": "Drift for every file at once: 100 % = each file's Drift as set in the Feel view, 0 = no drift anywhere, 200 = double (never past 1/64 bar, or 45 % of the gap to the next hit). Drift moves locked hits a little early or late, differently every pass.",
+					"annotation": "Drift for every file at once (starts at 25 %): 100 % = each file's Drift as set in the Feel view, 0 = no drift anywhere, 200 = double (never past 1/64 bar, or 45 % of the gap to the next hit). Drift moves locked hits a little early or late, differently every pass.",
 					"annotation_name": "Drift Amount",
 					"showname": 0,
 					"shownumber": 1,
@@ -15262,7 +15262,7 @@
 							"parameter_initial_enable": 1,
 							"parameter_unitstyle": 5,
 							"parameter_initial": [
-								100
+								25
 							]
 						}
 					}

@@ -1762,7 +1762,7 @@ static void testFeel() {
     {
         Rig c; setup(c);
         std::vector<double> T0 = onsets(c, 2.0, 120);
-        c.msg("fdrift", {0, 100}); c.run(2.0);
+        c.msg("gdrift", {100}); c.msg("fdrift", {0, 100}); c.run(2.0);
         std::vector<std::vector<double>> P;
         for (int k = 0; k < 6; k++) P.push_back(onsets(c, 2.0, 120));
         double mx = 0, moved = 0; int early = 0, late = 0; bool same = true;
@@ -1793,7 +1793,7 @@ static void testFeel() {
                 }
                 return n ? sum / n : 0.0;
             };
-            d.msg("fdrift", {0, 100}); d.run(4.0);
+            d.msg("gdrift", {100}); d.msg("fdrift", {0, 100}); d.run(4.0);
             const double m100 = meanAbs(24);
             d.msg("gdrift", {200}); d.run(4.0);
             const double m200 = meanAbs(24);
@@ -1814,6 +1814,9 @@ static void testFeel() {
         fails += expect(denormOf(DRIFT, c.m->files[0].ps.b[DRIFT]) < 0.5, "reset sets Drift back to 0 %");
         int rolled = 0; for (int k = 0; k < 8; k++) { c.msg("grrhythm", {1}); if (denormOf(DRIFT, c.m->files[0].ps.b[DRIFT]) > 0.5) rolled++; }
         fails += expect(rolled > 0, "Random Rhythm rolls Drift");
+        double top = 0; for (int k = 0; k < 40; k++) { c.msg("grrhythm", {1}); top = std::max(top, denormOf(DRIFT, c.m->files[0].ps.b[DRIFT])); }
+        fails += expect(top > 60, "Random rolls Drift across the full range (above 50 %)");
+        Rig g0; fails += expect(std::fabs(g0.pl->g[G_DRIFT] - 25) < 0.01, "the global Drift starts at 25 %");
         const double before = c.m->files[0].ps.b[DRIFT]; c.msg("grsound", {1});
         fails += expect(c.m->files[0].ps.b[DRIFT] == before, "Random Sound leaves Drift alone");
     }

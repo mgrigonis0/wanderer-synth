@@ -143,7 +143,7 @@ INFO = {
     "grepeat": "Allow repeating: the bursts (Repeat tab) and Loop (Play tab). Off = every hit plays once; the settings are kept.",
     "gbuzz": "Allow buzz: repeats faster than 30 ms, loops shorter than 50 ms and evenly spaced grains, which turn into a pitched tone. Off = they stay rhythmic.",
     "grand": "New random settings for every file, every tab but Detect (locked loops: re-drawn as much as the bar says). The bar beside it: how far they move. Undo (top right) steps back.",
-    "gdrift": "Drift for every file at once: 100 % = each file's Drift as set in the Feel view, 0 = no drift anywhere, 200 = double (never past 1/64 bar, or 45 % of the gap to the next hit). Drift moves locked hits a little early or late, differently every pass.",
+    "gdrift": "Drift for every file at once (starts at 25 %): 100 % = each file's Drift as set in the Feel view, 0 = no drift anywhere, 200 = double (never past 1/64 bar, or 45 % of the gap to the next hit). Drift moves locked hits a little early or late, differently every pass.",
     "rdall": "How far Random All moves the settings: 100 % = a completely new roll, lower = a nudge. On a locked loop it is the share of the loop re-drawn: at 5 % a step or two change (always at least one you can hear), at 100 % a whole new loop.",
     "grsound": "Random Sound. New random sound for every file: Slice, Play, Pitch, Env, Filter and Grain. The rhythm and locked loops stay. Undo steps back.",
     "rdsound": "How far Random Sound moves the settings: 100 % = a completely new roll, lower = a nudge.",
@@ -618,7 +618,7 @@ vlabel("master", "All files \u00b7 Bars", TL + LW / 2, B2)
 tab("glock", "Lock Mode", "Mode", ["Free", "Lock"], 1, (TL, B2 + 3, LW, SH), 1, at=(80, 0))
 tab("locklen", "Lock Bars", "Bars", ["1", "2", "4", "8"], 0, (TL, B2 + 3 + SH + 4, LW, SH), 1, at=(160, 0))
 vknob("master", "quant", "Quant", "Quant", 0, 100, 100, 5, tc[2], B2, at=(0, 0))
-vknob("master", "gdrift", "Drift Amount", "Drift", 0, 200, 100, 5, tc[3], B2, at=(780, 60))
+vknob("master", "gdrift", "Drift Amount", "Drift", 0, 200, 25, 5, tc[3], B2, at=(780, 60))   # starts at 25 % (13d, user)
 button("grrhythm", "Random", (TL, STRIP_Y, HW, SH), longn="Random Rhythm", at=(0, 360))
 vbar("master", "rdrhythm", "Rhythm Depth", "Depth", 0, 100, 100, 5, (TL + HW + GAP, STRIP_Y, HW, SH), at=(1700, 0))
 QX = tc[2] - G_S / 2

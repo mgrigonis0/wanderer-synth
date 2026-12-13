@@ -114,7 +114,7 @@ inline const ParamDef PDEF[NP] = {
     {"swrepeat","sw",    TOGGLE, 0, 1, 1, 1,       0, 0, 0, 0, {0}, 0, 0, 0, false},
     {"swgrain","sw",     TOGGLE, 0, 1, 1, 0,       0, 0, 0, 0, {0}, 0, 0, 0, false},
     {"fquant", "mix",    KNOB0, 0, 100, 1, 100,    -1, -1, 0, 0, {0}, 0, 0, 0, false},
-    {"drift",  "clock",  KNOB0, 0, 100, 1, 0,      0, 0.5, 0, 0, {0}, 0, 0, 0, false},
+    {"drift",  "clock",  KNOB0, 0, 100, 1, 0,      0, 1.0, 0, 0, {0}, 0, 0, 0, false},   // Random: the full 0..100 (13d, user)
     {"rstart", "detect", KNOB0, 0, 1, 1, 0,        -1, -1, 0, 0, {0}, 0, 0, 0, false},
     {"rlen",   "detect", KNOB0, 0, 1, 1, 1,        -1, -1, 0, 0, {0}, 0, 0, 0, false},
 };

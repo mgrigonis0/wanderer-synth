@@ -122,7 +122,7 @@ public:
             fp[f].B = fp[f].A;
             fp[f].rng.reseed(1 + f * 7919 + 12345);
         }
-        g[G_CHAOS] = 50; g[G_MACRO] = 100; g[G_DRIFT] = 100;   // every Allow switch starts off
+        g[G_CHAOS] = 50; g[G_MACRO] = 100; g[G_DRIFT] = 25;   // every Allow switch starts off
         g[G_QHIT] = 2; g[G_STEREO] = 100; g[G_VOLUME] = 0; g[G_LIMIT] = 10; g[G_TEMPO] = 120; g[G_LOCKLEN] = 2;
         volS = 1; stereoS = 1;
     }

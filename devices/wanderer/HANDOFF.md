@@ -12,9 +12,11 @@ view, live global Length / Attack / Filter, an output chain (Even, Comp, Stereo,
 and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-13c** (Max window: `wanderer~ 2026-12-13c (engine) ready`, `wanderer: patch 2026-12-13c`). Offline
+- Build **2026-12-13d** (Max window: `wanderer~ 2026-12-13d (engine) ready`, `wanderer: patch 2026-12-13d`). Offline
   tests all pass, 0 warnings. Device 169 px tall: 1381 px wide with both folds open, 1074 with the file settings page
   and the Random slots folded (both folded by default; 13a: + 16, 1397 / 1090). 111 Live parameters (per-file Quant / Drift are engine values).
+- 13d (user: 12-12c capped Random's Drift without asking): Random rolls each file's Drift across the full 0-100 %
+  (no forced zeros; PDEF rhi 1.0); the global Drift (Time) starts at 25 % (dial init, Clear all, player default).
 - 13c: **no sound at load fixed** (user 13b: file 1 came up muted). Live sends every parameter's value when a device
   opens; since 12-12c the Mute / Solo buttons under the waveform are (hidden) parameters, and the engine flipped mute on
   any `fmuteflip`, so the load value muted file 1. Now `fmuteflip v` / `fsoloflip v` set the state (no value = flip,
