@@ -35,7 +35,7 @@ def hx(h, a=1.0):
 
 ACCENT, PANEL, BG, TRACK, TXT, LABEL, DIM = "#9584d2", "#1f1f20", "#19181a", "#4b4c4e", "#efeeef", "#b7b7b8", "#5e5f60"
 CLEAR = [0, 0, 0, 0]
-W, H = 404, 169
+W, H = 560, 169
 
 box("panel", (10, 10, 40, 30), ins=1, outs=0, pres=(4, 4, W - 8, H - 8), bgcolor=hx(PANEL), border=0, rounded=1,
     background=1, ignoreclick=1, mode=0)
@@ -64,6 +64,29 @@ for i, (title, app, w, h) in enumerate(KNOBS):
         textcolor=hx(DIM), fontname="Ableton Sans Medium", fontsize=6.5, textjustification=1)
     x += cw + 7
 
+# 13a: a Carbon knob DRAWN OVER a Live dial (the dial takes the mouse, the drawing hides it): Vertical and Large
+for j, (title, app, w, h, kind) in enumerate((("Drawn over Vertical", 0, 30, 36, "vertical"), ("Drawn over Large", 3, 50, 48, "large"))):
+    cw = 70
+    box("live.comment", (500 + 90 * j, 100, 80, 18), text=title, ins=1, outs=0, pres=(x, 24, cw, 12),
+        textcolor=hx(LABEL), fontname="Ableton Sans Medium", fontsize=6.3, textjustification=1)
+    d = box("live.dial", (500 + 90 * j, 130, w, h), ins=1, outs=2, outtypes=["", "float"],
+            pres=(x + (cw - w) / 2, 40, w, h), varname=f"Probe {title}", parameter_enable=1,
+            appearance=app, showname=0, shownumber=1, triangle=0, activedialcolor=hx(ACCENT), dialcolor=hx(ACCENT),
+            activefgdialcolor=hx(TRACK), fgdialcolor=hx(TRACK), textcolor=hx(TXT), bordercolor=CLEAR,
+            fontname="Menlo", fontsize=7.5,
+            saved_attribute_attributes={"valueof": {
+                "parameter_longname": f"Probe {title}", "parameter_shortname": "Drawn", "parameter_type": 1,
+                "parameter_mmin": 0, "parameter_mmax": 100, "parameter_initial_enable": 1, "parameter_initial": [30],
+                "parameter_unitstyle": 5}})
+    cover = box("jsui", (500 + 90 * j, 200, w, h), ins=1, outs=0, pres=(x + (cw - w) / 2, 40, w, h),
+                filename="knobprobe.cover.js", parameter_enable=0, border=0, ignoreclick=1)
+    pv = box("newobj", (500 + 90 * j, 260, 60, 22), text="prepend v", ins=1, outs=1)
+    lb = box("newobj", (560 + 90 * j, 230, 60, 22), text="loadbang", ins=1, outs=1, outtypes=["bang"])
+    wire(d, 0, pv, 0); wire(pv, 0, cover, 0); wire(lb, 0, d, 0)
+    box("live.comment", (500 + 90 * j, 300, 80, 18), text="mouse = Live dial", ins=1, outs=0, pres=(x, 140, cw, 12),
+        textcolor=hx(DIM), fontname="Ableton Sans Medium", fontsize=6.5, textjustification=1)
+    x += cw + 7
+
 pin = box("newobj", (10, 260, 60, 22), text="plugin~", ins=2, outs=2, outtypes=["signal", "signal"])
 pout = box("newobj", (10, 300, 60, 22), text="plugout~", ins=2, outs=0)
 wire(pin, 0, pout, 0); wire(pin, 1, pout, 1)
@@ -76,7 +99,7 @@ patcher = {"patcher": {
     "default_fontname": "Arial Bold", "gridonopen": 1, "gridsize": [8.0, 8.0], "gridsnaponopen": 1,
     "objectsnaponopen": 1, "statusbarvisible": 2, "toolbarvisible": 1, "boxanimatetime": 200, "enablehscroll": 1,
     "enablevscroll": 1, "devicewidth": float(W), "description": "Knob probe", "digest": "", "tags": "", "style": "",
-    "subpatcher_template": "", "boxes": boxes, "lines": lines, "dependency_cache": [], "latency": 0, "is_mpe": 0,
+    "subpatcher_template": "", "boxes": boxes, "lines": lines, "dependency_cache": [{"name": "knobprobe.cover.js", "bootpath": ".", "patcherrelativepath": ".", "type": "TEXT", "implicit": 1}], "latency": 0, "is_mpe": 0,
     "minimum_live_version": "", "minimum_max_version": "", "platform_compatibility": 0,
     "project": {"version": 1, "creationdate": 3590052493, "modificationdate": 3590052493,
                 "viewrect": [0.0, 0.0, 300.0, 500.0], "autoorganize": 1, "hideprojectwindow": 1, "showdependencies": 1,
