@@ -34,8 +34,8 @@ var P = { dens: 0, cont: 1, swing: 2, spread: 3, wstr: 4, start: 5, length: 6, r
     rchance: 24, rcount: 25, rshape: 26, rfade: 27, rstep: 28, gsize: 29, gdens: 30, scan: 31, gjit: 32, gspread: 33,
     ftvar: 34, sens: 35, minlen: 36, v1: 37, v2: 38, v4: 39, v8: 40, v16: 41, v32: 42, trip: 43, dot: 44, derived: 45,
     smode: 46, engine: 47, ftype: 48, rspace: 49, method: 50, mstereo: 51,
-    swplay: 52, swpitch: 53, swenv: 54, swfilter: 55, swrepeat: 56, swgrain: 57 };
-var NK = 34, NP = 61;
+    swplay: 52, swpitch: 53, swenv: 54, swfilter: 55, swrepeat: 56, swgrain: 57, unsure: 61 };
+var NK = 34, NP = 62;
 // the section switch of each tab (Clock, Slice and Detect have none): off = that section does nothing to the sound
 var SWITCH = { play: P.swplay, pitch: P.swpitch, env: P.swenv, filter: P.swfilter, repeat: P.swrepeat, grain: P.swgrain };
 // knob ranges: [lo, hi, exponent, default, label, unit]
@@ -70,7 +70,8 @@ var PAGES = {
             [{ e: P.smode, n: ["Random", "Walk", "Weighted", "Position"], cols: 4, span: 4, label: "Order" }]],
     play: [[{ d: P.start }, { d: P.length }, { d: P.rev }, { d: P.loop }], []],
     pitch: [[{ d: P.pitch }, { d: P.penv }, { d: P.pdec }, { d: P.glide }],
-            [{ e: P.engine, n: ["Tape", "Grain"], cols: 2, span: 2, label: "Engine" }]],
+            [{ e: P.engine, n: ["Tape", "Grain"], cols: 2, span: 2, label: "Engine" },
+             { e: P.unsure, n: ["Play", "Skip"], cols: 2, span: 2, label: "Unsure notes" }]],   // 14l: red (unsure) slices in Key mode
     env: [[{ d: P.att }, { d: P.dec }, { d: P.gate }], [{ d: P.vol }, { d: P.pan }, { d: P.width }]],
     filter: [[{ d: P.cut }, { d: P.res }, { d: P.fenv }, { d: P.fdec }],
              [{ d: P.track }, { d: P.ftvar }, { e: P.ftype, n: ["LP", "HP", "BP"], cols: 3, span: 2, label: "Type" }]],

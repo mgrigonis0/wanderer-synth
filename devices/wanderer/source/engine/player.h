@@ -45,6 +45,12 @@ struct Voice {
     bool buzz = false;
     bool gal[4] = {};
     bool wrapped = false;                // the loop has gone round at least once (for the crossfade at its start)
+    // Hold's freeze (14k, user: the 13j release loop stuttered): near the slice's end the tape crossfades (fxn
+    // samples) into 4 grains read at random spots of the slice's last part [fzA, fzB], so the tail sustains without
+    // a steady repeat. frz: 0 not yet, 1 crossfading (tape at tp), 2 frozen
+    bool fzOn = false;
+    int frz = 0;
+    double fzA = 0, fzB = 0, fzAt = 0, tp = 0, fx = 0, fxn = 1;
     // control rate (every CR samples)
     int crc = 0;
     double ratio = 1, sm = 0, fg = 0, fk = 2, fa1 = 1, fa2 = 0, fa3 = 0;
@@ -357,13 +363,17 @@ private:
     }
 
     // ---- slice choice. mode: 0 random, 1 walk, 2 weighted, 3 position -----------------------------
+    // a slice that may play: switched on, and not an unsure note while this file skips those in Key mode (14l)
+    bool skipUnsureNow = false;
+    bool ok(const SliceTable* st, int i) const { return st->en[i] && !(skipUnsureNow && st->ncls[i] == NOTE_UNSURE); }
+
     int choose(const SliceTable* st, int mode, double spread, double wstr, int prev, double u1, double u2, double ph) const {
         if (!st || st->ns <= 0) return -1;
         const int ns = st->ns;
         int cnt = 0, post = 0;
         double tot = 0;
         for (int i = 0; i < ns; i++) {
-            if (st->en[i]) { cnt++; tot += 1 + (st->w[i] - 1) * wstr; }
+            if (ok(st, i)) { cnt++; tot += 1 + (st->w[i] - 1) * wstr; }
             if (st->pos[i] <= ph) post = i;
         }
         if (cnt == 0) return -1;
@@ -371,11 +381,11 @@ private:
             int kk = (int)std::floor(u1 * cnt);
             double x = u1 * tot, acc = 0;
             for (int i = 0; i < ns; i++) {
-                if (!st->en[i]) continue;
+                if (!ok(st, i)) continue;
                 if (mode == 0) { if (kk-- == 0) return i; }
                 else { acc += 1 + (st->w[i] - 1) * wstr; if (acc >= x) return i; }
             }
-            for (int i = ns - 1; i >= 0; i--) if (st->en[i]) return i;
+            for (int i = ns - 1; i >= 0; i--) if (ok(st, i)) return i;
             return -1;
         }
         int target;
@@ -391,8 +401,8 @@ private:
         }
         for (int d = 0; d < ns; d++) {
             int ia = wrapi(target + d, ns), ib = wrapi(target - d, ns);
-            if (st->en[ia]) return ia;
-            if (st->en[ib]) return ib;
+            if (ok(st, ia)) return ia;
+            if (ok(st, ib)) return ib;
         }
         return -1;
     }
@@ -633,9 +643,11 @@ private:
         const SliceTable* st = F.st;
         const int ns = st ? st->ns : 0;
         const double fph = (hgrid - std::floor(hgrid / F.flen) * F.flen) / F.flen;
+        // Unsure notes: Skip (the Pitch page, 14l) works while a key is set (only then are unsure notes marked)
+        skipUnsureNow = HV[UNSURE] > 0.5 && g[G_GKEY] >= 0.5 && g[G_GKEY] <= 12.5;
         if (hit == 1) hslice = choose(st, hvSmode, hvSpread, hvWstr, F.lastslice, F.rng.u(), F.rng.u(), fph);
         else if (hit == 3) hslice = F.rslice;
-        if (hslice >= 0 && (hslice >= ns || !st->en[hslice]))
+        if (hslice >= 0 && (hslice >= ns || !ok(st, hslice)))
             hslice = choose(st, 1, 0, 1, hslice, hash2(hseed, 9.1), 0.5, fph);
         // global density below 0: free hits may become rests (the rhythm keeps its timing)
         const double restp = clampd(-g[G_GDENS] / 100, 0, 1) * 0.85;
@@ -748,6 +760,7 @@ private:
     double gAttNow = 0;         // global Attack for the hit being started (-1..1)
     double gRelNow = 0;         // global Release for the hit being started (0..1)
     bool holdNow = false;       // the hit just started holds its slice's end (Hold, 13j): for tests
+    double holdA = 0, holdB = 0; // its freeze region (source samples)
     void startVoice(int f, FilePlayer& F, int hit, int hk, int hslice, double hseed, bool dorep, double spc, double pfile, int rq,
                     double qa, double hvStart, double hvLen, double hvRev, double hvLoop, double hvPenv, double hvPdec,
                     double hvGlide, double hvAtt, double hvDec, double hvGate, double hvVol, double hvPan, double hvWidth,
@@ -847,7 +860,7 @@ private:
                 const double L = clampd(0.5 * (rb0 - ra0), 0.06 * bsr, 0.4 * bsr);
                 if (hold && rb0 - ra0 >= std::min(L, 0.06 * bsr)) {
                     const double ll = std::min(L, rb0 - ra0);
-                    if (ndr > 0) { nla = rb0 - ll; nlb = rb0; } else { nla = ra0; nlb = ra0 + ll; }
+                    holdA = ndr > 0 ? rb0 - ll : ra0; holdB = ndr > 0 ? rb0 : ra0 + ll;
                     holdNow = true;
                 } else {
                     const double k2 = room / ngl;
@@ -876,6 +889,12 @@ private:
         v.cut = hvCut; v.res = hvRes; v.fe = hvFenv; v.fd = std::max(1.0, hvFdec * sr / 1000); v.trk = hvTrack; v.ft = hvFtype;
         v.isg = hvEngine == 1;
         v.la = nla; v.lb = nlb; v.wrapped = false;
+        if (holdNow) {   // Hold: freeze the slice's last part, crossfading 20 ms before the tape would reach the end
+            v.fzOn = true; v.frz = 0; v.fzA = holdA; v.fzB = holdB;
+            v.fxn = 0.02 * sr;
+            const double xs = std::min(0.5 * (holdB - holdA), v.fxn * spdur * bsrr);
+            v.fzAt = ndr > 0 ? holdB - xs : holdA + xs;
+        }
         v.duck = 1; v.ddir = 0; v.kill = false;
         v.scan = hvScan; v.gsz = std::max(64.0, hvGsize * sr / 1000);
         v.gd = (int)clampd(std::floor(hvGdens + 0.5), 1, 4);
@@ -942,6 +961,17 @@ private:
             const double ratio = v.ratio;
             double xl, xr;
             double adv;
+            if (v.fzOn && v.frz == 0 && (v.dir > 0 ? v.pos >= v.fzAt : v.pos <= v.fzAt)) {
+                // Hold: from here 4 grains read at random spots of [fzA, fzB] (Hann windows, lengths ±25 %, no pitch
+                // spread, standing still); the tape goes on at tp for the crossfade only
+                v.frz = 1; v.fx = 0; v.tp = v.pos;
+                v.isg = true; v.gd = 4; v.scan = 0; v.gsp = 0; v.buzz = false;
+                const double span = v.fzB - v.fzA;
+                v.gsz = clampd(0.8 * span / std::max(1e-3, ratio * bsrr), 0.03 * sr, 0.25 * sr);   // long, overlapping (tried 2-4 heads, 0.12-0.4 s)
+                v.gj = 0.5 * span / std::max(1.0, v.gsz);
+                v.a = v.fzA; v.b = v.fzB; v.pos = 0.5 * (v.fzA + v.fzB);
+                for (int h = 0; h < 4; h++) { v.gph[h] = h / 4.0; v.gal[h] = false; v.gln[h] = 1; }
+            }
             if (!v.isg) {
                 // tape: linear read, a 5 ms crossfade into the other end of a loop
                 double tl, tr;
@@ -1002,6 +1032,14 @@ private:
                 }
                 xl = gsl; xr = gsr;
                 adv = v.scan;
+                if (v.frz == 1) {   // Hold's crossfade: the tape fades out as the grains come in (S-shaped)
+                    double tl, tr;
+                    readAt(w, nfr, nch, clampd(v.tp, 0, nfr - 2), tl, tr);
+                    v.tp += ratio * bsrr * v.dir;
+                    const double xg = sstep(clampd(v.fx / v.fxn, 0, 1));
+                    xl = tl + (xl - tl) * xg; xr = tr + (xr - tr) * xg;
+                    if (++v.fx >= v.fxn) v.frz = 2;
+                }
             }
             v.pos += adv * bsrr * v.dir;
             // region, loop wrap, edge declick

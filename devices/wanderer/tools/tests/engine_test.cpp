@@ -1015,7 +1015,7 @@ static void testSliceEnd() {
                 if (!v.act || v.age >= 64 || v.isg) continue;
                 n++;
                 past += pastSlice(a.m->files[0], v) > 1;
-                const bool loops = v.lb > v.la;
+                const bool loops = v.lb > v.la || v.fzOn;   // a looping or held (frozen) hit sustains by design
                 // the envelope fits the audio at the hit's own speed (a pitch envelope's sweep is covered by the 2 ms
                 // edge fade every part has at its ends)
                 if (!loops && (v.b - v.a) + 2 < v.gl * std::pow(2.0, v.semi / 12)) bad++;
@@ -1550,6 +1550,29 @@ static void testKey() {
         fails += expect(chordHits > 0 && chordBad == 0, "a chord moves only by octaves (14k)");
         if (pass == 0) fails += expect(noiseMoved == 0, "noise isn't moved");
     }
+    // 14l: Unsure notes Skip: in Key mode the chord (unsure) never plays; without a key it does; Play = as before
+    auto chordHits = [&](int key, int skip) {
+        Rig a; setup(a, key, 0.0);
+        a.m->files[0].ps.b[UNSURE] = (float)skip; a.m->files[0].ps.b[DENS] = 0.85f; a.m->sendParams(0, 3);
+        a.play(true);
+        int hits = 0, all = 0;
+        for (int b = 0; b < 8000; b++) {
+            a.run(64 / a.sr);
+            for (int k = 0; k < NVOICE; k++) {
+                const Voice& v = a.pl->fp[0].v[k];
+                if (!v.act || v.age >= 64) continue;
+                all++;
+                const SliceTable& t = a.m->files[0].tab;
+                for (int i = 0; i < t.ns; i++) if (v.a >= t.start[i] - 1 && v.a < t.end[i] && t.ncls[i] == NOTE_UNSURE) hits++;
+            }
+        }
+        return std::make_pair(hits, all);
+    };
+    const auto kPlay = chordHits(2, 0), kSkip = chordHits(2, 1), nSkip = chordHits(0, 1);
+    std::printf("    unsure-note hits / all hits: key + Play %d / %d, key + Skip %d / %d, no key + Skip %d / %d\n",
+                kPlay.first, kPlay.second, kSkip.first, kSkip.second, nSkip.first, nSkip.second);
+    fails += expect(kPlay.first > 0 && kSkip.first == 0 && kSkip.second > 20, "Unsure notes Skip: in Key mode unsure slices never play, the rest does");
+    fails += expect(nSkip.first > 0, "Unsure notes Skip does nothing without a key");
     {
         Rig b;
         b.msg("gkey", {5});

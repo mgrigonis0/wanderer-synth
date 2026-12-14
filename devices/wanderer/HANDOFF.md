@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-12-14 (build 2026-12-14k)_
+_Last updated: 2026-12-14 (build 2026-12-14l)_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection,
@@ -13,13 +13,13 @@ switches, Solo / Mute, a Mix view (per-file Vol / Stereo / Mute as Live paramete
 Filter / Pitch / Steps / Fine, an output chain (Even, Comp, Stereo, Volume, Limit), two fold tabs, and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-14k** (Max window: `wanderer~ 2026-12-14k (engine) ready`, `wanderer: patch 2026-12-14k`). The user
-  reported 13h working in Live. 13i (Slide morph), 14j (slice ends, Hold, P.Env, the SOUND grid) and 14k not yet
-  tried in Live; 14j's layout was approved from the generator's render (`design/ui-sound-penv-hold-mockup.png`). Offline tests all
+- Build **2026-12-14l** (Max window: `wanderer~ 2026-12-14l (engine) ready`, `wanderer: patch 2026-12-14l`). The user
+  reported 13h working in Live and tried 14j / 14k (Hold stuttered: fixed in 14l). 13i, 14k and 14l not yet tried in
+  Live; 14j's layout was approved from the generator's render (`design/ui-sound-penv-hold-mockup.png`). Offline tests all
   pass, 0 warnings, 0 allocations in `process()` across the suite.
 - Device 169 px tall, 1407 px wide with both folds open, 1100 with both folded (the default): the file settings page
   folds 246 px, the RND panel 61 px.
-- 109 Live parameters: 61 device parameters (9 of them hidden stores, 6 hidden / stored-only helpers: Drop, Init,
+- 109 Live parameters (62 per-file engine values incl. `UNSURE`): 61 device parameters (9 of them hidden stores, 6 hidden / stored-only helpers: Drop, Init,
   Clear, Random file, Page Folded, Random Slots Folded) + 48 Mix parameters (`<n> Vol`, `<n> Stereo`, `<n> Mute`).
   Per-file Quant and Drift are engine values, not Live parameters.
 - Last changes (13a-13h, 12-13), each confirmed by the user in Live:
@@ -38,6 +38,8 @@ Filter / Pitch / Steps / Fine, an output chain (Even, Comp, Stereo, Volume, Limi
   - **14j:** hits never play into the next slice and always fade out inside it; **Hold** (under Release) repeats the
     slice's end for long tails; **P.Env** (right of Pitch) scales every pitch envelope and glide; the TIME | SOUND |
     VARIATION panel on one cell size (see Decisions "One grid").
+  - **14l:** the TIME section is titled **RHYTHM** (user: more intuitive; parameter names unchanged); **Hold** freezes
+    the slice's end with grains (14j's loop stuttered); the Pitch page's **Unsure notes: Play | Skip** per file.
   - **14k:** P.Env -100..+100 % (below 0 every pitch envelope is flipped); Key mode moves unclear slices (chords,
     overlapping notes) by octaves only; Random sets a file's pitch range (ring) up to 50 % (was 25 %).
 
@@ -52,7 +54,7 @@ Filter / Pitch / Steps / Fine, an output chain (Even, Comp, Stereo, Volume, Limi
 - **File settings page** (`ptab` fold tab + `page`, `wanderer.page.js`, folded by default): tabs clock, slice, play,
   pitch, env, filter, repeat, grain, detect, each with its section switch and Random <tab>; its knobs are drawn like
   Live's Vertical dial.
-- **TIME | SOUND | VARIATION** (`master`, one panel): TIME: Density (big), Length | Steps, Fine; Free | Lock + Bars,
+- **RHYTHM | SOUND | VARIATION** (`master`, one panel; RHYTHM was titled TIME until 14l): RHYTHM: Density (big), Length | Steps, Fine; Free | Lock + Bars,
   Quant, Drift; Random Rhythm + depth, Quant to. SOUND: three cell columns, each a stack: Attack over Pitch (big);
   Release, Hold, P.Env, Random Sound; Filter, Key, Scale, depth. VARIATION: Macro (big), Chaos, Mutate; Allow 3 x 2;
   Random all + depth; Undo on the title line.
@@ -150,7 +152,10 @@ the hidden ones above. Clear all resets the globals in `GSET`.
   next slice: its attack came through). Attack / Release may read on to the slice's end. A hit wanting more sound
   than that: **Hold** off squeezes its fades into what is there; **Hold** on repeats the last part it plays (half of
   it, 60-400 ms; reversed: the part near the slice start) with the loop crossfade while the tail fades (a sampler's
-  release loop). Every part also has its 2 ms edge fades. Tests `gattack`, `grelease`, `sliceend`.
+  release loop; 14l: a **freeze** instead, user: the loop stuttered: 20 ms before the tape reaches the slice's end it
+  crossfades into 4 grains read at random spots of the slice's last part, half the played part, 60-400 ms;
+  grains 80 % of it, 30-250 ms, lengths ±25 %, no pitch spread; `Voice::fzOn / frz`). Every part also has its 2 ms
+  edge fades. Tests `gattack`, `grelease`, `sliceend`.
 - **P.Env (14j, 14k):** -100..+100 %, default 100: scales every file's pitch envelope (below 0 flipped: a sweep from
   above comes from below) and glide (by the size only), so in Key mode notes can start straight on the key's note (the
   envelope and glide are never snapped). Key mode snaps file Pitch + per-hit pitch + global Pitch to the scale on
@@ -162,6 +167,11 @@ the hidden ones above. Clear all resets the globals in `GSET`.
 - **Note detection checked on a real file (14k, user's Bell_Melody_B_01):** 36 slices (Hits = Notes), 32 sure, the
   same note with the start moved 2-80 ms later (within 3 cents); the 4 unsure ones are a new note over the previous
   note's ring (correct). Ableton pack samples ("able" AIFC) are encrypted: test with an export or the kept WAV.
+- **Unsure notes (14l, user):** per file (`UNSURE`, the Pitch page, Play | Skip, never rolled, in slots). Skip: while a
+  key is set, slices whose note is unsure (red) are not played: `Player::ok()` treats them like switched-off slices
+  (free hits choose others; a locked hit moves to the nearest playable slice). Test in `key`.
+- **Theme:** stays Carbon v2 (14l: the user tried machined / glow / hairline / soft-edged variants from renders and
+  kept v2).
 - **One grid (14j, user: "uniformity"):** small knobs 37 apart in TIME and VARIATION; one strip cell U = 38.25 (half of
   Free | Lock) for every Random (Time, Sound), depth bar, Allow, Undo, Hold and SOUND's Key / Scale; Random all two
   cells. VARIATION is three cells wide (118.75); SOUND has the same three cells, each knob centred over its cell (13i's
@@ -218,6 +228,10 @@ the hidden ones above. Clear all resets the globals in `GSET`.
   responds), Live-drawn dials (look mismatch), a jsui over a visible dial (Live draws the dial on top).
 - Live's `live.meter~` for the gain-reduction bar (13g): the user preferred the jsui bar.
 - Reading past the slice for Attack / Release (11-20a to 13i): the next slice's attack came through the tail.
+- Hold as a repeating loop of the slice's end (14j): stuttered (16 repeats a second on short slices); the grain freeze
+  replaced it (measured on single tails: drums 4.9 -> 2.9 dB wobble; the user preferred it by ear on the bell too).
+- Carbon v3 candidates (14l renders): machined grooves / lit edges, glow halos, hairline tracks, feathered strokes,
+  rounded strokes: the user kept v2.
 - Hold as a seventh Allow button (user: six is the right number); SOUND layouts on Time's columns, a mirror of TIME,
   a fourth column with a hole, P.Env in the top row (14j mockups): not uniform / Key, Scale too long.
 - Random's Length floor at 55 % (to undo 13b's shorter hits after Random): the user kept 15 %.
@@ -232,7 +246,9 @@ the hidden ones above. Clear all resets the globals in `GSET`.
 - A name-only drop onto a sounding slot skips the fade and can click.
 
 ## Next step
-Live test 14k: P.Env -100 % flips the sweeps; in Key mode chords move only by octaves. Live test 14j: Release 100 % with Hold off: tails end with their slice, nothing of the next slice heard; Hold on: a
+Live test 14l: the panel title reads RHYTHM; Hold on, Release 100 %: a smooth held tail, no stutter; Pitch page,
+Key set, Unsure notes Skip: the red slices stop playing (Play brings them back). Live test 14k: P.Env -100 % flips the
+sweeps; in Key mode chords move only by octaves. Live test 14j: Release 100 % with Hold off: tails end with their slice, nothing of the next slice heard; Hold on: a
 long, smooth held tail; short Length / high pitch: no clicks at hit ends; P.Env 0 % on a pitched melody in Key mode:
 notes start straight on key; the panel looks as in the mockup. Also 13i: two slots with different locked loops,
 Slide 4 bars: the new loop arrives step by step. Open choices to raise when work resumes: the Random file depth (Known issues); whether

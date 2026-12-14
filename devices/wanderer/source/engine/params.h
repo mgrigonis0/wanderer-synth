@@ -35,6 +35,9 @@ enum P {
                                 // by Random with the Clock tab (Rhythm, All). Last: old sets load at 0.
     RSTART, RLEN,               // the slicing range (12-12d): where slicing starts and how long it runs, fractions of the
                                 // file. Moved with the waveform's markers; never rolled, not in Undo or the slots.
+    UNSURE,                     // the Pitch page's "Unsure notes" (14l, user): 0 Play, 1 Skip = in Key mode this file's slices
+                                // with an unsure note (red) never play, like switched-off slices. Never rolled. Last:
+                                // old sets load at Play.
     NP
 };
 
@@ -117,6 +120,7 @@ inline const ParamDef PDEF[NP] = {
     {"drift",  "clock",  KNOB0, 0, 100, 1, 0,      0, 1.0, 0, 0, {0}, 0, 0, 0, false},   // Random: the full 0..100 (13d, user)
     {"rstart", "detect", KNOB0, 0, 1, 1, 0,        -1, -1, 0, 0, {0}, 0, 0, 0, false},
     {"rlen",   "detect", KNOB0, 0, 1, 1, 1,        -1, -1, 0, 0, {0}, 0, 0, 0, false},
+    {"unsure", "pitch",  ENUM, 0, 1, 1, 0,         -1, -1, 0, 2, {0}, 0, 0, 0, false},
 };
 // clang-format on
 

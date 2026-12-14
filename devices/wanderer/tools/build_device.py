@@ -106,7 +106,7 @@ INFO = {
     "drop": "Drop audio files here. A file goes into the selected slot if it is empty, otherwise into the next empty one.",
     "wave": "Wave: the selected file and its slices. Click a slice: switch it off or on. In Weighted order, drag up or down in a slice to set how often it plays. Mix: every file's Volume as a fader; under it the file's Stereo: drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide; then Mute (M) and Solo (S); click a number to select the file. Volume, Stereo and Mute are Live parameters (3 Vol ...): automatable, and clicking one shows its automation; to reset one, select it and press Delete.",
     "rtab": "Opens the Random slot panel: which file slots Random All, Sound and Rhythm may change. Filled while any slot is left out.",
-    "rsel": "RND: which files the Random buttons in Time, Sound and Variation change. Click a file: filled = Random changes it, outlined = Random leaves it alone. Random file and the tab Randoms still work on any file. Saved with the set.",
+    "rsel": "RND: which files the Random buttons in Rhythm, Sound and Variation change. Click a file: filled = Random changes it, outlined = Random leaves it alone. Random file and the tab Randoms still work on any file. Saved with the set.",
     "gsteps": "Steps: the whole groove later (+) or earlier (-), in 16ths (up to 2 bars). Locked loops rotate (they wrap at their length); Free mode's grid moves. A change lands on the next bar line, so nothing is doubled or skipped.",
     "gfine": "Fine: the whole groove a little later (+) or earlier (-), up to half a 16th, to push or drag the feel. Applies smoothly while you turn it. Earlier works too: only a hit pushed before the moment you press Play comes right at the start.",
     "mixvol": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
@@ -114,7 +114,7 @@ INFO = {
     "mixmute": "Mute this file (the Mix view's M). A Live parameter: automatable.",
     "grelease": "A tail on every hit: it plays on past its end and fades out, up to 1.5 s at 100 % (about 0.4 s at 50 %), whatever Length and the file's own settings are, but never into the next slice: without Hold the tail ends with its slice. 0 = off. For the next hits. A file plays at most 5 hits at once, so in dense patterns the oldest tail is cut. A file with Env switched off stays as it is. Not part of memory slots.",
     "gattack": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits swell up (+50: about 250 ms, +100: about 1 s), within their slice (with Hold, longer). Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
-    "ghold": "Hold: when Release (or Attack's swell) needs more sound than a hit's slice has, the end of the slice repeats, crossfaded, while the tail fades out, like a sampler's release loop. Off: the tail ends with the slice. Hits never play into the next slice either way.",
+    "ghold": "Hold: when Release (or Attack's swell) needs more sound than a hit's slice has, the slice's last part is held (frozen: overlapping grains from it) while the tail fades out. Off: the tail ends with the slice. Hits never play into the next slice either way.",
     "gpenv": "How much of every file's pitch envelope and glide is heard. 100 % = as set; 0 % = notes start straight on their pitch (in Key mode: straight on the key's note); below 0 the envelopes are flipped (a sweep from above comes from below), -100 % fully. Glide follows the size only. For the next hits.",
     "gfilter": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
     "ptab": "Folds the file settings (Clock, Slice, Play ...) away: everything to the right slides left and the device gets shorter. Click again to open.",
@@ -137,7 +137,7 @@ INFO = {
     "mutate": "Locked loops slowly change: after each pass, this share of hits gets a new slice and new values.",
     "gpitch": "Transposes every file.",
     "gscale": "Per-hit pitch changes and repeat steps snap to this scale. With a Key set, it is the key's scale.",
-    "gkey": "Key mode. -: Scale counts from each slice's own pitch (as before). A key (C..B, with the Scale menu): each slice's detected note decides. A clear note lands in the key (an out-of-key note is nudged to the nearest key note even with no random pitch, and tuned to it); chords and mixes move only by octaves (switch off any you don't want moved); drums and noise as without a key. The waveform shows the notes: white = clear, red ? = unsure, none = no pitch.",
+    "gkey": "Key mode. -: Scale counts from each slice's own pitch (as before). A key (C..B, with the Scale menu): each slice's detected note decides. A clear note lands in the key (an out-of-key note is nudged to the nearest key note even with no random pitch, and tuned to it); chords and mixes move only by octaves (the Pitch page's Unsure notes: Skip leaves them out); drums and noise as without a key. The waveform shows the notes: white = clear, red ? = unsure, none = no pitch.",
     "gtrip": "Allow triplet waits (and triplet repeat spacing).",
     "gdot": "Allow dotted waits.",
     "gptch": "Allow pitch changes: file pitch, per-hit pitch, pitch envelope, glide, repeat steps. The global Pitch dial still transposes.",
@@ -619,7 +619,7 @@ def vbar(panel, name, longn, short, lo, hi, init, ustyle, pres, at=(0, 0)):
 # TIME: Density big, Length, Steps | Fine; below: Free | Lock for all files and the loop Bars (Density's and Length's
 # columns), Quant and Drift on Steps' and Fine's; strip: Random (rhythm) + depth under Free | Lock, Quant to under
 # Quant and Drift
-header("master", "TIME", 0)
+header("master", "RHYTHM", 0)   # was TIME (user 12-14: "Rhythm is more intuitive")
 _c1 = TL + G_BIG + G_G + G_S / 2
 tc = [TL + G_BIG / 2, _c1, _c1 + G_G + G_S + G_LINE, _c1 + 2 * (G_G + G_S) + G_LINE]   # Steps | Fine after the pair line
 vknob("master", "gdensity", "Density", "Density", -100, 100, 0, 0, tc[0], B1, "big", at=(60, 0))

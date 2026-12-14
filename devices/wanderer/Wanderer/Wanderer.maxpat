@@ -2259,7 +2259,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-12-14k"
+					"text": "patch 2026-12-14l"
 				}
 			},
 			{
@@ -15902,7 +15902,7 @@
 					"texton": "Hold",
 					"mode": 1,
 					"varname": "Hold",
-					"annotation": "Hold: when Release (or Attack's swell) needs more sound than a hit's slice has, the end of the slice repeats, crossfaded, while the tail fades out, like a sampler's release loop. Off: the tail ends with the slice. Hits never play into the next slice either way.",
+					"annotation": "Hold: when Release (or Attack's swell) needs more sound than a hit's slice has, the slice's last part is held (frozen: overlapping grains from it) while the tail fades out. Off: the tail ends with the slice. Hits never play into the next slice either way.",
 					"annotation_name": "Hold",
 					"fontname": "Ableton Sans Medium",
 					"fontsize": 7.5,
@@ -16428,7 +16428,7 @@
 					],
 					"varname": "Key",
 					"parameter_enable": 1,
-					"annotation": "Key mode. -: Scale counts from each slice's own pitch (as before). A key (C..B, with the Scale menu): each slice's detected note decides. A clear note lands in the key (an out-of-key note is nudged to the nearest key note even with no random pitch, and tuned to it); chords and mixes move only by octaves (switch off any you don't want moved); drums and noise as without a key. The waveform shows the notes: white = clear, red ? = unsure, none = no pitch.",
+					"annotation": "Key mode. -: Scale counts from each slice's own pitch (as before). A key (C..B, with the Scale menu): each slice's detected note decides. A clear note lands in the key (an out-of-key note is nudged to the nearest key note even with no random pitch, and tuned to it); chords and mixes move only by octaves (the Pitch page's Unsure notes: Skip leaves them out); drums and noise as without a key. The waveform shows the notes: white = clear, red ? = unsure, none = no pitch.",
 					"annotation_name": "Key",
 					"fontsize": 7.5,
 					"fontname": "Menlo",
@@ -19006,7 +19006,7 @@
 					"filename": "wanderer.rsel.js",
 					"parameter_enable": 0,
 					"border": 0,
-					"annotation": "RND: which files the Random buttons in Time, Sound and Variation change. Click a file: filled = Random changes it, outlined = Random leaves it alone. Random file and the tab Randoms still work on any file. Saved with the set.",
+					"annotation": "RND: which files the Random buttons in Rhythm, Sound and Variation change. Click a file: filled = Random changes it, outlined = Random leaves it alone. Random file and the tab Randoms still work on any file. Saved with the set.",
 					"annotation_name": "Random slots"
 				}
 			},

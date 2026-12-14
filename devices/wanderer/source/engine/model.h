@@ -1227,7 +1227,7 @@ public:
         auto rollMode = [&](int p) { if (rng.u() < amt) ps.m[p] = ps.r[p] < 0.005 ? 0 : (rng.u() < 0.7 ? 1 : 2); };
         for (int p = 0; p < NP; p++) {
             const ParamDef& q = PDEF[p];
-            if (!inTab(p) || !std::strcmp(q.tab, "detect") || p == FTVAR) continue;
+            if (!inTab(p) || !std::strcmp(q.tab, "detect") || p == FTVAR || p == UNSURE) continue;   // Unsure notes: never rolled
             if (p == VOL) {   // the volume itself stays; only its per-hit range is rolled (about +-12 dB at most)
                 const double vr = rng.u() < 0.4 ? 0 : rng.u() * 0.3;
                 ps.r[p] += (float)((vr - ps.r[p]) * amt);
