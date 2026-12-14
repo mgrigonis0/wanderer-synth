@@ -2259,7 +2259,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "patch 2026-12-14j"
+					"text": "patch 2026-12-14k"
 				}
 			},
 			{
@@ -16242,7 +16242,7 @@
 					"outlettype": [
 						""
 					],
-					"text": "loadmess cfg 0 100 pct"
+					"text": "loadmess cfg -100 100 pct"
 				}
 			},
 			{
@@ -16271,7 +16271,7 @@
 					"varname": "Pitch Env",
 					"parameter_enable": 1,
 					"appearance": 0,
-					"annotation": "How much of every file's pitch envelope and glide is heard. 100 % = as set; 0 % = notes start straight on their pitch (in Key mode: straight on the key's note). For the next hits.",
+					"annotation": "How much of every file's pitch envelope and glide is heard. 100 % = as set; 0 % = notes start straight on their pitch (in Key mode: straight on the key's note); below 0 the envelopes are flipped (a sweep from above comes from below), -100 % fully. Glide follows the size only. For the next hits.",
 					"annotation_name": "Pitch Env",
 					"showname": 0,
 					"shownumber": 1,
@@ -16355,7 +16355,7 @@
 							"parameter_longname": "Pitch Env",
 							"parameter_shortname": "P.Env",
 							"parameter_type": 1,
-							"parameter_mmin": 0,
+							"parameter_mmin": -100,
 							"parameter_mmax": 100,
 							"parameter_initial_enable": 1,
 							"parameter_unitstyle": 5,
@@ -16428,7 +16428,7 @@
 					],
 					"varname": "Key",
 					"parameter_enable": 1,
-					"annotation": "Key mode. -: Scale counts from each slice's own pitch (as before). A key (C..B, with the Scale menu): each slice's detected note decides. A clear note lands in the key (an out-of-key note is nudged to the nearest key note even with no random pitch, and tuned to it); chords and mixes move only by octaves, fourths and fifths; drums and noise as without a key. The waveform shows the notes: white = clear, red ? = unsure, none = no pitch.",
+					"annotation": "Key mode. -: Scale counts from each slice's own pitch (as before). A key (C..B, with the Scale menu): each slice's detected note decides. A clear note lands in the key (an out-of-key note is nudged to the nearest key note even with no random pitch, and tuned to it); chords and mixes move only by octaves (switch off any you don't want moved); drums and noise as without a key. The waveform shows the notes: white = clear, red ? = unsure, none = no pitch.",
 					"annotation_name": "Key",
 					"fontsize": 7.5,
 					"fontname": "Menlo",

@@ -1243,7 +1243,7 @@ public:
                     tb = on ? 0.05 + rng.u() * 0.25 : 0;
                     tr = on && rng.u() < 0.5 ? rng.u() * 0.3 : 0;
                 }
-                if (p == PITCH) tr = rng.u() < 0.3 ? 0 : rng.u() * 0.25;
+                if (p == PITCH) tr = rng.u() < 0.3 ? 0 : rng.u() * 0.5;   // up to half the ring (14k, user; was 25 %)
                 if (p == GLIDE) { tb = rng.u() < 0.7 ? 0 : rng.u() * 0.35; tr = rng.u() < 0.5 ? 0 : rng.u() * 0.3; }
                 ps.b[p] += (float)((tb - ps.b[p]) * amt);
                 ps.r[p] += (float)((tr - ps.r[p]) * amt);

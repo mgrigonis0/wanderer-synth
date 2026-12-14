@@ -115,7 +115,7 @@ INFO = {
     "grelease": "A tail on every hit: it plays on past its end and fades out, up to 1.5 s at 100 % (about 0.4 s at 50 %), whatever Length and the file's own settings are, but never into the next slice: without Hold the tail ends with its slice. 0 = off. For the next hits. A file plays at most 5 hits at once, so in dense patterns the oldest tail is cut. A file with Env switched off stays as it is. Not part of memory slots.",
     "gattack": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits swell up (+50: about 250 ms, +100: about 1 s), within their slice (with Hold, longer). Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
     "ghold": "Hold: when Release (or Attack's swell) needs more sound than a hit's slice has, the end of the slice repeats, crossfaded, while the tail fades out, like a sampler's release loop. Off: the tail ends with the slice. Hits never play into the next slice either way.",
-    "gpenv": "How much of every file's pitch envelope and glide is heard. 100 % = as set; 0 % = notes start straight on their pitch (in Key mode: straight on the key's note). For the next hits.",
+    "gpenv": "How much of every file's pitch envelope and glide is heard. 100 % = as set; 0 % = notes start straight on their pitch (in Key mode: straight on the key's note); below 0 the envelopes are flipped (a sweep from above comes from below), -100 % fully. Glide follows the size only. For the next hits.",
     "gfilter": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
     "ptab": "Folds the file settings (Clock, Slice, Play ...) away: everything to the right slides left and the device gets shorter. Click again to open.",
     "page": "The selected file's settings. Left: the tabs. Drag a dial: its value. Drag its thin outer ring: how much it varies on every hit (scaled by Chaos). Click the text under a dial: fixed, rnd (a new value each hit) or walk (drifts from hit to hit). Double-click: default. Shift: fine. The square on Play, Pitch, Env, Filter, Repeat and Grain switches that section off for this file: it then does nothing to the sound (its values stay), and Random leaves it alone.",
@@ -137,7 +137,7 @@ INFO = {
     "mutate": "Locked loops slowly change: after each pass, this share of hits gets a new slice and new values.",
     "gpitch": "Transposes every file.",
     "gscale": "Per-hit pitch changes and repeat steps snap to this scale. With a Key set, it is the key's scale.",
-    "gkey": "Key mode. -: Scale counts from each slice's own pitch (as before). A key (C..B, with the Scale menu): each slice's detected note decides. A clear note lands in the key (an out-of-key note is nudged to the nearest key note even with no random pitch, and tuned to it); chords and mixes move only by octaves, fourths and fifths; drums and noise as without a key. The waveform shows the notes: white = clear, red ? = unsure, none = no pitch.",
+    "gkey": "Key mode. -: Scale counts from each slice's own pitch (as before). A key (C..B, with the Scale menu): each slice's detected note decides. A clear note lands in the key (an out-of-key note is nudged to the nearest key note even with no random pitch, and tuned to it); chords and mixes move only by octaves (switch off any you don't want moved); drums and noise as without a key. The waveform shows the notes: white = clear, red ? = unsure, none = no pitch.",
     "gtrip": "Allow triplet waits (and triplet repeat spacing).",
     "gdot": "Allow dotted waits.",
     "gptch": "Allow pitch changes: file pitch, per-hit pitch, pitch envelope, glide, repeat steps. The global Pitch dial still transposes.",
@@ -655,7 +655,7 @@ vknob("master", "grelease", "Release", "Release", 0, 100, 0, 5, cc[1], B1, at=(6
 vknob("master", "gfilter", "Filter", "Filter", -100, 100, 0, 5, cc[2], B1, at=(420, 60))
 button("ghold", "Hold", (cx[1], ROWLINE - SH - 2, U, 13), toggle=True, init=0, longn="Hold", at=(660, 140))
 vknob("master", "gpitch", "Pitch", "Pitch", -24, 24, 0, 7, cc[0], B2, "mid", at=(360, 0))
-vknob("master", "gpenv", "Pitch Env", "P.Env", 0, 100, 100, 5, cc[1], B2, at=(300, 60))
+vknob("master", "gpenv", "Pitch Env", "P.Env", -100, 100, 100, 5, cc[1], B2, at=(300, 60))
 KX = cx[2]; KW = U
 vlabel("master", "Key", KX + KW / 2, B2)
 keym = box("live.menu", (1500, 900, 60, 15), ins=1, outs=3, outtypes=["", "", "float"],

@@ -1,6 +1,6 @@
 # Wanderer — Handoff
 
-_Last updated: 2026-12-14 (build 2026-12-14j)_
+_Last updated: 2026-12-14 (build 2026-12-14k)_
 
 ## What it does
 A Max for Live instrument (Live 11 / Max 8, Intel Mac). Up to 16 audio files are sliced (Hits or Notes detection,
@@ -13,9 +13,9 @@ switches, Solo / Mute, a Mix view (per-file Vol / Stereo / Mute as Live paramete
 Filter / Pitch / Steps / Fine, an output chain (Even, Comp, Stereo, Volume, Limit), two fold tabs, and the Drumgen bus.
 
 ## Current state
-- Build **2026-12-14j** (Max window: `wanderer~ 2026-12-14j (engine) ready`, `wanderer: patch 2026-12-14j`). The user
-  reported 13h working in Live. 13i (Slide morph) and 14j (slice ends, Hold, P.Env, the SOUND grid) not yet tried in
-  Live; 14j's layout was approved from the generator's render (`design/ui-sound-penv-hold-mockup.png`). Offline tests all
+- Build **2026-12-14k** (Max window: `wanderer~ 2026-12-14k (engine) ready`, `wanderer: patch 2026-12-14k`). The user
+  reported 13h working in Live. 13i (Slide morph), 14j (slice ends, Hold, P.Env, the SOUND grid) and 14k not yet
+  tried in Live; 14j's layout was approved from the generator's render (`design/ui-sound-penv-hold-mockup.png`). Offline tests all
   pass, 0 warnings, 0 allocations in `process()` across the suite.
 - Device 169 px tall, 1407 px wide with both folds open, 1100 with both folded (the default): the file settings page
   folds 246 px, the RND panel 61 px.
@@ -38,6 +38,8 @@ Filter / Pitch / Steps / Fine, an output chain (Even, Comp, Stereo, Volume, Limi
   - **14j:** hits never play into the next slice and always fade out inside it; **Hold** (under Release) repeats the
     slice's end for long tails; **P.Env** (right of Pitch) scales every pitch envelope and glide; the TIME | SOUND |
     VARIATION panel on one cell size (see Decisions "One grid").
+  - **14k:** P.Env -100..+100 % (below 0 every pitch envelope is flipped); Key mode moves unclear slices (chords,
+    overlapping notes) by octaves only; Random sets a file's pitch range (ring) up to 50 % (was 25 %).
 
 ## Layout (left to right; `ORDER` in the generator)
 - **Files + Slicing** (`files`): FILES list (`wanderer.files.js`: cells 1-8 left, 9-16 right, number + name, a 2 px
@@ -149,10 +151,17 @@ the hidden ones above. Clear all resets the globals in `GSET`.
   than that: **Hold** off squeezes its fades into what is there; **Hold** on repeats the last part it plays (half of
   it, 60-400 ms; reversed: the part near the slice start) with the loop crossfade while the tail fades (a sampler's
   release loop). Every part also has its 2 ms edge fades. Tests `gattack`, `grelease`, `sliceend`.
-- **P.Env (14j):** 0-100 %, default 100: scales every file's pitch envelope and glide (`v.pe`, `v.gfrom`), so in Key
-  mode notes can start straight on the key's note (the envelope and glide are never snapped). Key mode snaps file
-  Pitch + per-hit pitch + global Pitch to the scale on slices with a sure note; unsure: octaves / fourths / fifths;
-  none (drums): free.
+- **P.Env (14j, 14k):** -100..+100 %, default 100: scales every file's pitch envelope (below 0 flipped: a sweep from
+  above comes from below) and glide (by the size only), so in Key mode notes can start straight on the key's note (the
+  envelope and glide are never snapped). Key mode snaps file Pitch + per-hit pitch + global Pitch to the scale on
+  slices with a sure note; unsure (chords, overlapping notes): octaves only (14k, user: a fourth or fifth from an
+  unknown note can leave the key; each does from one note of any seven-note scale); none (drums): free.
+- **Random pitch:** the base within about +-3 st; the per-hit range (ring) 0 in 3 rolls of 10, else up to 50 % (14k;
+  was 25 %): per hit up to +-24 st at Chaos 50, +-48 at 100 (offset = ring x Chaos / 50 x 48 st; Macro adds up to
+  25 %). A ring set by hand can reach +-48 / +-96.
+- **Note detection checked on a real file (14k, user's Bell_Melody_B_01):** 36 slices (Hits = Notes), 32 sure, the
+  same note with the start moved 2-80 ms later (within 3 cents); the 4 unsure ones are a new note over the previous
+  note's ring (correct). Ableton pack samples ("able" AIFC) are encrypted: test with an export or the kept WAV.
 - **One grid (14j, user: "uniformity"):** small knobs 37 apart in TIME and VARIATION; one strip cell U = 38.25 (half of
   Free | Lock) for every Random (Time, Sound), depth bar, Allow, Undo, Hold and SOUND's Key / Scale; Random all two
   cells. VARIATION is three cells wide (118.75); SOUND has the same three cells, each knob centred over its cell (13i's
@@ -223,7 +232,7 @@ the hidden ones above. Clear all resets the globals in `GSET`.
 - A name-only drop onto a sounding slot skips the fade and can click.
 
 ## Next step
-Live test 14j: Release 100 % with Hold off: tails end with their slice, nothing of the next slice heard; Hold on: a
+Live test 14k: P.Env -100 % flips the sweeps; in Key mode chords move only by octaves. Live test 14j: Release 100 % with Hold off: tails end with their slice, nothing of the next slice heard; Hold on: a
 long, smooth held tail; short Length / high pitch: no clicks at hit ends; P.Env 0 % on a pitched melody in Key mode:
 notes start straight on key; the panel looks as in the mockup. Also 13i: two slots with different locked loops,
 Slide 4 bars: the new loop arrives step by step. Open choices to raise when work resumes: the Random file depth (Known issues); whether

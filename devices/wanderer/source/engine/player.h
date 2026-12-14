@@ -717,7 +717,7 @@ private:
         //   sure:   its note + the move asked (global Pitch, file Pitch, the per-hit offset) snapped to the key, so an
         //           out-of-key note is nudged even with no random pitch (cents corrected too); repeats step through
         //           the key's degrees
-        //   unsure: (chords, mixes) the move asked snapped to octaves, fourths and fifths; repeats step through those
+        //   unsure: (chords, mixes) the move asked snapped to octaves (14k, user); repeats step by octaves
         //   none:   (drums, noise) as without a key
         keyOnNow = false;
         const int key = (int)std::lround(g[G_GKEY]);
@@ -729,7 +729,9 @@ private:
                 const int t0 = quantToScale(nm + asked - root, mask);
                 keySemisNow = noteOfDegree(degreeOf(t0, mask) + rsteps, mask) + root - nm;
             } else {
-                constexpr int SAFE = 1 | (1 << 5) | (1 << 7);   // octaves, fourths, fifths
+                // 14k (user): octaves only. The slice's note is unknown, so a fourth or a fifth can leave the key (each
+                // does from one note of any seven-note scale); an octave never does. Repeats step by octaves.
+                constexpr int SAFE = 1;
                 keySemisNow = noteOfDegree(degreeOf(quantToScale(asked, SAFE), SAFE) + rsteps, SAFE);
             }
             keyOnNow = true;
@@ -865,11 +867,12 @@ private:
         v.gain = dbtoa(hvVol) * hgain * mixd(1, slg, clampd(g[G_EVEN] / 100, 0, 1));
         v.pl = std::cos(th) * std::sqrt(2.0); v.pr = std::sin(th) * std::sqrt(2.0);
         v.wid = hvWidth;
-        // P.Env (13j, user: melodies wobbled): the global amount scales every file's pitch envelope and glide; at 0 a
-        // note starts straight on its (key-snapped) pitch
-        const double penvAmt = clampd(g[G_PENV] / 100, 0, 1);
+        // P.Env (14j, user: melodies wobbled): the global amount scales every file's pitch envelope and glide; at 0 a
+        // note starts straight on its (key-snapped) pitch. Below 0 (14k, user) the envelope is flipped: a sweep from
+        // above comes from below; glide has one direction (from the last note), so it follows the size only.
+        const double penvAmt = clampd(g[G_PENV] / 100, -1, 1);
         v.semi = semis; v.pe = hvPenv * penvAmt; v.pd = std::max(1.0, hvPdec * sr / 1000);
-        v.gfrom = mixd(semis, F.lastsemis, penvAmt); v.gt = hvGlide * sr / 1000;
+        v.gfrom = mixd(semis, F.lastsemis, std::fabs(penvAmt)); v.gt = hvGlide * sr / 1000;
         v.cut = hvCut; v.res = hvRes; v.fe = hvFenv; v.fd = std::max(1.0, hvFdec * sr / 1000); v.trk = hvTrack; v.ft = hvFtype;
         v.isg = hvEngine == 1;
         v.la = nla; v.lb = nlb; v.wrapped = false;

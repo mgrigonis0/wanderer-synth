@@ -1045,6 +1045,19 @@ static void testSliceEnd() {
     const double s100 = sweep(100), s50 = sweep(50), s0 = sweep(0);
     std::printf("    largest pitch sweep at a hit's start (st): P.Env 100 %% %.2f, 50 %% %.2f, 0 %% %.2f\n", s100, s50, s0);
     fails += expect(s100 > 6 && s50 < s100 * 0.75 && s0 < 1e-9, "P.Env scales the pitch envelope and glide; 0 % = none");
+    // 14k: below 0 the envelope is flipped (the file's +12 st sweep starts 12 st below)
+    auto envSign = [&](double amt) {
+        p.msg("gpenv", {amt});
+        double lo = 0, hi = 0;
+        for (int b = 0; b < 2800; b++) {
+            p.run(64 / p.sr);
+            for (int k = 0; k < NVOICE; k++) { const Voice& v = p.pl->fp[0].v[k]; if (v.act && v.age < 64) { lo = std::min(lo, v.pe); hi = std::max(hi, v.pe); } }
+        }
+        return std::make_pair(lo, hi);
+    };
+    const auto up = envSign(100), down = envSign(-100);
+    std::printf("    pitch envelope start: P.Env +100 %% %+.1f .. %+.1f st, -100 %% %+.1f .. %+.1f st\n", up.first, up.second, down.first, down.second);
+    fails += expect(up.first >= 0 && up.second > 11 && down.second <= 0 && down.first < -11, "P.Env -100 % flips every pitch envelope");
 }
 
 static void testNameOnlyDrop() {
@@ -1525,7 +1538,7 @@ static void testKey() {
                 } else if (t.ncls[i] == NOTE_UNSURE) {
                     chordHits++;
                     const int m = (((int)std::lround(v.semi)) % 12 + 12) % 12;
-                    if (std::fabs(v.semi - std::lround(v.semi)) > 1e-6 || !(m == 0 || m == 5 || m == 7)) chordBad++;
+                    if (std::fabs(v.semi - std::lround(v.semi)) > 1e-6 || m != 0) chordBad++;
                 } else { noiseHits++; if (pass == 0 && std::fabs(v.semi) > 1e-6) noiseMoved++; }
             }
         }
@@ -1534,7 +1547,7 @@ static void testKey() {
         fails += expect(sureHits > 20 && outKey == 0 && offCents == 0, pass == 0 ? "every note lands in C# minor, in tune (no random pitch)" : "every note lands in C# minor (random pitch)");
         if (pass == 0) fails += expect(bigNudge == 0, "out-of-key notes are nudged by at most a semitone");
         else fails += expect(moves.size() >= 5, "random pitch still moves notes around");
-        fails += expect(chordHits > 0 && chordBad == 0, "a chord moves only by octaves, fourths and fifths");
+        fails += expect(chordHits > 0 && chordBad == 0, "a chord moves only by octaves (14k)");
         if (pass == 0) fails += expect(noiseMoved == 0, "noise isn't moved");
     }
     {
