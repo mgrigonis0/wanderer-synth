@@ -125,7 +125,7 @@ public:
             fp[f].B = fp[f].A;
             fp[f].rng.reseed(1 + f * 7919 + 12345);
         }
-        g[G_CHAOS] = 50; g[G_MACRO] = 100; g[G_DRIFT] = 25;   // every Allow switch starts off
+        g[G_CHAOS] = 50; g[G_MACRO] = 100; g[G_DRIFT] = 25; g[G_PENV] = 100;   // every Allow switch starts off
         g[G_QHIT] = 2; g[G_STEREO] = 25; g[G_VOLUME] = 0; g[G_LIMIT] = 10; g[G_TEMPO] = 120; g[G_LOCKLEN] = 2;
         volS = 1; stereoS = 1;
     }
@@ -745,6 +745,7 @@ private:
     double keySemisNow = 0;
     double gAttNow = 0;         // global Attack for the hit being started (-1..1)
     double gRelNow = 0;         // global Release for the hit being started (0..1)
+    bool holdNow = false;       // the hit just started holds its slice's end (Hold, 13j): for tests
     void startVoice(int f, FilePlayer& F, int hit, int hk, int hslice, double hseed, bool dorep, double spc, double pfile, int rq,
                     double qa, double hvStart, double hvLen, double hvRev, double hvLoop, double hvPenv, double hvPdec,
                     double hvGlide, double hvAtt, double hvDec, double hvGate, double hvVol, double hvPan, double hvWidth,
@@ -752,6 +753,7 @@ private:
                     double hvScan, double hvGjit, double hvGspread, int hvEngine, int hvFtype) {
         const SliceTable* st = F.st;
         const double sr = this->sr;
+        holdNow = false;
         const double bsr = std::max(1000.0, st->sr);
         const double bsrr = bsr / sr;
         const double hgain = hit == 3 ? clampd(1 + F.rfade * hk / F.rtotal, 0, 2) : 1;
@@ -827,9 +829,33 @@ private:
             for (int k = 0; k < NVOICE; k++) if (F.v[k].kill && F.v[k].duck < qd) { qd = F.v[k].duck; nv = k; }
             if (nv < 0) nv = oldest >= 0 ? oldest : 0;
         }
-        // a hit made longer by Attack or Release needs more audio: it reads on past its slice (reversed: starts further in), up to
-        // the file's end. A looping hit has its audio already (the loop part is set from the slice above).
-        if ((natAdd > 0 || relAdd > 0) && nlb <= nla) rb0 = std::max(rb0, std::min((double)st->frames - 1, ra0 + ngl * spdur * bsrr));
+        // ---- the slice's end (13j, user): a hit never plays into the next slice, and its fade-out always ends by the
+        // slice's end, whatever Length, Gate, Attack, Release or pitch ask (11-20a read on past the slice for Attack /
+        // Release: the next slice's attack came through). A hit that wants more sound than its slice has:
+        //   Hold off: it gets the slice's end, its fades squeezed into what is there
+        //   Hold on:  the last part of what it plays (half of it, 60..400 ms) repeats with the loop crossfade while
+        //             the tail fades out (a sampler's release loop); reversed hits hold the part near the slice start
+        // A looping hit (Loop) has its audio already. Grain hits stay inside the slice by themselves.
+        if (nlb <= nla && hvEngine != 1) {
+            // Attack / Release make a hit longer: it may read on to its slice's end, never past it
+            if (natAdd > 0 || relAdd > 0) rb0 = std::max(rb0, std::min(s1, ra0 + ngl * spdur * bsrr));
+            const double room = (rb0 - ra0) / std::max(1e-4, spdur * bsrr);   // output samples of sound in the slice
+            if (ngl > room) {
+                const bool hold = g[G_HOLD] > 0.5 && (natAdd > 0 || relAdd > 0);
+                const double L = clampd(0.5 * (rb0 - ra0), 0.06 * bsr, 0.4 * bsr);
+                if (hold && rb0 - ra0 >= std::min(L, 0.06 * bsr)) {
+                    const double ll = std::min(L, rb0 - ra0);
+                    if (ndr > 0) { nla = rb0 - ll; nlb = rb0; } else { nla = ra0; nlb = ra0 + ll; }
+                    holdNow = true;
+                } else {
+                    const double k2 = room / ngl;
+                    ngl = room;
+                    nat = std::max(std::min(0.002 * sr, 0.25 * room), nat * k2);
+                    ndc = std::max(std::min(0.003 * sr, 0.5 * room), ndc * k2);
+                    if (nat + ndc > ngl) { const double k3 = ngl / (nat + ndc); nat *= k3; ndc *= k3; }
+                }
+            }
+        }
         Voice& v = F.v[nv];
         v = Voice();
         v.act = true;
@@ -839,8 +865,11 @@ private:
         v.gain = dbtoa(hvVol) * hgain * mixd(1, slg, clampd(g[G_EVEN] / 100, 0, 1));
         v.pl = std::cos(th) * std::sqrt(2.0); v.pr = std::sin(th) * std::sqrt(2.0);
         v.wid = hvWidth;
-        v.semi = semis; v.pe = hvPenv; v.pd = std::max(1.0, hvPdec * sr / 1000);
-        v.gfrom = F.lastsemis; v.gt = hvGlide * sr / 1000;
+        // P.Env (13j, user: melodies wobbled): the global amount scales every file's pitch envelope and glide; at 0 a
+        // note starts straight on its (key-snapped) pitch
+        const double penvAmt = clampd(g[G_PENV] / 100, 0, 1);
+        v.semi = semis; v.pe = hvPenv * penvAmt; v.pd = std::max(1.0, hvPdec * sr / 1000);
+        v.gfrom = mixd(semis, F.lastsemis, penvAmt); v.gt = hvGlide * sr / 1000;
         v.cut = hvCut; v.res = hvRes; v.fe = hvFenv; v.fd = std::max(1.0, hvFdec * sr / 1000); v.trk = hvTrack; v.ft = hvFtype;
         v.isg = hvEngine == 1;
         v.la = nla; v.lb = nlb; v.wrapped = false;

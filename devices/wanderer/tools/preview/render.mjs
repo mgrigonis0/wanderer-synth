@@ -78,7 +78,7 @@ const require = createRequire(import.meta.url);
 let pw;
 try { pw = require("playwright"); } catch { pw = require("/opt/npm-tools/node_modules/playwright"); }
 const browser = await pw.chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });
-const page = await browser.newPage({ viewport: { width: patch.patcher.openrect[2] * scale, height: 169 * scale + 40 } });
+const page = await browser.newPage({ viewport: { width: Math.ceil(patch.patcher.openrect[2] * scale), height: 169 * scale + 40 } });
 await page.setContent(html);
 await page.waitForFunction(() => window.DONE === true);
 const err = await page.textContent("#err");

@@ -32,6 +32,13 @@ static std::vector<std::pair<int, int>> hits(TestHost& h, int f = -1) {
 }
 
 // detected cuts vs truth: share of true hits with a cut within `tol` samples, and cuts with no true hit nearby
+// how far a voice's part reaches past the end of the slice it starts in (samples; 13j: never)
+static double pastSlice(const FileModel& F, const Voice& v) {
+    for (int sl = 0; sl < F.tab.ns; sl++)
+        if (v.a >= F.tab.start[sl] - 1 && v.a < F.tab.end[sl]) return std::max(0.0, std::max(v.b, v.lb) - F.tab.end[sl]);
+    return 0;
+}
+
 static void matchCuts(const std::vector<long>& cuts, const std::vector<long>& truth, long tol, double& recall, int& extra) {
     int found = 0;
     for (long t : truth) { for (long c : cuts) if (std::labs(c - t) <= tol) { found++; break; } }
@@ -988,6 +995,58 @@ static void testSlideMorph() {
     fails += expect(std::fabs(std::log(after / before)) < 0.1, "a recall during a slide continues from the current sound");
 }
 
+// 13j (user): whatever the settings, a hit never plays into the next slice and its fade-out ends inside what it reads
+// (no click at the end); P.Env scales the pitch envelope and glide (0 = notes start straight on their pitch)
+static void testSliceEnd() {
+    std::printf("slice ends and P.Env\n");
+    long n = 0, bad = 0, past = 0;
+    for (int seed = 0; seed < 12; seed++) {
+        Rig a; a.tempo(120);
+        a.load(0, "/d.wav", drumLoop(120, 2, nullptr, seed + 1));
+        a.msg("gptch", {1}); a.msg("grepeat", {1}); a.msg("grev", {1});
+        a.msg("gattack", {seed % 3 ? 60. : 0.}); a.msg("grelease", {seed % 2 ? 80. : 0.}); a.msg("ghold", {seed % 4 == 1 ? 1. : 0.});
+        a.m->rng.reseed(500 + seed); a.m->randomAll();
+        a.m->files[0].ps.b[DENS] = 0.85f; a.m->sendParams(0, 3);
+        a.run(0.5); a.play(true);
+        for (int b = 0; b < 2800; b++) {
+            a.run(64 / a.sr);
+            for (int k = 0; k < NVOICE; k++) {
+                const Voice& v = a.pl->fp[0].v[k];
+                if (!v.act || v.age >= 64 || v.isg) continue;
+                n++;
+                past += pastSlice(a.m->files[0], v) > 1;
+                const bool loops = v.lb > v.la;
+                // the envelope fits the audio at the hit's own speed (a pitch envelope's sweep is covered by the 2 ms
+                // edge fade every part has at its ends)
+                if (!loops && (v.b - v.a) + 2 < v.gl * std::pow(2.0, v.semi / 12)) bad++;
+            }
+        }
+    }
+    std::printf("    %ld hits (random settings, Attack / Release / Hold varied): %ld past their slice, %ld whose fade outlasts their audio\n", n, past, bad);
+    fails += expect(n > 200 && past == 0, "no hit plays into the next slice");
+    fails += expect(bad == 0, "every hit's fade-out ends inside the audio it reads (no click at its end)");
+    Rig p; p.tempo(120);
+    p.load(0, "/d.wav", drumLoop(120, 2, nullptr));
+    ParamSet& ps = p.m->files[0].ps;
+    ps.b[PENV] = (float)normOf(PENV, 12); ps.r[PENV] = 0; ps.b[GLIDE] = (float)normOf(GLIDE, 200); ps.r[GLIDE] = 0;
+    ps.b[PITCH] = (float)normOf(PITCH, 0); ps.r[PITCH] = 0.4f; ps.b[DENS] = 0.85f;
+    p.m->sendParams(0, 3);
+    p.run(0.5);
+    p.msg("gptch", {1});
+    auto sweep = [&](double amt) {
+        p.msg("gpenv", {amt}); p.play(true);
+        double mx = 0;
+        for (int b = 0; b < 2800; b++) {
+            p.run(64 / p.sr);
+            for (int k = 0; k < NVOICE; k++) { const Voice& v = p.pl->fp[0].v[k]; if (v.act && v.age < 64) mx = std::max(mx, std::fabs(v.pe) + std::fabs(v.gfrom - v.semi)); }
+        }
+        return mx;
+    };
+    const double s100 = sweep(100), s50 = sweep(50), s0 = sweep(0);
+    std::printf("    largest pitch sweep at a hit's start (st): P.Env 100 %% %.2f, 50 %% %.2f, 0 %% %.2f\n", s100, s50, s0);
+    fails += expect(s100 > 6 && s50 < s100 * 0.75 && s0 < 1e-9, "P.Env scales the pitch envelope and glide; 0 % = none");
+}
+
 static void testNameOnlyDrop() {
     std::printf("dropped files given by name only load at once\n");
     Rig a;
@@ -1255,8 +1314,9 @@ static void testGlobalAttack() {
         for (size_t i = from; i < a.L.size(); i++) pk = std::max(pk, (double)std::fabs(a.L[i]));
         return pk;
     };
-    // right: the fade-in is added in front of the hit, so hits get longer and swell (they read on past the slice)
-    auto hits = [](double ga, double& lenMs, double& atMs, double& readMs) {
+    // right: the fade-in is added in front of the hit, so hits get longer and swell. 13j: never past the slice's end:
+    // Hold off squeezes the hit into its slice, Hold on repeats the slice's end while it swells
+    auto hits = [](double ga, bool hold, double& lenMs, double& atMs, double& past) {
         Rig a;
         a.tempo(120);
         a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
@@ -1265,25 +1325,27 @@ static void testGlobalAttack() {
         ps.b[RCHANCE] = 0; ps.r[RCHANCE] = 0;
         a.m->sendParams(0, 3);
         a.msg("gattack", {ga});
+        a.msg("ghold", {hold ? 1. : 0.});
         a.play(true);
-        lenMs = atMs = readMs = 0;
+        lenMs = atMs = past = 0;
         for (int b = 0; b < 400; b++) {
             a.run(0.005);
             for (int k = 0; k < NVOICE; k++) {
                 const Voice& v = a.pl->fp[0].v[k];
                 if (!v.act || v.age > 300) continue;
                 lenMs = std::max(lenMs, v.gl / a.sr * 1000); atMs = std::max(atMs, v.at / a.sr * 1000);
-                readMs = std::max(readMs, (v.b - v.a) / a.sr * 1000);
+                past = std::max(past, pastSlice(a.m->files[0], v));
             }
         }
     };
-    double l0, a0, r0, l5, a5, r5, l1, a1, r1;
-    hits(0, l0, a0, r0); hits(50, l5, a5, r5); hits(100, l1, a1, r1);
-    std::printf("    longest hit / fade-in / audio read (ms): 0 %%: %.0f / %.0f / %.0f, +50 %%: %.0f / %.0f / %.0f, +100 %%: %.0f / %.0f / %.0f\n",
-                l0, a0, r0, l5, a5, r5, l1, a1, r1);
-    fails += expect(l1 > l0 + 900 && a1 > 900, "+100 %: hits about 1 s longer, nearly all of it fade-in (a swell)");
-    fails += expect(l5 > l0 + 200 && l5 < l1 - 500 && a5 > 200, "+50 %: about 250 ms longer");
-    fails += expect(r1 > r0 + 900, "a longer hit reads on past its slice (it has audio to swell)");
+    double l0, a0, p0, l5, a5, p5, l1, a1, p1, lo1, ao1, po1;
+    hits(0, true, l0, a0, p0); hits(50, true, l5, a5, p5); hits(100, true, l1, a1, p1); hits(100, false, lo1, ao1, po1);
+    std::printf("    longest hit / fade-in (ms), Hold on: 0 %%: %.0f / %.0f, +50 %%: %.0f / %.0f, +100 %%: %.0f / %.0f; Hold off +100 %%: %.0f / %.0f\n",
+                l0, a0, l5, a5, l1, a1, lo1, ao1);
+    fails += expect(l1 > l0 + 900 && a1 > 900, "Hold on, +100 %: hits about 1 s longer, nearly all of it fade-in (a swell)");
+    fails += expect(l5 > l0 + 200 && l5 < l1 - 500 && a5 > 200, "Hold on, +50 %: about 250 ms longer");
+    fails += expect(lo1 < l1 - 500 && ao1 > 0, "Hold off, +100 %: the swell fits inside the slice (shorter)");
+    fails += expect(p0 < 1 && p5 < 1 && p1 < 1 && po1 < 1, "no hit reads past its slice's end (13j)");
     // the swell: in the first 80 ms of a +100 % hit the level stays far below a hit at 0 (render: the first hits only)
     const double z = render(0, true, 100, 0), up = render(100, true, 100, 0);
     std::printf("    peak over the first hits: 0 %% %.4f, +100 %% %.4f\n", z, up);
@@ -1302,8 +1364,9 @@ static void testGlobalAttack() {
 
 static void testGlobalRelease() {
     std::printf("Global Release (a forced tail)\n");
-    // each hit's length and fade-out at Release 0 / 50 / 100 %, short hits (Length low), Env on / off
-    auto measure = [](double gr, bool env, double& gl, double& dc, double& rd) {
+    // each hit's length and fade-out at Release 0 / 50 / 100 %, short hits (Length low), Env on / off. 13j: the tail never
+    // reads past the slice: Hold on repeats the slice's end for it, Hold off fades within what the slice has
+    auto measure = [](double gr, bool env, bool hold, double& gl, double& dc, double& past) {
         Rig a;
         a.tempo(120);
         a.load(0, "/d.wav", drumLoop(120, 2, nullptr));
@@ -1313,26 +1376,29 @@ static void testGlobalRelease() {
         a.m->sendParams(0, 3);
         a.msg("glen", {-63});
         a.msg("grelease", {gr});
+        a.msg("ghold", {hold ? 1. : 0.});
         a.play(true);
-        double sg = 0, sd = 0, sr2 = 0; int n = 0;
+        double sg = 0, sd = 0; int n = 0; past = 0;
         for (int b = 0; b < 400; b++) {
             a.run(0.005);
             for (int k = 0; k < NVOICE; k++) {
                 const Voice& v = a.pl->fp[0].v[k];
                 if (!v.act || v.age > 220) continue;
-                sg += v.gl; sd += v.dc; sr2 += std::fabs(v.b - v.a); n++;
+                sg += v.gl; sd += v.dc; n++;
+                past = std::max(past, pastSlice(a.m->files[0], v));
             }
         }
-        gl = n ? sg / n / 44100 : 0; dc = n ? sd / n / 44100 : 0; rd = n ? sr2 / n / 44100 : 0;
+        gl = n ? sg / n / 44100 : 0; dc = n ? sd / n / 44100 : 0;
     };
-    double g0, d0, r0, g5, d5, r5, g1, d1, r1, ge, de, re, go, dO, ro;
-    measure(0, true, g0, d0, r0); measure(50, true, g5, d5, r5); measure(100, true, g1, d1, r1);
-    measure(0, false, go, dO, ro); measure(100, false, ge, de, re);
-    std::printf("    hit length / fade-out / audio read (s): 0 %%: %.3f / %.3f / %.3f, 50 %%: %.3f / %.3f / %.3f, 100 %%: %.3f / %.3f / %.3f\n",
-                g0, d0, r0, g5, d5, r5, g1, d1, r1);
-    fails += expect(std::fabs(g5 - g0 - 0.375) < 0.03 && d5 > 0.37, "50 %: hits play ~0.375 s longer and fade over it");
-    fails += expect(std::fabs(g1 - g0 - 1.5) < 0.05 && d1 > 1.49, "100 %: hits play ~1.5 s longer, all of it fading");
-    fails += expect(r1 > r0 + 0.5, "the tail reads on past the slice (real audio, not silence)");
+    double g0, d0, p0, g5, d5, p5, g1, d1, p1, ge, de, pe, go, dO, po, gf, df, pf;
+    measure(0, true, true, g0, d0, p0); measure(50, true, true, g5, d5, p5); measure(100, true, true, g1, d1, p1);
+    measure(0, false, true, go, dO, po); measure(100, false, true, ge, de, pe); measure(100, true, false, gf, df, pf);
+    std::printf("    hit length / fade-out (s), Hold on: 0 %%: %.3f / %.3f, 50 %%: %.3f / %.3f, 100 %%: %.3f / %.3f; Hold off 100 %%: %.3f / %.3f\n",
+                g0, d0, g5, d5, g1, d1, gf, df);
+    fails += expect(std::fabs(g5 - g0 - 0.375) < 0.03 && d5 > 0.37, "Hold on, 50 %: hits play ~0.375 s longer and fade over it");
+    fails += expect(std::fabs(g1 - g0 - 1.5) < 0.05 && d1 > 1.49, "Hold on, 100 %: hits play ~1.5 s longer, all of it fading");
+    fails += expect(gf < g1 - 1.0, "Hold off, 100 %: the tail stays within the slice (much shorter)");
+    fails += expect(p0 < 1 && p5 < 1 && p1 < 1 && pf < 1, "no tail reads past its slice's end (13j)");
     fails += expect(std::fabs(ge - go) < 1e-9 && std::fabs(de - dO) < 1e-9, "a file with Env off stays as it is");
     Rig b;
     b.msg("grelease", {70});
@@ -2150,6 +2216,7 @@ int main(int argc, char** argv) {
     if (only.empty() || only == "stopjob") testStopJob();
     if (only.empty() || only == "nameonly") testNameOnlyDrop();
     if (only.empty() || only == "slidemorph") testSlideMorph();
+    if (only.empty() || only == "sliceend") testSliceEnd();
     if (only.empty()) {   // and none in any test of the whole suite
         std::printf("allocations in process() across every test: %ld\n", g_audioAllocs);
         fails += expect(g_audioAllocs == 0, "no test made the audio side allocate");

@@ -112,8 +112,10 @@ INFO = {
     "mixvol": "This file's Volume (the Mix view's fader), as a Live parameter: automatable; clicking the fader shows its automation. Select it and press Delete for 0 dB. Not part of memory slots or Undo.",
     "mixstereo": "This file's Stereo (the Mix view's bar under the fader): drag up or down, 0 = mono, 100 % = as is, 200 % = extra wide. A Live parameter: automatable. Not part of memory slots or Undo.",
     "mixmute": "Mute this file (the Mix view's M). A Live parameter: automatable.",
-    "grelease": "A forced tail on every hit: hits play on past their end and fade out over the added time, up to 1.5 s at 100 % (about 0.4 s at 50 %), whatever Length and the file's own settings are. 0 = as before. For the next hits. A file plays at most 5 hits at once, so in dense patterns the oldest tail is cut. A file with Env switched off stays as it is. Not part of memory slots.",
-    "gattack": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits get longer and swell up (+50: about 250 ms, +100: about 1 s), playing on past their slice into the audio that follows; bursts stay short. Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
+    "grelease": "A tail on every hit: it plays on past its end and fades out, up to 1.5 s at 100 % (about 0.4 s at 50 %), whatever Length and the file's own settings are, but never into the next slice: without Hold the tail ends with its slice. 0 = off. For the next hits. A file plays at most 5 hits at once, so in dense patterns the oldest tail is cut. A file with Env switched off stays as it is. Not part of memory slots.",
+    "gattack": "Every file's fade-in, for the next hits. Above 0 the fade-in is added in front of each hit, so hits swell up (+50: about 250 ms, +100: about 1 s), within their slice (with Hold, longer). Below 0: back toward the quickest fade-in (3 ms, never a click). A file with Env switched off stays as it is.",
+    "ghold": "Hold: when Release (or Attack's swell) needs more sound than a hit's slice has, the end of the slice repeats, crossfaded, while the tail fades out, like a sampler's release loop. Off: the tail ends with the slice. Hits never play into the next slice either way.",
+    "gpenv": "How much of every file's pitch envelope and glide is heard. 100 % = as set; 0 % = notes start straight on their pitch (in Key mode: straight on the key's note). For the next hits.",
     "gfilter": "Every file's filter, live: above 0 each filter goes further (low-pass darker, high-pass thinner, more resonance and envelope), below 0 back toward open (-100 = bypassed). A file with no filtering, or its Filter switched off, stays as it is.",
     "ptab": "Folds the file settings (Clock, Slice, Play ...) away: everything to the right slides left and the device gets shorter. Click again to open.",
     "page": "The selected file's settings. Left: the tabs. Drag a dial: its value. Drag its thin outer ring: how much it varies on every hit (scaled by Chaos). Click the text under a dial: fixed, rnd (a new value each hit) or walk (drifts from hit to hit). Double-click: default. Shift: fine. The square on Play, Pitch, Env, Filter, Repeat and Grain switches that section off for this file: it then does nothing to the sound (its values stay), and Random leaves it alone.",
@@ -266,11 +268,14 @@ STRIP_Y = Y0 + 138
 SH = 15                       # strip height
 IP = 6                        # panel inner padding
 # the global panel (12-12c redesign): TIME | SOUND | VARIATION, one grid: a big column 41.5 and small ones 30, 7 apart;
-# Sound has three equal columns; the dividers have 5 px each side
+# Sound has three cells; the dividers have 5 px each side
 G_BIG, G_S, G_G = 41.5, 30, 7
-TIME_W = G_BIG + 3 * (G_G + G_S)          # 152.5
-SOUND_W = 120                             # three equal columns of 40: the Large Pitch knob fits beside Key / Scale
-VAR_W = G_BIG + 2 * (G_G + G_S)           # 115.5
+G_LINE = G_G + 1                          # a pair line between two small columns: a full gap each side (13j, user)
+TIME_W = G_BIG + 3 * (G_G + G_S) + G_LINE # 160.5
+U = (G_BIG + G_G + G_S - 2) / 2           # 38.25: one strip cell (half of Free | Lock): every Random, depth, Allow,
+                                          # Undo and Hold is one cell (13j, user: all the same length)
+SOUND_W = 3 * U + 2 * 2                   # 118.75: three cells like Variation; each knob centred over its cell
+VAR_W = 3 * U + 2 * 2                     # 118.75: three cells (was 115.5, cells 37.17)
 GAP = 2                                   # between sibling boxes in every block (RULEBOOK: shared vertical edges)
 OC = 34                       # Out and Memory cell (the Random dials are 34 and show their names fine)
 OIP = 4                       # their panel padding
@@ -615,12 +620,13 @@ def vbar(panel, name, longn, short, lo, hi, init, ustyle, pres, at=(0, 0)):
 # columns), Quant and Drift on Steps' and Fine's; strip: Random (rhythm) + depth under Free | Lock, Quant to under
 # Quant and Drift
 header("master", "TIME", 0)
-tc = [TL + G_BIG / 2] + [TL + G_BIG + G_G + G_S / 2 + i * (G_G + G_S) for i in range(3)]
+_c1 = TL + G_BIG + G_G + G_S / 2
+tc = [TL + G_BIG / 2, _c1, _c1 + G_G + G_S + G_LINE, _c1 + 2 * (G_G + G_S) + G_LINE]   # Steps | Fine after the pair line
 vknob("master", "gdensity", "Density", "Density", -100, 100, 0, 0, tc[0], B1, "big", at=(60, 0))
 vknob("master", "glen", "Length", "Length", -100, 100, 0, 0, tc[1], B1, at=(120, 0))
 vknob("master", "gsteps", "Steps", "Steps", -32, 32, 0, 0, tc[2], B1, at=(540, 60))
 vknob("master", "gfine", "Fine", "Fine", -50, 50, 0, 5, tc[3], B1, at=(600, 60))
-_bx = tc[2] - G_S / 2 - G_G / 2   # the thin line that marks Steps / Fine as a pair
+_bx = tc[1] + G_S / 2 + G_G + 0.5   # the thin line that marks Steps / Fine as a pair (a full gap each side)
 vline("master", _bx, B1 - 5, _bx, B1 + 36, "track")
 LW = G_BIG + G_G + G_S                    # the left block: Density's and Length's columns
 HW = (LW - GAP) / 2
@@ -639,16 +645,18 @@ qto = box("live.menu", (1300, 600, 60, 15), ins=1, outs=3, outtypes=["", "", "fl
 ctl["qhit"] = qto
 to_engine("qhit", qto, 1300, 640)
 
-# SOUND: three equal columns; Attack / Pitch share the left one, Key / Scale / Random + depth the block right of it
+# SOUND (13j restructure, user): three cells like Variation, each a column with every knob centred over its cell:
+#   1: Attack over Pitch            2: Release, Hold, P.Env, Random            3: Filter, Key, Scale, depth
 header("master", "SOUND", SL - TL)
-C3 = SOUND_W / 3
-sc = [SL + C3 / 2 + i * C3 for i in range(3)]
-vknob("master", "gattack", "Attack", "Attack", -100, 100, 0, 5, sc[0], B1, at=(480, 60))
-vknob("master", "grelease", "Release", "Release", 0, 100, 0, 5, sc[1], B1, at=(660, 60))
-vknob("master", "gfilter", "Filter", "Filter", -100, 100, 0, 5, sc[2], B1, at=(420, 60))
-vknob("master", "gpitch", "Pitch", "Pitch", -24, 24, 0, 7, sc[0], B2, "mid", at=(360, 0))
-LC = C3 - GAP / 2                         # the left column's boxes end here (from SL)
-KX = SL + LC + GAP; KW = SR - KX
+cx = [SL + k * (U + GAP) for k in range(3)]
+cc = [x + U / 2 for x in cx]
+vknob("master", "gattack", "Attack", "Attack", -100, 100, 0, 5, cc[0], B1, at=(480, 60))
+vknob("master", "grelease", "Release", "Release", 0, 100, 0, 5, cc[1], B1, at=(660, 60))
+vknob("master", "gfilter", "Filter", "Filter", -100, 100, 0, 5, cc[2], B1, at=(420, 60))
+button("ghold", "Hold", (cx[1], ROWLINE - SH - 2, U, 13), toggle=True, init=0, longn="Hold", at=(660, 140))
+vknob("master", "gpitch", "Pitch", "Pitch", -24, 24, 0, 7, cc[0], B2, "mid", at=(360, 0))
+vknob("master", "gpenv", "Pitch Env", "P.Env", 0, 100, 100, 5, cc[1], B2, at=(300, 60))
+KX = cx[2]; KW = U
 vlabel("master", "Key", KX + KW / 2, B2)
 keym = box("live.menu", (1500, 900, 60, 15), ins=1, outs=3, outtypes=["", "", "float"],
            pres=(KX, B2 + 3, KW, 13), varname="Key", parameter_enable=1, **info("gkey", "Key"),
@@ -666,15 +674,13 @@ scale = box("live.menu", (1400, 900, 80, 15), ins=1, outs=3, outtypes=["", "", "
                 "MajPen", "MinPen", "Fifths", "Octave"]))
 ctl["gscale"] = scale
 to_engine("gscale", scale, 1400, 930)
-# Pitch is Large: its value sits low in the left column, so Random + depth share the block right of it
-SHW = (KW - GAP) / 2
-button("grsound", "Random", (KX, STRIP_Y, SHW, SH), longn="Random Sound", at=(80, 360))
-vbar("master", "rdsound", "Sound Depth", "Depth", 0, 100, 100, 5, (KX + SHW + GAP, STRIP_Y, SHW, SH), at=(1760, 0))
+button("grsound", "Random", (cx[1], STRIP_Y, U, SH), longn="Random Sound", at=(80, 360))
+vbar("master", "rdsound", "Sound Depth", "Depth", 0, 100, 100, 5, (cx[2], STRIP_Y, U, SH), at=(1760, 0))
 
 # VARIATION: Macro big, Chaos, Mutate; Allow 3 x 2; strip: Random all over two Allow columns, its depth the third;
 # Undo on the title line in the third column
 header("master", "VARIATION", VL - TL)
-AW = (VAR_W - 2 * GAP) / 3
+AW = U
 vc = [VL + G_BIG / 2] + [VL + G_BIG + G_G + G_S / 2 + i * (G_G + G_S) for i in range(2)]
 vknob("master", "macro", "Macro", "Macro", 0, 175, 100, 5, vc[0], B1, "big", at=(180, 0))
 vknob("master", "chaos", "Chaos", "Chaos", 0, 100, 50, 5, vc[1], B1, at=(240, 0))
@@ -840,7 +846,7 @@ m1 = msg("text Sure?", (300, 500, 70, 22)); m0 = msg("text Clear all", (380, 500
 wire(route, 1, sel, 0); wire(sel, 0, m1, 0); wire(sel, 1, m0, 0); wire(m1, 0, clearall, 0); wire(m0, 0, clearall, 0)
 # Clear All resets the global controls
 GSET = ["macro", "quant", "glen", "qhit", "gmethod", "chaos", "gdensity", "gpitch", "gfilter", "gattack", "grelease", "gkey", "gsteps", "gfine", "mutate", "gscale", "gtrip", "gdot",
-        "gptch", "grev", "gbuzz", "grepeat", "glock", "locklen", "slide", "msens", "mlen", "rdall", "rdsound", "rdrhythm", "gdrift"]
+        "gptch", "grev", "gbuzz", "grepeat", "glock", "locklen", "slide", "msens", "mlen", "rdall", "rdsound", "rdrhythm", "gdrift", "ghold", "gpenv"]
 rg = obj("route " + " ".join(GSET), (200, 540, 500, 22), ins=2, outs=len(GSET) + 1)
 wire(route, 2, rg, 0)
 for k, n in enumerate(GSET):
